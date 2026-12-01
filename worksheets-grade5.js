@@ -607,6 +607,13 @@ function renderPlanerWorksheet() {
 }
 
 export function renderWorksheet(id) {
+  if (id === 'karta-5-2-3-bezszwowa-tasma') return `
+    <section class="cloud-box">
+      <h2>Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy!</h2>
+      <p>Stwórz 5-slajdową prezentację <strong>„Moje TOP 3…”</strong>, w której slajdy łączą się w jedną płynącą scenę za pomocą przejścia <strong>Wypchnięcie (Z prawej)</strong> i automatycznych animacji <strong>Po poprzedniej</strong>.</p>
+      <a class="btn primary" href="./klasa5/powerpoint-bezszwowa-tasma.html">Otwórz kartę pracy →</a>
+      <p class="muted">15–18 minut (+ 5 min wyzwanie PRO). Interaktywny symulator Bezszwowej Taśmy, tryb skupienia SPE, zapis postępu po F5, check-lista ucznia, moduł metodyczny i wydruk A4.</p>
+    </section>`;
   if (id === 'karta-5-2-2-album') return `
     <section class="cloud-box"><h2>Karta pracy 1 · Wspomnienia z wakacji</h2>
       <p>Rozpoznaj narzędzia PowerPointa, a następnie przygotuj własny album ze zdjęciami.</p>

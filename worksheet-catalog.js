@@ -1,5 +1,13 @@
 export const grade5Worksheets = [
   {
+    id: 'karta-5-2-3-bezszwowa-tasma', type: 'task', grades: [5],
+    title: '2.3. Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy',
+    section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
+    tags: ['PowerPoint', 'Przejścia', 'Animacje', 'KartaPracy'],
+    summary: 'Stwórz 5-slajdową prezentację „Moje TOP 3…” z efektem Bezszwowej Taśmy, przejściem Wypchnięcie i automatycznymi animacjami. Zawiera symulator na żywo, tryb krokowy SPE i wyzwanie PRO.',
+    body: '', source: 'Karta pracy nauczyciela · Klasa V · Temat 2.3 (oraz 2.1, 2.5) · „Lubię to!” (Nowa Era)'
+  },
+  {
     id: 'karta-5-2-2-album', type: 'task', grades: [5],
     title: '2.2. Wspomnienia z… Tworzymy album fotograficzny',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
