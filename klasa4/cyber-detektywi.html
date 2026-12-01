@@ -831,7 +831,7 @@
       #screen-final { display: block !important; }
     }
   </style>
-<link rel="stylesheet" href="../portal-design.css"></head>
+<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body>
   <canvas id="confettiCanvas" hidden></canvas>
 
@@ -1319,6 +1319,8 @@
 
       let state = loadState();
 
+      const ALLOWED_AVATARS = new Set(['🐱‍💻', '🦉', '🤖', '🦊', '🚀', '🛡️', '🦸', '🕵️']);
+
       function loadState() {
         try {
           const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -1329,7 +1331,9 @@
             localStorage.removeItem(STORAGE_KEY);
             return defaultState();
           }
-          return { ...defaultState(), ...parsed };
+          const safe = { ...defaultState(), ...parsed, m2PasswordText: '' };
+          if (!ALLOWED_AVATARS.has(safe.avatarEmoji)) safe.avatarEmoji = '🐱‍💻';
+          return safe;
         } catch {
           return defaultState();
         }
@@ -1337,7 +1341,7 @@
 
       function saveState() {
         state.updatedAt = Date.now();
-        const json = JSON.stringify(state);
+        const json = JSON.stringify({ ...state, m2PasswordText: '' });
         try { sessionStorage.setItem(STORAGE_KEY, json); } catch {}
         try { localStorage.setItem(STORAGE_KEY, json); } catch {}
       }
@@ -1989,7 +1993,12 @@
         const replyPreview = $('m4ChatReplyPreview');
         if (state.m4Scene1BOk) {
           replyPreview.style.display = 'block';
-          replyPreview.innerHTML = `<span class="chat-sender" style="color:#a7f3d0">${state.avatarEmoji} Ty – Cyber-Detektyw (16:15)</span>Hej Kacper, nie pisz proszę wielkimi literami 🙂 Już kończę rundę i zgodnie z umową przesyłam skina!`;
+          replyPreview.textContent = '';
+          const sender = document.createElement('span');
+          sender.className = 'chat-sender';
+          sender.style.color = '#a7f3d0';
+          sender.textContent = `${ALLOWED_AVATARS.has(state.avatarEmoji) ? state.avatarEmoji : '🐱‍💻'} Ty – Cyber-Detektyw (16:15)`;
+          replyPreview.append(sender, document.createTextNode('Hej Kacper, nie pisz proszę wielkimi literami 🙂 Już kończę rundę i zgodnie z umową przesyłam skina!'));
         } else {
           replyPreview.style.display = 'none';
         }
@@ -2008,6 +2017,7 @@
       // Konfetti przy zdobyciu odznaki
       let confettiAnim = 0;
       function triggerConfetti() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const canvas = $('confettiCanvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
@@ -2053,7 +2063,7 @@
           window.parent.postMessage({
             type: 'cyber-detektywi:resize',
             height: Math.ceil(document.documentElement.scrollHeight)
-          }, '*');
+          }, window.location.origin);
         }).observe($('appRoot'));
       }
 

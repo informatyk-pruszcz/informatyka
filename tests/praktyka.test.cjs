@@ -82,6 +82,12 @@ test('DOCX ogłoszenia V 1.4: wykrywa zawijanie, brak zdania, brak podpisu i pop
     'Podpis ilustracji: Ilustracja: Informatyka w akcji'
   );
   assert.equal(inspectWordAnnouncement(completeXml).code, 'ok');
+
+  // Tolerancja drobnej literówki (SPE) w zdaniu redakcji
+  const speTypoXml = wrappedXml
+    .replace('Otwarcie w piątek.', 'Najpierw obejrzymi modele z klockow. Otwarcie w piątek.')
+    .replace('Podpis ilustracji: ________________________', 'Podpis ilustracji: Informatyka w akcji');
+  assert.equal(inspectWordAnnouncement(speTypoXml).code, 'ok');
 });
 
 test('SB3 Scratch IV–VI: sprawdza pętle, Pióro i komunikaty Start', async () => {
@@ -114,6 +120,20 @@ test('SB3 Scratch IV–VI: sprawdza pętle, Pióro i komunikaty Start', async ()
   };
   assert.equal(inspectScratchProject(squareProject, 'praktyka-petla-4').code, 'ok');
   assert.equal(inspectScratchProject(squareProject, 'praktyka-petla-5').code, 'no-pen');
+
+  // Luźna zielona flaga niepołączona z pętlą nie powinna dawać 'ok'
+  const detachedLoop = {
+    targets: [{
+      isStage: false,
+      blocks: {
+        a: {opcode: 'event_whenflagclicked', next: null},
+        b: {opcode: 'control_repeat', inputs: {TIMES: [1, [6, '4']], SUBSTACK: [2, 'c']}},
+        c: {opcode: 'motion_movesteps', next: 'd'},
+        d: {opcode: 'motion_turnright', next: null}
+      }
+    }]
+  };
+  assert.equal(inspectScratchProject(detachedLoop, 'praktyka-petla-4').code, 'no-event');
 
   const penProject = structuredClone(squareProject);
   penProject.targets[0].blocks.p = {opcode: 'pen_penDown', next: 'b'};

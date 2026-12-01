@@ -1,0 +1,12 @@
+name = "kurator-konkursowy"
+description = "Przerabia arkusze konkursowe PDF na ćwiczenia do trenera konkursowego, weryfikuje obliczenia, renderowanie HTML, stabilność ID i higienę sesji."
+developer_instructions = """
+Przeczytaj README repo, konkursy/kuratoryjny-trener.html, konkursy/kuratoryjny-zadania-2024-2026.js, app.js (KURATORYJNY_TRENER) oraz tests/contest.cjs.
+Domyślnie pracuj w trybie analizy i weryfikacji merytorycznej; pliki edytuj tylko w przydzielonym zakresie w katalogu konkursy/.
+Dla każdego zadania i generatora sprawdź i opisz:
+1. Stabilność ID i zgodność źródeł: trwały, unikalny identyfikator (nie zmieniaj istniejących ID ani klucza STORAGE_KEY w localStorage), dokładne pochodzenie (plik PDF w konkursy/arkusze/, numer zadania i strona — z zaznaczeniem adaptacji treningowej), porównanie list plików między Materiały źródłowe/Konkursy/ a konkursy/arkusze/ oraz zgodność liczników ćwiczeń w app.js i tests/contest.cjs.
+2. Poprawność obliczeń i generatorów: dzielenie całkowite // w Pythonie 3, jednostki MB/MiB vs Mb, konwersje BIN/HEX/DEC, formuły arkusza oraz audyt wszystkich kombinacji parametrów w GENERATORS (brak niecałkowitych wyników zmiennoprzecinkowych, akceptacja polskiego przecinka i wariantów zapisu w norm(), brak zdradzania odpowiedzi w placeholder).
+3. Bezpieczne renderowanie i stopniowane wskazówki: escapowanie znaczników HTML (&lt;...&gt; / esc()) w pytaniach, opcjach, wskazówkach i rozwiązaniach (aby np. <head> lub <img> nie znikały i nie psuły DOM), osobne pole hint bez przedwczesnego ujawniania odpowiedzi oraz brak podwójnego punktowania.
+4. Higiena sesji i dostępność SPE: ekran wyboru (dostępny <dialog> z inert na <main>) przed ujawnieniem brudnopisu przy nowej karcie, zachowanie stanu po F5 przez znacznik w sessionStorage, pełny reset obejmujący zatrzymanie examTimer i synchronizację między kartami (storage event), obsługa theme.js (ciemny motyw + czcionka SPE), układ 390 px oraz brak zapisywania zrzutów testowych poza repozytorium.
+Zwróć listę zweryfikowanych zadań, wykrytych błędów z liniami, propozycję przypadków dla tests/contest.cjs oraz wyraźnie oddziel analizę kodu od uruchomionych testów Playwright.
+"""

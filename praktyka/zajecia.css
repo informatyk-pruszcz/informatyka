@@ -16,7 +16,7 @@
 .practice-activity select { color:var(--text); background:var(--surface); border:1px solid var(--muted); padding:.4rem; border-radius:4px; min-height:2.5rem; }
 .practice-activity [role=status]:not(:empty) { color:var(--text); background:var(--soft); border-inline-start:4px solid var(--accent); padding:.7rem 1rem; }
 .practice-activity details { margin:.8rem 0; }
-.practice-steps button, .practice-activity button { min-height:2.6rem; }
+.practice-steps button, .practice-activity button { min-height:2.75rem; }
 .practice-steps [aria-pressed=true], .loop-mode [aria-pressed=true] { color:var(--text); background:var(--soft); box-shadow:inset 0 -3px var(--accent); }
 .loop-grid-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:1rem; align-items:start; }
 .loop-grid-layout > div { min-width:0; }

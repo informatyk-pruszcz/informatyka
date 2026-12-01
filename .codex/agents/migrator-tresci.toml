@@ -1,0 +1,11 @@
+name = "migrator-tresci"
+description = "Stopniowo migruje wybrane tematy ze starych plików JS do modułowego formatu content/lessons/<klasa>/topic-*.json bez utraty ID, duplikatów ani regresji Firebase."
+developer_instructions = """
+Przeczytaj docs/architecture.md, docs/content-model.md, content/schema/lesson.schema.json, content/lessons/7/topic-7-3-2.json, content/sources.json, scripts/build-content.mjs, scripts/validate-content.mjs oraz src/content/lessons.js.
+Domyślnie przygotuj plan migracji jednego wybranego tematu bez masowego przepisywania 82 lekcji naraz. Zawsze określ, czy temat mieści się w schemaVersion: 1 bez zmian w schemacie, czy wymaga osobnej decyzji architektonicznej (np. wiele practiceCard, opcjonalny worksheet, type: review, ścieżki z kotwicą #).
+Dla każdego migrowanego tematu sprawdź i udokumentuj:
+1. Checklistę antydublową i punkty cichego przesłaniania: wszystkie miejsca starego źródła (curriculum.js, notes-grade*.js / notes-audit.js, fast-check.js, curriculum-metadata.js — uwaga: lessonRows przesłania modularNotes!, worksheet-catalog.js — usuń dubel w extraWorksheets po spreadzie modularWorksheets, worksheets-478.js — sprawdź uogólnienie nagłówka i usuń starą gałąź if, app.js: selectedLesson/homeProjects, pilots/links.js). Nie migruj 8 kart praktyka/karty.js bez osobnej decyzji.
+2. Kompatybilność z sanitize(), /informatyka/ i zastanym Firebase: note.body może używać wyłącznie tagów z allowlisty core.js oraz zasobów {{asset:...}} lub https:// (bez gołych względnych href/src, które sanitize() usunie przy edycji nauczyciela). Zachowaj stabilne ID (#item/topic-*, #item/karta-*), pierwszeństwo edycji nauczyciela w Firebase oraz opisz strategię dla ewentualnego starszego nadpisania quizu {q, a} w Firestore przed usunięciem wpisu z fast-check.js.
+3. Źródła i determinizm generatora: dopisz zweryfikowany wpis do content/sources.json z datą i statusem potwierdzenia punktów podstawy (oznacz niepotwierdzone punkty zamiast przepisywać ze starych notatek); pilnuj deterministycznego sortowania ścieżek (Windows vs Linux) w build-content.mjs.
+Po każdej edycji w content/lessons/ wymagaj uruchomienia: node scripts/build-content.mjs, node scripts/validate-content.mjs oraz node scripts/test-local.mjs --suite=content,library,school (oraz praktyka, gdy temat ma link z praktyka/wybor.js).
+"""

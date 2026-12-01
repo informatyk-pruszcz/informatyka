@@ -55,7 +55,9 @@ export function inspectWordAnnouncement(xml) {
     return result('missing-info', 'Sprawdź, czy w ogłoszeniu nadal widać wszystkie trzy informacje: dzień (piątek), godzinę (14.00) i salę (12).');
   }
 
-  const hasEditorialSentence = /najpierw\s+obejrzymy\s+modele\s+z\s+klock/i.test(lower);
+  const hasEditorialSentence =
+    /najpierw\s+obejrzymy\s+modele\s+z\s+klock/i.test(lower) ||
+    (/najpierw/i.test(lower) && /model/i.test(lower) && /klock/i.test(lower));
   if (!hasEditorialSentence) {
     return result('sentence', 'Zawijanie obrazu wygląda dobrze! Dopisz jeszcze zdanie redakcji: „Najpierw obejrzymy modele z klocków.” przed godziną otwarcia, zapisz plik i sprawdź ponownie.');
   }
@@ -71,7 +73,8 @@ export function inspectWordAnnouncement(xml) {
   return result('ok', 'Gotowe! Obraz nie zakrywa już tekstu' + squareNote + ', dopisane zdanie i godzina 14.00 są w dokumencie, a ilustracja ma podpis źródła. Otwórz jeszcze plik w Wordzie i pokaż nauczycielowi efekt.');
 }
 
-function collectChainOpcodes(blocks, startId, visited = new Set()) {
+function collectChainOpcodes(blocks, startId, visited = new Set(), depth = 0) {
+  if (depth > 64) return [];
   const opcodes = [];
   let currentId = startId;
   while (currentId && typeof currentId === 'string' && !visited.has(currentId)) {
@@ -83,12 +86,44 @@ function collectChainOpcodes(blocks, startId, visited = new Set()) {
     for (const key of ['SUBSTACK', 'SUBSTACK2']) {
       const ref = inputs[key];
       if (Array.isArray(ref) && typeof ref[1] === 'string') {
-        opcodes.push(...collectChainOpcodes(blocks, ref[1], visited));
+        opcodes.push(...collectChainOpcodes(blocks, ref[1], visited, depth + 1));
       }
     }
     currentId = block.next;
   }
   return opcodes;
+}
+
+function isConnectedToEvent(blocks, blockId) {
+  const seen = new Set();
+  let cur = blockId;
+  let steps = 0;
+  while (cur && typeof cur === 'string' && !seen.has(cur) && steps < 256) {
+    seen.add(cur);
+    steps++;
+    const b = blocks[cur];
+    if (!b || typeof b !== 'object') return false;
+    if (typeof b.opcode === 'string' && /^event_when/.test(b.opcode)) return true;
+    cur = b.parent;
+  }
+  const reachable = new Set();
+  function walk(id, depth) {
+    if (!id || typeof id !== 'string' || reachable.has(id) || depth > 64) return;
+    reachable.add(id);
+    const b = blocks[id];
+    if (!b || typeof b !== 'object') return;
+    if (b.next) walk(b.next, depth + 1);
+    for (const key of ['SUBSTACK', 'SUBSTACK2']) {
+      const ref = b.inputs?.[key];
+      if (Array.isArray(ref) && typeof ref[1] === 'string') walk(ref[1], depth + 1);
+    }
+  }
+  for (const [id, b] of Object.entries(blocks)) {
+    if (b && typeof b === 'object' && typeof b.opcode === 'string' && /^event_when/.test(b.opcode)) {
+      walk(id, 0);
+    }
+  }
+  return reachable.has(blockId);
 }
 
 function extractBroadcastName(input) {
@@ -192,7 +227,7 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
     return result('no-loop', 'Brakuje bloku pętli „powtórz … razy”. Umieść powtarzany ruch i obrót wewnątrz bloku powtarzania.');
   }
 
-  const loopInfo = loops.map(({target, block}) => {
+  const loopInfo = loops.map(({target, id, block}) => {
     const subRef = block.inputs?.SUBSTACK;
     const body = Array.isArray(subRef) && typeof subRef[1] === 'string'
       ? collectChainOpcodes(target.blocks, subRef[1])
@@ -201,17 +236,19 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
       count: extractRepeatCount(block.inputs?.TIMES),
       hasMove: body.some(isMoveOpcode),
       hasTurn: body.some(isTurnOpcode),
+      hasEventParent: isConnectedToEvent(target.blocks, id),
       bodyCount: body.length
     };
   });
 
-  const validLoop = loopInfo.find(l => l.hasMove && l.hasTurn);
+  const validLoop = loopInfo.find(l => l.hasMove && l.hasTurn && l.hasEventParent)
+    || loopInfo.find(l => l.hasMove && l.hasTurn);
   if (!validLoop) {
     return result('loop-body', 'Masz blok „powtórz”, ale wewnątrz pętli potrzebne są zarówno blok ruchu (np. przesuń o … kroków), jak i obrotu (np. obróć o 90 stopni).');
   }
 
-  if (!hasEvent) {
-    return result('no-event', 'Pętla z ruchem i obrotem jest gotowa. Dodaj jeszcze zdarzenie startowe (np. „kiedy kliknięto zieloną flagę”) na początku skryptu.');
+  if (!hasEvent || !validLoop.hasEventParent) {
+    return result('no-event', 'Pętla z ruchem i obrotem jest gotowa. Połącz ją bezpośrednio ze zdarzeniem startowym (np. „kiedy kliknięto zieloną flagę”) na początku tego samego skryptu.');
   }
 
   if (cardId === 'praktyka-petla-5') {

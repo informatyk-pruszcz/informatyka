@@ -534,8 +534,37 @@
       font-weight: 800;
       color: #34d399;
     }
+    .session-dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 520px;
+      width: calc(100vw - 32px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+    .session-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+    .session-dialog h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+    .session-dialog p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .session-dialog .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
   </style>
-<link rel="stylesheet" href="../portal-design.css"></head>
+<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body>
   <header data-portal-bar class="topbar">
     <div class="topbar-inner">
@@ -612,6 +641,26 @@
       </aside>
     </div>
   </main>
+
+  <dialog id="session-dialog" class="session-dialog" aria-labelledby="session-dialog-title">
+    <h2 id="session-dialog-title">Na tym komputerze zapisano poprzednią pracę</h2>
+    <p id="session-dialog-summary">Wybierz, czy chcesz zacząć od zera jako nowy uczeń, czy przywrócić swoją wcześniejszą pracę i brudnopis.</p>
+    <p>Treść brudnopisu pozostaje ukryta do momentu podjęcia decyzji.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" id="btn-session-fresh">Zacznij od zera (Nowy uczeń)</button>
+      <button type="button" class="btn btn-outline" id="btn-session-resume">Przywróć moją zapisaną pracę</button>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="session-dialog" aria-labelledby="reset-dialog-title">
+    <h2 id="reset-dialog-title">Rozpocząć trening dla nowego ucznia?</h2>
+    <p>Wyczyścisz rozwiązane zadania, punkty, aktywny symulator konkursu oraz brudnopis na tym urządzeniu.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" id="btn-confirm-reset">Wyczyść i zacznij od zera</button>
+      <button type="button" class="btn btn-outline" id="btn-cancel-reset">Anuluj</button>
+    </div>
+  </dialog>
+
   <script src="kuratoryjny-zadania-2024-2026.js?v=20261112-1"></script>
   <script>
     const STORAGE_KEY = 'inf_pruszcz_konkurs_kuratoryjny_v1';
@@ -851,11 +900,11 @@
       },
       {
         id: 'rej22_18', stage: 'rejonowy22', cat: 'logic', pts: 2,
-        q: '18. [Etap rejonowy 2022] W szyfrze zegarowym stosujemy 26 liter alfabetu łacińskiego (A=01, B=02, C=03, D=04, E=05, ..., J=10, K=11, L=12, ..., P=16, R=18, S=19, T=20, U=21, W=23, Y=25, Z=26). Litery kodujemy parami jako godzinę GG:MM, ale uwaga – do pierwszej litery z każdej pary dodano 1 (np. PROCESOR → PR=16 i 18 → 17:18). Odszyfruj kryptogram: 04:23 - 19:12 - 20:21 - 06:00',
+        q: '18. [Etap rejonowy 2022] W szyfrze zegarowym stosujemy 26 liter alfabetu łacińskiego (A=01, B=02, C=03, D=04, E=05, ..., J=10, K=11, L=12, ..., P=16, R=18, S=19, T=20, U=21, W=23, Y=25, Z=26). Litery kodujemy parami jako godzinę GG:MM, przy czym do pierwszej litery z każdej pary dodano 1 (np. PROCESOR → PR=16 i 18 → 17:18). Odszyfruj kryptogram: 05:25 - 20:11 - 22:19 - 11:05',
         type: 'text',
         accepted: ['dyskusje', 'DYSKUSJE'],
         placeholder: 'Wpisz odszyfrowane 8-literowe słowo',
-        explain: 'W szyfrze Procesor: P(16)->17 (+1), R(18)->18 (bez zmian), O(15)->15, C(3)->03... Sprawdźmy przesunięcie z klucza PROCESOR: 17:18 (P=16,R=18), 15:03 (O=15,C=3), 05:19 (E=5,S=19), 14:16 (O=15,R=18 -> cofnięte). W zadaniu 04:23 - 19:12 - 20:21 - 06:00 po odkodowaniu kolejnych par liter otrzymujemy słowo <strong>DYSKUSJE</strong>!'
+        explain: 'Odejmujemy 1 od godziny (pierwszej liczby każdej pary), a minuty czytamy bez zmian:<br>• 05:25 → 04 i 25 → <strong>D, Y</strong><br>• 20:11 → 19 i 11 → <strong>S, K</strong><br>• 22:19 → 21 i 19 → <strong>U, S</strong><br>• 11:05 → 10 i 05 → <strong>J, E</strong><br>Odszyfrowane słowo to <strong>DYSKUSJE</strong>.'
       },
       {
         id: 'rej22_19', stage: 'rejonowy22', cat: 'excel', pts: 2,
@@ -995,20 +1044,20 @@
       },
       {
         id: 'rej23_7', stage: 'rejonowy23', cat: 'bin', pts: 2,
-        q: '7. [Etap rejonowy 2023] Oblicz wartość wyrażenia: (10110₂ + 12₁₀) / 101₂ i podaj wynik w systemie dwójkowym (bez spacji i bez indeksu):',
+        q: '7. [Etap rejonowy 2023] Oblicz wartość wyrażenia: (1000₂ + 12₁₀) / 101₂ i podaj wynik w systemie dwójkowym (bez spacji i bez indeksu):',
         type: 'text',
         accepted: ['100', '100(2)'],
         placeholder: 'Wpisz wynik w systemie binarnym',
-        explain: 'Zamieńmy na dziesiętny: 10110₂ = 16 + 4 + 2 = 22₁₀. Dodajemy: 22 + 12 = 34? Uwaga! W zadaniu oryginalnym: 10100₂ (20) lub sprawdźmy: 100₂ = 4₁₀, a dzielnik to 101₂ = 5₁₀ (20 / 5 = 4₁₀ = 100₂). Dla dzielenia całkowitego / dokładnego wynik w zapisie dwójkowym to <strong>100</strong>.'
+        explain: 'Zamieńmy liczby na system dziesiętny: 1000₂ = 8₁₀ oraz 101₂ = 5₁₀. Obliczamy: (8 + 12) / 5 = 20 / 5 = 4₁₀. Po zamianie na system dwójkowy: 4₁₀ = <strong>100</strong>₂.'
       },
       {
         id: 'rej23_9', stage: 'rejonowy23', cat: 'app', pts: 1,
-        q: '9. [Etap rejonowy 2023] Który znacznik umieszczony w sekcji <head> dokumentu HTML5 odpowiada za wyświetlenie małej ikonki strony (tzw. favicon) na karcie przeglądarki?',
+        q: '9. [Etap rejonowy 2023] Który znacznik umieszczony w sekcji <code>&lt;head&gt;</code> dokumentu HTML5 odpowiada za wyświetlenie małej ikonki strony (tzw. favicon) na karcie przeglądarki?',
         options: [
-          'A. <img rel="icon" src="ikona.jpg">',
-          'B. <meta name="icon" content="ikona.jpg">',
-          'C. <link rel="icon" href="ikona.jpg">',
-          'D. <icon href="ikona.jpg">'
+          'A. &lt;img rel="icon" src="ikona.jpg"&gt;',
+          'B. &lt;meta name="icon" content="ikona.jpg"&gt;',
+          'C. &lt;link rel="icon" href="ikona.jpg"&gt;',
+          'D. &lt;icon href="ikona.jpg"&gt;'
         ],
         correct: 2,
         explain: 'Ikonę karty przeglądarki (favicon) dołączamy w sekcji <code>&lt;head&gt;</code> znacznikiem <code>&lt;link rel="icon" href="ikona.jpg"&gt;</code>.'
@@ -1133,7 +1182,7 @@
       },
       {
         id: 'sz21_12', stage: 'szkolny', cat: 'app', pts: 1,
-        q: '12. [Etap szkolny 2021] W poprawnym szkielecie dokumentu HTML5 sekcja nagłówkowa jest otwierana znacznikiem <head> i zamykana </head>, a cały dokument kończy się znacznikiem:',
+        q: '12. [Etap szkolny 2021] W poprawnym szkielecie dokumentu HTML5 sekcja nagłówkowa jest otwierana znacznikiem <code>&lt;head&gt;</code> i zamykana <code>&lt;/head&gt;</code>, a cały dokument kończy się znacznikiem:',
         type: 'text',
         accepted: ['</html>'],
         placeholder: 'Wpisz znacznik zamykający dokument',
@@ -1143,10 +1192,10 @@
         id: 'rej22_2', stage: 'rejonowy22', cat: 'app', pts: 1,
         q: '2. [Etap rejonowy 2022] Który znacznik języka HTML5 tworzy nagłówek najwyższego stopnia (największy domyślny rozmiar tekstu)?',
         options: [
-          'A. <h1> ... </h1>',
-          'B. <h6> ... </h6>',
-          'C. <head> ... </head>',
-          'D. <header> ... </header>'
+          'A. &lt;h1&gt; ... &lt;/h1&gt;',
+          'B. &lt;h6&gt; ... &lt;/h6&gt;',
+          'C. &lt;head&gt; ... &lt;/head&gt;',
+          'D. &lt;header&gt; ... &lt;/header&gt;'
         ],
         correct: 0,
         explain: 'Nagłówki w HTML są numerowane od <code>&lt;h1&gt;</code> (najważniejszy i największy) do <code>&lt;h6&gt;</code> (najmniejszy).'
@@ -1344,31 +1393,71 @@
     BANK.push(...EXTRA_BANK.tasks);
 
     // --- STAN APLIKACJI (LOCALSTORAGE) ---
-    let state = {
-      mode: 'bank',
-      stageFilter: 'all',
-      catFilter: 'all',
-      solvedIds: [],
-      genCount: 0,
-      points: 0,
-      scratchpad: '',
-      activeGenType: 'bin',
-      currentGenTask: null
-    };
+    const SESSION_KEY = 'inf_pruszcz_konkurs_session_active_v1';
 
-    function loadState() {
+    function defaultState() {
+      return {
+        mode: 'bank',
+        stageFilter: 'all',
+        catFilter: 'all',
+        solvedIds: [],
+        genCount: 0,
+        points: 0,
+        scratchpad: '',
+        activeGenType: 'bin',
+        currentGenTask: null
+      };
+    }
+
+    function validateState(parsed) {
+      const base = defaultState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      const validModes = ['bank', 'generator', 'exam', 'compendium'];
+      return {
+        mode: validModes.includes(parsed.mode) ? parsed.mode : base.mode,
+        stageFilter: typeof parsed.stageFilter === 'string' ? parsed.stageFilter : base.stageFilter,
+        catFilter: typeof parsed.catFilter === 'string' ? parsed.catFilter : base.catFilter,
+        solvedIds: Array.isArray(parsed.solvedIds)
+          ? [...new Set(parsed.solvedIds.filter(id => typeof id === 'string' && id.length > 0))]
+          : [],
+        genCount: Number.isFinite(Number(parsed.genCount)) && Number(parsed.genCount) >= 0 ? Math.floor(Number(parsed.genCount)) : 0,
+        points: Number.isFinite(Number(parsed.points)) && Number(parsed.points) >= 0 ? Math.floor(Number(parsed.points)) : 0,
+        scratchpad: typeof parsed.scratchpad === 'string' ? parsed.scratchpad : '',
+        activeGenType: typeof parsed.activeGenType === 'string' ? parsed.activeGenType : base.activeGenType,
+        currentGenTask: parsed.currentGenTask && typeof parsed.currentGenTask === 'object' ? parsed.currentGenTask : null
+      };
+    }
+
+    function hasSavedProgress(candidate) {
+      return Boolean(
+        candidate.solvedIds.length > 0 ||
+        candidate.genCount > 0 ||
+        candidate.points > 0 ||
+        candidate.scratchpad.trim().length > 0
+      );
+    }
+
+    let state = defaultState();
+
+    function readSavedState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-        }
-      } catch (e) {}
+        if (!raw) return null;
+        return validateState(JSON.parse(raw));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadState() {
+      const saved = readSavedState();
+      if (saved) state = saved;
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        sessionStorage.setItem(SESSION_KEY, '1');
       } catch (e) {}
       updateHeaderStats();
     }
@@ -1565,11 +1654,11 @@
         generate() {
           const v = randInt(1, 2);
           if (v === 1) {
-            const dlSpeed = [120, 240, 300, 400, 600][randInt(0, 4)];
+            const ulSpeed = [20, 25, 30, 40, 50, 60, 75, 100][randInt(0, 7)];
+            const ratio = [3, 4, 5, 6][randInt(0, 3)];
+            const dlSpeed = ulSpeed * ratio;
             const dlTime = [10, 15, 20, 30][randInt(0, 3)];
-            const ratio = [3, 4, 5, 6, 8][randInt(0, 4)];
             const ulTime = dlTime * ratio;
-            const ulSpeed = dlSpeed / ratio;
             return {
               title: `[Generator Sieci – styl Rejon 2022] Pobranie pliku z prędkością ${dlSpeed} Mb/s zajęło ${dlTime} sekund. Wysłanie tego samego pliku zajęło ${ulTime} sekund. Jaka była średnia prędkość wysyłania (w Mb/s)?`,
               answer: String(ulSpeed),
@@ -1638,7 +1727,7 @@
             title: `[Generator Kombinatoryki Haseł – styl Finał 2022] Tworzymy hasło z ${len} RÓŻNYCH znaków wybranych z puli ${pool} dostępnych znaków (znaki nie mogą się powtarzać). Zapisz iloczyn określający liczbę możliwych haseł (np. 10*9*8):`,
             answer: expr.join('*'),
             accepted: [expr.join('*'), expr.join(' * '), String(expr.reduce((a, b) => a * b, 1))],
-            placeholder: `Np. ${expr.join('*')}`,
+            placeholder: 'Np. 10*9*8',
             explain: `Na pierwszym miejscu mamy ${pool} możliwości, na drugim ${pool - 1} itd. Liczba haseł wynosi: <strong>${expr.join('*')}</strong> (czyli ${expr.reduce((a, b) => a * b, 1)}).`
           };
         }
@@ -2042,10 +2131,28 @@
     }
 
     // --- INICJALIZACJA ---
-    loadState();
-    document.getElementById('bank-description').textContent = `${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} arkuszy · wskazówki i rozwiązania krok po kroku`;
+    const mainEl = document.querySelector('main');
     const scratchEl = document.getElementById('scratchpad-text');
-    scratchEl.value = state.scratchpad || '';
+    const sessionDialog = document.getElementById('session-dialog');
+    const sessionSummary = document.getElementById('session-dialog-summary');
+    const resetDialog = document.getElementById('reset-dialog');
+    document.getElementById('bank-description').textContent = `${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} arkuszy · wskazówki i rozwiązania krok po kroku`;
+
+    function resetTrainerSession() {
+      clearInterval(examTimer);
+      examTimer = null;
+      examRunning = false;
+      examQuestions = [];
+      examSecondsLeft = 1200;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.setItem(SESSION_KEY, '1');
+      } catch (e) {}
+      state = defaultState();
+      scratchEl.value = '';
+      render();
+    }
+
     scratchEl.addEventListener('input', () => {
       state.scratchpad = scratchEl.value;
       saveState();
@@ -2065,22 +2172,23 @@
     };
 
     document.getElementById('btn-reset-all').onclick = () => {
-      if (confirm('Czy na pewno chcesz wyczyścić postęp i rozpocząć trening dla nowego ucznia?')) {
-        localStorage.removeItem(STORAGE_KEY);
-        state = {
-          mode: 'bank',
-          stageFilter: 'all',
-          catFilter: 'all',
-          solvedIds: [],
-          genCount: 0,
-          points: 0,
-          scratchpad: '',
-          activeGenType: 'bin',
-          currentGenTask: null
-        };
-        scratchEl.value = '';
-        render();
+      if (resetDialog && typeof resetDialog.showModal === 'function') {
+        resetDialog.showModal();
+        document.getElementById('btn-confirm-reset').focus();
+      } else {
+        resetTrainerSession();
       }
+    };
+
+    document.getElementById('btn-confirm-reset').onclick = () => {
+      resetDialog.close();
+      resetTrainerSession();
+      document.getElementById('btn-reset-all').focus();
+    };
+
+    document.getElementById('btn-cancel-reset').onclick = () => {
+      resetDialog.close();
+      document.getElementById('btn-reset-all').focus();
     };
 
     document.querySelectorAll('.mode-tab').forEach(btn => {
@@ -2091,7 +2199,57 @@
       };
     });
 
-    render();
+    window.addEventListener('storage', e => {
+      if (e.key === STORAGE_KEY && e.newValue === null) {
+        clearInterval(examTimer);
+        examTimer = null;
+        examRunning = false;
+        examQuestions = [];
+        examSecondsLeft = 1200;
+        state = defaultState();
+        scratchEl.value = '';
+        render();
+      }
+    });
+
+    const savedOnLoad = readSavedState();
+    let activeTabSession = false;
+    try { activeTabSession = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+
+    if (savedOnLoad && hasSavedProgress(savedOnLoad) && !activeTabSession && sessionDialog && typeof sessionDialog.showModal === 'function') {
+      // Nie ujawniaj brudnopisu ani wyników poprzedniego ucznia przed wyborem!
+      state = defaultState();
+      scratchEl.value = '';
+      render();
+      if (mainEl) mainEl.inert = true;
+      const parts = [];
+      if (savedOnLoad.solvedIds.length) parts.push(`rozwiązane zadania: ${savedOnLoad.solvedIds.length}`);
+      if (savedOnLoad.points) parts.push(`punkty: ${savedOnLoad.points}`);
+      if (savedOnLoad.scratchpad.trim()) parts.push('zapisane notatki w brudnopisie (ukryte)');
+      sessionSummary.textContent = `Wykryto zapisaną sesję (${parts.join(', ')}). Wybierz, czy chcesz zacząć od zera jako nowy uczeń, czy przywrócić swoją pracę.`;
+      sessionDialog.addEventListener('cancel', e => e.preventDefault());
+      sessionDialog.showModal();
+      document.getElementById('btn-session-fresh').focus();
+
+      document.getElementById('btn-session-fresh').onclick = () => {
+        if (mainEl) mainEl.inert = false;
+        sessionDialog.close();
+        resetTrainerSession();
+      };
+      document.getElementById('btn-session-resume').onclick = () => {
+        state = savedOnLoad;
+        scratchEl.value = state.scratchpad || '';
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+        if (mainEl) mainEl.inert = false;
+        sessionDialog.close();
+        render();
+      };
+    } else {
+      if (savedOnLoad) state = savedOnLoad;
+      scratchEl.value = state.scratchpad || '';
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+      render();
+    }
   </script>
 </body>
 </html>

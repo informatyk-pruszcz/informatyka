@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#10B981">
   <meta name="description" content="Interaktywna karta pracy dla klasy VI: Temat 2.3 (Zadanie 2) – Wielki Turniej Szkolny. Obliczenia na pobranym pliku bazowym turniej.xlsx w MS Excel 2016.">
   <title>Temat 2.3 (Zadanie 2): Wielki Turniej Szkolny – Plik turniej.xlsx | Klasa 6</title>
-  <!-- SheetJS CDN do generowania natywnego pliku binarnego turniej.xlsx w locie -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <!-- Lokalna biblioteka SheetJS (offline, bez zewnętrznego CDN) -->
+  <script src="../praktyka/vendor/xlsx-0.20.3.min.js"></script>
   <style>
     :root {
       --bg-page: #F8FAFC;
@@ -523,7 +523,7 @@
       .section-card, .step-card, .download-hub { box-shadow: none; break-inside: avoid; }
     }
   </style>
-<link rel="stylesheet" href="../portal-design.css"></head>
+<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body>
   <!-- Pasek nawigacji i narzędzi -->
   <nav data-portal-bar class="top-nav" aria-label="Nawigacja lekcji">

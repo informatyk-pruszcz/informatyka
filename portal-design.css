@@ -191,32 +191,65 @@
     letter-spacing: 0.015em;
     word-spacing: 0.05em;
   }
-  body.spe-font :where(p, li, dd, dt, td, th, label, summary, button, input, select, h1, h2, h3, h4, a) {
-    font-family: var(--portal-font);
+  body.spe-font :where(p, li, dd, dt, td, th, label, summary, button, input, select, textarea, legend, figcaption, blockquote, caption, h1, h2, h3, h4, a),
+  body.spe-font :is(.ip-kl5-sprawdzian, .ws-word-sheet) {
+    font-family: var(--portal-font) !important;
+  }
+  body.spe-font :where(h1, h2, h3, .class-start h1) {
+    letter-spacing: 0.01em;
   }
   body.spe-font :where(p, li, dd) {
     line-height: 1.65;
   }
   body.spe-font :is(code, pre, kbd, #code, .code-area) {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace !important;
     letter-spacing: 0;
     word-spacing: 0;
+  }
+
+  body.dark .btn.danger, body.dark .error-text {
+    color: #ff9b95;
+  }
+  body.dark .feedback.error {
+    color: #ffb4ae;
+    background: #3b1c20;
   }
 
   .spe-font-toggle {
     font-family: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
     font-weight: 700;
     cursor: pointer;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--portal-line);
+    border-radius: 6px;
+    background: var(--portal-surface);
+    color: var(--portal-ink);
   }
   .spe-font-toggle[data-compact] {
     font-size: 0.92rem;
     letter-spacing: -0.02em;
+    padding: 0;
   }
   .spe-font-toggle[aria-pressed="true"] {
     background: var(--portal-tint) !important;
     color: var(--portal-ink) !important;
     border-color: var(--portal-blue) !important;
     box-shadow: inset 0 -3px 0 var(--portal-blue);
+  }
+
+  @media (max-width: 560px) {
+    .shell > header #spe-font-toggle { margin-left: auto; }
+    .shell > header #spe-font-toggle + #theme { margin-left: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   @media (max-width: 620px) {

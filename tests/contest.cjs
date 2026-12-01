@@ -66,21 +66,35 @@ expected('final26_4_b', (0xCB%0xA).toString(2));
 console.log('Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID; obliczenia poprawne.');
 
 (async () => {
-  const base = process.env.BASE_URL || 'http://127.0.0.1:4239';
+  const base = (process.env.BASE_URL || 'http://127.0.0.1:4239').replace(/\/$/, '');
   const browser = await chromium.launch({headless:true, ...(process.env.BROWSER_EXE ? {executablePath:process.env.BROWSER_EXE} : {})});
   try {
-    const page = await browser.newPage({viewport:{width:1366,height:900}});
+    const context = await browser.newContext({viewport:{width:1366,height:900}});
+    const page = await context.newPage();
     const errors = [];
     page.on('pageerror',e=>errors.push(e.message));
     const key = 'inf_pruszcz_konkurs_kuratoryjny_v1';
-    // Istniejący postęp i brudnopis muszą przetrwać rozszerzenie bazy.
+    // Istniejący postęp i brudnopis muszą przetrwać rozszerzenie bazy,
+    // ale przed wyborem ucznia brudnopis musi pozostać ukryty w oknie wyboru sesji.
     await page.addInitScript(({key,oldId})=>{
-      if(!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({solvedIds:[oldId],points:7,scratchpad:'Mój wcześniejszy brudnopis'}));
+      if(!localStorage.getItem(key) && !sessionStorage.getItem('inf_pruszcz_test_seeded')) {
+        localStorage.setItem(key,JSON.stringify({solvedIds:[oldId],points:7,scratchpad:'Mój wcześniejszy brudnopis'}));
+        sessionStorage.setItem('inf_pruszcz_test_seeded','1');
+      }
     },{key,oldId:all[0].id});
     await page.goto(base+'/konkursy/kuratoryjny-trener.html');
+    await page.locator('#session-dialog[open]').waitFor();
+    assert.equal(await page.locator('#scratchpad-text').inputValue(),'','Brudnopis nie może być widoczny przed decyzją ucznia');
+    assert.equal(await page.locator('#stat-pts').textContent(),'0');
+    await page.locator('#btn-session-resume').click();
     assert.equal(await page.locator('#bank-list .question-card').count(),214);
     assert.equal(await page.locator('#stat-pts').textContent(),'7');
     assert.equal(await page.locator('#scratchpad-text').inputValue(),'Mój wcześniejszy brudnopis');
+    // Przełącznik czytelnej czcionki SPE (theme.js) oraz poprawność naprawionych zadań HTML
+    await page.locator('#spe-font-toggle').waitFor();
+    assert.equal(await page.locator('[data-qid="rej23_9"] img').count(),0,'rej23_9 nie może renderować surowego <img>');
+    assert.match(await page.locator('[data-qid="rej23_9"]').textContent(),/<link rel="icon"/);
+    assert.match(await page.locator('[data-qid="rej23_7"]').textContent(),/1000₂ \+ 12₁₀/);
     for(const [stage, source] of Object.entries(stages)) {
       await page.locator(`[data-stage="${stage}"]`).click();
       assert.equal(await page.locator('#bank-list .question-card').count(),tasks.filter(q=>q.stage===stage).length);
@@ -141,8 +155,21 @@ console.log('Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID; obliczenia po
     await page.locator('[data-mode="bank"]').click();
     await page.setViewportSize({width:1366,height:900});
     await page.locator('[data-stage="rejonowy26"]').click();
-    await page.screenshot({path:path.join(root,'../contest-sources/trainer-desktop.png')});
-    await page.locator('[data-qid="ark_rejonowy26_10_b"]').screenshot({path:path.join(root,'../contest-sources/trainer-question.png')});
+    const shotDir = path.join(root,'../contest-sources');
+    if (fs.existsSync(shotDir)) {
+      await page.screenshot({path:path.join(shotDir,'trainer-desktop.png')});
+      await page.locator('[data-qid="ark_rejonowy26_10_b"]').screenshot({path:path.join(shotDir,'trainer-question.png')});
+    }
+    // Nowa karta przy zmianie grupy: dialog wyboru sesji i bezpieczny start od zera
+    const freshTab = await context.newPage();
+    await freshTab.goto(base+'/konkursy/kuratoryjny-trener.html');
+    await freshTab.locator('#session-dialog[open]').waitFor();
+    assert.equal(await freshTab.locator('#scratchpad-text').inputValue(),'');
+    await freshTab.locator('#btn-session-fresh').click();
+    assert.equal(await freshTab.locator('#stat-pts').textContent(),'0');
+    assert.equal(await freshTab.locator('#scratchpad-text').inputValue(),'');
+    await freshTab.close();
+    // Powrót do portalu
     await page.goto(base+'/#contest');
     const portalCard = page.locator('a.material-card[href*="kuratoryjny-trener.html"]');
     await portalCard.waitFor();

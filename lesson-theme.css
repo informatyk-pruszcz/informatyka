@@ -12,11 +12,11 @@
     background:var(--night); color:var(--light-ink);
   }
   body.dark figure svg text:not([fill]) {fill:currentColor;}
-  body.dark #theme,body.dark #theme:hover {
+  body.dark #theme,body.dark #theme:hover,body.dark #spe-font-toggle,body.dark #spe-font-toggle:hover {
     color:var(--light-ink);background:var(--panel);border:1px solid var(--night-line);
   }
-  body.dark #theme[aria-pressed=true]{box-shadow:inset 0 -3px var(--link);}
-  body.dark #theme:focus-visible {outline:3px solid var(--link);outline-offset:2px;}
+  body.dark #theme[aria-pressed=true],body.dark #spe-font-toggle[aria-pressed=true]{box-shadow:inset 0 -3px var(--link);}
+  body.dark #theme:focus-visible,body.dark #spe-font-toggle:focus-visible {outline:3px solid var(--link);outline-offset:2px;}
 
   body.dark[data-lesson-ui="channels"] :is(section,dialog,button:not(.primary),summary,kbd,input),
   body.dark[data-lesson-ui="pilots"] :is(article,fieldset,input,select,textarea,button:not(.primary)),

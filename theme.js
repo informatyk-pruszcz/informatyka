@@ -15,14 +15,25 @@
   }
 
   let fontButton = document.getElementById('spe-font-toggle');
-  if (!fontButton && button && button.parentElement) {
-    fontButton = document.createElement('button');
-    fontButton.id = 'spe-font-toggle';
-    fontButton.type = 'button';
-    if (button.className) fontButton.className = button.className;
-    fontButton.classList.add('spe-font-toggle');
-    if (button.dataset.compact !== undefined) fontButton.dataset.compact = '';
-    button.insertAdjacentElement('beforebegin', fontButton);
+  if (!fontButton) {
+    if (button && button.parentElement) {
+      fontButton = document.createElement('button');
+      fontButton.id = 'spe-font-toggle';
+      fontButton.type = 'button';
+      if (button.className) fontButton.className = button.className;
+      fontButton.classList.add('spe-font-toggle');
+      if (button.dataset.compact !== undefined) fontButton.dataset.compact = '';
+      button.insertAdjacentElement('beforebegin', fontButton);
+    } else {
+      const bar = document.querySelector('[data-portal-bar]');
+      if (bar) {
+        fontButton = document.createElement('button');
+        fontButton.id = 'spe-font-toggle';
+        fontButton.type = 'button';
+        fontButton.className = 'btn spe-font-toggle';
+        bar.appendChild(fontButton);
+      }
+    }
   }
 
   function applyFont(value) {
@@ -72,4 +83,21 @@
     if (e.key === themeKey || e.key === null) applyTheme(e.newValue);
     if (e.key === fontKey || e.key === null) applyFont(e.newValue);
   });
+
+  // Dostępność menu mobilnego portalu: wykluczenie ukrytego #sidebar z kolejności Tab (inert).
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.getElementById('menu');
+  if (sidebar && menuBtn && document.body.classList.contains('portal-shell')) {
+    menuBtn.setAttribute('aria-controls', 'sidebar');
+    const mq = window.matchMedia('(max-width: 800px)');
+    const syncSidebar = () => {
+      const open = document.body.classList.contains('menu-open');
+      const hiddenOnMobile = mq.matches && !open;
+      sidebar.inert = hiddenOnMobile;
+      menuBtn.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+    };
+    syncSidebar();
+    mq.addEventListener('change', syncSidebar);
+    new MutationObserver(syncSidebar).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  }
 })();

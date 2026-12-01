@@ -4,7 +4,7 @@ function stepControls(article) {
   const steps = Array.from(list.children), controls = document.createElement('div');
   controls.className = 'practice-steps';
   controls.innerHTML = '<button type="button" class="btn" data-mode aria-pressed="false">Jeden krok na ekranie</button>' +
-    '<div data-pages hidden><button type="button" class="btn" data-prev>Wstecz</button> <span data-count role="status"></span> <button type="button" class="btn" data-next>Dalej</button></div>';
+    '<div data-pages hidden><button type="button" class="btn" data-prev>Wstecz</button> <span data-count role="status" aria-live="polite"></span> <button type="button" class="btn" data-next>Dalej</button></div>';
   list.before(controls);
   const mode = controls.querySelector('[data-mode]'), pages = controls.querySelector('[data-pages]');
   const prev = controls.querySelector('[data-prev]'), next = controls.querySelector('[data-next]');
@@ -21,25 +21,31 @@ function stepControls(article) {
   next.onclick = () => { index++; show(); if (next.disabled) prev.focus(); };
 }
 
+function announce(el, message) {
+  el.textContent = '';
+  requestAnimationFrame(() => { el.textContent = message; });
+}
+
 function budgetPanel(host) {
   host.innerHTML = '<section aria-labelledby="budget-title"><h2 id="budget-title">Sprawdź mój arkusz</h2>' +
-    '<p>Zapisz swoją kopię w Excelu. Wybierz plik, aby dostać wskazówkę. Arkusz pozostaje na tym urządzeniu.</p>' +
-    '<label for="budget-file">Moja kopia budżetu (.xlsx)</label><input type="file" id="budget-file" accept=".xlsx">' +
-    '<p data-result role="status" aria-live="polite"></p><details><summary>Jak sprawdzić wynik w Excelu?</summary>' +
+    '<p id="budget-hint">Zapisz swoją kopię w Excelu (format .xlsx, do 2 MB). Wybierz plik, aby dostać wskazówkę. Arkusz pozostaje na tym urządzeniu.</p>' +
+    '<label for="budget-file">Moja kopia budżetu (.xlsx)</label><input type="file" id="budget-file" accept=".xlsx" aria-describedby="budget-hint budget-result">' +
+    '<p id="budget-result" data-result role="status" aria-live="polite"></p><details><summary>Jak sprawdzić wynik w Excelu?</summary>' +
     '<p>Zwiększ jeden wydatek o 1 zł. Suma wydatków powinna wzrosnąć o 1 zł, a saldo spaść o 1 zł. Cofnij zmianę klawiszami Ctrl+Z. Wskaż wynik lub wyjaśnij go ustnie.</p></details></section>';
-  const input = host.querySelector('input'), status = host.querySelector('[data-result]');
+  const section = host.querySelector('section'), input = host.querySelector('input'), status = host.querySelector('[data-result]');
   let worker, timer, attempt = 0;
-  function stop() { worker?.terminate(); worker = undefined; clearTimeout(timer); }
+  function stop() { worker?.terminate(); worker = undefined; clearTimeout(timer); section.setAttribute('aria-busy', 'false'); }
   input.onchange = async () => {
     const file = input.files[0];
     if (!file) return;
     const current = ++attempt;
     stop(); input.value = '';
     if (!/\.xlsx$/i.test(file.name) || file.size > 2 * 1024 * 1024) {
-      status.textContent = 'Wybierz kopię budżetu w formacie XLSX (do 2 MB).'; return;
+      announce(status, 'Wybierz kopię budżetu w formacie XLSX (do 2 MB).'); return;
     }
+    section.setAttribute('aria-busy', 'true');
     status.textContent = 'Odczytuję budżet…';
-    function finish(message) { if (current === attempt) { stop(); status.textContent = message; } }
+    function finish(message) { if (current === attempt) { stop(); announce(status, message); } }
     try {
       const bytes = await file.arrayBuffer();
       if (current !== attempt || !host.isConnected) return;
@@ -54,29 +60,32 @@ function budgetPanel(host) {
 }
 
 function zipFilePanel(host, {kind, cardId, titleId, title, lead, label, inputId, accept, maxSize, extPattern, extHint, loadingText, helpSummary, helpText}) {
+  const hintId = inputId + '-hint';
+  const resultId = inputId + '-result';
   const section = document.createElement('section');
   section.setAttribute('aria-labelledby', titleId);
   section.innerHTML =
     '<h2 id="' + titleId + '">' + title + '</h2>' +
-    '<p>' + lead + '</p>' +
+    '<p id="' + hintId + '">' + lead + '</p>' +
     '<label for="' + inputId + '">' + label + '</label>' +
-    '<input type="file" id="' + inputId + '" accept="' + accept + '">' +
-    '<p data-result role="status" aria-live="polite"></p>' +
+    '<input type="file" id="' + inputId + '" accept="' + accept + '" aria-describedby="' + hintId + ' ' + resultId + '">' +
+    '<p id="' + resultId + '" data-result role="status" aria-live="polite"></p>' +
     '<details><summary>' + helpSummary + '</summary><p>' + helpText + '</p></details>';
   host.append(section);
   const input = section.querySelector('input'), status = section.querySelector('[data-result]');
   let worker, timer, attempt = 0;
-  function stop() { worker?.terminate(); worker = undefined; clearTimeout(timer); }
+  function stop() { worker?.terminate(); worker = undefined; clearTimeout(timer); section.setAttribute('aria-busy', 'false'); }
   input.onchange = async () => {
     const file = input.files[0];
     if (!file) return;
     const current = ++attempt;
     stop(); input.value = '';
     if (!extPattern.test(file.name) || file.size > maxSize) {
-      status.textContent = extHint; return;
+      announce(status, extHint); return;
     }
+    section.setAttribute('aria-busy', 'true');
     status.textContent = loadingText;
-    function finish(message) { if (current === attempt) { stop(); status.textContent = message; } }
+    function finish(message) { if (current === attempt) { stop(); announce(status, message); } }
     try {
       const bytes = await file.arrayBuffer();
       if (current !== attempt || !section.isConnected) return;
@@ -96,7 +105,7 @@ function docxPanel(host) {
     cardId: 'praktyka-ogloszenie',
     titleId: 'docx-title',
     title: 'Sprawdź moje ogłoszenie (.docx)',
-    lead: 'Zapisz swoją kopię w Wordzie jako wystawa.docx. Wybierz plik, aby sprawdzić zawijanie obrazu, dopisane zdanie i podpis źródła. Plik pozostaje wyłącznie na tym urządzeniu.',
+    lead: 'Zapisz swoją kopię w Wordzie jako wystawa.docx (do 5 MB). Wybierz plik, aby sprawdzić zawijanie obrazu, dopisane zdanie i podpis źródła. Plik pozostaje wyłącznie na tym urządzeniu.',
     label: 'Moja kopia ogłoszenia (.docx)',
     inputId: 'docx-file',
     accept: '.docx',
@@ -111,8 +120,8 @@ function docxPanel(host) {
 
 function scratchPanel(host, cardId) {
   const hintByCard = {
-    'praktyka-petla-4': 'Sprawdzarka szuka zdarzenia startowego oraz bloku „powtórz … razy” zawierającego ruch i obrót duszka.',
-    'praktyka-petla-5': 'Sprawdzarka szuka rozszerzenia Pióro („przyłóż pisak”), pętli „powtórz … razy” oraz poleceń ruchu i obrotu.',
+    'praktyka-petla-4': 'Sprawdzarka szuka zdarzenia startowego połączonego z blokiem „powtórz … razy” zawierającym ruch i obrót duszka.',
+    'praktyka-petla-5': 'Sprawdzarka szuka rozszerzenia Pióro („przyłóż pisak”), zdarzenia startowego oraz pętli „powtórz … razy” z ruchem i obrotem.',
     'praktyka-petla-6': 'Sprawdzarka szuka nadawcy komunikatu („nadaj komunikat”), odbiorcy o tej samej nazwie („kiedy otrzymam”) oraz reakcji duszka.'
   };
   return zipFilePanel(host, {
@@ -120,7 +129,7 @@ function scratchPanel(host, cardId) {
     cardId,
     titleId: 'sb3-title',
     title: 'Sprawdź mój projekt Scratch (.sb3)',
-    lead: 'Jeśli pracujesz w Scratchu, zapisz projekt na komputerze (Plik → Zapisz na swoim komputerze) i wybierz plik .sb3, aby otrzymać wskazówkę. Plik pozostaje na tym urządzeniu.',
+    lead: 'Jeśli pracujesz w Scratchu, zapisz projekt na komputerze (Plik → Zapisz na swoim komputerze, do 10 MB) i wybierz plik .sb3, aby otrzymać wskazówkę. Plik pozostaje na tym urządzeniu.',
     label: 'Mój projekt Scratch (.sb3)',
     inputId: 'sb3-file',
     accept: '.sb3',
