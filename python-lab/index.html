@@ -4,6 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Pracownia Python — Informatyka w akcji</title>
   <meta name="description" content="Pracownia dla klas 7–8. Pisz programy w Pythonie i ćwicz poprawianie typowych błędów w osobnym dziale.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23167765'/%3E%3Ctext x='8' y='44' fill='white' font-size='34' font-family='monospace'%3Epy%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=naprawa1">
   <script type="module" src="layout.js?v=1"></script>
@@ -48,7 +50,7 @@
       <div class="card editor-card">
         <div class="panel-head"><label for="code"><span class="number">2</span><b>Twój kod</b> <span class="muted">· program.py</span></label><button id="reset-code" class="quiet">Kod startowy</button></div>
         <div class="editor"><div id="lines" aria-hidden="true"></div><textarea id="code" readonly spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" maxlength="30000" aria-describedby="editor-help"></textarea></div>
-        <div class="editor-foot"><span id="editor-help">Tab = 4 spacje · Ctrl + Enter = uruchom</span><span id="char-count"></span></div>
+        <div class="editor-foot"><span id="editor-help">Tab = 4 spacje · Shift + Tab = wyjdź · Ctrl + Enter = uruchom</span><span id="char-count"></span></div>
         <details id="input-box" class="input-box"><summary>Odpowiedzi do input()</summary><div class="input-body"><label for="stdin">Jedna odpowiedź w każdym wierszu</label><textarea id="stdin" readonly rows="2" maxlength="10000" placeholder="Wpisz odpowiedzi przed uruchomieniem"></textarea><small id="input-help" class="muted"></small></div></details>
         <div class="code-files"><button id="download">↓ Zapisz kod (.py)</button><button id="upload">↑ Wczytaj kod (.py)</button><input id="upload-file" type="file" accept=".py,text/x-python" hidden></div>
       </div>

@@ -24,10 +24,12 @@ body.focus-mode #sidebar:not([hidden]) {display:block}
 main,body.focus-mode main {container:lesson / inline-size;max-width:none;padding:0 24px 20px;margin:0}
 .session-strip {padding:10px 0}
 #expiry:empty {display:none}
-.heading {margin:20px 0}
+.heading {margin:20px 0;min-height:64px}
 h1 {font-size:clamp(24px,2.1vw,32px);margin:5px 0 0}
-.lesson-layout {display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
-.instructions {display:grid;gap:14px;min-width:0}
+.lesson-layout {display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start;min-height:580px}
+.instructions {display:grid;gap:14px;min-width:0;min-height:560px;align-content:start}
+.instructions .mission {min-height:240px}
+#lesson-nav {min-height:480px}
 .instructions .card {padding:18px}
 .instructions h2 {font-size:15px;margin:0 0 14px}
 .instructions p {font-size:13px;line-height:1.8}

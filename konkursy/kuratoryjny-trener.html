@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <title>Trener i Generator Zadań – Kuratoryjny Konkurs Informatyczny (Klasy 6–8)</title>
   <style>
     :root {
@@ -533,6 +535,10 @@
       font-size: 1.65rem;
       font-weight: 800;
       color: #34d399;
+    }
+    .question-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 320px;
     }
     .session-dialog {
       border: 1px solid var(--border);
