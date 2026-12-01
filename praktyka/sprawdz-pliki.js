@@ -1,0 +1,224 @@
+// Lokalne sprawdzanie kopii pracy ucznia: Word (.docx) dla V 1.4 oraz Scratch (.sb3) dla klas IV–VI.
+// Pliki ucznia są analizowane wyłącznie w przeglądarce, bez wysyłania na serwer.
+
+function result(code, message) {
+  return {code, message};
+}
+
+function decodeXmlEntities(text) {
+  return String(text || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+}
+
+function extractWordText(xml) {
+  const withBreaks = String(xml || '')
+    .replace(/<w:tab\b[^>]*\/?>/gi, ' ')
+    .replace(/<w:br\b[^>]*\/?>/gi, '\n')
+    .replace(/<\/w:p>/gi, '\n');
+  const runs = [...withBreaks.matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|\n/gi)]
+    .map(m => (m[0] === '\n' ? '\n' : decodeXmlEntities(m[1])));
+  return runs.join('').replace(/[ \t]+/g, ' ').replace(/\n+/g, '\n').trim();
+}
+
+export function inspectWordAnnouncement(xml) {
+  if (typeof xml !== 'string' || !xml.includes('<w:document')) {
+    return result('file', 'Nie rozpoznano treści dokumentu Word. Zapisz kopię ogłoszenia jako plik DOCX i wybierz ją ponownie.');
+  }
+  const text = extractWordText(xml);
+  const lower = text.toLocaleLowerCase('pl');
+  const isAnnouncement = lower.includes('wystawa') || lower.includes('robot') || /14[.:]00/.test(lower) || /sal[ai]\s*12/.test(lower);
+  if (!isAnnouncement) {
+    return result('file', 'Wybierz swoją kopię ogłoszenia z tej karty (wystawa.docx na bazie ogloszenie-start.docx).');
+  }
+
+  const hasImage = /<(?:w:drawing|pic:pic|v:imagedata)\b/i.test(xml);
+  if (!hasImage) {
+    return result('no-image', 'W dokumencie nie znaleziono ilustracji robota. Otwórz plik startowy i ustaw zawijanie obrazu zamiast go usuwać.');
+  }
+
+  const hasWrapNone = /<wp:wrapNone\b/i.test(xml);
+  const hasSafeWrap = /<(?:wp:wrapSquare|wp:wrapTight|wp:wrapThrough|wp:wrapTopAndBottom|wp:inline)\b/i.test(xml);
+  if (hasWrapNone || !hasSafeWrap) {
+    return result('wrap', 'Obraz nadal ma ustawienie „Przed tekstem” lub „Za tekstem” i może zakrywać godzinę. Zaznacz robota (albo naciśnij Alt+F10) i wybierz Formatowanie → Zawijaj tekst → Kwadrat.');
+  }
+
+  const hasDay = /pi[aą]tek/i.test(lower);
+  const hasHour = /14[.:]00/.test(lower);
+  const hasRoom = /sal[ai]\s*12/.test(lower);
+  if (!hasDay || !hasHour || !hasRoom) {
+    return result('missing-info', 'Sprawdź, czy w ogłoszeniu nadal widać wszystkie trzy informacje: dzień (piątek), godzinę (14.00) i salę (12).');
+  }
+
+  const hasEditorialSentence = /najpierw\s+obejrzymy\s+modele\s+z\s+klock/i.test(lower);
+  if (!hasEditorialSentence) {
+    return result('sentence', 'Zawijanie obrazu wygląda dobrze! Dopisz jeszcze zdanie redakcji: „Najpierw obejrzymy modele z klocków.” przed godziną otwarcia, zapisz plik i sprawdź ponownie.');
+  }
+
+  const hasUnderscorePlaceholder = /_{4,}/.test(text);
+  const hasKnownSource = /informatyka\s+w\s+akcji|rysunek\s+nauczyciela/i.test(lower);
+  const hasCustomCaption = /(?:podpis\s+ilustracji|ilustracja|autor)\s*:\s*[a-ząćęłńóśźż0-9]{3,}/i.test(lower);
+  if (hasUnderscorePlaceholder || (!hasKnownSource && !hasCustomCaption)) {
+    return result('caption', 'Układ i dopisane zdanie są gotowe. Uzupełnij jeszcze podpis źródła ilustracji (usuń podkreślniki i wpisz np. „Ilustracja: Informatyka w akcji”).');
+  }
+
+  const squareNote = /<wp:wrapSquare\b/i.test(xml) ? ' (Zawijaj tekst: Kwadrat)' : '';
+  return result('ok', 'Gotowe! Obraz nie zakrywa już tekstu' + squareNote + ', dopisane zdanie i godzina 14.00 są w dokumencie, a ilustracja ma podpis źródła. Otwórz jeszcze plik w Wordzie i pokaż nauczycielowi efekt.');
+}
+
+function collectChainOpcodes(blocks, startId, visited = new Set()) {
+  const opcodes = [];
+  let currentId = startId;
+  while (currentId && typeof currentId === 'string' && !visited.has(currentId)) {
+    visited.add(currentId);
+    const block = blocks[currentId];
+    if (!block || typeof block !== 'object') break;
+    if (block.opcode) opcodes.push(block.opcode);
+    const inputs = block.inputs || {};
+    for (const key of ['SUBSTACK', 'SUBSTACK2']) {
+      const ref = inputs[key];
+      if (Array.isArray(ref) && typeof ref[1] === 'string') {
+        opcodes.push(...collectChainOpcodes(blocks, ref[1], visited));
+      }
+    }
+    currentId = block.next;
+  }
+  return opcodes;
+}
+
+function extractBroadcastName(input) {
+  if (!Array.isArray(input)) return '';
+  for (const part of input) {
+    if (Array.isArray(part) && part[0] === 11 && typeof part[1] === 'string') {
+      return part[1].trim();
+    }
+  }
+  return '';
+}
+
+function extractRepeatCount(input) {
+  if (!Array.isArray(input)) return null;
+  for (const part of input) {
+    if (Array.isArray(part) && part.length >= 2 && Number.isFinite(Number(part[1]))) {
+      return Number(part[1]);
+    }
+  }
+  return null;
+}
+
+function isMoveOpcode(op) {
+  return /^motion_(movesteps|changexby|changeyby|gotoxy|glidesecstoxy|glideto)$/.test(op);
+}
+
+function isTurnOpcode(op) {
+  return /^motion_(turnright|turnleft|pointindirection)$/.test(op);
+}
+
+export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
+  if (!project || typeof project !== 'object' || !Array.isArray(project.targets)) {
+    return result('file', 'Nie rozpoznano projektu Scratch 3. Zapisz projekt jako plik .sb3 (Plik → Zapisz na swoim komputerze) i wybierz go ponownie.');
+  }
+
+  const allTargets = project.targets.filter(t => t && typeof t === 'object' && t.blocks && typeof t.blocks === 'object');
+  const sprites = allTargets.filter(t => !t.isStage);
+  if (!sprites.length) {
+    return result('empty', 'Projekt nie zawiera jeszcze żadnego duszka ze skryptem.');
+  }
+
+  const allBlocks = [];
+  const spriteBlocks = [];
+  for (const target of allTargets) {
+    for (const [id, block] of Object.entries(target.blocks)) {
+      if (block && typeof block === 'object' && block.opcode) {
+        const entry = {target, id, block};
+        allBlocks.push(entry);
+        if (!target.isStage) spriteBlocks.push(entry);
+      }
+    }
+  }
+
+  if (!spriteBlocks.length) {
+    return result('empty', 'Duszek nie ma jeszcze ułożonych bloków. Zbuduj skrypt w Scratchu, zapisz plik .sb3 i spróbuj ponownie.');
+  }
+
+  if (cardId === 'praktyka-petla-6') {
+    const sent = [];
+    const received = [];
+    for (const {target, block} of allBlocks) {
+      if (block.opcode === 'event_broadcast' || block.opcode === 'event_broadcastandwait') {
+        const name = extractBroadcastName(block.inputs?.BROADCAST_INPUT);
+        sent.push(name.toLocaleLowerCase('pl'));
+      }
+      if (block.opcode === 'event_whenbroadcastreceived') {
+        const field = block.fields?.BROADCAST_OPTION;
+        const name = Array.isArray(field) && typeof field[0] === 'string' ? field[0].trim() : '';
+        const reaction = collectChainOpcodes(target.blocks, block.next);
+        received.push({name: name.toLocaleLowerCase('pl'), rawName: name, reaction});
+      }
+    }
+
+    if (!sent.length) {
+      return result('no-broadcast', 'Brakuje bloku nadającego komunikat („nadaj komunikat …”). Dodaj go pod zieloną flagą lub zdarzeniem startowym.');
+    }
+    if (!received.length) {
+      return result('no-receiver', 'Masz nadawcę komunikatu, ale brakuje odbiorcy („kiedy otrzymam …”). Dodaj drugi skrypt reagujący na komunikat.');
+    }
+    const matched = received.filter(r => r.name && sent.includes(r.name));
+    if (!matched.length) {
+      return result('mismatch', 'Nazwa nadawanego komunikatu różni się od nazwy w bloku „kiedy otrzymam …”. Ustaw tę samą nazwę (np. „Start”) w obu skryptach.');
+    }
+    const active = matched.find(r => r.reaction.length > 0);
+    if (!active) {
+      return result('no-reaction', 'Komunikat „' + (matched[0].rawName || 'Start') + '” jest dobrze połączony, ale pod blokiem „kiedy otrzymam” brakuje polecenia reakcji (np. przesuń o 30 kroków).');
+    }
+    const hasMove = active.reaction.some(op => isMoveOpcode(op) || isTurnOpcode(op));
+    return result('ok', 'Gotowe! Projekt zawiera nadawcę i odbiorcę komunikatu „' + (active.rawName || 'Start') + '”' + (hasMove ? ' wraz z reakcją ruchu duszka' : ' wraz z reakcją duszka') + '. Uruchom zieloną flagę w Scratchu i pokaż efekt nauczycielowi.');
+  }
+
+  const hasEvent = allBlocks.some(({block}) => /^event_when/.test(block.opcode));
+  const loops = spriteBlocks.filter(({block}) => block.opcode === 'control_repeat');
+  const hasPenDown = spriteBlocks.some(({block}) => block.opcode === 'pen_penDown');
+
+  if (cardId === 'praktyka-petla-5' && !hasPenDown) {
+    return result('no-pen', 'Dodaj rozszerzenie Pióro i blok „przyłóż pisak”, aby duszek zostawiał ślad rysowanej figury.');
+  }
+
+  if (!loops.length) {
+    return result('no-loop', 'Brakuje bloku pętli „powtórz … razy”. Umieść powtarzany ruch i obrót wewnątrz bloku powtarzania.');
+  }
+
+  const loopInfo = loops.map(({target, block}) => {
+    const subRef = block.inputs?.SUBSTACK;
+    const body = Array.isArray(subRef) && typeof subRef[1] === 'string'
+      ? collectChainOpcodes(target.blocks, subRef[1])
+      : [];
+    return {
+      count: extractRepeatCount(block.inputs?.TIMES),
+      hasMove: body.some(isMoveOpcode),
+      hasTurn: body.some(isTurnOpcode),
+      bodyCount: body.length
+    };
+  });
+
+  const validLoop = loopInfo.find(l => l.hasMove && l.hasTurn);
+  if (!validLoop) {
+    return result('loop-body', 'Masz blok „powtórz”, ale wewnątrz pętli potrzebne są zarówno blok ruchu (np. przesuń o … kroków), jak i obrotu (np. obróć o 90 stopni).');
+  }
+
+  if (!hasEvent) {
+    return result('no-event', 'Pętla z ruchem i obrotem jest gotowa. Dodaj jeszcze zdarzenie startowe (np. „kiedy kliknięto zieloną flagę”) na początku skryptu.');
+  }
+
+  if (cardId === 'praktyka-petla-5') {
+    const countInfo = validLoop.count ? ' (liczba powtórzeń: ' + validLoop.count + ')' : '';
+    return result('ok', 'Gotowe! Projekt używa rozszerzenia Pióro („przyłóż pisak”) oraz pętli z ruchem i obrotem' + countInfo + '. Uruchom projekt w Scratchu i sprawdź narysowaną figurę.');
+  }
+
+  const countInfo = validLoop.count ? ' (liczba powtórzeń: ' + validLoop.count + ')' : '';
+  return result('ok', 'Gotowe! Skrypt uruchamia się ze zdarzenia i powtarza parę poleceń ruchu oraz obrotu w pętli' + countInfo + '. Pokaż nauczycielowi działanie programu w Scratchu.');
+}

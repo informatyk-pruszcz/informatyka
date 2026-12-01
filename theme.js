@@ -1,30 +1,75 @@
-// Wszystkie podstrony korzystają z ustawienia portalu, także w drugiej karcie.
+// Wszystkie podstrony korzystają z ustawienia motywu i czytelnej czcionki SPE, także w drugiej karcie.
 (() => {
-  const key = 'informatyka-theme';
+  const themeKey = 'informatyka-theme';
+  const fontKey = 'informatyka-spe-font';
   const button = document.getElementById('theme');
-  if (!button) return;
 
-  function apply(value) {
+  function applyTheme(value) {
     const dark = value === 'dark';
-    document.body.classList.toggle('dark',dark);
+    document.body.classList.toggle('dark', dark);
+    if (!button) return;
     button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label','Ciemny motyw');
+    button.setAttribute('aria-label', 'Ciemny motyw');
     button.title = dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw';
     button.textContent = button.dataset.compact !== undefined ? (dark ? '☀' : '☾') : 'Ciemny motyw';
   }
-  let initial;
+
+  let fontButton = document.getElementById('spe-font-toggle');
+  if (!fontButton && button && button.parentElement) {
+    fontButton = document.createElement('button');
+    fontButton.id = 'spe-font-toggle';
+    fontButton.type = 'button';
+    if (button.className) fontButton.className = button.className;
+    fontButton.classList.add('spe-font-toggle');
+    if (button.dataset.compact !== undefined) fontButton.dataset.compact = '';
+    button.insertAdjacentElement('beforebegin', fontButton);
+  }
+
+  function applyFont(value) {
+    const enabled = value === 'on';
+    document.documentElement.classList.toggle('spe-font', enabled);
+    document.body.classList.toggle('spe-font', enabled);
+    if (!fontButton) return;
+    fontButton.setAttribute('aria-pressed', String(enabled));
+    fontButton.setAttribute('aria-label', 'Czytelna czcionka SPE (Atkinson Hyperlegible)');
+    fontButton.title = enabled
+      ? 'Wyłącz czytelną czcionkę SPE (Atkinson Hyperlegible)'
+      : 'Włącz czytelną czcionkę SPE (Atkinson Hyperlegible)';
+    fontButton.textContent = fontButton.dataset.compact !== undefined ? 'Aa' : 'Czcionka SPE';
+  }
+
+  let initialTheme;
+  let initialFont;
   try {
-    initial = localStorage.getItem(key);
-    if (!initial) {
-      initial = localStorage.getItem('html-theme');
-      if (initial) localStorage.setItem(key,initial);
+    initialTheme = localStorage.getItem(themeKey);
+    if (!initialTheme) {
+      initialTheme = localStorage.getItem('html-theme');
+      if (initialTheme) localStorage.setItem(themeKey, initialTheme);
     }
+    initialFont = localStorage.getItem(fontKey);
   } catch {}
-  apply(initial);
-  button.addEventListener('click', () => {
-    const value = document.body.classList.contains('dark') ? 'light' : 'dark';
-    apply(value);
-    try { localStorage.setItem(key,value); } catch {}
+
+  applyTheme(initialTheme);
+  applyFont(initialFont);
+
+  if (button) {
+    button.addEventListener('click', () => {
+      const value = document.body.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(value);
+      try { localStorage.setItem(themeKey, value); } catch {}
+    });
+  }
+
+  if (fontButton) {
+    fontButton.addEventListener('click', () => {
+      const value = document.body.classList.contains('spe-font') ? 'off' : 'on';
+      applyFont(value);
+      try { localStorage.setItem(fontKey, value); } catch {}
+    });
+  }
+
+  window.addEventListener('storage', e => {
+    if (e.key === themeKey || e.key === null) applyTheme(e.newValue);
+    if (e.key === fontKey || e.key === null) applyFont(e.newValue);
   });
-  window.addEventListener('storage', e => { if (e.key === key || e.key === null) apply(e.newValue); });
 })();

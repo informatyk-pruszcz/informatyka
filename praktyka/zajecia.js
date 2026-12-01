@@ -53,14 +53,98 @@ function budgetPanel(host) {
   return () => { attempt++; stop(); };
 }
 
+function zipFilePanel(host, {kind, cardId, titleId, title, lead, label, inputId, accept, maxSize, extPattern, extHint, loadingText, helpSummary, helpText}) {
+  const section = document.createElement('section');
+  section.setAttribute('aria-labelledby', titleId);
+  section.innerHTML =
+    '<h2 id="' + titleId + '">' + title + '</h2>' +
+    '<p>' + lead + '</p>' +
+    '<label for="' + inputId + '">' + label + '</label>' +
+    '<input type="file" id="' + inputId + '" accept="' + accept + '">' +
+    '<p data-result role="status" aria-live="polite"></p>' +
+    '<details><summary>' + helpSummary + '</summary><p>' + helpText + '</p></details>';
+  host.append(section);
+  const input = section.querySelector('input'), status = section.querySelector('[data-result]');
+  let worker, timer, attempt = 0;
+  function stop() { worker?.terminate(); worker = undefined; clearTimeout(timer); }
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    const current = ++attempt;
+    stop(); input.value = '';
+    if (!extPattern.test(file.name) || file.size > maxSize) {
+      status.textContent = extHint; return;
+    }
+    status.textContent = loadingText;
+    function finish(message) { if (current === attempt) { stop(); status.textContent = message; } }
+    try {
+      const bytes = await file.arrayBuffer();
+      if (current !== attempt || !section.isConnected) return;
+      worker = new Worker(new URL('./plik-worker.js', import.meta.url));
+      worker.onmessage = e => finish(e.data);
+      worker.onerror = () => finish('Odczyt się nie udał. Spróbuj ponownie lub pokaż zapisaną pracę nauczycielowi.');
+      timer = setTimeout(() => finish('Odczyt trwał zbyt długo. Sprawdź zapisany plik bezpośrednio w programie.'), 15000);
+      worker.postMessage({kind, cardId, bytes}, [bytes]);
+    } catch { finish(extHint); }
+  };
+  return () => { attempt++; stop(); };
+}
+
+function docxPanel(host) {
+  return zipFilePanel(host, {
+    kind: 'docx',
+    cardId: 'praktyka-ogloszenie',
+    titleId: 'docx-title',
+    title: 'Sprawdź moje ogłoszenie (.docx)',
+    lead: 'Zapisz swoją kopię w Wordzie jako wystawa.docx. Wybierz plik, aby sprawdzić zawijanie obrazu, dopisane zdanie i podpis źródła. Plik pozostaje wyłącznie na tym urządzeniu.',
+    label: 'Moja kopia ogłoszenia (.docx)',
+    inputId: 'docx-file',
+    accept: '.docx',
+    maxSize: 5 * 1024 * 1024,
+    extPattern: /\.docx$/i,
+    extHint: 'Wybierz dokument Worda w formacie DOCX (do 5 MB).',
+    loadingText: 'Sprawdzam dokument Worda…',
+    helpSummary: 'Jak sprawdzić wynik w Wordzie?',
+    helpText: 'Zapisz i zamknij plik, a następnie otwórz go ponownie. Zaznacz obraz robota (lub naciśnij Alt+F10) i sprawdź na karcie Formatowanie, czy wybrano Zawijaj tekst → Kwadrat oraz czy wyraźnie widać godzinę 14.00, salę 12 i podpis.'
+  });
+}
+
+function scratchPanel(host, cardId) {
+  const hintByCard = {
+    'praktyka-petla-4': 'Sprawdzarka szuka zdarzenia startowego oraz bloku „powtórz … razy” zawierającego ruch i obrót duszka.',
+    'praktyka-petla-5': 'Sprawdzarka szuka rozszerzenia Pióro („przyłóż pisak”), pętli „powtórz … razy” oraz poleceń ruchu i obrotu.',
+    'praktyka-petla-6': 'Sprawdzarka szuka nadawcy komunikatu („nadaj komunikat”), odbiorcy o tej samej nazwie („kiedy otrzymam”) oraz reakcji duszka.'
+  };
+  return zipFilePanel(host, {
+    kind: 'sb3',
+    cardId,
+    titleId: 'sb3-title',
+    title: 'Sprawdź mój projekt Scratch (.sb3)',
+    lead: 'Jeśli pracujesz w Scratchu, zapisz projekt na komputerze (Plik → Zapisz na swoim komputerze) i wybierz plik .sb3, aby otrzymać wskazówkę. Plik pozostaje na tym urządzeniu.',
+    label: 'Mój projekt Scratch (.sb3)',
+    inputId: 'sb3-file',
+    accept: '.sb3',
+    maxSize: 10 * 1024 * 1024,
+    extPattern: /\.sb3$/i,
+    extHint: 'Wybierz projekt Scratch 3 w formacie SB3 (do 10 MB).',
+    loadingText: 'Odczytuję bloki projektu Scratch…',
+    helpSummary: 'Co sprawdza ten podgląd?',
+    helpText: (hintByCard[cardId] || hintByCard['praktyka-petla-4']) + ' Zawsze uruchom projekt zieloną flagą w Scratchu i pokaż efekt nauczycielowi.'
+  });
+}
+
 export function mountPractical(id, host) {
   stepControls(host.closest('article'));
   if (id === 'praktyka-budzet') return budgetPanel(host);
+  if (id === 'praktyka-ogloszenie') return docxPanel(host);
   if (!id.startsWith('praktyka-petla-')) return;
-  let disposed = false, close;
-  host.textContent = 'Otwieranie planszy…';
+  let disposed = false, closeLoop;
+  const loopHost = document.createElement('div');
+  loopHost.textContent = 'Otwieranie planszy…';
+  host.append(loopHost);
+  const closeScratch = scratchPanel(host, id);
   import('./petla.js').then(module => {
-    if (!disposed && host.isConnected) close = module.mountLoop(host, id);
-  }).catch(() => { if (!disposed) host.textContent = 'Odśwież stronę, aby ponownie otworzyć planszę.'; });
-  return () => { disposed = true; close?.(); };
+    if (!disposed && loopHost.isConnected) closeLoop = module.mountLoop(loopHost, id);
+  }).catch(() => { if (!disposed) loopHost.textContent = 'Odśwież stronę, aby ponownie otworzyć planszę.'; });
+  return () => { disposed = true; closeLoop?.(); closeScratch?.(); };
 }

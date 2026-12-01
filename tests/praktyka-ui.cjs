@@ -3,6 +3,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const {chromium} = require('playwright');
 const XLSX = require('../praktyka/vendor/xlsx-0.20.3.min.js');
+const JSZip = require('../praktyka/vendor/jszip-3.10.1.min.js');
 const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/, '/');
 (async () => {
   const browser = await chromium.launch(process.env.BROWSER_EXE ? {executablePath:process.env.BROWSER_EXE} : {});
@@ -108,6 +109,53 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/, 
     await page.locator('[data-reset]').press('Enter');
     assert.equal(await page.locator('#loop-goal').inputValue(),'square');
     assert.equal(await page.locator('#repeat-count').inputValue(),'2');
+    // Test sprawdzarki SB3 w kl. IV
+    const sb3Zip = new JSZip();
+    sb3Zip.file('project.json', JSON.stringify({
+      targets: [{
+        isStage: false,
+        blocks: {
+          a: {opcode: 'event_whenflagclicked', next: 'b'},
+          b: {opcode: 'control_repeat', inputs: {TIMES: [1, [6, '4']], SUBSTACK: [2, 'c']}},
+          c: {opcode: 'motion_movesteps', next: 'd'},
+          d: {opcode: 'motion_turnright', next: null}
+        }
+      }]
+    }));
+    const sb3Buf = await sb3Zip.generateAsync({type: 'nodebuffer'});
+    await page.locator('#sb3-file').setInputFiles({name: 'kwadrat.sb3', mimeType: 'application/octet-stream', buffer: sb3Buf});
+    await page.locator('#practice-activity [data-result]').filter({hasText: 'Gotowe!'}).waitFor();
+
+    // Test sprawdzarki DOCX w V 1.4
+    await visit('item/praktyka-ogloszenie');
+    const startDocxBuf = fs.readFileSync(path.join(__dirname, '../praktyka/ogloszenie-start.docx'));
+    await page.locator('#docx-file').setInputFiles({name: 'ogloszenie-start.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: startDocxBuf});
+    await page.locator('#practice-activity [data-result]').filter({hasText: 'Zawijaj tekst → Kwadrat'}).waitFor();
+    const fixedZip = await JSZip.loadAsync(startDocxBuf);
+    let docXml = await fixedZip.file('word/document.xml').async('string');
+    docXml = docXml
+      .replace('<wp:wrapNone/>', '<wp:wrapSquare wrapText="bothSides"/>')
+      .replace('Otwarcie w piątek.', 'Najpierw obejrzymy modele z klocków. Otwarcie w piątek.')
+      .replace('Podpis ilustracji: ________________________', 'Podpis ilustracji: Ilustracja: Informatyka w akcji');
+    fixedZip.file('word/document.xml', docXml);
+    const fixedDocxBuf = await fixedZip.generateAsync({type: 'nodebuffer'});
+    await page.locator('#docx-file').setInputFiles({name: 'wystawa.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: fixedDocxBuf});
+    await page.locator('#practice-activity [data-result]').filter({hasText: 'Gotowe!'}).waitFor();
+    await scan(['.practice-steps','#practice-activity']);
+
+    // Test przełącznika czytelnej czcionki SPE (Atkinson Hyperlegible) i jego trwałości
+    const speBtn = page.locator('#spe-font-toggle');
+    await speBtn.waitFor();
+    assert.equal(await speBtn.getAttribute('aria-pressed'), 'false');
+    await speBtn.click();
+    assert.equal(await speBtn.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('spe-font')), true);
+    await page.reload();
+    await page.locator('#spe-font-toggle').waitFor();
+    assert.equal(await page.locator('#spe-font-toggle').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('spe-font')), true);
+    await scan(['header', '#practice-activity']);
+
     assert.deepEqual(errors,[]);
     console.log('OK: klasy IV–VIII, nawigacja, dwa XLSX, klawiatura, Blockly, dwa motywy, axe, F5 i nowa próba.');
   } finally { await browser.close(); }

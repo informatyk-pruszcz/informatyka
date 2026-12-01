@@ -44,7 +44,7 @@ const lessons = [
     ],
     speDetails: [
       'Opis kolizji bez szukania wzrokiem: w pliku startowym obraz robota ma ustawienie „Przed tekstem” i zasłania godzinę 14.00 w zdaniu „Otwarcie w piątek o 14.00 w sali 12”.',
-      'Obsługa z klawiatury bez myszy: naciśnij Alt+F10 (Okienko zaznaczenia), wybierz obraz z listy, a następnie klawiszem Alt przejdź do karty Formatowanie → Zawijaj tekst → Kwadrat lub Położenie.'
+      'Obsługa z klawiatury bez myszy: naciśnij Alt+F10 (Okienko zaznaczenia), wybierz obraz z listy, a następnie klawiszem Alt przejdź do karty Formatowanie → Zawijaj tekst → Kwadrat lub Położenie. Zapisaną kopię .docx możesz od razu sprawdzić lokalnie poniżej na tej karcie.'
     ],
     gradeCriteria: [
       'Wymagania konieczne (ocena dopuszczająca): otwiera dokument z ilustracją, edytuje tekst i zapisuje własną kopię (wystawa.docx).',

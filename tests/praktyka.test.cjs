@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const XLSX = require('../praktyka/vendor/xlsx-0.20.3.min.js');
+const JSZip = require('../praktyka/vendor/jszip-3.10.1.min.js');
 
 test('XLSX z karty: wskazówki dla liczby, zakresu, różnych formuł, zmian cen i innego pliku', async () => {
   const {inspectBudget} = await import('../praktyka/budzet.js');
@@ -54,4 +55,106 @@ test('Każda karta dziedziczy metrykę swojego rocznika i prowadzi od właściwe
   assert.equal(new Set(practicalCards.map(c => c.study.support)).size,practicalCards.length);
   assert.deepEqual(catalogTags({tags:['EXCEL','Excel','Excel2016','Excel z tabelą przestawną','SUMA']}),['Excel','SUMA']);
   assert.equal(catalogSection('Arkusz Kalkulacyjny'),catalogSection('1. Arkusz kalkulacyjny'));
+});
+
+test('DOCX ogłoszenia V 1.4: wykrywa zawijanie, brak zdania, brak podpisu i poprawną pracę', async () => {
+  const {inspectWordAnnouncement} = await import('../praktyka/sprawdz-pliki.js');
+  const zip = await JSZip.loadAsync(fs.readFileSync(path.join(__dirname, '../praktyka/ogloszenie-start.docx')));
+  const startXml = await zip.file('word/document.xml').async('string');
+
+  assert.equal(inspectWordAnnouncement('<w:document><w:body><w:p><w:r><w:t>Inny tekst</w:t></w:r></w:p></w:body></w:document>').code, 'file');
+  assert.equal(inspectWordAnnouncement(startXml).code, 'wrap');
+
+  const noImgXml = startXml.replace(/<w:drawing>[\s\S]*?<\/w:drawing>/, '');
+  assert.equal(inspectWordAnnouncement(noImgXml).code, 'no-image');
+
+  const wrappedXml = startXml.replace('<wp:wrapNone/>', '<wp:wrapSquare wrapText="bothSides"/>');
+  assert.equal(inspectWordAnnouncement(wrappedXml).code, 'sentence');
+
+  const withSentenceXml = wrappedXml.replace(
+    'Otwarcie w piątek.',
+    'Najpierw obejrzymy modele z klocków. Otwarcie w piątek.'
+  );
+  assert.equal(inspectWordAnnouncement(withSentenceXml).code, 'caption');
+
+  const completeXml = withSentenceXml.replace(
+    'Podpis ilustracji: ________________________',
+    'Podpis ilustracji: Ilustracja: Informatyka w akcji'
+  );
+  assert.equal(inspectWordAnnouncement(completeXml).code, 'ok');
+});
+
+test('SB3 Scratch IV–VI: sprawdza pętle, Pióro i komunikaty Start', async () => {
+  const {inspectScratchProject} = await import('../praktyka/sprawdz-pliki.js');
+  assert.equal(inspectScratchProject(null, 'praktyka-petla-4').code, 'file');
+  assert.equal(inspectScratchProject({targets: [{isStage: false, blocks: {}}]}, 'praktyka-petla-4').code, 'empty');
+
+  const loopOnlyMove = {
+    targets: [{
+      isStage: false,
+      blocks: {
+        a: {opcode: 'event_whenflagclicked', next: 'b'},
+        b: {opcode: 'control_repeat', inputs: {TIMES: [1, [6, '4']], SUBSTACK: [2, 'c']}},
+        c: {opcode: 'motion_movesteps', next: null}
+      }
+    }]
+  };
+  assert.equal(inspectScratchProject(loopOnlyMove, 'praktyka-petla-4').code, 'loop-body');
+
+  const squareProject = {
+    targets: [{
+      isStage: false,
+      blocks: {
+        a: {opcode: 'event_whenflagclicked', next: 'b'},
+        b: {opcode: 'control_repeat', inputs: {TIMES: [1, [6, '4']], SUBSTACK: [2, 'c']}},
+        c: {opcode: 'motion_movesteps', next: 'd'},
+        d: {opcode: 'motion_turnright', next: null}
+      }
+    }]
+  };
+  assert.equal(inspectScratchProject(squareProject, 'praktyka-petla-4').code, 'ok');
+  assert.equal(inspectScratchProject(squareProject, 'praktyka-petla-5').code, 'no-pen');
+
+  const penProject = structuredClone(squareProject);
+  penProject.targets[0].blocks.p = {opcode: 'pen_penDown', next: 'b'};
+  penProject.targets[0].blocks.a.next = 'p';
+  assert.equal(inspectScratchProject(penProject, 'praktyka-petla-5').code, 'ok');
+
+  const broadcastMismatch = {
+    targets: [{
+      isStage: false,
+      blocks: {
+        s1: {opcode: 'event_whenflagclicked', next: 's2'},
+        s2: {opcode: 'event_broadcast', inputs: {BROADCAST_INPUT: [1, [11, 'Start', 'id1']]}},
+        r1: {opcode: 'event_whenbroadcastreceived', fields: {BROADCAST_OPTION: ['Koniec', 'id2']}, next: 'r2'},
+        r2: {opcode: 'motion_movesteps', next: null}
+      }
+    }]
+  };
+  assert.equal(inspectScratchProject(broadcastMismatch, 'praktyka-petla-6').code, 'mismatch');
+
+  const broadcastOk = structuredClone(broadcastMismatch);
+  broadcastOk.targets[0].blocks.r1.fields.BROADCAST_OPTION = ['Start', 'id1'];
+  assert.equal(inspectScratchProject(broadcastOk, 'praktyka-petla-6').code, 'ok');
+});
+
+test('Zasoby czcionki SPE (Atkinson Hyperlegible) i nowi agenci audytowi są gotowi offline', () => {
+  const root = path.join(__dirname, '..');
+  for (const font of [
+    'fonts/atkinson-hyperlegible-latin-400-normal.woff2',
+    'fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2',
+    'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
+    'fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2',
+    'fonts/ATKINSON-LICENSE',
+    'praktyka/vendor/jszip-3.10.1.min.js',
+    'praktyka/vendor/JSZIP-LICENSE'
+  ]) {
+    assert(fs.statSync(path.join(root, font)).size > 0, font);
+  }
+  for (const agent of ['audytor-spe.toml', 'straznik-bezpieczenstwa.toml']) {
+    const raw = fs.readFileSync(path.join(root, '.codex/agents', agent), 'utf8');
+    assert.match(raw, /^name\s*=\s*"[^"]+"/m);
+    assert.match(raw, /^description\s*=\s*"[^"]+"/m);
+    assert.match(raw, /developer_instructions\s*=\s*"""[\s\S]+"""/);
+  }
 });
