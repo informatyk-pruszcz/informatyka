@@ -62,3 +62,24 @@ test('Foldery wymagają zachowania oryginału przy kopii oraz usunięcia przy pr
   const states=evaluate(`(()=>{const c=fileConfig(0),t=initialTree(1,c);t[c.dir].push(c.pic,c.doc);const copied=fileGoals(1,t,c)[0];const premature=fileGoals(2,t,c)[0];t[c.source]=t[c.source].filter(f=>f!==c.doc);return [copied,premature,fileGoals(2,t,c)[0],fileGoals(4,t,c)[0]]})()`);
   assert.deepEqual(states,[true,false,true,true]);
 });
+test('Osiem kart praktycznych spełnia wymogi Nowej Ery, podstawy programowej, SPE i posiada pliki startowe',async()=>{
+  const {statSync}=require('node:fs');
+  const {pathToFileURL}=require('node:url');
+  const root=join(__dirname,'..');
+  const {practicalCards,practicalLink}=await import(pathToFileURL(join(root,'praktyka','karty.js')).href);
+  const {lessonMetadata}=await import(pathToFileURL(join(root,'curriculum-metadata.js')).href);
+  const {validateDatabase}=await import(pathToFileURL(join(root,'core.js')).href);
+  assert.equal(practicalCards.length,8);
+  validateDatabase({version:1,items:practicalCards});
+  for(const card of practicalCards){
+    if(card.file) assert.ok(statSync(join(root,'praktyka',card.file)).size>0,card.file);
+    const meta={...lessonMetadata(card),...card.study};
+    assert.match(meta.basis,card.grades[0]===4?/2026/:/dotychczasowa/);
+    assert.ok(meta.point && meta.tool && meta.product && meta.assessment && meta.program && meta.support);
+    assert.match(card.body,/Wsparcie, obsługa z klawiatury i dostępność \(SPE\)/);
+    assert.match(card.body,/Kryteria sukcesu — wymagania edukacyjne Nowa Era/);
+    assert.match(card.body,/Wymagania konieczne \(ocena dopuszczająca\)/);
+    assert.match(card.body,/Wymagania wykraczające \(ocena celująca\)/);
+    assert.match(practicalLink(card.topicId),new RegExp('#item/'+card.id));
+  }
+});

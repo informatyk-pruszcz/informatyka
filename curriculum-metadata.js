@@ -75,7 +75,8 @@ const lessonRows = {
 };
 
 export function lessonMetadata(item) {
-  const id = typeof item === 'string' ? item : item?.id;
+  const rawId = typeof item === 'string' ? item : item?.id;
+  const id = (lessonRows[rawId] || auditNotes[rawId]) ? rawId : (typeof item === 'object' && item?.topicId ? item.topicId : rawId);
   const authored = auditNotes[id];
   const row = lessonRows[id];
   if (!row && !authored) return null;

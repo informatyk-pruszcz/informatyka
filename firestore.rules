@@ -19,7 +19,12 @@ service cloud.firestore {
         && request.resource.data.version == 1
         && request.resource.data.items is list
         && request.resource.data.items.size() <= 500
-        && request.resource.data.revision is int;
+        && request.resource.data.revision is int
+        && request.resource.data.updatedAt == request.time
+        && (
+          (resource == null && request.resource.data.revision == 1)
+          || (resource != null && request.resource.data.revision == resource.data.revision + 1)
+        );
 
       allow delete: if false;
     }
