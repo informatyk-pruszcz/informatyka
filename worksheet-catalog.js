@@ -1,5 +1,13 @@
 export const grade5Worksheets = [
   {
+    id: 'karta-5-2-5-podzespoly', type: 'task', grades: [5],
+    title: '2.5. Wielka Premiera Technologiczna – Podzespoły jednostki centralnej (PowerPoint 2016)',
+    section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
+    tags: ['PowerPoint', 'Przejścia', 'Animacje', 'Notatki', 'Budowa komputera', 'KartaPracy'],
+    summary: 'Przygotuj 6-slajdową prezentację o płycie głównej, zasilaczu, CPU, RAM, dysku i GPU z efektem Bezszwowej Taśmy oraz notatkami mówcy. Symulator, quiz podzespołów, trener notatek i tryb krokowy SPE.',
+    body: '', source: 'Karta pracy nauczyciela · Klasa V · Tematy 2.1, 2.3, 2.5 · podstawa III.1 · „Lubię to!” (Nowa Era)'
+  },
+  {
     id: 'karta-5-2-3-bezszwowa-tasma', type: 'task', grades: [5],
     title: '2.3. Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',

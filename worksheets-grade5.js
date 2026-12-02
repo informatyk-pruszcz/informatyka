@@ -607,6 +607,13 @@ function renderPlanerWorksheet() {
 }
 
 export function renderWorksheet(id) {
+  if (id === 'karta-5-2-5-podzespoly') return `
+    <section class="cloud-box">
+      <h2>Wielka Premiera Technologiczna – Podzespoły jednostki centralnej</h2>
+      <p>Wystąp jako prezenter technologiczny: w PowerPoincie 2016 przygotuj 6 slajdów o <strong>płycie głównej, zasilaczu, procesorze, pamięci RAM, dysku i karcie graficznej</strong> z efektem <strong>Bezszwowej Taśmy</strong>. Pod każdym slajdem wpisz swoje <strong>notatki mówcy</strong>.</p>
+      <a class="btn primary" href="./klasa5/powerpoint-podzespoly-komputera.html">Otwórz kartę pracy →</a>
+      <p class="muted">15–18 minut (+ 5 min wyzwanie PRO). Symulator pokazu z widokiem prezentera, quiz „Dopasuj podzespół do funkcji”, trener notatek mówcy, szablon startowy w Google Slides, tryb skupienia SPE, zapis po F5 i wydruk A4.</p>
+    </section>`;
   if (id === 'karta-5-2-3-bezszwowa-tasma') return `
     <section class="cloud-box">
       <h2>Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy!</h2>
