@@ -1,5 +1,13 @@
 export const grade5Worksheets = [
   {
+    id: 'karta-5-2-6-za-kulisami-swiat', type: 'task', grades: [5],
+    title: '2.5. Za kulisami Świąt w PowerPoint 2016 – Parallax, Zoom i Fałszywy Morph',
+    section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
+    tags: ['PowerPoint', 'Parallax', 'Zoom', 'Morph', 'Animacje', 'KartaPracy'],
+    summary: 'Stwórz 5-slajdową, kinową prezentację w PowerPoint 2016 z efektem Parallax 3D, przejściem Powiększenie (Zoom In/Out) i Fałszywym Morphem. Zawiera symulator 16:9 na prawdziwych zdjęciach CC BY 2.0, paczkę zdjęć (.zip), edytowalny szablon (.pptx), tryb edycji i wsparcie SPE.',
+    body: '', source: 'Karta pracy nauczyciela · Klasa V · Tematy 2.1, 2.3, 2.5 · „Lubię to!” (Nowa Era)'
+  },
+  {
     id: 'karta-5-2-5-podzespoly', type: 'task', grades: [5],
     title: '2.5. Wielka Premiera Technologiczna – Podzespoły jednostki centralnej (PowerPoint 2016)',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',

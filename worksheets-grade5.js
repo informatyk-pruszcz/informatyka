@@ -607,6 +607,13 @@ function renderPlanerWorksheet() {
 }
 
 export function renderWorksheet(id) {
+  if (id === 'karta-5-2-6-za-kulisami-swiat') return `
+    <section class="cloud-box">
+      <h2>Za kulisami Świąt w PowerPoint 2016 – Parallax, Zoom i Fałszywy Morph</h2>
+      <p>Stwórz 5-slajdową, kinową prezentację o tym, co w Świętach jest naprawdę ważne, używając trzech profesjonalnych efektów działających offline w <strong>MS PowerPoint 2016</strong>: <strong>Efekt Parallax 3D</strong>, <strong>Powiększenie (Zoom In / Out)</strong> i <strong>Fałszywy Morph</strong>.</p>
+      <a class="btn primary" href="./klasa5/powerpoint-za-kulisami-swiat.html">Otwórz kartę pracy i paczkę zdjęć →</a>
+      <p class="muted">25–30 minut. Symulator 16:9 na 4 zdjęciach CC BY 2.0, pobranie zdjęć (.jpg / .zip) i edytowalnego szablonu (.pptx), tryb edycji karty na żywo, bank haseł i tryb skupienia SPE, zapis po F5 oraz wydruk A4.</p>
+    </section>`;
   if (id === 'karta-5-2-5-podzespoly') return `
     <section class="cloud-box">
       <h2>Wielka Premiera Technologiczna – Podzespoły jednostki centralnej</h2>
