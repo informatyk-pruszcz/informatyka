@@ -1,80 +1,2226 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Album fotograficzny · Karta pracy 2</title><link rel="stylesheet" href="album-fotograficzny-2.css"><link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script><nav data-portal-bar><a data-portal-return href="../#item/karta-5-2-2-album">← Karty tematu 2.2</a><button onclick="window.print()">Drukuj A4</button><button id="reset">Nowy uczeń</button></nav><main><header class="cover"><div><p class="overline">KLASA V &nbsp; / &nbsp; POWERPOINT</p><h1>Wspomnienia z…<br><em>Tworzymy album fotograficzny</em></h1><p>Wybierz 3–4 zdjęcia i ułóż z nich własną opowieść o wakacjach.</p><span class="time">◷ &nbsp; 25 minut</span></div><figure><img src="album-jezioro.jpg" alt="Jezioro otoczone górami i lasem"><figcaption>Wakacje nad jeziorem <span>01 / 04</span></figcaption></figure></header><div class="workspace"><div class="rail"><strong>W tej karcie</strong><a href="#start">1. Wybierz zdjęcia</a><a href="#format">2. Nadaj im styl</a><a href="#projekt">3. Dokończ album</a><a href="#plus">Dla chętnych</a><a href="#ocena">Samoocena</a><div class="meter"><label for="done">Twoje kroki <b id="count"></b></label><progress id="done" max="16" value="0"></progress></div></div><form><section class="card"><p class="overline">KARTA PRACY 2 · TEMAT 2.2</p>
-<div class="meta"><label>Imię i nazwisko <input maxlength="80"></label><label>Klasa <input value="V" size="6"></label><label>Data <input type="date"></label></div>
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Interaktywna, edytowalna karta pracy 2 dla klasy V: Wspomnienia z… Album fotograficzny w PowerPoint 2016 – warsztat krok po kroku (16 kroków + Poziom Plus), symulator 16:9 z Usuń tło, paczka zdjęć CC BY 2.0 i szablon .pptx.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <title>Wspomnienia z… Album fotograficzny — Warsztat krok po kroku · Karta 2 | Klasa V</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='4' y='7' width='24' height='18' rx='3' fill='none' stroke='%23facc15' stroke-width='2'/%3E%3Ccircle cx='12' cy='14' r='2.5' fill='%23facc15'/%3E%3Cpolyline points='6,22 14,16 19,20 23,17 26,22' fill='none' stroke='%23facc15' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../lesson-theme.css">
+  <link rel="stylesheet" href="../portal-design.css">
+  <script defer src="../theme.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --soft: #eef2ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #143fd9;
+      --accent-dark: #0e2fa6;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn-bg: #fff1f2;
+      --warn-border: #fda4af;
+      --warn-ink: #881337;
+    }
+    body.dark {
+      --bg: #0b1222;
+      --surface: #131f36;
+      --soft: #1d2d4d;
+      --ink: #f1f5ff;
+      --muted: #b7c5df;
+      --line: #334668;
+      --accent: #9bb4ff;
+      --accent-dark: #c5d5ff;
+      --gold: #fcd34d;
+      --gold-bg: #35270c;
+      --gold-border: #d97706;
+      --ok: #86efac;
+      --ok-bg: #113022;
+      --warn-bg: #341320;
+      --warn-border: #9f1239;
+      --warn-ink: #fecdd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--portal-font, "Segoe UI", Arial, sans-serif);
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 700;
+      z-index: 999;
+    }
+    .skip-link:focus { left: 8px; top: 8px; border-radius: 8px; }
 
-<h2>Na tej lekcji wykonam:</h2>
-<p><strong>Utworzę</strong> automatyczny <strong>album fotograficzny</strong> z 3–4 wyraźnych zdjęć w programie <strong>MS PowerPoint</strong>.</p>
-<p><strong>Sformatuję</strong> zdjęcia na karcie <strong>Formatowanie</strong>: zmienię kolor lub efekt, zmienię kształt oraz <strong>usunę tło</strong> z jednego zdjęcia.</p>
-<p><strong>Dodam</strong> tytuł, krótkie podpisy pod zdjęciami oraz dodatkowy <strong>kształt</strong> lub <strong>pole tekstowe</strong>, a potem zapiszę gotowy plik.</p>
-</section><section class="card" id="start"><h2>Etap 1 — Szybki start i rozgrzewka w programie (ok. 4 min)</h2>
-<p>Wykonuj polecenia po kolei przy komputerze i zaznaczaj wykonane pola.</p>
-<label class="step"><input type="checkbox"><span><strong>Uruchom</strong> program <strong>MS PowerPoint</strong> i <strong>kliknij</strong> <strong>Pusta prezentacja</strong>.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> kartę <strong>Wstawianie</strong> na górnym pasku, a następnie <strong>kliknij</strong> ikonę <strong>Album fotograficzny</strong>.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Wybierz</strong> opcję <strong>Nowy album fotograficzny</strong> — na ekranie otworzy się okno ustawień albumu.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> przycisk <strong>Plik/dysk...</strong>, <strong>zaznacz</strong> <strong>3–4 wyraźne zdjęcia</strong> z folderu wskazanego przez nauczyciela i <strong>kliknij</strong> przycisk <strong>Wstaw</strong>.</span></label>
-<aside><strong>Sprawdź na ekranie:</strong> W otwartym oknie <strong>Album fotograficzny</strong> na liście widać nazwy 3–4 wybranych zdjęć.</aside>
-<p><strong>Mikro-rozgrzewka (wybierz jedną literę: A, B lub C):</strong></p>
-<p>Dopasuj narzędzie do jego działania:</p>
-<p><strong>A.</strong> Pozbywa się zbędnego tła wokół obiektu. | <strong>B.</strong> Dodaje np. dymek lub gwiazdkę. | <strong>C.</strong> Ustawia liczbę zdjęć na jednym slajdzie.</p>
-<label class="step">1. <strong>Układ obrazu</strong> <select data-answer="C"><option value="">— wybierz —</option><option>A</option><option>B</option><option>C</option></select><small role="status"></small></label>
-<label class="step">2. <strong>Usuń tło</strong> <select data-answer="A"><option value="">— wybierz —</option><option>A</option><option>B</option><option>C</option></select><small role="status"></small></label>
-<label class="step">3. <strong>Wstawianie → Kształty</strong> <select data-answer="B"><option value="">— wybierz —</option><option>A</option><option>B</option><option>C</option></select><small role="status"></small></label>
-</section><section class="card" id="format"><h2>Etap 2 — Trening prowadzony „krok po kroku” (ok. 9 min)</h2>
-<p>Teraz utworzysz układ albumu i przećwiczysz formatowanie wstawionych fotografii.</p>
-<label class="step"><input type="checkbox"><span>W otwartym oknie <strong>Album fotograficzny</strong> <strong>rozwiń</strong> pole <strong>Układ obrazu</strong> i <strong>wybierz</strong> opcję <strong>1 obraz</strong> (lub <strong>2 obrazy</strong>).</span></label>
-<label class="step"><input type="checkbox"><span><strong>Zaznacz</strong> pole <strong>Podpisy pod wszystkimi obrazami</strong>, aby pod zdjęciami pojawiło się miejsce na opis.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Rozwiń</strong> pole <strong>Kształt ramki</strong>, <strong>wybierz</strong> rodzaj ramki dla zdjęć i <strong>kliknij</strong> przycisk <strong>Utwórz</strong> — program automatycznie wygeneruje slajdy.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> zdjęcie na <strong>2. slajdzie</strong>, a potem <strong>kliknij</strong> kartę <strong>Formatowanie</strong> (w sekcji <strong>Narzędzia obrazów</strong> u góry ekranu).</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> przycisk <strong>Kolor</strong> albo <strong>Efekty artystyczne</strong> i <strong>wybierz</strong> jeden styl dopasowany do fotografii.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> zdjęcie na kolejnym slajdzie, <strong>otwórz</strong> kartę <strong>Formatowanie</strong> i <strong>zmień</strong> kształt zdjęcia w sekcji <strong>Style obrazów</strong> (albo <strong>kliknij</strong> <strong>Przytnij</strong> → <strong>Przytnij do kształtu</strong>).</span></label>
-<aside><strong>Sprawdź na ekranie:</strong> Widzisz gotowe slajdy ze zdjęciami w ramkach i miejscem na podpisy. Jedno zdjęcie ma zmieniony kolor lub efekt artystyczny, a inne ma zmieniony kształt.</aside>
-</section><section class="card" id="projekt"><h2>Etap 3 — Mini-projekt: Album „Wspomnienia z wakacji” (ok. 12 min)</h2>
-<p>Dokończ własny album fotograficzny, dodając opisy, usuwając tło i zapisując swoją pracę.</p>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> <strong>1. slajd</strong> na liście po lewej stronie. <strong>Wpisz</strong> tytuł <strong>Wspomnienia z wakacji</strong>, a w polu podtytułu <strong>wpisz</strong> swoje imię i klasę.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Przejdź</strong> na kolejne slajdy, <strong>kliknij</strong> pole podpisu pod każdym zdjęciem i <strong>wpisz</strong> krótki opis fotografii (np. nazwę miejsca).</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> jedno wybrane zdjęcie, <strong>otwórz</strong> kartę <strong>Formatowanie</strong> i <strong>kliknij</strong> przycisk <strong>Usuń tło</strong>.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Przeciągnij</strong> uchwyty ramki zaznaczenia tak, aby objąć główny obiekt na zdjęciu, a następnie <strong>kliknij</strong> przycisk <strong>Zachowaj zmiany</strong>.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> kartę <strong>Wstawianie</strong>, <strong>wybierz</strong> <strong>Kształty</strong> (np. dymek lub gwiazdkę) albo <strong>Pole tekstowe</strong>, <strong>umieść</strong> element na slajdzie i <strong>wpisz</strong> krótką notatkę z wakacji.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> kartę <strong>Plik</strong>, <strong>wybierz</strong> <strong>Zapisz jako</strong> i <strong>zapisz</strong> plik (<code>.pptx</code>) w <strong>Teczce ucznia</strong> lub w folderze wskazanym przez nauczyciela.</span></label>
-<aside><strong>Sprawdź na ekranie:</strong> Album ma tytuł i Twoje dane na 1. slajdzie, podpisy pod każdym zdjęciem, jedno zdjęcie bez tła oraz dodatkowy kształt lub pole tekstowe. Plik <code>.pptx</code> jest zapisany we wskazanym folderze.</aside>
-</section><section class="card" id="plus"><h2>Etap 4 (Opcjonalny) — Dla szybszych („Poziom Plus”)</h2>
-<p><em>To zadanie jest nieobowiązkowe. Wykonaj je tylko wtedy, gdy skończyłeś/skończyłaś Etap 3.</em></p>
-<label class="step"><input type="checkbox"><span><strong>Sprawdź</strong> kolejność slajdów po lewej stronie i <strong>ułóż</strong> je tak, aby zdjęcia tworzyły spójną historię.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> kartę <strong>Wstawianie</strong> → <strong>Kształty</strong> i <strong>dodaj</strong> jeszcze jeden element graficzny urozmaicający wybrany slajd.</span></label>
-<label class="step"><input type="checkbox"><span><strong>Kliknij</strong> kartę <strong>Pokaz slajdów</strong> → <strong>Od początku</strong>, <strong>obejrzyj</strong> swój album na pełnym ekranie, a na końcu <strong>naciśnij</strong> klawisz <strong>Esc</strong>.</span></label>
-</section><section class="card" id="ocena"><h2>Szybkie sprawdzenie pracy (Checklista ucznia) i Samoocena</h2>
-<p>Sprawdź swój album na ekranie i zaznacz odpowiednie pole przy każdym punkcie:</p>
-<label class="step">Album powstał przez opcję <strong>Album fotograficzny</strong> i zawiera 3–4 wyraźne zdjęcia. <select><option>— wybierz —</option><option>Tak</option><option>Poprawię</option></select></label>
-<label class="step">Na 1. slajdzie jest tytuł oraz moje imię i klasa, a pod każdym zdjęciem znajduje się podpis. <select><option>— wybierz —</option><option>Tak</option><option>Poprawię</option></select></label>
-<label class="step">Jedno zdjęcie ma zmieniony kolor lub efekt, inne ma zmieniony kształt, a z jednego usunięto tło. <select><option>— wybierz —</option><option>Tak</option><option>Poprawię</option></select></label>
-<label class="step">Dodałem/Dodałam <strong>kształt</strong> lub <strong>pole tekstowe</strong> i zapisałem/zapisałam plik <select><option>— wybierz —</option><option>Tak</option><option>Poprawię</option></select></label>
-<p><strong>Oceń swoją pracę (zaznacz jedną opcję):</strong></p>
-<label class="step"><input type="radio" name="self"><span>Wykonałem/Wykonałam samodzielnie</span></label>
-<label class="step"><input type="radio" name="self"><span>Potrzebowałem/Potrzebowałam małej pomocy</span></label>
-<label class="step"><input type="radio" name="self"><span>Muszę jeszcze poćwiczyć</span></label>
-<p><strong>Dobra robota — Twój własny, sformatowany album fotograficzny w programie MS PowerPoint jest gotowy.</strong></p>
-</section><details class="card"><summary>Karta szybkiego sprawdzania dla nauczyciela</summary>
-<p><strong>Szybka checklista weryfikacji przy stanowisku (15 sekund):</strong></p>
-<label class="step"><input type="checkbox"><span>Prezentacja została utworzona narzędziem <strong>Album fotograficzny</strong>, ma ustawiony <strong>Układ obrazu</strong> oraz 3–4 wyraźne zdjęcia (ocena dopuszczająca/dostateczna).</span></label>
-<label class="step"><input type="checkbox"><span>Slajd 1. zawiera tytuł i dane ucznia, a pod zdjęciami widoczne są krótkie <strong>podpisy</strong> (ocena dostateczna).</span></label>
-<label class="step"><input type="checkbox"><span>Wybrane fotografie zmodyfikowano na karcie <strong>Formatowanie</strong>: zmieniony <strong>Kolor</strong> lub <strong>Efekty artystyczne</strong> oraz zmieniony <strong>kształt</strong> zdjęcia (ocena dostateczna/dobra).</span></label>
-<label class="step"><input type="checkbox"><span>Z jednego zdjęcia usunięto tło (<strong>Usuń tło</strong>) oraz wstawiono dodatkowy element (<strong>Kształt</strong> lub <strong>Pole tekstowe</strong>) z opisem (ocena bardzo dobra).</span></label>
-<label class="step"><input type="checkbox"><span>Slajdy mają przemyślaną kolejność (Poziom Plus — ocena celująca), a plik <code>.pptx</code> jest zapisany w <strong>Teczce ucznia</strong> lub wskazanym folderze.</span></label>
-<p><strong>Wskazówki wsparcia (Scaffolding SPE):</strong></p>
-<p><strong>Brak karty „Formatowanie” na wstążce:</strong> Uczniowie często odklikują zdjęcie i szukają narzędzi na pustym tle slajdu. Wskaż palcem fotografię i powiedz krótko: <em>„Kliknij raz na środek zdjęcia — dopiero wtedy u góry pojawi się karta Formatowanie”</em>.</p>
-<p><strong>Trudność z narzędziem „Usuń tło”:</strong> Fioletowy obszar podglądu bywa mylący dla uczniów z ADHD lub ASD. Podpowiedz spokojnie: <em>„Zostanie to, co ma normalne kolory. Rozciągnij białą ramkę w rogach, żeby objęła cały obiekt, i kliknij Zachowaj zmiany”</em>.</p>
-<p><strong>Zablokowane pole „Podpisy pod wszystkimi obrazami”:</strong> Pole jest nieaktywne, dopóki w polu <strong>Układ obrazu</strong> widnieje domyślna opcja dopasowania do slajdu. Naprowadź ucznia: <em>„Najpierw w polu Układ obrazu wybierz 1 obraz, a pole z podpisami od razu się odblokuje”</em>.</p>
-<p><strong>Odpowiedzi do mikro-rozgrzewki (Etap 1):</strong></p>
-<p>1. <strong>Układ obrazu</strong> → <strong>C</strong></p>
-<p>2. <strong>Usuń tło</strong> → <strong>A</strong></p>
-<p>3. <strong>Wstawianie → Kształty</strong> → <strong>B</strong></p></details></form></div></main><script>
-const form=document.querySelector('form'),fields=Array.from(form.elements),key='k5-album2-v1';
-const requiredSteps = form.querySelectorAll('#start input[type="checkbox"], #format input[type="checkbox"], #projekt input[type="checkbox"]');
-function updateProgress() {
-  const completed = Array.from(requiredSteps).filter(step => step.checked).length;
-  document.getElementById('count').textContent = completed + ' / ' + requiredSteps.length;
-  document.getElementById('done').value = completed;
-}
-function feedback(){updateProgress();for(const s of form.querySelectorAll('[data-answer]'))s.nextElementSibling.textContent=!s.value?'':s.value===s.dataset.answer?'Dobrze!':'Spróbuj jeszcze raz.';}
-try{const values=JSON.parse(sessionStorage.getItem(key));if(Array.isArray(values))fields.forEach((f,i)=>{if(['radio','checkbox'].includes(f.type))f.checked=values[i]===true;else if(typeof values[i]==='string')f.value=values[i];});}catch{}
-feedback();form.oninput=()=>{feedback();try{sessionStorage.setItem(key,JSON.stringify(fields.map(f=>['checkbox','radio'].includes(f.type)?f.checked:f.value)));}catch{}};
-document.getElementById('reset').onclick=()=>{if(confirm('Wyczyścić tę kartę dla nowego ucznia?')){form.reset();feedback();try{sessionStorage.removeItem(key)}catch{}}};form.onsubmit=e=>e.preventDefault();</script></html>
+    /* Pasek górny portalu */
+    header[data-portal-bar] {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    header[data-portal-bar] a[data-portal-return] {
+      text-decoration: none;
+      font-weight: 700;
+      background: #173baa;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    header[data-portal-bar] a[data-portal-return]:hover { background: #0d267a; color: #ffffff; }
+    .bar-spacer {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover { background: var(--soft); border-color: var(--accent); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .table-wrap:focus-visible, [contenteditable="true"]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn.primary {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: #0e2fa6; border-color: #0e2fa6; }
+    .btn.gold {
+      background: #facc15;
+      border-color: #ca8a04;
+      color: #0f172a;
+    }
+    .btn.gold:hover { background: #eab308; border-color: #a16207; color: #0f172a; }
+    .btn[aria-pressed="true"], .btn[aria-selected="true"] {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    body.dark .btn.primary, body.dark .btn[aria-pressed="true"], body.dark .btn[aria-selected="true"] {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    body.dark .btn.gold {
+      background: #facc15;
+      border-color: #ca8a04;
+      color: #0f172a;
+    }
+    body.dark .btn.gold:hover {
+      background: #eab308;
+      color: #0f172a;
+    }
+
+    /* Tryb edycji nauczyciela */
+    .edit-banner {
+      display: none;
+      background: var(--gold-bg);
+      border: 2px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    body.edit-mode .edit-banner { display: flex; }
+    body.edit-mode [data-editable] {
+      outline: 2px dashed var(--gold-border);
+      outline-offset: 2px;
+      border-radius: 6px;
+      padding-inline: 4px;
+      cursor: text;
+    }
+
+    /* Hero kinowy */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: clamp(22px, 3.2vw, 34px);
+      background: linear-gradient(135deg, #0b132b 0%, #172546 58%, #1e293b 100%);
+      color: #f8fafc;
+      margin-bottom: 20px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.16), transparent 46%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+    .hero-card h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .hero-card h1 .hl { color: #facc15; }
+    .hero-card p {
+      margin: 0 0 14px;
+      max-width: 74ch;
+      color: #e2e8f0;
+    }
+    .hero-goals {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .hero-goals-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+    .hero-goals ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+    }
+    .hero-goals li::before { content: "✓ "; color: #facc15; font-weight: 800; }
+
+    /* Sekcje kart */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(16px, 2.4vw, 24px);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.18rem, 2.1vw, 1.48rem);
+      line-height: 1.25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 { margin: 14px 0 8px; font-size: 1.05rem; }
+    .muted { color: var(--muted); }
+
+    /* Metryczka + postęp */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 650;
+      min-width: 0;
+    }
+    .field input {
+      width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 500;
+    }
+    .filename-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .filename-bar code {
+      font-weight: 700;
+      padding: 3px 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+    .progress-wrap { margin-top: 14px; }
+    .progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 11px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #16a34a);
+      transition: width 0.25s ease;
+    }
+    .status-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      font-weight: 700;
+    }
+    .status-banner:empty { display: none; }
+
+    /* ============================================================
+       SYMULATOR 16:9 — ALBUM FOTOGRAFICZNY (5 SLAJDÓW + USUŃ TŁO)
+       ============================================================ */
+    .sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+    .sim-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .sim-group-label {
+      font-weight: 750;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sim-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0b132b 0%, #172546 58%, #1e293b 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #334155;
+      color: #ffffff;
+    }
+    .sim-slide-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      animation: simFade 0.4s ease-out both;
+    }
+    @keyframes simFade {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .sim-cover {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6% 10%;
+    }
+    .sim-cover-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/pp-2-2-album/01-wakacje-jezioro.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+    }
+    .sim-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(11, 19, 43, 0.48) 0%, rgba(11, 19, 43, 0.82) 100%);
+    }
+    .sim-cover-inner { position: relative; z-index: 2; }
+    .sim-tag {
+      display: inline-block;
+      font-size: clamp(0.62rem, 1.05vw, 0.76rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    .sim-hero-title {
+      margin: 0;
+      font-size: clamp(1.3rem, 3.5vw, 2.65rem);
+      font-weight: 900;
+      line-height: 1.1;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+    .sim-hero-sub {
+      margin: 8px 0 0;
+      font-size: clamp(0.78rem, 1.45vw, 1.08rem);
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+    .sim-cover-strip {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: min(82%, 440px);
+      margin-inline: auto;
+    }
+    .sim-cover-strip img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      display: block;
+    }
+
+    /* Slajdy zdjęć albumu */
+    .sim-album-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4% 6% 7%;
+      gap: 10px;
+    }
+    .sim-album-grid {
+      width: 100%;
+      display: grid;
+      gap: 16px;
+      align-items: center;
+      justify-items: center;
+    }
+    .sim-album-grid.layout-1 {
+      grid-template-columns: minmax(0, 560px);
+      justify-content: center;
+    }
+    .sim-album-grid.layout-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sim-album-grid.has-callout {
+      grid-template-columns: 1.25fr 0.85fr;
+      align-items: center;
+    }
+    .sim-photo-slot {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .sim-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #0b132b;
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+      transition: border-radius 0.25s ease, clip-path 0.25s ease, filter 0.25s ease;
+    }
+    .sim-photo-frame.frame-rect { border-radius: 2px; }
+    .sim-photo-frame.frame-rounded { border-radius: 18px; }
+    .sim-photo-frame.frame-oval {
+      border-radius: 50%;
+      border-color: #facc15;
+    }
+    .sim-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.25s ease;
+    }
+    .sim-photo-frame.fx-sepia img { filter: sepia(0.86) contrast(1.06); }
+    .sim-photo-frame.fx-bw img { filter: grayscale(1) contrast(1.14); }
+
+    /* Symulacja PowerPoint „Usuń tło” na latarni */
+    .sim-photo-frame.bg-preview { border-color: #f472b6; }
+    .bg-magenta-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(192, 38, 155, 0.72);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .bg-keep-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 3;
+      clip-path: polygon(51% 53.2%, 51% 49.5%, 54.8% 47.2%, 58.3% 49.5%, 58.3% 52.8%, 60.3% 52.8%, 60.8% 32.5%, 60.4% 31%, 61.3% 27.5%, 62.5% 25.2%, 63.7% 27.5%, 64.5% 31%, 64% 32.5%, 64.3% 46.5%, 66.8% 46.5%, 67.6% 48.5%, 69.5% 45.8%, 74.6% 45.8%, 76.4% 49.3%, 91.3% 49.5%, 90.9% 54%, 51% 53.6%);
+    }
+    .bg-marquee {
+      position: absolute;
+      left: 49%;
+      top: 22%;
+      width: 44%;
+      height: 34%;
+      border: 2px dashed #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.85);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .sim-photo-frame.bg-removed {
+      background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+        radial-gradient(circle at 50% 60%, #1e3a5f 0%, #0b132b 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+      border-color: #34d399;
+    }
+    .bg-removed-cutout {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: polygon(51% 53.2%, 51% 49.5%, 54.8% 47.2%, 58.3% 49.5%, 58.3% 52.8%, 60.3% 52.8%, 60.8% 32.5%, 60.4% 31%, 61.3% 27.5%, 62.5% 25.2%, 63.7% 27.5%, 64.5% 31%, 64% 32.5%, 64.3% 46.5%, 66.8% 46.5%, 67.6% 48.5%, 69.5% 45.8%, 74.6% 45.8%, 76.4% 49.3%, 91.3% 49.5%, 90.9% 54%, 51% 53.6%);
+      transform: scale(1.85);
+      transform-origin: 71% 42%;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75));
+    }
+
+    .sim-caption {
+      font-size: clamp(0.75rem, 1.3vw, 0.98rem);
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 4px 12px;
+      text-align: center;
+      max-width: 100%;
+    }
+    .sim-callout {
+      position: relative;
+      background: #fef3c7;
+      color: #0f172a;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: clamp(0.72rem, 1.2vw, 0.92rem);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .sim-callout strong { display: block; color: #92400e; margin-bottom: 4px; font-size: 0.8em; text-transform: uppercase; }
+    .sim-credit {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      z-index: 7;
+      font-size: clamp(0.58rem, 0.9vw, 0.72rem);
+      color: rgba(241, 245, 249, 0.9);
+      background: rgba(11, 19, 43, 0.72);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .sim-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sim-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sim-pill {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sim-pill[aria-pressed="true"] {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    body.dark .sim-pill[aria-pressed="true"] { background: #2563eb; border-color: #60a5fa; }
+    .sim-spec {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       PACZKA ZDJĘĆ I SZABLON .PPTX
+       ============================================================ */
+    .pack-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      align-items: center;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .photo-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card-media {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .photo-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fde68a;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .photo-card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .photo-card-body strong { font-size: 0.95rem; line-height: 1.3; }
+    .photo-credit { font-size: 0.78rem; color: var(--muted); margin: 0; }
+    .photo-credit a { color: var(--accent); text-decoration: underline; }
+    .photo-card-body .btn { margin-top: auto; width: 100%; min-height: 38px; font-size: 0.85rem; }
+
+    .credit-copy-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .credit-copy-bar > div { min-width: 0; flex: 1 1 240px; }
+
+    /* Tabela scenariusza */
+    .table-wrap { overflow-x: auto; border-radius: 10px; }
+    table.plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+    table.plan-table th, table.plan-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.plan-table thead th { background: var(--soft); font-weight: 750; }
+    table.plan-table tbody tr[data-jump-slide] { cursor: pointer; }
+    table.plan-table tbody tr[data-jump-slide]:hover { background: var(--soft); }
+    table.plan-table tbody tr.active-row {
+      outline: 2px solid var(--accent);
+      background: var(--soft);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .rule-tile {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .rule-tile strong { display: block; margin-bottom: 4px; }
+
+    /* Bank podpisów SPE */
+    .bank-box {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+    }
+    .bank-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .bank-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .bank-content { flex: 1 1 260px; min-width: 0; }
+    .bank-content h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .bank-content ul { margin: 0; padding-left: 20px; }
+    .bank-print-all { display: none; }
+
+    /* Warsztat 16 kroków + Mikro-rozgrzewka */
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stage-block {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--bg);
+    }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stage-head h3 { margin: 0; font-size: 1.08rem; }
+    .time-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .step-item.is-done { background: var(--ok-bg); border-color: var(--ok); }
+    .step-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex: 0 0 auto;
+      accent-color: #15803d;
+      cursor: pointer;
+    }
+    .step-item label { cursor: pointer; flex: 1; }
+    .verify-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      font-size: 0.92rem;
+    }
+
+    /* Mikro-rozgrzewka w Etapie 1 */
+    .warmup-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .warmup-legend {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      margin: 8px 0 12px;
+    }
+    .warmup-list { display: grid; gap: 8px; }
+    .warmup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .warmup-row.is-ok { background: var(--ok-bg); border-color: var(--ok); }
+    .warmup-row.is-err { background: var(--warn-bg); border-color: var(--warn-border); }
+    .warmup-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz-select {
+      min-height: 38px;
+      max-width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .warmup-status { font-size: 0.85rem; font-weight: 750; min-width: 110px; }
+    .warmup-row.is-ok .warmup-status { color: var(--ok); }
+    .warmup-row.is-err .warmup-status { color: var(--warn-ink); }
+
+    /* Debugowanie & Poziom Plus */
+    .debug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .debug-card {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+    .debug-card strong { display: block; color: var(--warn-ink); margin-bottom: 4px; }
+
+    details.pro-box {
+      border: 2px solid var(--gold-border);
+      border-radius: 14px;
+      background: var(--gold-bg);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    details.pro-box summary, details.teacher-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1.05rem;
+      list-style-position: outside;
+    }
+
+    /* Checklista i samoocena */
+    .check-rows {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .check-row:nth-child(even) { background: var(--bg); }
+    .check-row:last-child { border-bottom: none; }
+    .radio-group { display: flex; gap: 8px; flex-shrink: 0; }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .radio-pill:has(input:checked) {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    body.dark .radio-pill:has(input:checked) { background: #2563eb; border-color: #60a5fa; }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .eval-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .eval-card:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--soft);
+    }
+    .closing-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Moduł nauczyciela */
+    details.teacher-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 14px 18px;
+    }
+    .spe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .spe-tile {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+    }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--soft);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #34d399;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 650;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      .student-grid { grid-template-columns: 1fr 1fr; }
+      .sim-stage { aspect-ratio: auto; min-height: 260px; }
+      .sim-album-slide { padding: 14px 12px 38px; }
+      .sim-album-grid.layout-2, .sim-album-grid.has-callout { grid-template-columns: 1fr; }
+      .sim-cover-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sim-slide-root, .progress-fill, .sim-photo-frame, .sim-photo-frame img {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    @media print {
+      header[data-portal-bar], .edit-banner, .sim-section, .pack-actions, .photo-card-body .btn, .credit-copy-bar button, .stage-toolbar, .bank-tabs, .bank-panel, #btn-copy-filename, .progress-wrap, .no-print, .toast {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; font-size: 10pt; }
+      main { max-width: none; padding: 0; }
+      .hero-card { background: #fff !important; color: #000 !important; border: 2px solid #000; padding: 12px; }
+      .hero-card *, .hero-goals { color: #000 !important; background: #fff !important; border-color: #666 !important; }
+      .card, .stage-block { break-inside: avoid; border-color: #666; }
+      .stage-block[hidden] { display: block !important; }
+      .bank-print-all { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści karty pracy</a>
+
+  <header data-portal-bar>
+    <a data-portal-return href="../#item/karta-5-2-2-album">← Karty tematu 2.2</a>
+    <div class="bar-spacer">
+      <button type="button" class="btn" id="btn-edit-mode" aria-pressed="false">✏️ Tryb edycji</button>
+      <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
+      <button type="button" class="btn" id="btn-print">🖨️ Drukuj A4</button>
+      <button type="button" class="btn" id="btn-new-student"><span aria-hidden="true">🔄</span> Nowy uczeń</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="edit-banner" role="region" aria-label="Pasek trybu edycji karty">
+      <div><strong>✏️ Tryb edycji aktywny:</strong> kliknij dowolny zaznaczony tekst, tabelę, bank podpisów lub krok warsztatu, aby go poprawić. Zmiany w Banku podpisów od razu widać w Symulatorze 16:9.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn primary" id="btn-export-html">💾 Pobierz edytowaną kartę (.html)</button>
+        <button type="button" class="btn" id="btn-reset-edits">↺ Przywróć oryginalną treść</button>
+      </div>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-inner">
+        <span class="hero-kicker">Klasa V · PowerPoint 2016 · Dział 2: Prawie jak w kinie · Temat 2.2 · Karta pracy 2 (Warsztat) · ok. 25 min</span>
+        <h1 data-editable="hero-h1">🎞️ Wspomnienia z… <span class="hl">Tworzymy album fotograficzny</span></h1>
+        <p data-editable="hero-lead">Wybierz 3–4 zdjęcia i ułóż z nich własną opowieść o wakacjach w programie <strong>MS PowerPoint 2016</strong>. W tym warsztacie każde pole wyboru to jedna konkretna czynność przy komputerze — z podglądem układu, ramek i narzędzia <strong>Usuń tło</strong> na żywo.</p>
+        <div class="hero-goals">
+          <div class="hero-goals-title">Na tej lekcji wykonam:</div>
+          <ul>
+            <li data-editable="goal-1"><strong>Utworzę</strong> automatyczny <strong>album fotograficzny</strong> z 3–4 wyraźnych zdjęć w programie <strong>MS PowerPoint</strong>.</li>
+            <li data-editable="goal-2"><strong>Sformatuję</strong> zdjęcia na karcie <strong>Formatowanie</strong>: zmienię kolor lub efekt, zmienię kształt oraz <strong>usunę tło</strong> z jednego zdjęcia.</li>
+            <li data-editable="goal-3"><strong>Dodam</strong> tytuł, krótkie podpisy pod zdjęciami oraz dodatkowy <strong>kształt</strong> lub <strong>pole tekstowe</strong>, a potem zapiszę gotowy plik.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="metryczka-title">
+      <h2 id="metryczka-title">🪪 Metryczka i nazwa Twojego pliku</h2>
+      <div class="student-grid">
+        <label class="field">Imię i nazwisko
+          <input type="text" id="student-name" maxlength="80" placeholder="np. Jan Kowalski" autocomplete="off">
+        </label>
+        <label class="field">Klasa
+          <input type="text" id="student-class" value="V" placeholder="np. V a" autocomplete="off">
+        </label>
+        <label class="field">Data
+          <input type="text" id="student-date" placeholder="np. 02.12.2026" autocomplete="off">
+        </label>
+        <label class="field">Stanowisko nr
+          <input type="text" id="student-desk" placeholder="np. 8" autocomplete="off">
+        </label>
+      </div>
+      <div class="filename-bar">
+        <span>Zapisz album fotograficzny jako:</span>
+        <code id="filename-preview">AlbumWakacje_Imie_Nazwisko.pptx</code>
+        <button type="button" class="btn" id="btn-copy-filename">📋 Kopiuj nazwę</button>
+        <span id="copy-status" role="status" aria-live="polite" class="muted"></span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="progress-label" role="status" aria-live="polite">Postęp warsztatu: <strong>0%</strong> (0 / 16 kroków obowiązkowych)</span>
+          <span class="muted">Zapis tymczasowy na czas lekcji (F5 zachowuje stan)</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <div id="celebrate-banner" class="status-banner" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 1. SYMULATOR 16:9 ALBUMU FOTOGRAFICZNEGO -->
+    <section class="card sim-section" aria-labelledby="sim-title">
+      <div class="sim-top">
+        <div>
+          <h2 id="sim-title" style="margin-bottom:4px">🎞️ Interaktywny Symulator 16:9 — Album fotograficzny (na prawdziwych zdjęciach)</h2>
+          <p class="muted" style="margin:0">Zobacz przed pracą w <strong>MS PowerPoint 2016</strong>, jak działają układ 1/2 obrazy, kolory, ramki oraz narzędzie <strong>Usuń tło</strong> na zdjęciu latarni!</p>
+        </div>
+        <button type="button" class="btn gold" id="btn-sim-bg-cycle">✂️ Symuluj „Usuń tło” (Latarnia)</button>
+      </div>
+
+      <div class="sim-toolbar" aria-label="Narzędzia formatowania albumu w symulatorze">
+        <div class="sim-group" role="group" aria-label="Układ obrazu">
+          <span class="sim-group-label">Układ:</span>
+          <button type="button" class="sim-pill" data-layout="1" aria-pressed="true">1 obraz</button>
+          <button type="button" class="sim-pill" data-layout="2" aria-pressed="false">2 obrazy</button>
+        </div>
+        <div class="sim-group" role="group" aria-label="Efekt i kolor obrazu">
+          <span class="sim-group-label">Kolor:</span>
+          <button type="button" class="sim-pill" data-effect="normal" aria-pressed="true">Normalny</button>
+          <button type="button" class="sim-pill" data-effect="sepia" aria-pressed="false">Sepia</button>
+          <button type="button" class="sim-pill" data-effect="bw" aria-pressed="false">Czarno-biały</button>
+        </div>
+        <div class="sim-group" role="group" aria-label="Kształt ramki">
+          <span class="sim-group-label">Ramka:</span>
+          <button type="button" class="sim-pill" data-frame="rect" aria-pressed="false">Prostokąt</button>
+          <button type="button" class="sim-pill" data-frame="rounded" aria-pressed="true">Zaokrąglony</button>
+          <button type="button" class="sim-pill" data-frame="oval" aria-pressed="false">Owal</button>
+        </div>
+        <div class="sim-group" role="group" aria-label="Symulacja narzędzia Usuń tło na Slajdzie 5">
+          <span class="sim-group-label">Usuń tło:</span>
+          <button type="button" class="sim-pill" data-bgmode="off" aria-pressed="true">Oryginał</button>
+          <button type="button" class="sim-pill" data-bgmode="preview" aria-pressed="false">Podgląd (fiolet)</button>
+          <button type="button" class="sim-pill" data-bgmode="removed" aria-pressed="false">Tło usunięte</button>
+        </div>
+      </div>
+
+      <div id="sim-stage" class="sim-stage" aria-live="polite"></div>
+
+      <div class="sim-nav">
+        <button type="button" class="btn" id="sim-prev">◀ Poprzedni</button>
+        <div class="sim-pills" role="group" aria-label="Wybierz slajd w symulatorze">
+          <button type="button" class="sim-pill" data-sim-idx="0" aria-pressed="true">1. Okładka</button>
+          <button type="button" class="sim-pill" data-sim-idx="1" aria-pressed="false">2. Jezioro</button>
+          <button type="button" class="sim-pill" data-sim-idx="2" aria-pressed="false">3. Morze</button>
+          <button type="button" class="sim-pill" data-sim-idx="3" aria-pressed="false">4. Tatry</button>
+          <button type="button" class="sim-pill" data-sim-idx="4" aria-pressed="false">5. Latarnia + Usuń tło</button>
+        </div>
+        <button type="button" class="btn primary" id="sim-next">Następny ▶</button>
+      </div>
+      <div id="sim-spec" class="sim-spec" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. PACZKA ZDJĘĆ CC BY 2.0 I SZABLON PPTX -->
+    <section class="card" id="paczka-zasobow" aria-labelledby="pack-title">
+      <h2 id="pack-title">📸 Paczka zdjęć wakacyjnych (CC BY 2.0) i szablon PowerPoint 2016</h2>
+      <p class="muted" style="margin-top:0">Pobierz komplet 4 wyraźnych zdjęć w archiwum <code>.zip</code>, rozpakuj je do swojego folderu i wstaw w Etapie 1 przyciskiem <strong>Plik/dysk...</strong> (lub zacznij od edytowalnego szablonu <code>.pptx</code>).</p>
+
+      <div class="pack-actions">
+        <a class="btn primary" id="btn-download-zip" href="./assets/pp-2-2-album/Wakacje_Album_Zdjecia_PP2016.zip" download="Wakacje_Album_Zdjecia_PP2016.zip">📦 Pobierz wszystkie 4 zdjęcia + źródła (.zip)</a>
+        <a class="btn gold" id="btn-download-pptx" href="./assets/pp-2-2-album/Wakacje_Album_Szablon_PP2016.pptx" download="Wakacje_Album_Szablon_PP2016.pptx">🎞️ Pobierz edytowalny szablon PowerPoint 2016 (.pptx)</a>
+        <span class="muted" style="font-size:0.84rem">Zdjęcie nr 4 (<em>Latarnia morska</em>) jest dobrane specjalnie pod narzędzie <strong>Formatowanie → Usuń tło</strong>.</span>
+      </div>
+
+      <div class="photo-grid">
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-2-album/01-wakacje-jezioro.jpg" alt="Poranny rejs łodzią po spokojnym górskim jeziorze" loading="lazy">
+            <span class="photo-badge">Slajd 2 · Jezioro</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Poranny rejs nad jeziorem</strong>
+            <p class="photo-credit">Fot. <strong>Ed Townend</strong> · <a href="https://www.flickr.com/photos/25043156@N02/2365228048" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-2-album/01-wakacje-jezioro.jpg" download="01-wakacje-jezioro.jpg">⬇ Pobierz zdjęcie 1 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-2-album/02-wakacje-morze-zachod.jpg" alt="Złoty zachód słońca nad spokojnym oceanem i plażą" loading="lazy">
+            <span class="photo-badge">Slajd 3 · Morze</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Zachód słońca nad oceanem</strong>
+            <p class="photo-credit">Fot. <strong>jijake1977</strong> · <a href="https://www.flickr.com/photos/141939503@N08/36556623706" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-2-album/02-wakacje-morze-zachod.jpg" download="02-wakacje-morze-zachod.jpg">⬇ Pobierz zdjęcie 2 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-2-album/03-wakacje-tatry-szlak.jpg" alt="Widok ze szlaku górskiego biegnącego granią w Tatrach" loading="lazy">
+            <span class="photo-badge">Slajd 4 · Góry</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Wędrówka granią w Tatrach</strong>
+            <p class="photo-credit">Fot. <strong>paveldobrovsky</strong> · <a href="https://www.flickr.com/photos/9710221@N08/15057814000" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-2-album/03-wakacje-tatry-szlak.jpg" download="03-wakacje-tatry-szlak.jpg">⬇ Pobierz zdjęcie 3 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-2-album/04-wakacje-latarnia-morska.jpg" alt="Biała latarnia morska z budynkami na zielonym klifie nad morzem" loading="lazy">
+            <span class="photo-badge">Slajd 5 · Pod „Usuń tło”</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Latarnia morska na klifie</strong>
+            <p class="photo-credit">Fot. <strong>magnetismus</strong> · <a href="https://www.flickr.com/photos/64550890@N06/6719953723" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-2-album/04-wakacje-latarnia-morska.jpg" download="04-wakacje-latarnia-morska.jpg">⬇ Pobierz zdjęcie 4 (.jpg)</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="credit-copy-bar">
+        <div><strong>Dyskretna stopka autorska (CC BY 2.0):</strong> <code id="credits-text">Fot. (CC BY 2.0): Ed Townend, jijake1977, paveldobrovsky, magnetismus · źródło: Openverse/Flickr</code></div>
+        <button type="button" class="btn" id="btn-copy-credits">📋 Kopiuj źródła</button>
+      </div>
+    </section>
+
+    <!-- 3. PLAN ALBUMU -->
+    <section class="card" aria-labelledby="plan-title">
+      <h2 id="plan-title">📋 Plan albumu fotograficznego (Scenariusz 5 slajdów)</h2>
+      <p class="muted">Kliknij wiersz (lub naciśnij <kbd>Enter</kbd>), aby od razu podejrzeć ten slajd w Symulatorze 16:9 powyżej.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="plan-title">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Slajd</th>
+              <th>Temat slajdu</th>
+              <th>Co robisz w warsztacie</th>
+              <th>Narzędzie w MS PowerPoint 2016</th>
+            </tr>
+          </thead>
+          <tbody id="plan-tbody">
+            <tr data-jump-slide="0" tabindex="0" class="active-row">
+              <td><strong>1</strong></td>
+              <td data-editable="plan-t0"><strong>Okładka albumu</strong><br><span class="muted">Wspomnienia z wakacji</span></td>
+              <td data-editable="plan-c0">Wpisujesz tytuł <strong>Wspomnienia z wakacji</strong> oraz swoje imię i klasę.</td>
+              <td><strong>Wstawianie → Album fotograficzny</strong> (Etap 1 i 3).</td>
+            </tr>
+            <tr data-jump-slide="1" tabindex="0">
+              <td><strong>2</strong></td>
+              <td data-editable="plan-t1"><strong>Poranny rejs nad jeziorem</strong><br><span class="muted">Zdjęcie nr 1</span></td>
+              <td data-editable="plan-c1">Dodajesz podpis pod zdjęciem i zmieniasz <strong>Kolor</strong> albo <strong>Efekt artystyczny</strong>.</td>
+              <td><strong>Formatowanie → Kolor / Efekty artystyczne</strong> (Etap 2).</td>
+            </tr>
+            <tr data-jump-slide="2" tabindex="0">
+              <td><strong>3</strong></td>
+              <td data-editable="plan-t2"><strong>Zachód słońca nad oceanem</strong><br><span class="muted">Zdjęcie nr 2</span></td>
+              <td data-editable="plan-c2">Zmieniasz <strong>kształt zdjęcia</strong> (ramka lub przycięcie) i dodajesz podpis.</td>
+              <td><strong>Formatowanie → Style obrazów / Przytnij do kształtu</strong> (Etap 2).</td>
+            </tr>
+            <tr data-jump-slide="3" tabindex="0">
+              <td><strong>4</strong></td>
+              <td data-editable="plan-t3"><strong>Wędrówka granią w Tatrach</strong><br><span class="muted">Zdjęcie nr 3</span></td>
+              <td data-editable="plan-c3">Dopisujesz krótki podpis miejsca i dbasz o spójną kolejność slajdów.</td>
+              <td>Podpisy pod wszystkimi obrazami + układ miniatur (Etap 3 i 4).</td>
+            </tr>
+            <tr data-jump-slide="4" tabindex="0">
+              <td><strong>5</strong></td>
+              <td data-editable="plan-t4"><strong>Latarnia morska na klifie</strong><br><span class="muted">Zdjęcie nr 4 + Usuń tło</span></td>
+              <td data-editable="plan-c4">Usuwasz tło ze zdjęcia, dodajesz <strong>Kształt</strong> (dymek) lub <strong>Pole tekstowe</strong> i dyskretne źródła CC BY 2.0.</td>
+              <td><strong>Formatowanie → Usuń tło</strong> + <strong>Wstawianie → Kształty</strong> (Etap 3).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-tile"><strong>💾 Zapis pliku</strong>Zapisz album jako <code data-filename-slot>AlbumWakacje_Imie_Nazwisko.pptx</code> i wciskaj <kbd>Ctrl</kbd> + <kbd>S</kbd>.</div>
+        <div class="rule-tile"><strong>🔓 Odblokuj podpisy</strong>Najpierw wybierz <strong>Układ obrazu: 1 obraz</strong> (lub 2 obrazy) — wtedy aktywują się podpisy.</div>
+        <div class="rule-tile"><strong>🖱️ Kliknij zdjęcie</strong>Karta <strong>Formatowanie</strong> pojawia się na wstążce dopiero po kliknięciu wybranej fotografii.</div>
+        <div class="rule-tile"><strong>📜 Licencje CC BY 2.0</strong>Na końcu albumu wklej stopkę ze źródłami pobranych zdjęć wakacyjnych.</div>
+      </div>
+    </section>
+
+    <!-- 4. BANK GOTOWYCH PODPISÓW I DYMKÓW (SPE) -->
+    <section class="card bank-box" aria-labelledby="bank-title">
+      <h2 id="bank-title">📋 Bank gotowych podpisów i dymków (Wsparcie SPE – Kopiuj 1 kliknięciem)</h2>
+      <p class="muted" style="margin-top:0">Wybierz zakładkę slajdu, kliknij <strong>Kopiuj tekst slajdu</strong> i wklej w PowerPoincie (<kbd>Ctrl</kbd> + <kbd>V</kbd>). W <em>Trybie edycji</em> zmiany zaktualizują Symulator 16:9!</p>
+
+      <div class="bank-tabs" role="tablist" aria-label="Zakładki banku podpisów i dymków">
+        <button type="button" class="btn" role="tab" data-bank-idx="0" aria-selected="true">Slajd 1 · Okładka</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="1" aria-selected="false">Slajd 2 · Jezioro</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="2" aria-selected="false">Slajd 3 · Morze</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="3" aria-selected="false">Slajd 4 · Tatry</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="4" aria-selected="false">Slajd 5 · Latarnia</button>
+      </div>
+
+      <div id="bank-panel" class="bank-panel" role="tabpanel">
+        <div class="bank-content">
+          <h3 id="bank-slide-heading" data-editable="bank-heading"></h3>
+          <ul id="bank-slide-bullets" data-editable="bank-bullets"></ul>
+        </div>
+        <button type="button" class="btn primary" id="btn-copy-bank">📋 Kopiuj tekst slajdu</button>
+      </div>
+
+      <div class="bank-print-all">
+        <p><strong>Slajd 1 (Okładka):</strong> Wspomnienia z wakacji | Album fotograficzny · Imię i nazwisko, klasa V</p>
+        <p><strong>Slajd 2 (Jezioro):</strong> Poranny rejs nad spokojnym jeziorem · Cisza o świcie i górski krajobraz</p>
+        <p><strong>Slajd 3 (Morze):</strong> Złoty zachód słońca nad oceanem · Wieczorny spacer brzegiem morza</p>
+        <p><strong>Slajd 4 (Tatry):</strong> Wędrówka granią w Tatrach · Wyjątkowa panorama z górskiego szlaku</p>
+        <p><strong>Slajd 5 (Latarnia):</strong> Latarnia morska na klifie · Notatka w dymku: „Światło latarni prowadzi statki bezpiecznie do portu!” · Fot. (CC BY 2.0): Ed Townend, jijake1977, paveldobrovsky, magnetismus</p>
+      </div>
+    </section>
+
+    <!-- 5. WARSZTAT KROK PO KROKU (ETAPY 1–3 = 16 KROKÓW + TRYB SKUPIENIA SPE) -->
+    <section class="card" id="warsztat" aria-labelledby="workshop-title">
+      <h2 id="workshop-title">🛠️ Warsztat krok po kroku w MS PowerPoint 2016 (16 kroków obowiązkowych)</h2>
+      <p class="muted" style="margin-top:0">Wykonuj polecenia po kolei przy komputerze i zaznaczaj wykonane pola. Możesz włączyć <em>Tryb skupienia SPE</em>, aby widzieć tylko jeden etap naraz.</p>
+
+      <div class="stage-toolbar">
+        <button type="button" class="btn" id="btn-focus-stage" aria-pressed="false">🎯 Tryb skupienia SPE: pokazuj 1 etap naraz</button>
+        <button type="button" class="btn" id="btn-stage-prev" hidden>← Poprzedni etap</button>
+        <span id="stage-counter" role="status" aria-live="polite" class="muted"></span>
+        <button type="button" class="btn primary" id="btn-stage-next" hidden>Następny etap →</button>
+      </div>
+
+      <!-- ETAP 1 -->
+      <article class="stage-block" id="start" data-stage="0">
+        <div class="stage-head">
+          <h3>Etap 1 — Szybki start i rozgrzewka w programie</h3>
+          <span class="time-badge">⏱️ 4 kroki · ok. 4 min</span>
+        </div>
+        <ol class="step-list">
+          <li class="step-item"><input type="checkbox" id="s1" data-check="s1"><label for="s1" data-editable="step-1"><strong>1. Uruchom</strong> program <strong>MS PowerPoint</strong> i <strong>kliknij</strong> <strong>Pusta prezentacja</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s2" data-check="s2"><label for="s2" data-editable="step-2"><strong>2. Kliknij</strong> kartę <strong>Wstawianie</strong> na górnym pasku, a następnie <strong>kliknij</strong> ikonę <strong>Album fotograficzny</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s3" data-check="s3"><label for="s3" data-editable="step-3"><strong>3. Wybierz</strong> opcję <strong>Nowy album fotograficzny</strong> — na ekranie otworzy się okno ustawień albumu.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4" data-check="s4"><label for="s4" data-editable="step-4"><strong>4. Kliknij</strong> przycisk <strong>Plik/dysk...</strong>, <strong>zaznacz</strong> <strong>3–4 wyraźne zdjęcia</strong> z pobranej paczki lub folderu wskazanego przez nauczyciela i <strong>kliknij</strong> przycisk <strong>Wstaw</strong>.</label></li>
+        </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź na ekranie:</strong> W otwartym oknie <strong>Album fotograficzny</strong> na liście widać nazwy 3–4 wybranych zdjęć.</div>
+
+        <div class="warmup-box">
+          <h4 style="margin:0 0 6px">⚡ Mikro-rozgrzewka (wybierz jedną literę: A, B lub C)</h4>
+          <p style="margin:0">Dopasuj narzędzie do jego działania:</p>
+          <div class="warmup-legend">
+            <strong>A.</strong> Pozbywa się zbędnego tła wokół obiektu. &nbsp;|&nbsp;
+            <strong>B.</strong> Dodaje np. dymek lub gwiazdkę. &nbsp;|&nbsp;
+            <strong>C.</strong> Ustawia liczbę zdjęć na jednym slajdzie.
+          </div>
+          <div class="warmup-list">
+            <div class="warmup-row" id="wrow-1">
+              <label for="warmup-1"><strong>1. Układ obrazu</strong></label>
+              <div class="warmup-controls">
+                <select id="warmup-1" class="quiz-select" data-answer="C">
+                  <option value="">— wybierz —</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                </select>
+                <span class="warmup-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="warmup-row" id="wrow-2">
+              <label for="warmup-2"><strong>2. Usuń tło</strong></label>
+              <div class="warmup-controls">
+                <select id="warmup-2" class="quiz-select" data-answer="A">
+                  <option value="">— wybierz —</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                </select>
+                <span class="warmup-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="warmup-row" id="wrow-3">
+              <label for="warmup-3"><strong>3. Wstawianie → Kształty</strong></label>
+              <div class="warmup-controls">
+                <select id="warmup-3" class="quiz-select" data-answer="B">
+                  <option value="">— wybierz —</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                </select>
+                <span class="warmup-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ETAP 2 -->
+      <article class="stage-block" id="format" data-stage="1">
+        <div class="stage-head">
+          <h3>Etap 2 — Trening prowadzony „krok po kroku”</h3>
+          <span class="time-badge">⏱️ 6 kroków · ok. 9 min</span>
+        </div>
+        <p class="muted" style="margin-top:0">Teraz utworzysz układ albumu i przećwiczysz formatowanie wstawionych fotografii.</p>
+        <ol class="step-list">
+          <li class="step-item"><input type="checkbox" id="s5" data-check="s5"><label for="s5" data-editable="step-5"><strong>5.</strong> W otwartym oknie <strong>Album fotograficzny</strong> <strong>rozwiń</strong> pole <strong>Układ obrazu</strong> i <strong>wybierz</strong> opcję <strong>1 obraz</strong> (lub <strong>2 obrazy</strong>).</label></li>
+          <li class="step-item"><input type="checkbox" id="s6" data-check="s6"><label for="s6" data-editable="step-6"><strong>6. Zaznacz</strong> pole <strong>Podpisy pod wszystkimi obrazami</strong>, aby pod zdjęciami pojawiło się miejsce na opis.</label></li>
+          <li class="step-item"><input type="checkbox" id="s7" data-check="s7"><label for="s7" data-editable="step-7"><strong>7. Rozwiń</strong> pole <strong>Kształt ramki</strong>, <strong>wybierz</strong> rodzaj ramki dla zdjęć i <strong>kliknij</strong> przycisk <strong>Utwórz</strong> — program automatycznie wygeneruje slajdy.</label></li>
+          <li class="step-item"><input type="checkbox" id="s8" data-check="s8"><label for="s8" data-editable="step-8"><strong>8. Kliknij</strong> zdjęcie na <strong>2. slajdzie</strong>, a potem <strong>kliknij</strong> kartę <strong>Formatowanie</strong> (w sekcji <strong>Narzędzia obrazów</strong> u góry ekranu).</label></li>
+          <li class="step-item"><input type="checkbox" id="s9" data-check="s9"><label for="s9" data-editable="step-9"><strong>9. Kliknij</strong> przycisk <strong>Kolor</strong> albo <strong>Efekty artystyczne</strong> i <strong>wybierz</strong> jeden styl dopasowany do fotografii.</label></li>
+          <li class="step-item"><input type="checkbox" id="s10" data-check="s10"><label for="s10" data-editable="step-10"><strong>10. Kliknij</strong> zdjęcie na kolejnym slajdzie, <strong>otwórz</strong> kartę <strong>Formatowanie</strong> i <strong>zmień</strong> kształt zdjęcia w sekcji <strong>Style obrazów</strong> (albo <strong>kliknij</strong> <strong>Przytnij</strong> → <strong>Przytnij do kształtu</strong>).</label></li>
+        </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź na ekranie:</strong> Widzisz gotowe slajdy ze zdjęciami w ramkach i miejscem na podpisy. Jedno zdjęcie ma zmieniony kolor lub efekt artystyczny, a inne ma zmieniony kształt.</div>
+      </article>
+
+      <!-- ETAP 3 -->
+      <article class="stage-block" id="projekt" data-stage="2">
+        <div class="stage-head">
+          <h3>Etap 3 — Mini-projekt: Album „Wspomnienia z wakacji”</h3>
+          <span class="time-badge">⏱️ 6 kroków · ok. 12 min</span>
+        </div>
+        <p class="muted" style="margin-top:0">Dokończ własny album fotograficzny, dodając opisy, usuwając tło i zapisując swoją pracę.</p>
+        <ol class="step-list">
+          <li class="step-item"><input type="checkbox" id="s11" data-check="s11"><label for="s11" data-editable="step-11"><strong>11. Kliknij</strong> <strong>1. slajd</strong> na liście po lewej stronie. <strong>Wpisz</strong> tytuł <strong>Wspomnienia z wakacji</strong>, a w polu podtytułu <strong>wpisz</strong> swoje imię i klasę.</label></li>
+          <li class="step-item"><input type="checkbox" id="s12" data-check="s12"><label for="s12" data-editable="step-12"><strong>12. Przejdź</strong> na kolejne slajdy, <strong>kliknij</strong> pole podpisu pod każdym zdjęciem i <strong>wpisz</strong> krótki opis fotografii (np. nazwę miejsca z Banku podpisów).</label></li>
+          <li class="step-item"><input type="checkbox" id="s13" data-check="s13"><label for="s13" data-editable="step-13"><strong>13. Kliknij</strong> jedno wybrane zdjęcie (najlepiej latarnię morską), <strong>otwórz</strong> kartę <strong>Formatowanie</strong> i <strong>kliknij</strong> przycisk <strong>Usuń tło</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s14" data-check="s14"><label for="s14" data-editable="step-14"><strong>14. Przeciągnij</strong> uchwyty ramki zaznaczenia tak, aby objąć główny obiekt na zdjęciu, a następnie <strong>kliknij</strong> przycisk <strong>Zachowaj zmiany</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s15" data-check="s15"><label for="s15" data-editable="step-15"><strong>15. Kliknij</strong> kartę <strong>Wstawianie</strong>, <strong>wybierz</strong> <strong>Kształty</strong> (np. dymek lub gwiazdkę) albo <strong>Pole tekstowe</strong>, <strong>umieść</strong> element na slajdzie i <strong>wpisz</strong> krótką notatkę z wakacji.</label></li>
+          <li class="step-item"><input type="checkbox" id="s16" data-check="s16"><label for="s16" data-editable="step-16"><strong>16. Kliknij</strong> kartę <strong>Plik</strong>, <strong>wybierz</strong> <strong>Zapisz jako</strong> i <strong>zapisz</strong> plik (<code data-filename-slot>AlbumWakacje_Imie_Nazwisko.pptx</code>) w <strong>Teczce ucznia</strong> lub w folderze wskazanym przez nauczyciela.</label></li>
+        </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź na ekranie:</strong> Album ma tytuł i Twoje dane na 1. slajdzie, podpisy pod każdym zdjęciem, jedno zdjęcie bez tła oraz dodatkowy kształt lub pole tekstowe. Plik <code>.pptx</code> jest zapisany we wskazanym folderze.</div>
+      </article>
+    </section>
+
+    <!-- 6. PRÓBA GENERALNA I DEBUGOWANIE -->
+    <section class="card" aria-labelledby="debug-title">
+      <h2 id="debug-title">🔧 Próba generalna i debugowanie (Klawisz <kbd>F5</kbd>)</h2>
+      <div class="debug-grid">
+        <div class="debug-card">
+          <strong>1. Zablokowane pole „Podpisy pod wszystkimi obrazami”?</strong>
+          Pole jest nieaktywne, gdy <strong>Układ obrazu</strong> ma ustawienie <em>Dopasuj do slajdu</em>. Wybierz najpierw <strong>1 obraz</strong> lub <strong>2 obrazy</strong>.
+        </div>
+        <div class="debug-card">
+          <strong>2. Brak karty „Formatowanie” na górnej wstążce?</strong>
+          Kliknij raz <strong>na środek zdjęcia</strong> na slajdzie — karta <em>Narzędzia obrazów → Formatowanie</em> pojawi się natychmiast u góry.
+        </div>
+        <div class="debug-card">
+          <strong>3. W „Usuń tło” fiolet zakrywa część latarni?</strong>
+          Zostanie to, co ma <strong>normalne kolory</strong>! Rozciągnij białą ramkę w rogach wokół obiektu (lub użyj pędzla <em>Zaznacz obszary do zachowania</em>) i kliknij <strong>Zachowaj zmiany</strong>.
+        </div>
+        <div class="debug-card">
+          <strong>4. Jak obejrzeć album na pełnym ekranie?</strong>
+          Naciśnij <kbd>F5</kbd> (lub <em>Pokaz slajdów → Od początku</em>), przewijaj klawiszem <kbd>Spacja</kbd>, a na końcu wyjdź klawiszem <kbd>Esc</kbd>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ETAP 4 (OPCJONALNY) — POZIOM PLUS -->
+    <details class="pro-box" id="plus">
+      <summary>🏆 Etap 4 (Opcjonalny) — Dla szybszych („Poziom Plus” / Wyzwanie dla Mistrza)</summary>
+      <p style="margin:10px 0"><em>To zadanie jest nieobowiązkowe. Wykonaj je tylko wtedy, gdy skończyłeś/skończyłaś Etap 3.</em></p>
+      <ol class="step-list">
+        <li class="step-item"><input type="checkbox" id="p1" data-plus="p1"><label for="p1" data-editable="plus-1"><strong>Sprawdź</strong> kolejność slajdów po lewej stronie i <strong>ułóż</strong> je tak, aby zdjęcia tworzyły spójną historię.</label></li>
+        <li class="step-item"><input type="checkbox" id="p2" data-plus="p2"><label for="p2" data-editable="plus-2"><strong>Kliknij</strong> kartę <strong>Wstawianie</strong> → <strong>Kształty</strong> i <strong>dodaj</strong> jeszcze jeden element graficzny urozmaicający wybrany slajd (np. stopkę ze źródłami CC BY 2.0).</label></li>
+        <li class="step-item"><input type="checkbox" id="p3" data-plus="p3"><label for="p3" data-editable="plus-3"><strong>Kliknij</strong> kartę <strong>Pokaz slajdów</strong> → <strong>Od początku</strong>, <strong>obejrzyj</strong> swój album na pełnym ekranie, a na końcu <strong>naciśnij</strong> klawisz <strong>Esc</strong>.</label></li>
+      </ol>
+    </details>
+
+    <!-- 8. CHECKLISTA UCZNIA I SAMOOCENA -->
+    <section class="card" id="ocena" aria-labelledby="check-title">
+      <h2 id="check-title">✅ Szybkie sprawdzenie pracy (Checklista ucznia) i Samoocena</h2>
+      <p class="muted" style="margin-top:0">Sprawdź swój album na ekranie i zaznacz odpowiednie pole przy każdym punkcie:</p>
+      <div class="check-rows">
+        <div class="check-row">
+          <span>1. Album powstał przez opcję <strong>Album fotograficzny</strong> i zawiera 3–4 wyraźne zdjęcia.</span>
+          <div class="radio-group" role="radiogroup" aria-label="Punkt 1 checklisty">
+            <label class="radio-pill"><input type="radio" name="sc1" value="tak" data-sc="sc1"> Tak</label>
+            <label class="radio-pill"><input type="radio" name="sc1" value="poprawie" data-sc="sc1"> Poprawię</label>
+          </div>
+        </div>
+        <div class="check-row">
+          <span>2. Na 1. slajdzie jest tytuł oraz moje imię i klasa, a pod każdym zdjęciem znajduje się podpis.</span>
+          <div class="radio-group" role="radiogroup" aria-label="Punkt 2 checklisty">
+            <label class="radio-pill"><input type="radio" name="sc2" value="tak" data-sc="sc2"> Tak</label>
+            <label class="radio-pill"><input type="radio" name="sc2" value="poprawie" data-sc="sc2"> Poprawię</label>
+          </div>
+        </div>
+        <div class="check-row">
+          <span>3. Jedno zdjęcie ma zmieniony kolor lub efekt, inne ma zmieniony kształt, a z jednego usunięto tło.</span>
+          <div class="radio-group" role="radiogroup" aria-label="Punkt 3 checklisty">
+            <label class="radio-pill"><input type="radio" name="sc3" value="tak" data-sc="sc3"> Tak</label>
+            <label class="radio-pill"><input type="radio" name="sc3" value="poprawie" data-sc="sc3"> Poprawię</label>
+          </div>
+        </div>
+        <div class="check-row">
+          <span>4. Dodałem/Dodałam <strong>kształt</strong> lub <strong>pole tekstowe</strong> i zapisałem/zapisałam plik <code data-filename-slot>AlbumWakacje_Imie_Nazwisko.pptx</code>.</span>
+          <div class="radio-group" role="radiogroup" aria-label="Punkt 4 checklisty">
+            <label class="radio-pill"><input type="radio" name="sc4" value="tak" data-sc="sc4"> Tak</label>
+            <label class="radio-pill"><input type="radio" name="sc4" value="poprawie" data-sc="sc4"> Poprawię</label>
+          </div>
+        </div>
+      </div>
+
+      <h3>Oceń swoją pracę (zaznacz jedną opcję):</h3>
+      <div class="eval-grid" role="radiogroup" aria-label="Samoocena pracy">
+        <label class="eval-card"><input type="radio" name="self_eval" value="solo"> 🙂 Wykonałem/Wykonałam samodzielnie</label>
+        <label class="eval-card"><input type="radio" name="self_eval" value="help"> 🤔 Potrzebowałem/Potrzebowałam małej pomocy</label>
+        <label class="eval-card"><input type="radio" name="self_eval" value="practice"> 💪 Muszę jeszcze poćwiczyć</label>
+      </div>
+
+      <div class="closing-banner">
+        Dobra robota — Twój własny, sformatowany album fotograficzny w programie MS PowerPoint jest gotowy.
+      </div>
+    </section>
+
+    <!-- 9. MODUŁ METODYCZNY I KARTA SZYBKIEGO SPRAWDZANIA DLA NAUCZYCIELA -->
+    <details class="teacher-box no-print">
+      <summary>📚 Karta szybkiego sprawdzania i moduł metodyczny dla nauczyciela (15-s checklista, SPE i klucz)</summary>
+
+      <h3>Szybka checklista weryfikacji przy stanowisku (15 sekund)</h3>
+      <ol class="step-list" style="margin-bottom:14px">
+        <li class="step-item"><input type="checkbox" id="tc1" data-tc="tc1"><label for="tc1">Prezentacja została utworzona narzędziem <strong>Album fotograficzny</strong>, ma ustawiony <strong>Układ obrazu</strong> oraz 3–4 wyraźne zdjęcia (ocena dopuszczająca/dostateczna).</label></li>
+        <li class="step-item"><input type="checkbox" id="tc2" data-tc="tc2"><label for="tc2">Slajd 1. zawiera tytuł i dane ucznia, a pod zdjęciami widoczne są krótkie <strong>podpisy</strong> (ocena dostateczna).</label></li>
+        <li class="step-item"><input type="checkbox" id="tc3" data-tc="tc3"><label for="tc3">Wybrane fotografie zmodyfikowano na karcie <strong>Formatowanie</strong>: zmieniony <strong>Kolor</strong> lub <strong>Efekty artystyczne</strong> oraz zmieniony <strong>kształt</strong> zdjęcia (ocena dostateczna/dobra).</label></li>
+        <li class="step-item"><input type="checkbox" id="tc4" data-tc="tc4"><label for="tc4">Z jednego zdjęcia usunięto tło (<strong>Usuń tło</strong>) oraz wstawiono dodatkowy element (<strong>Kształt</strong> lub <strong>Pole tekstowe</strong>) z opisem (ocena bardzo dobra).</label></li>
+        <li class="step-item"><input type="checkbox" id="tc5" data-tc="tc5"><label for="tc5">Slajdy mają przemyślaną kolejność (Poziom Plus — ocena celująca), a plik <code>.pptx</code> jest zapisany w <strong>Teczce ucznia</strong> lub wskazanym folderze.</label></li>
+      </ol>
+
+      <h3>Odpowiedzi do mikro-rozgrzewki (Etap 1)</h3>
+      <ul>
+        <li>1. <strong>Układ obrazu</strong> → <strong>C</strong> (Ustawia liczbę zdjęć na jednym slajdzie.)</li>
+        <li>2. <strong>Usuń tło</strong> → <strong>A</strong> (Pozbywa się zbędnego tła wokół obiektu.)</li>
+        <li>3. <strong>Wstawianie → Kształty</strong> → <strong>B</strong> (Dodaje np. dymek lub gwiazdkę.)</li>
+      </ul>
+
+      <h3>Wskazówki wsparcia (Scaffolding SPE)</h3>
+      <div class="spe-grid">
+        <div class="spe-tile"><strong>Brak karty „Formatowanie” na wstążce:</strong><br>Uczniowie często odklikują zdjęcie i szukają narzędzi na pustym tle slajdu. Wskaż palcem fotografię i powiedz krótko: <em>„Kliknij raz na środek zdjęcia — dopiero wtedy u góry pojawi się karta Formatowanie”</em>.</div>
+        <div class="spe-tile"><strong>Trudność z narzędziem „Usuń tło”:</strong><br>Fioletowy obszar podglądu bywa mylący dla uczniów z ADHD lub ASD. Podpowiedz spokojnie: <em>„Zostanie to, co ma normalne kolory. Rozciągnij białą ramkę w rogach, żeby objęła cały obiekt, i kliknij Zachowaj zmiany”</em>.</div>
+        <div class="spe-tile"><strong>Zablokowane pole „Podpisy pod wszystkimi obrazami”:</strong><br>Pole jest nieaktywne, dopóki w polu <strong>Układ obrazu</strong> widnieje domyślna opcja dopasowania do slajdu. Naprowadź ucznia: <em>„Najpierw w polu Układ obrazu wybierz 1 obraz, a pole z podpisami od razu się odblokuje”</em>.</div>
+      </div>
+
+      <h3>Podstawa programowa (klasy IV–VI) i wymagania „Lubię to!” (Temat 2.2)</h3>
+      <ul>
+        <li><strong>II.3d:</strong> Tworzenie krótkich prezentacji multimedialnych (albumów fotograficznych) łączących tekst, kształty i obrobioną grafikę.</li>
+        <li><strong>III.2a &amp; V.2:</strong> Dobór wyraźnych zdjęć z otwartych zasobów oraz respektowanie praw autorskich (dyskretna stopka CC BY 2.0).</li>
+      </ul>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Wymagania edukacyjne programu Lubię to dla tematu 2.2">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Ocena</th>
+              <th>Wymagania realizowane w warsztacie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dopuszczająca</strong></td><td>Tworzy album narzędziem <strong>Album fotograficzny</strong> z 3–4 wyraźnych zdjęć (Etap 1).</td></tr>
+            <tr><td><strong>Dostateczna</strong></td><td>Ustawia <strong>Układ obrazu</strong>, ramkę, tytuł na 1. slajdzie i krótkie <strong>podpisy</strong> pod zdjęciami (Etap 2).</td></tr>
+            <tr><td><strong>Dobra</strong></td><td>Formatuje fotografie na karcie <strong>Formatowanie</strong>: zmienia <strong>Kolor / Efekty artystyczne</strong> oraz <strong>kształt</strong> zdjęcia (Etap 2).</td></tr>
+            <tr><td><strong>Bardzo dobra</strong></td><td>Stosuje narzędzie <strong>Usuń tło</strong>, dodaje <strong>Kształt</strong> lub <strong>Pole tekstowe</strong> z notatką i poprawnie zapisuje plik <code>.pptx</code> (Etap 3).</td></tr>
+            <tr><td><strong>Celująca</strong></td><td>Realizuje Etap 4 (Poziom Plus): układa spójną historię slajdów, dodaje drugi element graficzny / źródła CC BY 2.0 i testuje pokaz klawiszem <kbd>F5</kbd>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'k5-album2-v2';
+      const EDIT_KEY = 'k5-album2-edits-v2';
+
+      const PHOTOS = [
+        {
+          src: './assets/pp-2-2-album/01-wakacje-jezioro.jpg',
+          alt: 'Poranny rejs łodzią po górskim jeziorze',
+          credit: 'Fot. Ed Townend (CC BY 2.0)'
+        },
+        {
+          src: './assets/pp-2-2-album/02-wakacje-morze-zachod.jpg',
+          alt: 'Zachód słońca nad oceanem',
+          credit: 'Fot. jijake1977 (CC BY 2.0)'
+        },
+        {
+          src: './assets/pp-2-2-album/03-wakacje-tatry-szlak.jpg',
+          alt: 'Wędrówka granią w Tatrach',
+          credit: 'Fot. paveldobrovsky (CC BY 2.0)'
+        },
+        {
+          src: './assets/pp-2-2-album/04-wakacje-latarnia-morska.jpg',
+          alt: 'Latarnia morska na klifie nad morzem',
+          credit: 'Fot. magnetismus (CC BY 2.0)'
+        }
+      ];
+
+      const DEFAULT_BANK = [
+        {
+          heading: 'Wspomnienia z wakacji',
+          bullets: ['Album fotograficzny · Jan Kowalski, klasa V'],
+          spec: 'PowerPoint 2016 · Slajd 1 (Okładka): Wstawianie → Album fotograficzny → Nowy album fotograficzny. Wpisz tytuł „Wspomnienia z wakacji” oraz swoje imię i klasę.'
+        },
+        {
+          heading: 'Poranny rejs nad jeziorem',
+          bullets: ['Spokojna tafla wody o świcie i górski krajobraz'],
+          spec: 'PowerPoint 2016 · Slajd 2: Kliknij zdjęcie → Narzędzia obrazów → Formatowanie → Kolor (Sepia / Czarno-biały) albo Efekty artystyczne.'
+        },
+        {
+          heading: 'Zachód słońca nad oceanem',
+          bullets: ['Złote niebo podczas wieczornego spaceru plażą'],
+          spec: 'PowerPoint 2016 · Slajd 3: Kliknij zdjęcie → Formatowanie → Style obrazów albo Przytnij → Przytnij do kształtu.'
+        },
+        {
+          heading: 'Wędrówka granią w Tatrach',
+          bullets: ['Słoneczny dzień na wysokogórskim szlaku'],
+          spec: 'PowerPoint 2016 · Slajd 4: Sprawdź kolejność slajdów po lewej stronie, aby fotografie tworzyły spójną opowieść.'
+        },
+        {
+          heading: 'Latarnia morska na klifie',
+          bullets: ['Światło latarni prowadzi statki bezpiecznie do portu!'],
+          spec: 'PowerPoint 2016 · Slajd 5: Formatowanie → Usuń tło → dopasuj białą ramkę → Zachowaj zmiany. Wstaw Kształt (dymek) z ciekawostką i stopkę CC BY 2.0.'
+        }
+      ];
+
+      function todayStr() {
+        return new Date().toLocaleDateString('pl-PL');
+      }
+
+      function freshState() {
+        return {
+          name: '',
+          cls: 'V',
+          date: todayStr(),
+          desk: '',
+          slide: 0,
+          layout: '1',
+          effect: 'normal',
+          frame: 'rounded',
+          bgMode: 'off',
+          bankIdx: 0,
+          focusMode: false,
+          stage: 0,
+          checks: {},
+          plus: {},
+          warmup: { 'warmup-1': '', 'warmup-2': '', 'warmup-3': '' },
+          sc: {},
+          selfEval: '',
+          tc: {}
+        };
+      }
+
+      let state = freshState();
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(freshState(), parsed);
+          state.checks = Object.assign({}, parsed.checks || {});
+          state.plus = Object.assign({}, parsed.plus || {});
+          state.warmup = Object.assign(freshState().warmup, parsed.warmup || {});
+          state.sc = Object.assign({}, parsed.sc || {});
+          state.tc = Object.assign({}, parsed.tc || {});
+        }
+      } catch {}
+
+      let bankData = DEFAULT_BANK.map(x => ({ heading: x.heading, bullets: [...x.bullets], spec: x.spec }));
+      let customEdits = {};
+      try {
+        const rawEd = localStorage.getItem(EDIT_KEY);
+        if (rawEd) {
+          const parsed = JSON.parse(rawEd);
+          if (parsed.bank && Array.isArray(parsed.bank) && parsed.bank.length === DEFAULT_BANK.length) {
+            bankData = parsed.bank;
+          }
+          if (parsed.fields && typeof parsed.fields === 'object') {
+            customEdits = parsed.fields;
+          }
+        }
+      } catch {}
+
+      function saveState() {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+      function saveEdits() {
+        try { localStorage.setItem(EDIT_KEY, JSON.stringify({ bank: bankData, fields: customEdits })); } catch {}
+      }
+
+      document.querySelectorAll('[data-editable]').forEach(node => {
+        const key = node.dataset.editable;
+        if (key === 'bank-heading' || key === 'bank-bullets') return;
+        if (customEdits[key]) node.textContent = customEdits[key];
+      });
+
+      function el(tag, attrs = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'className') node.className = v;
+          else node.setAttribute(k, v);
+        }
+        children.forEach(ch => { if (ch !== null && ch !== undefined) node.append(ch); });
+        return node;
+      }
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      async function copyToClipboard(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(msg || 'Skopiowano do schowka!');
+        } catch {
+          showToast('Zaznacz tekst ręcznie i naciśnij Ctrl + C');
+        }
+      }
+
+      // ===== Metryczka i nazwa pliku =====
+      const nameIn = document.getElementById('student-name');
+      const classIn = document.getElementById('student-class');
+      const dateIn = document.getElementById('student-date');
+      const deskIn = document.getElementById('student-desk');
+      const fnameEl = document.getElementById('filename-preview');
+      const fnameSlots = [...document.querySelectorAll('[data-filename-slot]')];
+
+      nameIn.value = state.name;
+      classIn.value = state.cls;
+      dateIn.value = state.date;
+      deskIn.value = state.desk;
+
+      function cleanToken(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      }
+      function updateFilename() {
+        const token = cleanToken(nameIn.value);
+        const fname = token ? `AlbumWakacje_${token}.pptx` : 'AlbumWakacje_Imie_Nazwisko.pptx';
+        fnameEl.textContent = fname;
+        fnameSlots.forEach(s => { s.textContent = fname; });
+      }
+      [nameIn, classIn, dateIn, deskIn].forEach(inp => {
+        inp.addEventListener('input', () => {
+          state.name = nameIn.value;
+          state.cls = classIn.value;
+          state.date = dateIn.value;
+          state.desk = deskIn.value;
+          updateFilename();
+          if (state.slide === 0) renderSimulator();
+          saveState();
+        });
+      });
+      document.getElementById('btn-copy-filename').addEventListener('click', () => {
+        copyToClipboard(fnameEl.textContent, `Skopiowano nazwę: ${fnameEl.textContent}`);
+        document.getElementById('copy-status').textContent = 'Skopiowano!';
+      });
+      document.getElementById('btn-copy-credits').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('credits-text').textContent, 'Skopiowano dyskretną stopkę ze źródłami CC BY 2.0!');
+      });
+
+      // ===== Symulator 16:9 Albumu =====
+      const simStage = document.getElementById('sim-stage');
+      const simPills = [...document.querySelectorAll('[data-sim-idx]')];
+      const layoutBtns = [...document.querySelectorAll('[data-layout]')];
+      const effectBtns = [...document.querySelectorAll('[data-effect]')];
+      const frameBtns = [...document.querySelectorAll('[data-frame]')];
+      const bgModeBtns = [...document.querySelectorAll('[data-bgmode]')];
+      const simPrev = document.getElementById('sim-prev');
+      const simNext = document.getElementById('sim-next');
+      const simSpec = document.getElementById('sim-spec');
+      const planRows = [...document.querySelectorAll('tr[data-jump-slide]')];
+
+      function buildPhotoFrame(photo, isLighthouseSlide) {
+        const fxClass = state.effect === 'sepia' ? 'fx-sepia' : state.effect === 'bw' ? 'fx-bw' : '';
+        const frameClass = `frame-${state.frame || 'rounded'}`;
+
+        if (isLighthouseSlide && state.bgMode === 'preview') {
+          return el('div', { className: `sim-photo-frame ${frameClass} ${fxClass} bg-preview` },
+            el('img', { src: photo.src, alt: photo.alt }),
+            el('div', { className: 'bg-magenta-mask', 'aria-hidden': 'true' }),
+            el('img', { src: photo.src, alt: '', className: 'bg-keep-layer', 'aria-hidden': 'true' }),
+            el('div', { className: 'bg-marquee', 'aria-hidden': 'true' })
+          );
+        }
+        if (isLighthouseSlide && state.bgMode === 'removed') {
+          return el('div', { className: `sim-photo-frame ${frameClass} ${fxClass} bg-removed` },
+            el('img', { src: photo.src, alt: `${photo.alt} — tło usunięte`, className: 'bg-removed-cutout' })
+          );
+        }
+        return el('div', { className: `sim-photo-frame ${frameClass} ${fxClass}` },
+          el('img', { src: photo.src, alt: photo.alt })
+        );
+      }
+
+      function renderSimulator() {
+        const idx = Math.max(0, Math.min(4, Number(state.slide) || 0));
+        state.slide = idx;
+        simStage.textContent = '';
+
+        const d = bankData[idx];
+        const root = el('div', { className: 'sim-slide-root' });
+
+        if (idx === 0) {
+          const studentSub = state.name.trim()
+            ? `Album fotograficzny · ${state.name.trim()}${state.cls.trim() ? ' (' + state.cls.trim() + ')' : ''}`
+            : (d.bullets[0] || 'Album fotograficzny · Imię i nazwisko, klasa V');
+          const strip = el('div', { className: 'sim-cover-strip', 'aria-hidden': 'true' });
+          PHOTOS.forEach(p => strip.append(el('img', { src: p.src, alt: '' })));
+          const cover = el('div', { className: 'sim-cover' },
+            el('div', { className: 'sim-cover-bg', 'aria-hidden': 'true' }),
+            el('div', { className: 'sim-cover-overlay', 'aria-hidden': 'true' }),
+            el('div', { className: 'sim-cover-inner' },
+              el('span', { className: 'sim-tag' }, 'Slajd 1 · Okładka Albumu Fotograficznego'),
+              el('p', { className: 'sim-hero-title' }, d.heading),
+              el('p', { className: 'sim-hero-sub' }, studentSub),
+              strip
+            )
+          );
+          root.append(cover, el('span', { className: 'sim-credit' }, 'Fot. (CC BY 2.0): Ed Townend, jijake1977, paveldobrovsky, magnetismus'));
+          simSpec.textContent = d.spec;
+        } else {
+          const pIdx = idx - 1;
+          const primaryPhoto = PHOTOS[pIdx];
+          const isLighthouse = idx === 4;
+          const useTwo = state.layout === '2';
+
+          const tagParts = [
+            `Slajd ${idx + 1}`,
+            useTwo ? 'Układ: 2 obrazy' : 'Układ: 1 obraz',
+            state.effect === 'sepia' ? 'Kolor: Sepia' : state.effect === 'bw' ? 'Kolor: Czarno-biały' : 'Kolor: Normalny',
+            state.frame === 'oval' ? 'Ramka: Owal' : state.frame === 'rect' ? 'Ramka: Prostokąt' : 'Ramka: Zaokrąglona'
+          ];
+          if (isLighthouse && state.bgMode !== 'off') {
+            tagParts.push(state.bgMode === 'preview' ? 'Usuń tło: Podgląd (fiolet zniknie)' : 'Usuń tło: Zachowaj zmiany');
+          }
+
+          const slideWrap = el('div', { className: 'sim-album-slide' },
+            el('span', { className: 'sim-tag' }, tagParts.join(' · '))
+          );
+
+          if (useTwo) {
+            const secondIdx = (pIdx + 1) % PHOTOS.length;
+            const secondPhoto = PHOTOS[secondIdx];
+            const secondBank = bankData[secondIdx + 1];
+            const grid = el('div', { className: 'sim-album-grid layout-2' },
+              el('div', { className: 'sim-photo-slot' },
+                buildPhotoFrame(primaryPhoto, isLighthouse),
+                el('div', { className: 'sim-caption' }, d.heading)
+              ),
+              el('div', { className: 'sim-photo-slot' },
+                buildPhotoFrame(secondPhoto, secondIdx === 3),
+                el('div', { className: 'sim-caption' }, secondBank.heading)
+              )
+            );
+            slideWrap.append(grid);
+            root.append(slideWrap, el('span', { className: 'sim-credit' }, `${primaryPhoto.credit} · ${secondPhoto.credit}`));
+          } else if (isLighthouse) {
+            const grid = el('div', { className: 'sim-album-grid has-callout' },
+              el('div', { className: 'sim-photo-slot' },
+                buildPhotoFrame(primaryPhoto, true),
+                el('div', { className: 'sim-caption' }, d.heading)
+              ),
+              el('div', { className: 'sim-callout' },
+                el('strong', {}, '💬 Wstawianie → Kształty (Dymek)'),
+                d.bullets[0] || 'Światło latarni prowadzi statki bezpiecznie do portu!'
+              )
+            );
+            slideWrap.append(grid);
+            root.append(slideWrap, el('span', { className: 'sim-credit' }, primaryPhoto.credit));
+          } else {
+            const grid = el('div', { className: 'sim-album-grid layout-1' },
+              el('div', { className: 'sim-photo-slot' },
+                buildPhotoFrame(primaryPhoto, false),
+                el('div', { className: 'sim-caption' }, `${d.heading} — ${d.bullets[0] || ''}`)
+              )
+            );
+            slideWrap.append(grid);
+            root.append(slideWrap, el('span', { className: 'sim-credit' }, primaryPhoto.credit));
+          }
+
+          let extraSpec = d.spec;
+          if (isLighthouse && state.bgMode === 'preview') {
+            extraSpec = 'Symulacja „Usuń tło” (krok 1): fioletowy obszar zniknie. Zostanie to, co ma normalne kolory — rozciągnij białą ramkę wokół latarni!';
+          } else if (isLighthouse && state.bgMode === 'removed') {
+            extraSpec = 'Symulacja „Usuń tło” (krok 2): po kliknięciu „Zachowaj zmiany” sama latarnia stoi na czystym tle obok dymka z notatką!';
+          }
+          simSpec.textContent = extraSpec;
+        }
+
+        simStage.append(root);
+        simPills.forEach((p, i) => p.setAttribute('aria-pressed', String(i === idx)));
+        layoutBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout)));
+        effectBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.effect === state.effect)));
+        frameBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.frame === state.frame)));
+        bgModeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bgmode === state.bgMode)));
+        planRows.forEach((r, i) => r.classList.toggle('active-row', i === idx));
+        simPrev.disabled = idx === 0;
+        simNext.disabled = idx === 4;
+      }
+
+      simPills.forEach(p => p.addEventListener('click', () => { state.slide = Number(p.dataset.simIdx); renderSimulator(); saveState(); }));
+      layoutBtns.forEach(b => b.addEventListener('click', () => { state.layout = b.dataset.layout; if (state.slide === 0) state.slide = 1; renderSimulator(); saveState(); }));
+      effectBtns.forEach(b => b.addEventListener('click', () => { state.effect = b.dataset.effect; if (state.slide === 0) state.slide = 1; renderSimulator(); saveState(); }));
+      frameBtns.forEach(b => b.addEventListener('click', () => { state.frame = b.dataset.frame; if (state.slide === 0) state.slide = 1; renderSimulator(); saveState(); }));
+      bgModeBtns.forEach(b => b.addEventListener('click', () => { state.bgMode = b.dataset.bgmode; state.slide = 4; state.layout = '1'; renderSimulator(); saveState(); }));
+      document.getElementById('btn-sim-bg-cycle').addEventListener('click', () => {
+        const order = ['off', 'preview', 'removed'];
+        state.bgMode = order[(order.indexOf(state.bgMode) + 1) % order.length];
+        state.slide = 4;
+        state.layout = '1';
+        renderSimulator();
+        saveState();
+      });
+      simPrev.addEventListener('click', () => { if (state.slide > 0) { state.slide--; renderSimulator(); saveState(); } });
+      simNext.addEventListener('click', () => { if (state.slide < 4) { state.slide++; renderSimulator(); saveState(); } });
+
+      planRows.forEach(row => {
+        const jump = () => {
+          state.slide = Number(row.dataset.jumpSlide);
+          renderSimulator();
+          saveState();
+          document.getElementById('sim-title').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+        row.addEventListener('click', e => {
+          if (document.body.classList.contains('edit-mode') && e.target.closest('[data-editable]')) return;
+          jump();
+        });
+        row.addEventListener('keydown', e => {
+          if (document.body.classList.contains('edit-mode')) return;
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); }
+        });
+      });
+
+      // ===== Bank podpisów (SPE + synchronizacja z symulatorem) =====
+      const bankTabs = [...document.querySelectorAll('[data-bank-idx]')];
+      const bankHeadingEl = document.getElementById('bank-slide-heading');
+      const bankBulletsEl = document.getElementById('bank-slide-bullets');
+
+      function renderBank() {
+        const i = Math.max(0, Math.min(bankData.length - 1, Number(state.bankIdx) || 0));
+        state.bankIdx = i;
+        bankTabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); });
+        bankHeadingEl.textContent = bankData[i].heading;
+        bankBulletsEl.textContent = '';
+        bankData[i].bullets.forEach(b => bankBulletsEl.append(el('li', {}, b)));
+      }
+      bankTabs.forEach(t => t.addEventListener('click', () => { state.bankIdx = Number(t.dataset.bankIdx); renderBank(); saveState(); }));
+      document.getElementById('btn-copy-bank').addEventListener('click', () => {
+        const d = bankData[state.bankIdx];
+        const plain = [d.heading, ...d.bullets].join('\n');
+        copyToClipboard(plain, `Skopiowano tekst Slajdu ${state.bankIdx + 1}! Wklej w PowerPoincie (Ctrl + V).`);
+      });
+
+      // ===== Mikro-rozgrzewka (Etap 1) =====
+      const warmupSelects = [...document.querySelectorAll('select[data-answer]')];
+      function updateWarmup() {
+        warmupSelects.forEach(s => {
+          const row = s.closest('.warmup-row');
+          const status = row ? row.querySelector('.warmup-status') : null;
+          if (!s.value) {
+            if (row) row.classList.remove('is-ok', 'is-err');
+            if (status) status.textContent = '';
+            return;
+          }
+          const ok = s.value === s.dataset.answer;
+          if (row) {
+            row.classList.toggle('is-ok', ok);
+            row.classList.toggle('is-err', !ok);
+          }
+          if (status) status.textContent = ok ? '✓ Dobrze!' : 'Spróbuj jeszcze raz.';
+        });
+      }
+      warmupSelects.forEach(s => {
+        s.value = state.warmup[s.id] || '';
+        s.addEventListener('change', () => {
+          state.warmup[s.id] = s.value;
+          updateWarmup();
+          saveState();
+        });
+      });
+
+      // ===== Warsztat 16 kroków obowiązkowych + Poziom Plus + Tryb skupienia SPE =====
+      const checks = [...document.querySelectorAll('input[data-check]')];
+      const plusChecks = [...document.querySelectorAll('input[data-plus]')];
+      const teacherChecks = [...document.querySelectorAll('input[data-tc]')];
+      const progressLabel = document.getElementById('progress-label');
+      const progressFill = document.getElementById('progress-fill');
+      const celebrateEl = document.getElementById('celebrate-banner');
+      const stages = [...document.querySelectorAll('.stage-block')];
+      const btnFocus = document.getElementById('btn-focus-stage');
+      const btnPrevStage = document.getElementById('btn-stage-prev');
+      const btnNextStage = document.getElementById('btn-stage-next');
+      const stageCounter = document.getElementById('stage-counter');
+
+      function updateProgress(announce) {
+        const total = checks.length;
+        const done = checks.filter(c => c.checked).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressLabel.textContent = '';
+        progressLabel.append('Postęp warsztatu: ', el('strong', {}, `${pct}%`), ` (${done} / ${total} kroków obowiązkowych)`);
+        progressFill.style.width = `${pct}%`;
+        checks.forEach(c => c.closest('.step-item').classList.toggle('is-done', c.checked));
+        plusChecks.forEach(c => c.closest('.step-item').classList.toggle('is-done', c.checked));
+        teacherChecks.forEach(c => c.closest('.step-item').classList.toggle('is-done', c.checked));
+        celebrateEl.textContent = done === total
+          ? '🎉 Brawo! Wszystkie 16 kroków obowiązkowych gotowe — możesz sprawdzić checklistę lub wykonać Etap 4 (Poziom Plus).'
+          : '';
+        if (announce && done === total) showToast('Brawo! Ukończyłeś wszystkie 16 kroków warsztatu!');
+      }
+
+      checks.forEach(c => {
+        c.checked = Boolean(state.checks[c.dataset.check]);
+        c.addEventListener('change', () => { state.checks[c.dataset.check] = c.checked; updateProgress(true); saveState(); });
+      });
+      plusChecks.forEach(c => {
+        c.checked = Boolean(state.plus[c.dataset.plus]);
+        c.addEventListener('change', () => { state.plus[c.dataset.plus] = c.checked; updateProgress(false); saveState(); });
+      });
+      teacherChecks.forEach(c => {
+        c.checked = Boolean(state.tc[c.dataset.tc]);
+        c.addEventListener('change', () => { state.tc[c.dataset.tc] = c.checked; updateProgress(false); saveState(); });
+      });
+
+      function renderStages() {
+        const on = Boolean(state.focusMode);
+        btnFocus.setAttribute('aria-pressed', String(on));
+        btnPrevStage.hidden = !on;
+        btnNextStage.hidden = !on;
+        if (!on) {
+          stages.forEach(s => { s.hidden = false; });
+          stageCounter.textContent = '';
+          return;
+        }
+        state.stage = Math.max(0, Math.min(stages.length - 1, Number(state.stage) || 0));
+        stages.forEach((s, i) => { s.hidden = i !== state.stage; });
+        btnPrevStage.disabled = state.stage === 0;
+        btnNextStage.disabled = state.stage === stages.length - 1;
+        stageCounter.textContent = `Etap ${state.stage + 1} z ${stages.length}`;
+      }
+      btnFocus.addEventListener('click', () => { state.focusMode = !state.focusMode; renderStages(); saveState(); });
+      btnPrevStage.addEventListener('click', () => { if (state.stage > 0) { state.stage--; renderStages(); saveState(); } });
+      btnNextStage.addEventListener('click', () => { if (state.stage < stages.length - 1) { state.stage++; renderStages(); saveState(); } });
+
+      // ===== Checklista i samoocena =====
+      document.querySelectorAll('input[data-sc]').forEach(r => {
+        if (state.sc[r.dataset.sc] === r.value) r.checked = true;
+        r.addEventListener('change', () => { if (r.checked) { state.sc[r.dataset.sc] = r.value; saveState(); } });
+      });
+      document.querySelectorAll('input[name="self_eval"]').forEach(r => {
+        if (state.selfEval === r.value) r.checked = true;
+        r.addEventListener('change', () => { if (r.checked) { state.selfEval = r.value; saveState(); } });
+      });
+
+      // ===== Tryb edycji karty na żywo + Eksport HTML =====
+      const btnEdit = document.getElementById('btn-edit-mode');
+      const editables = [...document.querySelectorAll('[data-editable]')];
+
+      function setEditMode(enabled) {
+        document.body.classList.toggle('edit-mode', enabled);
+        btnEdit.setAttribute('aria-pressed', String(enabled));
+        editables.forEach(node => { node.contentEditable = enabled ? 'true' : 'false'; });
+      }
+      btnEdit.addEventListener('click', () => {
+        const next = !document.body.classList.contains('edit-mode');
+        setEditMode(next);
+        showToast(next ? 'Tryb edycji włączony — kliknij tekst, aby go zmienić.' : 'Tryb edycji wyłączony.');
+      });
+
+      editables.forEach(node => {
+        node.addEventListener('input', () => {
+          const key = node.dataset.editable;
+          if (key === 'bank-heading') {
+            bankData[state.bankIdx].heading = node.textContent.trim();
+            renderSimulator();
+          } else if (key === 'bank-bullets') {
+            const items = [...node.querySelectorAll('li')].map(li => li.textContent.trim()).filter(Boolean);
+            bankData[state.bankIdx].bullets = items.length ? items : [node.textContent.trim()].filter(Boolean);
+            renderSimulator();
+          } else {
+            customEdits[key] = node.textContent;
+          }
+          saveEdits();
+        });
+      });
+
+      document.getElementById('btn-reset-edits').addEventListener('click', () => {
+        if (!window.confirm('Przywrócić oryginalne treści karty pracy?')) return;
+        try { localStorage.removeItem(EDIT_KEY); } catch {}
+        window.location.reload();
+      });
+
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        const wasEdit = document.body.classList.contains('edit-mode');
+        setEditMode(false);
+        const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        const html = '<!doctype html>\n' + docClone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'album-fotograficzny-2-edytowana.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (wasEdit) setEditMode(true);
+        showToast('Zapisano edytowaną wersję karty (.html)!');
+      });
+
+      // ===== Drukowanie i Nowy uczeń =====
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-new-student').addEventListener('click', () => {
+        if (!window.confirm('Wyczyścić tę kartę dla nowego ucznia?')) return;
+        state = freshState();
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
+        nameIn.value = '';
+        classIn.value = 'V';
+        dateIn.value = state.date;
+        deskIn.value = '';
+        warmupSelects.forEach(s => { s.value = ''; });
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(i => { i.checked = false; });
+        document.getElementById('copy-status').textContent = '';
+        updateFilename();
+        updateWarmup();
+        renderSimulator();
+        renderBank();
+        renderStages();
+        updateProgress(false);
+        nameIn.focus();
+        showToast('Wyczyszczono kartę dla nowego ucznia.');
+      });
+
+      updateFilename();
+      updateWarmup();
+      renderSimulator();
+      renderBank();
+      renderStages();
+      updateProgress(false);
+    })();
+  </script>
+</body>
+</html>

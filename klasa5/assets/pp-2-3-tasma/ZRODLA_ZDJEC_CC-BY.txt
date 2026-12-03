@@ -1,0 +1,27 @@
+ŹRÓDŁA I LICENCJE ZDJĘĆ — TEMAT 2.3 – WIELKA PREMIERA (EFEKT BEZSZWOWEJ TAŚMY)
+======================================================================
+Wszystkie zdjęcia udostępniono na otwartych licencjach (CC BY / CC0 / Domena publiczna).
+W swojej prezentacji w PowerPoint 2016 zachowaj dyskretną informację o autorze i licencji.
+
+1. 01-top3-gry.jpg
+   Rola: Kategoria Gry (kontroler makro)
+   Autor: qubodup | Licencja: CC BY 2.0
+   Źródło: https://www.flickr.com/photos/21051491@N02/15270260579
+
+2. 02-top3-zwierzeta.jpg
+   Rola: Kategoria Zwierzęta (rudy lis)
+   Autor: AcrylicArtist | Licencja: CC BY 2.0
+   Źródło: https://www.flickr.com/photos/50898682@N07/8155961497
+
+3. 03-top3-kosmos-saturn.jpg
+   Rola: Kategoria Planety (Saturn, sonda Cassini)
+   Autor: NASA/JPL/Space Science Institute | Licencja: Public Domain
+   Źródło: https://commons.wikimedia.org/wiki/File:Saturn_from_Cassini_Orbiter_(2004-10-06).jpg
+
+4. 04-top3-sport-stadion.jpg
+   Rola: Kategoria Sport (stadion nocą)
+   Autor: Håkan Dahlström | Licencja: CC BY 2.0
+   Źródło: https://www.flickr.com/photos/93755244@N00/7751335978
+
+Gotowa, dyskretna stopka ze źródłami:
+Fot. (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia

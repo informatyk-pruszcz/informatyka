@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#143fd9">
-  <meta name="description" content="Interaktywna karta pracy dla klasy V: Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy. 5-slajdowy pokaz Moje TOP 3 z przejściem Wypchnięcie i animacjami.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Interaktywna, edytowalna karta pracy dla klasy V: Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy. 5-slajdowy pokaz Moje TOP 3 z przejściem Wypchnięcie, paczką zdjęć CC BY/PD i szablonem .pptx.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <title>Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy | Klasa V</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143fd9'/%3E%3Crect x='2' y='23' width='28' height='4' rx='2' fill='%23facc15'/%3E%3Ccircle cx='28' cy='25' r='5' fill='%23facc15'/%3E%3Ctext x='6' y='19' font-size='14' fill='%23fff' font-family='Arial' font-weight='bold'%3E5%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='2' y='23' width='28' height='4' rx='2' fill='%23facc15'/%3E%3Ccircle cx='28' cy='25' r='5' fill='%23facc15'/%3E%3Ctext x='6' y='19' font-size='14' fill='%23facc15' font-family='Arial' font-weight='bold'%3E5%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../lesson-theme.css">
   <link rel="stylesheet" href="../portal-design.css">
   <script defer src="../theme.js"></script>
@@ -17,8 +17,8 @@
       --bg: #f6f8fc;
       --surface: #ffffff;
       --soft: #eef2ff;
-      --ink: #101d39;
-      --muted: #495a71;
+      --ink: #0f172a;
+      --muted: #475569;
       --line: #cbd5e1;
       --accent: #143fd9;
       --accent-dark: #0e2fa6;
@@ -27,23 +27,29 @@
       --gold-border: #f59e0b;
       --ok: #15803d;
       --ok-bg: #dcfce7;
+      --warn-bg: #fff1f2;
+      --warn-border: #fda4af;
+      --warn-ink: #881337;
       --stage-bg: #0f1b38;
       --stage-bar: #facc15;
     }
     body.dark {
-      --bg: #0f172a;
-      --surface: #18233a;
-      --soft: #22304f;
+      --bg: #0b1222;
+      --surface: #131f36;
+      --soft: #1d2d4d;
       --ink: #f1f5ff;
-      --muted: #bac7df;
-      --line: #3b4b6b;
+      --muted: #b7c5df;
+      --line: #334668;
       --accent: #9bb4ff;
       --accent-dark: #c5d5ff;
       --gold: #fcd34d;
-      --gold-bg: #3b2d10;
+      --gold-bg: #35270c;
       --gold-border: #d97706;
       --ok: #86efac;
-      --ok-bg: #123322;
+      --ok-bg: #113022;
+      --warn-bg: #341320;
+      --warn-border: #9f1239;
+      --warn-ink: #fecdd3;
     }
     * { box-sizing: border-box; }
     body {
@@ -57,78 +63,141 @@
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--accent);
-      color: #fff;
+      background: #143fd9;
+      color: #ffffff;
       padding: 10px 14px;
-      z-index: 100;
-      border-radius: 0 0 8px 0;
-      text-decoration: none;
       font-weight: 700;
+      text-decoration: none;
+      z-index: 999;
     }
-    .skip-link:focus { left: 0; }
+    .skip-link:focus { left: 8px; top: 8px; border-radius: 8px; }
 
+    /* Pasek górny portalu */
     header[data-portal-bar] {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: var(--surface);
-      padding: 10px 18px;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      gap: 8px 12px;
     }
-    .bar-spacer { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    header[data-portal-bar] a[data-portal-return] {
+      text-decoration: none;
+      font-weight: 700;
+      background: #173baa;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    header[data-portal-bar] a[data-portal-return]:hover { background: #0d267a; color: #ffffff; }
+    .bar-spacer {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 44px;
+      min-height: 40px;
       padding: 8px 14px;
+      border-radius: 9px;
       border: 1px solid var(--line);
-      border-radius: 8px;
       background: var(--surface);
       color: var(--ink);
       font: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 650;
       cursor: pointer;
       text-decoration: none;
+      max-width: 100%;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .btn:hover { background: var(--soft); border-color: var(--accent); }
+    .btn:focus-visible, input:focus-visible, summary:focus-visible, .table-wrap:focus-visible, [contenteditable="true"]:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
     .btn.primary {
-      background: var(--accent);
+      background: #143fd9;
+      border-color: #143fd9;
       color: #ffffff;
-      border-color: var(--accent);
     }
-    body.dark .btn.primary { color: #0b1327; }
-    .btn.primary:hover { filter: brightness(0.95); }
-    .btn[aria-pressed="true"] {
-      background: var(--soft);
-      border-color: var(--accent);
-      box-shadow: inset 0 -3px 0 var(--accent);
+    .btn.primary:hover { background: #0e2fa6; border-color: #0e2fa6; color: #ffffff; }
+    .btn.gold {
+      background: #facc15;
+      border-color: #ca8a04;
+      color: #0f172a;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.gold:hover { background: #eab308; border-color: #a16207; color: #0f172a; }
+    .btn[aria-pressed="true"], .btn[aria-selected="true"] {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    body.dark .btn.primary, body.dark .btn[aria-pressed="true"], body.dark .btn[aria-selected="true"] {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
 
-    main {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
+    /* Tryb edycji nauczyciela */
+    .edit-banner {
+      display: none;
+      background: var(--gold-bg);
+      border: 2px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    body.edit-mode .edit-banner { display: flex; }
+    body.edit-mode [data-editable] {
+      outline: 2px dashed var(--gold-border);
+      outline-offset: 2px;
+      border-radius: 6px;
+      padding-inline: 4px;
+      cursor: text;
     }
 
-    /* Kinowy Hero Banner */
+    /* Hero kinowy */
     .hero-card {
-      background: linear-gradient(135deg, #0f1b38 0%, #172e66 60%, #1d3f8f 100%);
-      color: #f8fafc;
-      border-radius: 14px;
-      padding: clamp(20px, 3vw, 32px);
-      margin-bottom: 20px;
       position: relative;
       overflow: hidden;
-      border: 1px solid #2b4aa0;
+      border-radius: 16px;
+      padding: clamp(22px, 3.2vw, 34px);
+      padding-bottom: calc(clamp(22px, 3.2vw, 34px) + 8px);
+      background: linear-gradient(135deg, #0b132b 0%, #172546 58%, #1e293b 100%);
+      color: #f8fafc;
+      margin-bottom: 20px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.16), transparent 46%);
+      pointer-events: none;
     }
     .hero-card::after {
       content: "";
@@ -136,74 +205,83 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 10px;
-      background: repeating-linear-gradient(90deg, #facc15 0 28px, #0f1b38 28px 36px);
-      opacity: 0.9;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #facc15 0 28px, #0b132b 28px 36px);
+      opacity: 0.92;
     }
+    .hero-inner { position: relative; z-index: 2; }
     .hero-kicker {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      background: rgba(250, 204, 21, 0.18);
-      color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
       border-radius: 999px;
       padding: 4px 12px;
       margin-bottom: 10px;
     }
     .hero-card h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      font-size: clamp(1.5rem, 3.1vw, 2.3rem);
       line-height: 1.18;
       color: #ffffff;
     }
+    .hero-card h1 .hl { color: #facc15; }
     .hero-card p {
       margin: 0 0 14px;
-      max-width: 72ch;
+      max-width: 74ch;
       color: #e2e8f0;
-      font-size: 1rem;
     }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-      padding-bottom: 8px;
+    .hero-goals {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
     }
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.13);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.84rem;
-      font-weight: 600;
+    .hero-goals-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+      margin-bottom: 8px;
     }
+    .hero-goals ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+    }
+    .hero-goals li::before { content: "✓ "; color: #facc15; font-weight: 800; }
 
-    /* Metryczka ucznia i pasek postępu */
+    /* Sekcje kart */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: clamp(16px, 2.4vw, 24px);
       margin-bottom: 20px;
     }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      margin: 0 0 10px;
+      font-size: clamp(1.2rem, 2.1vw, 1.5rem);
       line-height: 1.25;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .card h3 {
-      margin: 16px 0 8px;
-      font-size: 1.08rem;
-    }
+    .card h3 { margin: 14px 0 8px; font-size: 1.05rem; }
     .muted { color: var(--muted); }
 
+    /* Metryczka + postęp */
     .student-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -242,41 +320,49 @@
       font-size: 0.92rem;
     }
     .filename-bar code {
-      font-family: ui-monospace, Consolas, monospace;
       font-weight: 700;
       padding: 3px 8px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 6px;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      max-width: 100%;
     }
-
-    .progress-wrap {
-      margin-top: 14px;
-    }
+    .progress-wrap { margin-top: 14px; }
     .progress-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
+      gap: 6px;
+      font-size: 0.9rem;
       margin-bottom: 6px;
     }
     .progress-track {
-      height: 12px;
+      height: 11px;
       background: var(--soft);
-      border: 1px solid var(--line);
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid var(--line);
     }
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #143fd9, #2563eb, #16a34a);
+      background: linear-gradient(90deg, #f59e0b, #16a34a);
       transition: width 0.25s ease;
     }
+    .status-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      font-weight: 700;
+    }
+    .status-banner:empty { display: none; }
 
-    /* Interaktywny Symulator Bezszwowej Taśmy */
+    /* ============================================================
+       SYMULATOR 16:9 BEZSZWOWEJ TAŚMY Z PRAWDZIWYMI ZDJĘCIAMI
+       ============================================================ */
     .sim-controls {
       display: flex;
       flex-wrap: wrap;
@@ -287,13 +373,13 @@
     .sim-stage-wrap {
       position: relative;
       width: 100%;
+      max-width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 430px;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 2px solid var(--line);
+      border: 2px solid #334155;
       background: var(--stage-bg);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
     }
     .sim-track {
       display: flex;
@@ -305,7 +391,7 @@
       width: 20%;
       height: 100%;
       position: relative;
-      padding: 6% 7% 12%;
+      padding: 5% 6% 12%;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -313,133 +399,171 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-    .sim-stage-wrap[data-theme-bg="light"] {
-      background: #f1f5f9;
-    }
-    .sim-stage-wrap[data-theme-bg="light"] .sim-slide {
-      color: #0f172a;
-    }
-    .sim-stage-wrap[data-theme-bg="emerald"] {
-      background: #0b2b26;
-    }
+    .sim-stage-wrap[data-theme-bg="light"] { background: #f1f5f9; }
+    .sim-stage-wrap[data-theme-bg="light"] .sim-slide { color: #0f172a; }
+    .sim-stage-wrap[data-theme-bg="emerald"] { background: #0b2b26; }
+
     /* Ciągły dolny pasek sceniczny */
     .sim-ribbon {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 11%;
+      height: 10%;
       background: var(--stage-bar);
       z-index: 2;
     }
     /* Przecięte koło na styku Slajdu 1 i 2 */
-    .sim-circle-right {
-      position: absolute;
-      width: 16%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      background: var(--stage-bar);
-      right: -8%;
-      bottom: 4%;
-      z-index: 3;
-    }
+    .sim-circle-right,
     .sim-circle-left {
       position: absolute;
       width: 16%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       background: var(--stage-bar);
-      left: -8%;
-      bottom: 4%;
+      bottom: 3.5%;
       z-index: 3;
     }
+    .sim-circle-right { right: -8%; }
+    .sim-circle-left { left: -8%; }
+
     .sim-seam-line {
       position: absolute;
       top: 0;
       bottom: 0;
       right: 0;
       width: 2px;
-      border-right: 2px dashed rgba(248, 113, 113, 0.9);
-      z-index: 6;
+      border-right: 2px dashed rgba(248, 113, 113, 0.95);
+      z-index: 7;
       display: none;
     }
     .sim-stage-wrap.show-seam .sim-seam-line { display: block; }
 
+    .sim-credit {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 7;
+      font-size: clamp(0.56rem, 0.9vw, 0.72rem);
+      color: #f8fafc;
+      background: rgba(11, 19, 43, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .sim-tag {
+      display: inline-block;
+      font-size: clamp(0.6rem, 1vw, 0.74rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    .sim-stage-wrap[data-theme-bg="light"] .sim-tag {
+      background: #143fd9;
+      color: #ffffff;
+      border-color: #143fd9;
+    }
     .sim-wordart {
-      font-size: clamp(1.3rem, 3.2vw, 2.3rem);
+      font-size: clamp(1.2rem, 3.2vw, 2.35rem);
       font-weight: 900;
-      letter-spacing: 0.02em;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.015em;
+      line-height: 1.15;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.42);
       margin: 0 0 8px;
     }
-    .sim-stage-wrap[data-theme-bg="light"] .sim-wordart {
+    .sim-head {
+      font-size: clamp(0.95rem, 2.3vw, 1.65rem);
+      font-weight: 850;
+      line-height: 1.18;
+      margin: 0 0 6px;
+    }
+    .sim-stage-wrap[data-theme-bg="light"] .sim-wordart,
+    .sim-stage-wrap[data-theme-bg="light"] .sim-head {
       color: #143fd9;
       text-shadow: none;
     }
     .sim-sub {
-      font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-      opacity: 0.9;
+      font-size: clamp(0.76rem, 1.4vw, 1.05rem);
+      opacity: 0.92;
       margin: 0;
     }
     .sim-two-col {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 6%;
+      grid-template-columns: 0.95fr 1.2fr;
+      gap: 5%;
       align-items: center;
       height: 100%;
+      position: relative;
       z-index: 4;
     }
     .sim-photo {
-      aspect-ratio: 4 / 3;
+      position: relative;
+      aspect-ratio: 3 / 2;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      padding: 8px;
-      text-align: center;
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      background: #0b132b;
+      overflow: hidden;
+      min-width: 0;
     }
-    .sim-photo small {
-      font-size: clamp(0.65rem, 1.1vw, 0.82rem);
-      font-weight: 700;
-      margin-top: 6px;
+    .sim-photo.winner {
+      transform: scale(1.06);
+      border-color: #facc15;
+      box-shadow: 0 14px 30px rgba(250, 204, 21, 0.25), 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+    .sim-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sim-photo-cap {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(11, 19, 43, 0.8);
+      color: #fde68a;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: clamp(0.55rem, 0.95vw, 0.72rem);
+      font-weight: 750;
     }
     .sim-stage-wrap[data-theme-bg="light"] .sim-photo {
-      background: #ffffff;
-      border-color: #94a3b8;
-      color: #0f172a;
+      border-color: #143fd9;
     }
     .sim-bullets {
       list-style: none;
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       padding: 0;
       display: grid;
-      gap: 6px;
-      font-size: clamp(0.78rem, 1.35vw, 1rem);
+      gap: 5px;
+      font-size: clamp(0.7rem, 1.3vw, 0.98rem);
+      line-height: 1.3;
     }
     .sim-bullets li::before {
       content: "▸ ";
       color: var(--stage-bar);
       font-weight: 800;
     }
-    .sim-stage-wrap[data-theme-bg="light"] .sim-bullets li::before {
-      color: #143fd9;
-    }
+    .sim-stage-wrap[data-theme-bg="light"] .sim-bullets li::before { color: #143fd9; }
     .sim-star {
       display: inline-block;
-      font-size: clamp(1.6rem, 3.6vw, 2.6rem);
-      margin-left: 8px;
+      font-size: clamp(1.3rem, 3vw, 2.2rem);
+      margin-left: 6px;
       vertical-align: middle;
-      transform: scale(0.7);
-      opacity: 0.4;
-      transition: transform 0.65s ease 0.45s, opacity 0.65s ease 0.45s;
+      transform: scale(0.55) rotate(-18deg);
+      opacity: 0.35;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s, opacity 0.55s ease 0.45s;
     }
     .sim-slide.is-active .sim-star {
-      transform: scale(1.15);
+      transform: scale(1.1) rotate(0deg);
       opacity: 1;
     }
     .sim-anim-up {
@@ -451,26 +575,53 @@
       transform: translateY(0);
       opacity: 1;
     }
+    .sim-anim-fade {
+      opacity: 0;
+      transition: opacity 0.55s ease 0.2s;
+    }
+    .sim-slide.is-active .sim-anim-fade { opacity: 1; }
+
     .sim-finale-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4%;
-      margin-top: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3.5%;
+      width: min(92%, 640px);
+      margin: 10px auto 0;
+      position: relative;
       z-index: 4;
     }
     .sim-mini {
-      padding: 8px;
+      margin: 0;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      background: #0b132b;
+      border: 1px solid rgba(250, 204, 21, 0.5);
       text-align: center;
-      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+      min-width: 0;
+    }
+    .sim-mini img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+    }
+    .sim-mini figcaption {
+      font-size: clamp(0.55rem, 0.95vw, 0.74rem);
+      font-weight: 700;
+      color: #f1f5f9;
+      padding: 4px 6px;
+      line-height: 1.2;
     }
     .sim-stage-wrap[data-theme-bg="light"] .sim-mini {
       background: #ffffff;
       border-color: #94a3b8;
     }
-    .sim-mini small { display: block; font-size: 0.72rem; font-weight: 700; margin-top: 4px; }
+    .sim-stage-wrap[data-theme-bg="light"] .sim-mini figcaption { color: #0f172a; }
+    .sim-finale-credits {
+      margin: 8px 0 0;
+      font-size: clamp(0.54rem, 0.92vw, 0.74rem);
+      opacity: 0.9;
+    }
 
     .sim-footer {
       display: flex;
@@ -483,18 +634,101 @@
     .sim-spec {
       margin-top: 10px;
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--soft);
       border-left: 4px solid var(--accent);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
+    /* ============================================================
+       PACZKA ZDJĘĆ (CC BY / PD) I SZABLON .PPTX
+       ============================================================ */
+    .pack-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      align-items: center;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 14px;
+    }
+    .photo-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card-media {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .photo-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fde68a;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .photo-card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .photo-card-body strong { font-size: 0.95rem; line-height: 1.3; }
+    .photo-credit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .photo-credit a { color: var(--accent); text-decoration: underline; }
+    .photo-card-body .btn { margin-top: auto; width: 100%; min-height: 38px; font-size: 0.85rem; }
+
+    .credit-copy-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .credit-copy-bar > div { flex: 1 1 260px; min-width: 0; }
+    .credit-copy-bar code { overflow-wrap: anywhere; }
+
     /* Tabela scenariusza */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; max-width: 100%; border-radius: 10px; }
     table.plan-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.93rem;
+      font-size: 0.91rem;
     }
     table.plan-table th, table.plan-table td {
       border: 1px solid var(--line);
@@ -502,22 +736,21 @@
       text-align: left;
       vertical-align: top;
     }
-    table.plan-table thead th {
-      background: var(--soft);
-      font-weight: 750;
-    }
-    table.plan-table tbody tr { cursor: pointer; }
-    table.plan-table tbody tr:hover { background: var(--soft); }
+    table.plan-table thead th { background: var(--soft); font-weight: 750; }
+    table.plan-table tbody tr[data-jump-slide] { cursor: pointer; }
+    table.plan-table tbody tr[data-jump-slide]:hover { background: var(--soft); }
     table.plan-table tbody tr.active-row {
       outline: 2px solid var(--accent);
+      outline-offset: -2px;
       background: var(--soft);
     }
 
     /* Kafelki wytycznych */
     .rules-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 12px;
+      margin-top: 14px;
     }
     .rule-tile {
       background: var(--bg);
@@ -525,21 +758,49 @@
       border-left: 4px solid var(--accent);
       border-radius: 10px;
       padding: 12px 14px;
-      font-size: 0.93rem;
+      font-size: 0.9rem;
+      min-width: 0;
     }
     .rule-tile strong { display: block; margin-bottom: 4px; }
+
+    /* Bank haseł SPE */
+    .bank-box {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+    }
+    .bank-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .bank-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .bank-content { flex: 1 1 260px; min-width: 0; }
+    .bank-content h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .bank-content ul { margin: 0; padding-left: 20px; }
+    .bank-print-all { display: none; }
 
     /* Warsztat krok po kroku */
     .stage-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
     .stage-block {
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 16px;
       margin-bottom: 14px;
       background: var(--bg);
@@ -555,92 +816,127 @@
     }
     .stage-head h3 { margin: 0; font-size: 1.08rem; }
     .time-badge {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px 10px;
       font-size: 0.82rem;
       font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
     }
-
-    .step-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 10px;
-    }
+    .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .step-item {
       display: flex;
-      gap: 10px;
       align-items: flex-start;
+      gap: 10px;
       padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--surface);
+      border: 1px solid var(--line);
+      min-width: 0;
     }
-    .step-item.done {
+    .step-item.done, .step-item.is-done {
       background: var(--ok-bg);
       border-color: var(--ok);
     }
     .step-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
+      flex: 0 0 auto;
+      accent-color: #15803d;
       cursor: pointer;
     }
-    .step-item label { cursor: pointer; flex: 1; }
+    .step-item label { cursor: pointer; flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .sub-bullets {
       margin: 6px 0 0;
       padding-left: 18px;
       display: grid;
       gap: 4px;
     }
+    .verify-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      font-size: 0.92rem;
+    }
 
     /* Debugowanie */
     .debug-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
       gap: 12px;
     }
     .debug-card {
-      border: 1px solid var(--line);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
       border-radius: 10px;
       padding: 12px 14px;
-      background: var(--bg);
       font-size: 0.92rem;
+      min-width: 0;
     }
-    .debug-card strong { display: block; margin-bottom: 6px; color: var(--accent); }
+    .debug-card strong { display: block; color: var(--warn-ink); margin-bottom: 4px; }
 
     /* Wyzwanie PRO */
     details.pro-box {
       border: 2px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 14px 18px;
+      border-radius: 14px;
       background: var(--gold-bg);
+      padding: 14px 18px;
       margin-bottom: 20px;
     }
-    details.pro-box summary {
+    details.pro-box summary, details.teacher-box summary {
       cursor: pointer;
       font-weight: 800;
-      font-size: 1.08rem;
-      color: var(--gold);
+      font-size: 1.05rem;
+      list-style-position: outside;
     }
+    details.pro-box summary { color: var(--gold); }
     details.pro-box .step-item { margin-top: 10px; }
+
+    /* Samoocena */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .eval-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .eval-card:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--soft);
+    }
 
     /* Moduł nauczyciela */
     details.teacher-box {
-      border: 1px dashed var(--line);
-      border-radius: 12px;
-      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
       background: var(--surface);
+      padding: 14px 18px;
     }
-    details.teacher-box summary {
-      cursor: pointer;
-      font-weight: 750;
-      font-size: 1rem;
+    .spe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .spe-tile {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
     }
 
     kbd {
@@ -660,38 +956,54 @@
       background: var(--soft);
       font-family: ui-monospace, Consolas, monospace;
       font-size: 0.9em;
+      overflow-wrap: anywhere;
     }
 
-    .status-banner {
-      margin-top: 10px;
+    /* Toast status */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #34d399;
+      border-radius: 10px;
       padding: 10px 14px;
-      border-radius: 8px;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok);
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 650;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .status-banner:empty { display: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 720px) {
       .student-grid { grid-template-columns: 1fr 1fr; }
-      .sim-two-col { grid-template-columns: 1fr; gap: 8px; }
-      .sim-photo { aspect-ratio: 16 / 6; }
     }
     @media (max-width: 520px) {
       .student-grid { grid-template-columns: 1fr; }
+      header[data-portal-bar] { padding: 8px 12px; }
+      .sim-stage-wrap { aspect-ratio: 4 / 3; }
+      .sim-slide { padding: 4% 5% 13%; }
+      .sim-two-col { grid-template-columns: 0.85fr 1.15fr; gap: 4%; }
+      .sim-bullets { font-size: 0.68rem; gap: 3px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sim-track, .sim-anim-up, .sim-star, .progress-fill {
+      .sim-track, .sim-anim-up, .sim-anim-fade, .sim-star, .progress-fill {
         transition: none !important;
       }
       .sim-anim-up { transform: none; opacity: 1; }
+      .sim-anim-fade { opacity: 1; }
       .sim-star { transform: scale(1); opacity: 1; }
     }
     @media print {
-      header[data-portal-bar], .sim-section, .stage-toolbar, #btn-copy-filename, .progress-wrap {
+      header[data-portal-bar], .edit-banner, .sim-section, .pack-actions, .photo-card-body .btn, .credit-copy-bar button, .stage-toolbar, .bank-tabs, .bank-panel, #btn-copy-filename, .progress-wrap, .toast {
         display: none !important;
       }
-      body { background: #fff; color: #000; font-size: 10.5pt; }
+      body { background: #fff; color: #000; font-size: 10pt; }
       main { max-width: none; padding: 0; }
       .hero-card {
         background: #fff !important;
@@ -699,9 +1011,10 @@
         border: 2px solid #000;
         padding: 12px 14px;
       }
-      .hero-card h1, .hero-card p, .hero-kicker, .hero-pill { color: #000 !important; border-color: #000; }
+      .hero-card *, .hero-goals { color: #000 !important; background: #fff !important; border-color: #666 !important; }
       .card, .stage-block { break-inside: avoid; border-color: #666; }
       .stage-block[hidden] { display: block !important; }
+      .bank-print-all { display: block !important; }
     }
   </style>
 </head>
@@ -711,6 +1024,7 @@
   <header data-portal-bar>
     <a data-portal-return href="../#class/5">← Klasa V · Zadania praktyczne</a>
     <div class="bar-spacer">
+      <button type="button" class="btn" id="btn-edit-mode" aria-pressed="false">✏️ Tryb edycji</button>
       <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
       <button type="button" class="btn" id="btn-print">🖨️ Drukuj A4</button>
       <button type="button" class="btn" id="btn-new-student">🔄 Nowy uczeń</button>
@@ -718,14 +1032,27 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <div class="edit-banner" role="region" aria-label="Pasek trybu edycji karty">
+      <div><strong>✏️ Tryb edycji aktywny:</strong> kliknij dowolny zaznaczony tekst, tabelę, bank haseł lub krok warsztatu, aby go poprawić. Zmiany w Banku haseł od razu widać w Symulatorze 16:9.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn primary" id="btn-export-html">💾 Pobierz edytowaną kartę (.html)</button>
+        <button type="button" class="btn" id="btn-reset-edits">↺ Przywróć oryginalną treść</button>
+      </div>
+    </div>
+
     <section class="hero-card">
-      <span class="hero-kicker">Klasa V · Dział 2 · PowerPoint 2016 · Karta pracy</span>
-      <h1>🎬 Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy!</h1>
-      <p><strong>Słowo od konferansjera:</strong> Światła na sali przygasają, a na ekranie rusza Twój pokaz. Prawdziwy konferansjer nie pokazuje nudnych slajdów pełnych ścian tekstu – buduje płynną opowieść jak w kinie. Dziś w programie <strong>PowerPoint 2016</strong> stworzysz 5-slajdową prezentację <strong>„Moje TOP 3…”</strong> (wybierz ulubiony temat: gry, zwierzęta, planety, sportowcy lub wynalazki) i wykorzystasz profesjonalny trik <strong>„Bezszwowej Taśmy”</strong>, dzięki któremu slajdy połączą się w jedną płynącą scenę.</p>
-      <div class="hero-meta">
-        <span class="hero-pill">⏱️ Warsztat: 15–18 min (+ 5 min PRO)</span>
-        <span class="hero-pill">🎞️ 5 slajdów · Przejście: Wypchnięcie (Z prawej)</span>
-        <span class="hero-pill">📘 „Lubię to!” · Tematy 2.1, 2.3 i 2.5</span>
+      <div class="hero-inner">
+        <span class="hero-kicker">Klasa V · Dział 2: Prawie jak w kinie · Temat 2.3 · PowerPoint 2016 · 15–18 min</span>
+        <h1 data-editable="hero-h1">🎬 Wielka Premiera w PowerPoint 2016 – <span class="hl">Efekt Bezszwowej Taśmy!</span></h1>
+        <p data-editable="hero-lead"><strong>Słowo od konferansjera:</strong> Światła na sali przygasają, a na ekranie rusza Twój pokaz. Prawdziwy konferansjer nie pokazuje nudnych slajdów pełnych ścian tekstu – buduje płynną opowieść jak w kinie. Dziś w programie <strong>PowerPoint 2016</strong> stworzysz 5-slajdową prezentację <strong>„Moje TOP 3…”</strong> (odkrycia z szablonu albo własny temat: gry, zwierzęta, planety, sportowcy, wynalazki) z trikiem <strong>„Bezszwowej Taśmy”</strong>.</p>
+        <div class="hero-goals">
+          <div class="hero-goals-title">Na tej lekcji wykonam:</div>
+          <ul>
+            <li data-editable="goal-1">Zbuduję spójne tło, ciągły pasek u dołu i przecięte koło łączące <strong>Slajd 1 i Slajd 2</strong>.</li>
+            <li data-editable="goal-2">Ustawię płynne przejście <strong>Wypchnięcie (Z prawej)</strong> oraz automatyczne animacje (<strong>Po poprzedniej</strong>).</li>
+            <li data-editable="goal-3">Dodam prawdziwe zdjęcia na otwartych licencjach (<strong>CC BY / PD</strong>), dźwięk na Slajdzie 4 i zapiszę plik <code>TOP3_Imie_Nazwisko.pptx</code>.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -761,38 +1088,46 @@
       </div>
     </section>
 
+    <!-- 1. SYMULATOR 16:9 BEZSZWOWEJ TAŚMY -->
     <section class="card sim-section" aria-labelledby="sim-title">
-      <h2 id="sim-title">🎞️ Podgląd na żywo: jak działa Efekt Bezszwowej Taśmy?</h2>
-      <p class="muted">Wybierz swój temat „Moje TOP 3…” oraz kolor tła, a następnie przełączaj slajdy. Zwróć uwagę na <strong>dolny pasek</strong> oraz <strong>przecięte koło</strong> między Slajdem 1 a Slajdem 2!</p>
+      <h2 id="sim-title">🎞️ Podgląd na żywo 16:9: jak działa Efekt Bezszwowej Taśmy?</h2>
+      <p class="muted" style="margin-top:0">Wybierz temat pokazu „Moje TOP 3…” oraz kolor tła, a potem przełączaj slajdy na prawdziwych zdjęciach. Zwróć uwagę na <strong>dolną taśmę</strong> oraz <strong>przecięte koło</strong> między Slajdem 1 a Slajdem 2!</p>
 
-      <div class="sim-controls" role="group" aria-label="Wybierz temat pokazu">
-        <button type="button" class="btn" data-topic="gry" aria-pressed="true">🎮 Gry</button>
+      <div class="sim-controls" role="group" aria-label="Wybierz temat i ustawienia symulatora">
+        <button type="button" class="btn" data-topic="odkrycia" aria-pressed="true">🌟 Odkrycia (szablon)</button>
+        <button type="button" class="btn" data-topic="gry" aria-pressed="false">🎮 Gry</button>
         <button type="button" class="btn" data-topic="zwierzeta" aria-pressed="false">🐾 Zwierzęta</button>
         <button type="button" class="btn" data-topic="planety" aria-pressed="false">🪐 Planety</button>
         <button type="button" class="btn" data-topic="sportowcy" aria-pressed="false">⚽ Sportowcy</button>
         <button type="button" class="btn" data-topic="wynalazki" aria-pressed="false">💡 Wynalazki</button>
-        <button type="button" class="btn" id="btn-sim-bg" aria-pressed="false">🎨 Zmień kolor tła</button>
+        <button type="button" class="btn" id="btn-sim-bg">🎨 Zmień kolor tła</button>
         <button type="button" class="btn" id="btn-sim-seam" aria-pressed="false">✂️ Pokaż krawędź slajdu</button>
       </div>
 
-      <div class="sim-stage-wrap" id="sim-stage" data-theme-bg="navy" aria-live="polite">
+      <div class="sim-stage-wrap" id="sim-stage" data-theme-bg="navy" role="group" aria-label="Symulator pokazu slajdów 16:9">
         <div class="sim-track" id="sim-track">
           <!-- Slajd 1 -->
           <div class="sim-slide is-active" data-slide-idx="0">
-            <div style="z-index:4">
-              <p class="sim-wordart" id="sim-s1-title">Moje TOP 3 Gry</p>
+            <div style="position:relative;z-index:4">
+              <span class="sim-tag">Slajd 1 · Wielkie Otwarcie</span>
+              <p class="sim-wordart sim-anim-fade" id="sim-s1-title">Moje TOP 3 Odkrycia</p>
               <p class="sim-sub" id="sim-s1-author">Wielka Premiera · Klasa V</p>
             </div>
             <div class="sim-ribbon" aria-hidden="true"></div>
             <div class="sim-circle-right" aria-hidden="true"></div>
             <div class="sim-seam-line" aria-hidden="true"></div>
           </div>
+
           <!-- Slajd 2 -->
           <div class="sim-slide" data-slide-idx="1">
+            <span class="sim-credit" id="sim-s2-credit">Fot. qubodup (CC BY 2.0)</span>
             <div class="sim-two-col">
-              <div class="sim-photo" id="sim-s2-photo">🕹️<small>Zdjęcie nr 1</small></div>
+              <div class="sim-photo" id="sim-s2-photo">
+                <img id="sim-s2-img" src="./assets/pp-2-3-tasma/01-top3-gry.jpg" alt="Zbliżenie na kontroler do gier wideo">
+                <span class="sim-photo-cap" id="sim-s2-cap">Zdjęcie nr 1</span>
+              </div>
               <div class="sim-anim-up">
-                <p class="sim-wordart" style="font-size:clamp(1.1rem,2.4vw,1.7rem)">🥉 Miejsce 3: <span id="sim-s2-name">Minecraft</span></p>
+                <p class="sim-head" id="sim-s2-heading">🥉 Miejsce 3: Gry wideo</p>
                 <ul class="sim-bullets" id="sim-s2-bullets"></ul>
               </div>
             </div>
@@ -800,36 +1135,47 @@
             <div class="sim-circle-left" aria-hidden="true"></div>
             <div class="sim-seam-line" aria-hidden="true"></div>
           </div>
+
           <!-- Slajd 3 -->
           <div class="sim-slide" data-slide-idx="2">
+            <span class="sim-credit" id="sim-s3-credit">Fot. AcrylicArtist (CC BY 2.0)</span>
             <div class="sim-two-col">
-              <div class="sim-photo sim-anim-up" id="sim-s3-photo">🏎️<small>Zdjęcie nr 2</small></div>
+              <div class="sim-photo sim-anim-fade" id="sim-s3-photo">
+                <img id="sim-s3-img" src="./assets/pp-2-3-tasma/02-top3-zwierzeta.jpg" alt="Rudy lis na tle przyrody">
+                <span class="sim-photo-cap" id="sim-s3-cap">Zdjęcie nr 2</span>
+              </div>
               <div class="sim-anim-up">
-                <p class="sim-wordart" style="font-size:clamp(1.1rem,2.4vw,1.7rem)">🥈 Miejsce 2: <span id="sim-s3-name">Rocket League</span></p>
+                <p class="sim-head" id="sim-s3-heading">🥈 Miejsce 2: Rudy lis</p>
                 <ul class="sim-bullets" id="sim-s3-bullets"></ul>
               </div>
             </div>
             <div class="sim-ribbon" aria-hidden="true"></div>
             <div class="sim-seam-line" aria-hidden="true"></div>
           </div>
+
           <!-- Slajd 4 -->
           <div class="sim-slide" data-slide-idx="3">
+            <span class="sim-credit" id="sim-s4-credit">Fot. NASA/JPL (PD)</span>
             <div class="sim-two-col">
-              <div class="sim-photo" style="transform:scale(1.06)" id="sim-s4-photo">🏆<small>Zwycięzca (powiększony)</small></div>
+              <div class="sim-photo winner" id="sim-s4-photo">
+                <img id="sim-s4-img" src="./assets/pp-2-3-tasma/03-top3-kosmos-saturn.jpg" alt="Planeta Saturn z pierścieniami sfotografowana przez sondę Cassini">
+                <span class="sim-photo-cap" id="sim-s4-cap">Zwycięzca (nr 3)</span>
+              </div>
               <div>
-                <p class="sim-wordart" style="font-size:clamp(1.15rem,2.5vw,1.8rem)">🥇 Miejsce 1: <span id="sim-s4-name">Scratch</span><span class="sim-star" aria-hidden="true">⭐</span></p>
+                <p class="sim-head"><span id="sim-s4-heading">🥇 Miejsce 1: Saturn</span><span class="sim-star" aria-hidden="true">⭐</span></p>
                 <ul class="sim-bullets sim-anim-up" id="sim-s4-bullets"></ul>
               </div>
             </div>
             <div class="sim-ribbon" aria-hidden="true"></div>
             <div class="sim-seam-line" aria-hidden="true"></div>
           </div>
+
           <!-- Slajd 5 -->
           <div class="sim-slide" data-slide-idx="4">
-            <div style="z-index:4;text-align:center">
-              <p class="sim-wordart">Dziękuję za uwagę!</p>
+            <div style="position:relative;z-index:4;text-align:center">
+              <p class="sim-wordart" id="sim-s5-title" style="margin-bottom:4px">Dziękuję za uwagę!</p>
               <div class="sim-finale-row" id="sim-s5-minis"></div>
-              <p class="sim-sub" style="margin-top:10px;font-size:0.8rem">Źródła grafik: darmowy bank zdjęć / folder lekcyjny</p>
+              <p class="sim-finale-credits" id="sim-s5-credits">Fot. (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia</p>
             </div>
             <div class="sim-ribbon" aria-hidden="true"></div>
           </div>
@@ -840,16 +1186,84 @@
         <div class="sim-controls" style="margin:0">
           <button type="button" class="btn" id="sim-prev">◀ Poprzedni slajd</button>
           <button type="button" class="btn primary" id="sim-next">Następny slajd (Wypchnięcie) ▶</button>
-          <button type="button" class="btn" id="sim-play" aria-pressed="false">🎬 Pokaz automatyczny (F5)</button>
+          <button type="button" class="btn gold" id="sim-play" aria-pressed="false">🎬 Pokaz automatyczny (F5)</button>
         </div>
-        <strong id="sim-counter">Slajd 1 z 5 · Wielkie Otwarcie</strong>
+        <strong id="sim-counter" role="status" aria-live="polite">Slajd 1 z 5 · Wielkie Otwarcie</strong>
       </div>
       <div class="sim-spec" id="sim-spec" role="status" aria-live="polite"></div>
     </section>
 
+    <!-- 2. PACZKA PRAWDZIWYCH ZDJĘĆ (CC BY / PD) I SZABLON .PPTX -->
+    <section class="card" id="paczka-zasobow" aria-labelledby="pack-title">
+      <h2 id="pack-title">📸 Paczka zdjęć (CC BY / Domena publiczna) i szablon PowerPoint 2016</h2>
+      <p class="muted" style="margin-top:0">Pobierz gotowe zdjęcia wysokiej jakości bez znaków wodnych (do kategorii Gry, Zwierzęta, Planety i Sport) lub otwórz edytowalny szablon <code>.pptx</code>, który ma już przygotowane tło, Bezszwową Taśmę i przejścia.</p>
+
+      <div class="pack-actions">
+        <a class="btn primary" id="btn-download-zip" href="./assets/pp-2-3-tasma/TOP3_Bezszwowa_Tasma_Zdjecia_PP2016.zip" download="TOP3_Bezszwowa_Tasma_Zdjecia_PP2016.zip">📦 Pobierz wszystkie 4 zdjęcia + źródła (.zip)</a>
+        <a class="btn gold" id="btn-download-pptx" href="./assets/pp-2-3-tasma/TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx" download="TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx">🎞️ Pobierz edytowalny szablon PowerPoint 2016 (.pptx)</a>
+        <span class="muted" style="font-size:0.84rem">Szablon <code>.pptx</code> zawiera już tło, dolną taśmę, połówki koła na krawędziach Slajdu 1–2 oraz przejścia <em>Wypchnięcie (Z prawej)</em> — wystarczy dodać animacje i dopasować własne TOP 3.</span>
+      </div>
+
+      <div class="photo-grid">
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-3-tasma/01-top3-gry.jpg" alt="Zbliżenie makro na kontroler do gier wideo" loading="lazy">
+            <span class="photo-badge">Kategoria: Gry</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Gry (kontroler makro)</strong>
+            <p class="photo-credit">Fot. <strong>qubodup</strong> · <a href="https://www.flickr.com/photos/21051491@N02/15270260579" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-3-tasma/01-top3-gry.jpg" download="01-top3-gry.jpg">⬇ Pobierz zdjęcie 1 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-3-tasma/02-top3-zwierzeta.jpg" alt="Rudy lis na tle natury" loading="lazy">
+            <span class="photo-badge">Kategoria: Zwierzęta</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Zwierzęta (rudy lis)</strong>
+            <p class="photo-credit">Fot. <strong>AcrylicArtist</strong> · <a href="https://www.flickr.com/photos/50898682@N07/8155961497" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-3-tasma/02-top3-zwierzeta.jpg" download="02-top3-zwierzeta.jpg">⬇ Pobierz zdjęcie 2 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-3-tasma/03-top3-kosmos-saturn.jpg" alt="Planeta Saturn z pierścieniami sfotografowana przez sondę Cassini" loading="lazy">
+            <span class="photo-badge">Kategoria: Planety</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Planety (Saturn, sonda Cassini)</strong>
+            <p class="photo-credit">Fot. <strong>NASA/JPL/Space Science Institute</strong> · <a href="https://commons.wikimedia.org/wiki/File:Saturn_from_Cassini_Orbiter_(2004-10-06).jpg" target="_blank" rel="noopener noreferrer">Public Domain (Wikimedia)</a></p>
+            <a class="btn" href="./assets/pp-2-3-tasma/03-top3-kosmos-saturn.jpg" download="03-top3-kosmos-saturn.jpg">⬇ Pobierz zdjęcie 3 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-3-tasma/04-top3-sport-stadion.jpg" alt="Oświetlony stadion sportowy nocą" loading="lazy">
+            <span class="photo-badge">Kategoria: Sport</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Sport (stadion nocą)</strong>
+            <p class="photo-credit">Fot. <strong>Håkan Dahlström</strong> · <a href="https://www.flickr.com/photos/93755244@N00/7751335978" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
+            <a class="btn" href="./assets/pp-2-3-tasma/04-top3-sport-stadion.jpg" download="04-top3-sport-stadion.jpg">⬇ Pobierz zdjęcie 4 (.jpg)</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="credit-copy-bar">
+        <div><strong>Dyskretna stopka na Slajd 5 (otwarte licencje):</strong> <code id="credits-text">Fot. (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia</code></div>
+        <button type="button" class="btn" id="btn-copy-credits">📋 Kopiuj źródła</button>
+      </div>
+    </section>
+
+    <!-- 3. PLAN PREZENTACJI + WYTYCZNE -->
     <section class="card" aria-labelledby="plan-title">
-      <h2 id="plan-title">📋 Plan prezentacji (Scenariusz pokazu)</h2>
-      <p class="muted">Kliknij dowolny wiersz tabeli, aby od razu podejrzeć ten slajd w symulatorze powyżej.</p>
+      <h2 id="plan-title">📋 Plan prezentacji (Scenariusz 5 slajdów)</h2>
+      <p class="muted">Kliknij dowolny wiersz tabeli (lub zaznacz go klawiszem <kbd>Tab</kbd> i naciśnij <kbd>Enter</kbd>), aby od razu podejrzeć ten slajd w Symulatorze 16:9 powyżej.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="plan-title">
         <table class="plan-table">
           <thead>
@@ -861,51 +1275,48 @@
             </tr>
           </thead>
           <tbody id="plan-tbody">
-            <tr data-jump-slide="0" class="active-row">
+            <tr data-jump-slide="0" tabindex="0" class="active-row">
               <td><strong>1</strong></td>
-              <td><strong>Wielkie Otwarcie</strong></td>
-              <td>Tytuł w obiekcie <strong>WordArt</strong> (np. <em>Moje TOP 3 Zwierzęta</em>), podtytuł (Imię, klasa), dolny pasek sceniczny oraz koło wysunięte w połowie za <strong>prawą</strong> krawędź slajdu.</td>
+              <td data-editable="plan-t0"><strong>Wielkie Otwarcie</strong></td>
+              <td data-editable="plan-c0">Tytuł w obiekcie <strong>WordArt</strong> (np. <em>Moje TOP 3 Odkrycia</em>), podtytuł (Imię, klasa), dolny pasek sceniczny oraz koło wysunięte w połowie za <strong>prawą</strong> krawędź slajdu.</td>
               <td>Przejście: <em>Zanikanie</em> (<code>00,50</code>). Animacja tytułu: <em>Rozjaśnienie</em> (<code>00,50</code>, <em>Z poprzednią</em>).</td>
             </tr>
-            <tr data-jump-slide="1">
+            <tr data-jump-slide="1" tabindex="0">
               <td><strong>2</strong></td>
-              <td><strong>Miejsce 3</strong></td>
-              <td>Druga połowa koła wchodzi od <strong>lewej</strong> krawędzi (na tej samej wysokości!). Zdjęcie nr 1 po lewej, tytuł i maks. 3 krótkie hasła po prawej.</td>
+              <td data-editable="plan-t1"><strong>Miejsce 3</strong></td>
+              <td data-editable="plan-c1">Druga połowa koła wchodzi od <strong>lewej</strong> krawędzi (na tej samej wysokości!). Zdjęcie nr 1 po lewej, tytuł i maks. 3 krótkie hasła po prawej.</td>
               <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Animacja tekstu: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
             </tr>
-            <tr data-jump-slide="2">
+            <tr data-jump-slide="2" tabindex="0">
               <td><strong>3</strong></td>
-              <td><strong>Miejsce 2</strong></td>
-              <td>Ciągły pasek na dole, zdjęcie nr 2 po lewej, krótki opis (maks. 3 hasła) po prawej.</td>
+              <td data-editable="plan-t2"><strong>Miejsce 2</strong></td>
+              <td data-editable="plan-c2">Ciągły pasek na dole, zdjęcie nr 2 po lewej, krótki opis (maks. 3 hasła) po prawej.</td>
               <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Animacja zdjęcia: <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekstu: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
             </tr>
-            <tr data-jump-slide="3">
+            <tr data-jump-slide="3" tabindex="0">
               <td><strong>4</strong></td>
-              <td><strong>Miejsce 1 – Wielki Zwycięzca</strong></td>
-              <td>Zwycięskie zdjęcie (nr 3) powiększone, złota <strong>gwiazda</strong> z karty <em>Kształty</em> oraz krótkie uzasadnienie wyboru.</td>
+              <td data-editable="plan-t3"><strong>Miejsce 1 – Wielki Zwycięzca</strong></td>
+              <td data-editable="plan-c3">Zwycięskie zdjęcie (nr 3) powiększone, złota <strong>gwiazda</strong> z karty <em>Kształty</em> oraz krótkie uzasadnienie wyboru.</td>
               <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,25</code>) + dźwięk (np. <em>Aplauz</em> lub <em>Dzwonek</em>). Animacja gwiazdy: <em>Powiększenie</em> (<code>00,75</code>, <strong>Po poprzedniej</strong>).</td>
             </tr>
-            <tr data-jump-slide="4">
+            <tr data-jump-slide="4" tabindex="0">
               <td><strong>5</strong></td>
-              <td><strong>Kurtyna i Finał</strong></td>
-              <td>Miniatury wszystkich 3 zdjęć ustawione równo w jednej linii, napis <strong>WordArt</strong>: <em>Dziękuję za uwagę!</em> oraz źródła pobranych grafik.</td>
+              <td data-editable="plan-t4"><strong>Kurtyna i Finał</strong></td>
+              <td data-editable="plan-c4">Miniatury wszystkich 3 zdjęć ustawione równo w jednej linii, napis <strong>WordArt</strong>: <em>Dziękuję za uwagę!</em> oraz dyskretna stopka ze źródłami grafik (CC BY / PD).</td>
               <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>), dźwięk wyłączony (<em>[Bez dźwięku]</em>).</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <section class="card" aria-labelledby="rules-title">
-      <h2 id="rules-title">📏 Wytyczne techniczne (Regulamin sceny)</h2>
       <div class="rules-grid">
         <div class="rule-tile">
           <strong>💾 Zapis pliku</strong>
-          Zapisz prezentację od razu na początku pracy jako <code>TOP3_Imie_Nazwisko.pptx</code> we wskazanym folderze. Pamiętaj o skrócie <kbd>Ctrl</kbd> + <kbd>S</kbd> co kilka minut.
+          Zapisz prezentację od razu jako <code data-filename-slot>TOP3_Imie_Nazwisko.pptx</code>. Pamiętaj o skrócie <kbd>Ctrl</kbd> + <kbd>S</kbd> po każdym slajdzie.
         </div>
         <div class="rule-tile">
           <strong>🎨 Spójne tło (warunek płynnej taśmy)</strong>
-          Na wszystkich slajdach użyj tego samego, gładkiego koloru tła bez ozdobnych ramek przy krawędziach (wtedy nie będzie widać „szwu” między slajdami).
+          Na wszystkich slajdach użyj tego samego, gładkiego koloru tła bez ozdobnych ramek przy krawędziach (nie będzie widać „szwu” między slajdami).
         </div>
         <div class="rule-tile">
           <strong>👀 Zasada ostatniej ławki</strong>
@@ -920,14 +1331,41 @@
           Na slajdach 2–4 wszystkie animacje ustaw w grupie <strong>Chronometraż</strong> na start <strong>Po poprzedniej</strong> – po zmianie slajdu cały układ animuje się sam.
         </div>
         <div class="rule-tile">
-          <strong>🖼️ Legalne zdjęcia</strong>
-          Pobierz 3 wyraźne zdjęcia bez znaków wodnych (z banku darmowych grafik lub folderu lekcyjnego) i zapisz ich źródło na Slajdzie 5.
+          <strong>🖼️ Legalne zdjęcia (CC BY / PD)</strong>
+          Skorzystaj z gotowej paczki zdjęć powyżej (bez znaków wodnych) i skopiuj dyskretną stopkę autorów na Slajd 5.
         </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="workshop-title">
-      <h2 id="workshop-title">🛠️ Warsztat krok po kroku (15–18 minut)</h2>
+    <!-- 4. BANK GOTOWYCH HASEŁ (SPE + LIVE SYNC Z SYMULATOREM) -->
+    <section class="card bank-box" aria-labelledby="bank-title">
+      <h2 id="bank-title">📋 Bank gotowych haseł (Wsparcie SPE – Kopiuj 1 kliknięciem)</h2>
+      <p class="muted" style="margin-top:0">Wybierz zakładkę slajdu (dla wybranego tematu z symulatora), kliknij <strong>Kopiuj tekst slajdu</strong> i wklej w PowerPoincie skrótem <kbd>Ctrl</kbd> + <kbd>V</kbd>. W <em>Trybie edycji</em> możesz zmieniać hasła — zmiany natychmiast zaktualizują Symulator 16:9!</p>
+
+      <div class="bank-tabs" role="tablist" aria-label="Zakładki banku haseł">
+        <button type="button" class="btn" role="tab" data-bank-idx="0" aria-selected="true">Slajd 1</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="1" aria-selected="false">Slajd 2</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="2" aria-selected="false">Slajd 3</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="3" aria-selected="false">Slajd 4</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="4" aria-selected="false">Slajd 5</button>
+      </div>
+
+      <div id="bank-panel" class="bank-panel" role="tabpanel">
+        <div class="bank-content">
+          <h3 id="bank-slide-heading" data-editable="bank-heading"></h3>
+          <ul id="bank-slide-bullets" data-editable="bank-bullets"></ul>
+        </div>
+        <button type="button" class="btn primary" id="btn-copy-bank">📋 Kopiuj tekst slajdu</button>
+      </div>
+
+      <div class="bank-print-all" id="bank-print-all"></div>
+    </section>
+
+    <!-- 5. WARSZTAT KROK PO KROKU (21 KROKÓW + 5 CHECK-LISTA = 26 DATA-CHECK) -->
+    <section class="card" id="warsztat" aria-labelledby="workshop-title">
+      <h2 id="workshop-title">🛠️ Warsztat krok po kroku w MS PowerPoint 2016 (15–18 minut)</h2>
+      <p class="muted" style="margin-top:0">Zasada: 1 pole wyboru = 1 konkretna akcja przy komputerze. Możesz budować prezentację od zera albo otworzyć pobrany szablon <code>TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx</code> i skupić się na animacjach oraz treściach.</p>
+
       <div class="stage-toolbar">
         <button type="button" class="btn" id="btn-focus-stage" aria-pressed="false">🎯 Tryb skupienia SPE: pokazuj 1 etap naraz</button>
         <button type="button" class="btn" id="btn-stage-prev" hidden>← Poprzedni etap</button>
@@ -941,13 +1379,14 @@
           <span class="time-badge">⏱️ 4 min</span>
         </div>
         <ol class="step-list">
-          <li class="step-item"><input type="checkbox" id="s1-1" data-check="s1-1"><label for="s1-1"><strong>1.</strong> Uruchom <strong>PowerPoint 2016</strong> i utwórz <strong>Pustą prezentację</strong>. Zaznacz domyślne ramki tekstowe i usuń je klawiszem <kbd>Delete</kbd>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s1-2" data-check="s1-2"><label for="s1-2"><strong>2.</strong> Wejdź w kartę <strong>Projektowanie</strong> → kliknij <strong>Formatuj tło</strong> (po prawej stronie wstążki). Wybierz <strong>Wypełnienie pełne</strong>, ustaw wybrany kolor (np. ciemny granat lub bardzo jasny szary) i kliknij na samym dole przycisk <strong>Zastosuj do wszystkich</strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s1-3" data-check="s1-3"><label for="s1-3"><strong>3.</strong> Zbuduj dolną taśmę sceniczną: wejdź w <strong>Wstawianie → Kształty → Prostokąt</strong>. Narysuj cienki pasek u samego dołu slajdu — dokładnie od lewej do prawej krawędzi.</label></li>
-          <li class="step-item"><input type="checkbox" id="s1-4" data-check="s1-4"><label for="s1-4"><strong>4.</strong> Kliknij pasek i w karcie <strong>Narzędzia rysowania → Formatowanie</strong> ustaw kontrastowe <strong>Wypełnienie kształtu</strong> (np. żółty lub błękitny) oraz <strong>Kontur kształtu → Brak konturu</strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s1-5" data-check="s1-5"><label for="s1-5"><strong>5.</strong> Stwórz obiekt przecinający krawędź: wejdź w <strong>Wstawianie → Kształty → Owal</strong>. Przytrzymaj klawisz <kbd>Shift</kbd> i narysuj równe koło. Nadaj mu ten sam kolor co paskowi (<em>Brak konturu</em>) i przesuń je na prawy dolny róg tak, aby <strong>dokładnie połowa koła wystawała za prawą krawędź slajdu</strong> (zobaczysz to na miniaturze po lewej).</label></li>
-          <li class="step-item"><input type="checkbox" id="s1-6" data-check="s1-6"><label for="s1-6"><strong>6.</strong> Dodaj tytuł: kliknij <strong>Wstawianie → WordArt</strong>, wpisz tytuł swojego pokazu (np. <em>Moje TOP 3 Gry</em>). Pod spodem wstaw <strong>Pole tekstowe</strong> z imieniem i klasą.</label></li>
+          <li class="step-item"><input type="checkbox" id="s1-1" data-check="s1-1"><label for="s1-1" data-editable="step-1"><strong>1.</strong> Uruchom <strong>PowerPoint 2016</strong> i utwórz <strong>Pustą prezentację</strong>. Zaznacz domyślne ramki tekstowe, usuń je klawiszem <kbd>Delete</kbd> i od razu zapisz plik jako <code data-filename-slot>TOP3_Imie_Nazwisko.pptx</code>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s1-2" data-check="s1-2"><label for="s1-2" data-editable="step-2"><strong>2.</strong> Wejdź w kartę <strong>Projektowanie</strong> → kliknij <strong>Formatuj tło</strong> (po prawej stronie wstążki). Wybierz <strong>Wypełnienie pełne</strong>, ustaw wybrany kolor (np. ciemny granat lub bardzo jasny szary) i kliknij na samym dole przycisk <strong>Zastosuj do wszystkich</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s1-3" data-check="s1-3"><label for="s1-3" data-editable="step-3"><strong>3.</strong> Zbuduj dolną taśmę sceniczną: wejdź w <strong>Wstawianie → Kształty → Prostokąt</strong>. Narysuj cienki pasek u samego dołu slajdu — dokładnie od lewej do prawej krawędzi.</label></li>
+          <li class="step-item"><input type="checkbox" id="s1-4" data-check="s1-4"><label for="s1-4" data-editable="step-4"><strong>4.</strong> Kliknij pasek i w karcie <strong>Narzędzia rysowania → Formatowanie</strong> ustaw kontrastowe <strong>Wypełnienie kształtu</strong> (np. żółty lub błękitny) oraz <strong>Kontur kształtu → Brak konturu</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s1-5" data-check="s1-5"><label for="s1-5" data-editable="step-5"><strong>5.</strong> Stwórz obiekt przecinający krawędź: wejdź w <strong>Wstawianie → Kształty → Owal</strong>. Przytrzymaj klawisz <kbd>Shift</kbd> i narysuj równe koło. Nadaj mu ten sam kolor co paskowi (<em>Brak konturu</em>) i przesuń je na prawy dolny róg tak, aby <strong>dokładnie połowa koła wystawała za prawą krawędź slajdu</strong> (zobaczysz to na miniaturze po lewej).</label></li>
+          <li class="step-item"><input type="checkbox" id="s1-6" data-check="s1-6"><label for="s1-6" data-editable="step-6"><strong>6.</strong> Dodaj tytuł: kliknij <strong>Wstawianie → WordArt</strong>, wpisz tytuł swojego pokazu (np. <em>Moje TOP 3 Odkrycia</em>). Pod spodem wstaw <strong>Pole tekstowe</strong> z imieniem i klasą.</label></li>
         </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź miniaturę Slajdu 1 po lewej:</strong> widać równy żółty pasek na dole i dokładnie połowę koła przy prawej krawędzi slajdu.</div>
       </article>
 
       <article class="stage-block" data-stage="1">
@@ -956,13 +1395,13 @@
           <span class="time-badge">⏱️ 5 min</span>
         </div>
         <ol class="step-list">
-          <li class="step-item"><input type="checkbox" id="s2-1" data-check="s2-1"><label for="s2-1"><strong>1.</strong> Kliknij prawym przyciskiem myszy miniaturę Slajdu 1 na lewym pasku i wybierz <strong>Duplikuj slajd</strong> (lub naciśnij <kbd>Ctrl</kbd> + <kbd>D</kbd>). Dzięki temu dolny pasek znajdzie się na dokładnie tej samej wysokości!</label></li>
-          <li class="step-item"><input type="checkbox" id="s2-2" data-check="s2-2"><label for="s2-2"><strong>2.</strong> Na <strong>Slajdzie 2</strong> usuń napis WordArt i pole tekstowe z okładki. <strong>Nie usuwaj paska ani koła.</strong></label></li>
-          <li class="step-item"><input type="checkbox" id="s2-3" data-check="s2-3"><label for="s2-3"><strong>3.</strong> Chwyć koło myszą, <strong>przytrzymaj klawisz <kbd>Shift</kbd></strong> (żeby nie przesunęło się w górę ani w dół) i przeciągnij je w lewo tak, aby jego <strong>prawa połowa wchodziła na ekran od lewej krawędzi slajdu</strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s2-4" data-check="s2-4"><label for="s2-4"><strong>4.</strong> Wstaw zdjęcie dla Miejsca 3: kliknij <strong>Wstawianie → Obrazy</strong>, wybierz plik z dysku i ustaw zdjęcie po lewej stronie slajdu. W karcie <strong>Narzędzia obrazów → Formatowanie</strong> dobierz styl obrazu (np. cień lub zaokrąglone rogi).</label></li>
-          <li class="step-item"><input type="checkbox" id="s2-5" data-check="s2-5"><label for="s2-5"><strong>5.</strong> Po prawej stronie wstaw <strong>Pole tekstowe</strong> z nagłówkiem <em>Miejsce 3</em> i maksymalnie 3 krótkimi hasłami.</label></li>
-          <li class="step-item"><input type="checkbox" id="s2-6" data-check="s2-6"><label for="s2-6"><strong>6.</strong> Włącz przejście kinowe: mając zaznaczony <strong>Slajd 2</strong>, wejdź w kartę <strong>Przejścia</strong> → kliknij <strong>Wypchnięcie</strong> → kliknij <strong>Opcje efektu → Z prawej</strong> → ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s2-7" data-check="s2-7"><label for="s2-7"><strong>7.</strong> Kliknij <strong>Podgląd</strong> (lewy górny róg karty <em>Przejścia</em>). Pasek na dole połączy oba slajdy w jedną taśmę, a przecięte koło płynnie przejedzie przez ekran!</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-1" data-check="s2-1"><label for="s2-1" data-editable="step-7"><strong>1.</strong> Kliknij prawym przyciskiem myszy miniaturę Slajdu 1 na lewym pasku i wybierz <strong>Duplikuj slajd</strong> (lub naciśnij <kbd>Ctrl</kbd> + <kbd>D</kbd>). Dzięki temu dolny pasek znajdzie się na dokładnie tej samej wysokości!</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-2" data-check="s2-2"><label for="s2-2" data-editable="step-8"><strong>2.</strong> Na <strong>Slajdzie 2</strong> usuń napis WordArt i pole tekstowe z okładki. <strong>Nie usuwaj paska ani koła.</strong></label></li>
+          <li class="step-item"><input type="checkbox" id="s2-3" data-check="s2-3"><label for="s2-3" data-editable="step-9"><strong>3.</strong> Chwyć koło myszą, <strong>przytrzymaj klawisz <kbd>Shift</kbd></strong> (żeby nie przesunęło się w górę ani w dół) i przeciągnij je w lewo tak, aby jego <strong>prawa połowa wchodziła na ekran od lewej krawędzi slajdu</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-4" data-check="s2-4"><label for="s2-4" data-editable="step-10"><strong>4.</strong> Wstaw zdjęcie dla Miejsca 3: kliknij <strong>Wstawianie → Obrazy</strong>, wybierz plik z pobranej paczki (np. <code>01-top3-gry.jpg</code>) i ustaw zdjęcie po lewej stronie slajdu. W karcie <strong>Narzędzia obrazów → Formatowanie</strong> dobierz styl obrazu (np. cień lub zaokrąglone rogi).</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-5" data-check="s2-5"><label for="s2-5" data-editable="step-11"><strong>5.</strong> Po prawej stronie wstaw <strong>Pole tekstowe</strong> z nagłówkiem <em>Miejsce 3</em> i maksymalnie 3 krótkimi hasłami (możesz je skopiować z Banku haseł powyżej).</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-6" data-check="s2-6"><label for="s2-6" data-editable="step-12"><strong>6.</strong> Włącz przejście kinowe: mając zaznaczony <strong>Slajd 2</strong>, wejdź w kartę <strong>Przejścia</strong> → kliknij <strong>Wypchnięcie</strong> → kliknij <strong>Opcje efektu → Z prawej</strong> → ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-7" data-check="s2-7"><label for="s2-7" data-editable="step-13"><strong>7.</strong> Kliknij <strong>Podgląd</strong> (lewy górny róg karty <em>Przejścia</em>). Pasek na dole połączy oba slajdy w jedną taśmę, a przecięte koło płynnie przejedzie przez ekran!</label></li>
         </ol>
       </article>
 
@@ -972,15 +1411,15 @@
           <span class="time-badge">⏱️ 6 min</span>
         </div>
         <ol class="step-list">
-          <li class="step-item"><input type="checkbox" id="s3-1" data-check="s3-1"><label for="s3-1"><strong>1.</strong> Zduplikuj Slajd 2 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 3 (Miejsce 2)</strong>. Usuń połówkę koła z lewej krawędzi (zostaw dolny pasek!), podmień zdjęcie na nr 2 i zmień treść opisu. Sprawdź w karcie <strong>Przejścia</strong>, czy nadal jest ustawione <strong>Wypchnięcie (Z prawej, <code>01,00</code>)</strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s3-2" data-check="s3-2"><label for="s3-2"><strong>2.</strong> Zduplikuj Slajd 3 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 4 (Miejsce 1 – Wielki Zwycięzca)</strong>:
+          <li class="step-item"><input type="checkbox" id="s3-1" data-check="s3-1"><label for="s3-1" data-editable="step-14"><strong>1.</strong> Zduplikuj Slajd 2 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 3 (Miejsce 2)</strong>. Usuń połówkę koła z lewej krawędzi (zostaw dolny pasek!), podmień zdjęcie na nr 2 (np. <code>02-top3-zwierzeta.jpg</code>) i zmień treść opisu. Sprawdź w karcie <strong>Przejścia</strong>, czy nadal jest ustawione <strong>Wypchnięcie (Z prawej, <code>01,00</code>)</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s3-2" data-check="s3-2"><label for="s3-2" data-editable="step-15"><strong>2.</strong> Zduplikuj Slajd 3 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 4 (Miejsce 1 – Wielki Zwycięzca)</strong>:
             <ul class="sub-bullets">
-              <li>Wstaw zwycięskie zdjęcie nr 3 nieco większe niż poprzednie.</li>
+              <li>Wstaw zwycięskie zdjęcie nr 3 (np. <code>03-top3-kosmos-saturn.jpg</code> lub <code>04-top3-sport-stadion.jpg</code>) nieco większe niż poprzednie.</li>
               <li>Wstaw wyróżnienie: <strong>Wstawianie → Kształty → Gwiazda 5-ramienna</strong>. W karcie <strong>Formatowanie</strong> zmień jej kolor na złoty/żółty i usuń kontur.</li>
               <li>W karcie <strong>Przejścia</strong> ustaw <strong>Czas trwania: <code>01,25</code></strong> oraz w polu <strong>Dźwięk</strong> wybierz <em>Aplauz</em> lub <em>Dzwonek</em>.</li>
             </ul>
           </label></li>
-          <li class="step-item"><input type="checkbox" id="s3-3" data-check="s3-3"><label for="s3-3"><strong>3.</strong> Zduplikuj Slajd 4 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 5 (Finał)</strong>. Usuń opis i gwiazdę. Wstaw wszystkie 3 zdjęcia jako mniejsze miniatury w jednym równym rzędzie nad dolnym paskiem. Nad nimi dodaj napis <strong>WordArt</strong>: <em>Dziękuję za uwagę!</em> oraz małe pole tekstowe ze źródłami zdjęć. W karcie <strong>Przejścia</strong> wyłącz dźwięk (<strong>Dźwięk → [Bez dźwięku]</strong>) i ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s3-3" data-check="s3-3"><label for="s3-3" data-editable="step-16"><strong>3.</strong> Zduplikuj Slajd 4 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 5 (Finał)</strong>. Usuń opis i gwiazdę. Wstaw wszystkie 3 zdjęcia jako mniejsze miniatury w jednym równym rzędzie nad dolnym paskiem. Nad nimi dodaj napis <strong>WordArt</strong>: <em>Dziękuję za uwagę!</em> oraz małe pole tekstowe ze stopką źródeł (skopiuj 1 kliknięciem z sekcji zdjęć powyżej). W karcie <strong>Przejścia</strong> wyłącz dźwięk (<strong>Dźwięk → [Bez dźwięku]</strong>) i ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
         </ol>
       </article>
 
@@ -990,44 +1429,47 @@
           <span class="time-badge">⏱️ 3 min</span>
         </div>
         <ol class="step-list">
-          <li class="step-item"><input type="checkbox" id="s4-1" data-check="s4-1"><label for="s4-1"><strong>1.</strong> Przejdź na <strong>Slajd 1</strong>, zaznacz tytuł WordArt → karta <strong>Animacje → Rozjaśnienie</strong> → grupa <em>Chronometraż</em>: <strong>Początek: Z poprzednią</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s4-2" data-check="s4-2"><label for="s4-2"><strong>2.</strong> Przejdź na <strong>Slajd 2</strong>, zaznacz pole tekstowe z opisem → karta <strong>Animacje → Wylot</strong> → <strong>Opcje efektu → Z dołu</strong> → <strong>Początek: Po poprzedniej</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s4-3" data-check="s4-3"><label for="s4-3"><strong>3.</strong> Na <strong>Slajdzie 3</strong> dodaj animację <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do zdjęcia, a potem <em>Wylot z dołu</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do pola tekstowego.</label></li>
-          <li class="step-item"><input type="checkbox" id="s4-4" data-check="s4-4"><label for="s4-4"><strong>4.</strong> Na <strong>Slajdzie 4</strong> dodaj animację <strong>Powiększenie</strong> (<code>00,75</code>, <strong>Po poprzedniej</strong>) do złotej gwiazdy.</label></li>
-          <li class="step-item"><input type="checkbox" id="s4-5" data-check="s4-5"><label for="s4-5"><strong>5.</strong> Kliknij przycisk <strong>Okienko animacji</strong> na karcie <strong>Animacje</strong>, aby podejrzeć kolejność efektów na liście po prawej stronie.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-1" data-check="s4-1"><label for="s4-1" data-editable="step-17"><strong>1.</strong> Przejdź na <strong>Slajd 1</strong>, zaznacz tytuł WordArt → karta <strong>Animacje → Rozjaśnienie</strong> → grupa <em>Chronometraż</em>: <strong>Początek: Z poprzednią</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-2" data-check="s4-2"><label for="s4-2" data-editable="step-18"><strong>2.</strong> Przejdź na <strong>Slajd 2</strong>, zaznacz pole tekstowe z opisem → karta <strong>Animacje → Wylot</strong> → <strong>Opcje efektu → Z dołu</strong> → <strong>Początek: Po poprzedniej</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-3" data-check="s4-3"><label for="s4-3" data-editable="step-19"><strong>3.</strong> Na <strong>Slajdzie 3</strong> dodaj animację <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do zdjęcia, a potem <em>Wylot z dołu</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do pola tekstowego.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-4" data-check="s4-4"><label for="s4-4" data-editable="step-20"><strong>4.</strong> Na <strong>Slajdzie 4</strong> dodaj animację <strong>Powiększenie</strong> (<code>00,75</code>, <strong>Po poprzedniej</strong>) do złotej gwiazdy.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-5" data-check="s4-5"><label for="s4-5" data-editable="step-21"><strong>5.</strong> Kliknij przycisk <strong>Okienko animacji</strong> na karcie <strong>Animacje</strong>, aby podejrzeć kolejność efektów na liście po prawej stronie i sprawdzić, czy brak ikon myszki.</label></li>
         </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź klawiszem <kbd>F5</kbd>:</strong> po każdym naciśnięciu strzałki w prawo slajd płynnie wypycha poprzedni, taśma na dole biegnie bez szwu, a obiekty pojawiają się same.</div>
       </article>
     </section>
 
+    <!-- 6. PRÓBA GENERALNA I DEBUGOWANIE -->
     <section class="card" aria-labelledby="debug-title">
-      <h2 id="debug-title">🔍 Test i debugowanie (Próba generalna <kbd>F5</kbd>)</h2>
+      <h2 id="debug-title">🔧 Test i debugowanie (Próba generalna <kbd>F5</kbd>)</h2>
       <p class="muted">Naciśnij klawisz <kbd>F5</kbd>, przejdź całą prezentację strzałką w prawo i sprawdź te 4 punkty kontrolne:</p>
       <div class="debug-grid">
         <div class="debug-card">
-          <strong>Widać skok paska na dole między slajdami?</strong>
+          <strong>1. Widać skok paska na dole między slajdami?</strong>
           Sprawdź, czy dolny prostokąt na którymś slajdzie nie przesunął się w górę lub w dół. Skopiuj dobry pasek (<kbd>Ctrl</kbd>+<kbd>C</kbd>) i wklej go (<kbd>Ctrl</kbd>+<kbd>V</kbd>) na błędny slajd po usunięciu starego.
         </div>
         <div class="debug-card">
-          <strong>Połówki koła na Slajdzie 1 i 2 nie pasują?</strong>
+          <strong>2. Połówki koła na Slajdzie 1 i 2 nie pasują?</strong>
           Przesuń koło z wciśniętym klawiszem <kbd>Shift</kbd> i obserwuj czerwone linie prowadzące w PowerPoint 2016.
         </div>
         <div class="debug-card">
-          <strong>Slajd przesuwa się z dołu do góry zamiast z prawej?</strong>
+          <strong>3. Slajd przesuwa się z dołu do góry zamiast z prawej?</strong>
           Zaznacz ten slajd, wejdź w <strong>Przejścia → Opcje efektu</strong> i zmień kierunek na <strong>Z prawej</strong>.
         </div>
         <div class="debug-card">
-          <strong>Tekst nie pojawia się sam, tylko czeka na klik?</strong>
+          <strong>4. Tekst nie pojawia się sam, tylko czeka na klik?</strong>
           Otwórz <strong>Animacje → Okienko animacji</strong>. Jeśli obok nazwy obiektu widzisz <strong>ikonę myszki</strong>, kliknij wpis i zmień <strong>Początek</strong> na <strong>Po poprzedniej</strong>.
         </div>
       </div>
     </section>
 
+    <!-- 7. WYZWANIE DLA MISTRZA (PRO) -->
     <details class="pro-box">
       <summary>🏆 Wyzwanie dla Mistrza (Poziom PRO – ocena celująca, 5 min)</summary>
       <p style="margin:10px 0 6px">Wykonaj oba zadania dodatkowe, aby połączyć techniki znane z najlepszych prezentacji w PowerPoint 2016:</p>
       <div class="step-item">
         <input type="checkbox" id="pro-1" data-pro="pro-1">
-        <label for="pro-1"><strong>1. „Fałszywy Morph” na Slajdzie 4 (ruch + powiększenie jednocześnie):</strong>
+        <label for="pro-1" data-editable="pro-1"><strong>1. „Fałszywy Morph” na Slajdzie 4 (ruch + powiększenie jednocześnie):</strong>
           <ul class="sub-bullets">
             <li>Zaznacz zwycięskie zdjęcie nr 3 na Slajdzie 4 i przesuń je lekko w prawo.</li>
             <li>W karcie <strong>Animacje</strong> wybierz w sekcji <strong>Ścieżki ruchu</strong> opcję <strong>Linie</strong> (<strong>Opcje efektu → W lewo</strong>) i przeciągnij czerwoną kropkę docelową tam, gdzie zdjęcie ma się zatrzymać.</li>
@@ -1039,7 +1481,7 @@
       </div>
       <div class="step-item">
         <input type="checkbox" id="pro-2" data-pro="pro-2">
-        <label for="pro-2"><strong>2. Własna grafika z Painta na Ścieżce ruchu:</strong>
+        <label for="pro-2" data-editable="pro-2"><strong>2. Własna grafika z Painta na Ścieżce ruchu:</strong>
           <ul class="sub-bullets">
             <li>Otwórz program <strong>Paint</strong>, narysuj prosty własny puchar lub koronę (na białym albo dopasowanym do tła kolorze), zapisz jako plik <code>.png</code> i wstaw na <strong>Slajd 4</strong>.</li>
             <li>Dodaj do swojego rysunku animację z grupy <strong>Ścieżki ruchu</strong> (np. <em>Łuki</em> lub <em>Linie</em>) i ustaw jej <strong>Początek: Po poprzedniej</strong>.</li>
@@ -1048,25 +1490,34 @@
       </div>
     </details>
 
+    <!-- 8. CHECK-LISTA SUKCESU UCZNIA I SAMOOCENA -->
     <section class="card" aria-labelledby="check-title">
-      <h2 id="check-title">✅ Check-lista sukcesu ucznia</h2>
+      <h2 id="check-title">✅ Check-lista sukcesu ucznia i samoocena</h2>
       <ul class="step-list">
-        <li class="step-item"><input type="checkbox" id="c-1" data-check="c-1"><label for="c-1">Zapisałem plik pod nazwą <code data-filename-slot>TOP3_Imie_Nazwisko.pptx</code>.</label></li>
+        <li class="step-item"><input type="checkbox" id="c-1" data-check="c-1"><label for="c-1">Zapisałem/am plik pod nazwą <code data-filename-slot>TOP3_Imie_Nazwisko.pptx</code>.</label></li>
         <li class="step-item"><input type="checkbox" id="c-2" data-check="c-2"><label for="c-2">Wszystkie 5 slajdów ma spójne, jednolite tło, czytelne czcionki i maks. 3 krótkie punkty na slajd.</label></li>
         <li class="step-item"><input type="checkbox" id="c-3" data-check="c-3"><label for="c-3">Na slajdach 2–5 działa przejście <strong>Wypchnięcie (Z prawej)</strong> z równym paskiem scenicznym na dole oraz przeciętym kołem między Slajdem 1 i 2.</label></li>
-        <li class="step-item"><input type="checkbox" id="c-4" data-check="c-4"><label for="c-4">Na Slajdzie 4 dodałem dźwięk przejścia i złotą gwiazdę, a wszystkie animacje tekstu uruchamiają się automatycznie (<strong>Po poprzedniej</strong>).</label></li>
-        <li class="step-item"><input type="checkbox" id="c-5" data-check="c-5"><label for="c-5">Przetestowałem pokaz klawiszem <kbd>F5</kbd> i umieściłem źródła grafik na Slajdzie 5.</label></li>
+        <li class="step-item"><input type="checkbox" id="c-4" data-check="c-4"><label for="c-4">Na Slajdzie 4 dodałem/am dźwięk przejścia i złotą gwiazdę, a wszystkie animacje tekstu uruchamiają się automatycznie (<strong>Po poprzedniej</strong>).</label></li>
+        <li class="step-item"><input type="checkbox" id="c-5" data-check="c-5"><label for="c-5">Przetestowałem/am pokaz klawiszem <kbd>F5</kbd> i umieściłem/am dyskretne źródła grafik (CC BY / PD) na Slajdzie 5.</label></li>
       </ul>
+
+      <h3>Jak oceniasz swoją dzisiejszą pracę?</h3>
+      <div class="eval-grid" role="radiogroup" aria-label="Samoocena pracy">
+        <label class="eval-card"><input type="radio" name="self_eval" value="solo"> 🌟 Wykonałem/am samodzielnie</label>
+        <label class="eval-card"><input type="radio" name="self_eval" value="help"> 🤝 Potrzebowałem/am małej pomocy</label>
+        <label class="eval-card"><input type="radio" name="self_eval" value="practice"> 💪 Muszę jeszcze poćwiczyć</label>
+      </div>
     </section>
 
+    <!-- 9. MODUŁ METODYCZNY DLA NAUCZYCIELA -->
     <details class="teacher-box">
-      <summary>📚 Moduł metodyczny dla nauczyciela (Podstawa programowa, wymagania „Lubię to!” i klucz)</summary>
+      <summary>📚 Moduł metodyczny dla nauczyciela (Podstawa programowa, wymagania „Lubię to!”, klucz i wsparcie SPE)</summary>
 
       <h3>Odniesienie do podstawy programowej (klasy IV–VI)</h3>
       <ul>
         <li><strong>II.3d:</strong> tworzenie krótkich prezentacji multimedialnych łączących tekst z grafiką, korzystanie z gotowych szablonów lub projektowanie według własnych pomysłów.</li>
         <li><strong>III.2a:</strong> wyszukiwanie potrzebnych informacji i zasobów edukacyjnych w sieci komputerowej.</li>
-        <li><strong>V.2:</strong> respektowanie prawa do prywatności danych i własności intelektualnej (podanie źródeł pobranych grafik na Slajdzie 5).</li>
+        <li><strong>V.2:</strong> respektowanie prawa do prywatności danych i własności intelektualnej (podanie autorów i otwartych licencji pobranych grafik na Slajdzie 5).</li>
       </ul>
 
       <h3>Wymagania edukacyjne programu „Lubię to!” (Dział 2, tematy 2.1, 2.3 i 2.5)</h3>
@@ -1095,51 +1546,100 @@
         <li><strong>Przejście między Slajdem 1 a 2:</strong> Koło bez konturu na Slajdzie 1 ma środek dokładnie na prawej krawędzi obszaru roboczego, a na Slajdzie 2 – na lewej krawędzi na tej samej wysokości Y. W trybie pokazu (<kbd>F5</kbd>) daje to złudzenie jednego obiektu płynącego po ciągłej planszy.</li>
         <li><strong>Okienko animacji:</strong> Na Slajdach 2–4 brak ikon myszki (wszystkie zdarzenia ustawione na <em>Po poprzedniej</em> lub <em>Z poprzednią</em>). W zadaniu na ocenę celującą zdjęcie nr 3 ma dwa wpisy o równej długości <code>01,25</code> (<em>Linie</em> + <em>Powiększ/Zmniejsz</em> ustawione <em>Z poprzednią</em>, płynny początek/koniec ok. <code>0,6 s</code>), a grafika z Painta porusza się po własnej <em>Ścieżce ruchu</em>.</li>
       </ul>
+
+      <h3>Wskazówki wsparcia SPE (Scaffolding)</h3>
+      <div class="spe-grid">
+        <div class="spe-tile"><strong>1. Gotowy szablon .pptx</strong><br>Uczniom wymagającym wsparcia udostępnij plik <code>TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx</code> — ma już ustawioną Bezszwową Taśmę i połówki koła, więc uczeń skupia się na treści i animacjach.</div>
+        <div class="spe-tile"><strong>2. Tryb skupienia (1 etap naraz)</strong><br>Włącz przycisk <em>Tryb skupienia SPE</em> nad warsztatem oraz <em>Czcionkę SPE</em> na górnym pasku, aby ograniczyć bodźce wzrokowe i ułatwić czytanie kroków.</div>
+        <div class="spe-tile"><strong>3. Bank gotowych haseł</strong><br>Uczeń może kopiować tytuły i hasła z Banku 1 kliknięciem (albo dostosować je w <em>Trybie edycji</em>) zamiast przepisywać tekst ze ściany tablicy.</div>
+      </div>
     </details>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
       const STORAGE_KEY = 'informatyka-kl5-tasma-v1';
-      const TOPICS = {
+      const EDIT_KEY = 'ppt-bezszwowa-tasma-edits-v1';
+      const CREDIT_FOOTER = 'Fot. (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia';
+
+      const PHOTOS = {
         gry: {
-          title: 'Moje TOP 3 Gry',
-          items: [
-            { icon: '🕹️', name: 'Minecraft', points: ['Budowanie własnych światów', 'Kreatywna zabawa z klasą', 'Nauka logicznego planowania'] },
-            { icon: '🏎️', name: 'Rocket League', points: ['Szybkie mecze drużynowe', 'Refleks i precyzja sterowania', 'Współpraca w zespole'] },
-            { icon: '🐱', name: 'Scratch', points: ['Tworzę własne gry', 'Programowanie z kolorowych bloków', 'Dzielę się pomysłami'] }
+          src: './assets/pp-2-3-tasma/01-top3-gry.jpg',
+          alt: 'Zbliżenie makro na kontroler do gier wideo',
+          credit: 'Fot. qubodup (CC BY 2.0)'
+        },
+        zwierzeta: {
+          src: './assets/pp-2-3-tasma/02-top3-zwierzeta.jpg',
+          alt: 'Rudy lis na tle przyrody',
+          credit: 'Fot. AcrylicArtist (CC BY 2.0)'
+        },
+        kosmos: {
+          src: './assets/pp-2-3-tasma/03-top3-kosmos-saturn.jpg',
+          alt: 'Planeta Saturn z pierścieniami sfotografowana przez sondę Cassini',
+          credit: 'Fot. NASA/JPL (PD)'
+        },
+        sport: {
+          src: './assets/pp-2-3-tasma/04-top3-sport-stadion.jpg',
+          alt: 'Oświetlony stadion sportowy nocą',
+          credit: 'Fot. Håkan Dahlström (CC BY 2.0)'
+        }
+      };
+
+      const DEFAULT_TOPICS = {
+        odkrycia: {
+          slides: [
+            { heading: 'Moje TOP 3 Odkrycia', bullets: ['Wielka Premiera · Efekt Bezszwowej Taśmy'] },
+            { heading: '🥉 Miejsce 3: Gry wideo', bullets: ['Rozwijają refleks i współpracę', 'Własne światy budowane z wyobraźni', 'Pamiętaj o przerwach od ekranu'], photo: 'gry', short: '#3 Gry wideo' },
+            { heading: '🥈 Miejsce 2: Rudy lis', bullets: ['Niezwykły słuch i zwinność w lesie', 'Puszysty ogon pomaga w równowadze', 'Mistrz przetrwania w mieście i naturze'], photo: 'zwierzeta', short: '#2 Rudy lis' },
+            { heading: '🥇 Miejsce 1: Saturn', bullets: ['Słynne pierścienie z lodu i skał', 'Druga największa planeta w Układzie', 'Zbadany z bliska przez sondę Cassini'], photo: 'kosmos', short: '#1 Saturn' },
+            { heading: 'Dziękuję za uwagę!', bullets: [CREDIT_FOOTER] }
+          ]
+        },
+        gry: {
+          slides: [
+            { heading: 'Moje TOP 3 Gry', bullets: ['Wielka Premiera · Świat gier i programowania'] },
+            { heading: '🥉 Miejsce 3: Minecraft', bullets: ['Budowanie własnych światów', 'Kreatywna zabawa z klasą', 'Nauka logicznego planowania'], photo: 'gry', short: '#3 Minecraft' },
+            { heading: '🥈 Miejsce 2: Rocket League', bullets: ['Szybkie mecze drużynowe na arenie', 'Refleks i precyzja sterowania', 'Współpraca w zespole'], photo: 'sport', short: '#2 Rocket League' },
+            { heading: '🥇 Miejsce 1: Scratch', bullets: ['Tworzę własne gry i animacje', 'Programowanie z kolorowych bloków', 'Dzielę się pomysłami z klasą'], photo: 'gry', short: '#1 Scratch' },
+            { heading: 'Dziękuję za uwagę!', bullets: [CREDIT_FOOTER] }
           ]
         },
         zwierzeta: {
-          title: 'Moje TOP 3 Zwierzęta',
-          items: [
-            { icon: '🦉', name: 'Sowa śnieżna', points: ['Bezgłośny lot w nocy', 'Doskonały wzrok i słuch', 'Mieszka na dalekiej północy'] },
-            { icon: '🐬', name: 'Delfin', points: ['Niezwykle inteligentny ssak', 'Porozumiewa się echolokacją', 'Żyje w przyjaznych stadach'] },
-            { icon: '🦊', name: 'Lis rudy', points: ['Sprytny i bardzo zwinny', 'Puszysty ogon daje ciepło', 'Świetny tropiciel w lesie'] }
+          slides: [
+            { heading: 'Moje TOP 3 Zwierzęta', bullets: ['Wielka Premiera · Zaskakująca przyroda'] },
+            { heading: '🥉 Miejsce 3: Sowa śnieżna', bullets: ['Bezgłośny lot w nocy', 'Doskonały wzrok i słuch', 'Mieszka na dalekiej północy'], photo: 'zwierzeta', short: '#3 Sowa śnieżna' },
+            { heading: '🥈 Miejsce 2: Delfin', bullets: ['Niezwykle inteligentny ssak', 'Porozumiewa się echolokacją', 'Żyje w przyjaznych stadach'], photo: 'zwierzeta', short: '#2 Delfin' },
+            { heading: '🥇 Miejsce 1: Lis rudy', bullets: ['Sprytny i bardzo zwinny', 'Puszysty ogon daje ciepło', 'Świetny tropiciel w lesie'], photo: 'zwierzeta', short: '#1 Lis rudy' },
+            { heading: 'Dziękuję za uwagę!', bullets: [CREDIT_FOOTER] }
           ]
         },
         planety: {
-          title: 'Moje TOP 3 Planety',
-          items: [
-            { icon: '🔴', name: 'Mars', points: ['Czerwona planeta skalista', 'Najwyższy wulkan Olympus Mons', 'Badany przez łaziki kosmiczne'] },
-            { icon: '🪐', name: 'Saturn', points: ['Słynne pierścienie z lodu', 'Gazowy olbrzym w układzie', 'Ponad sto odkrytych księżyców'] },
-            { icon: '🌍', name: 'Ziemia', points: ['Jedyna planeta z życiem', 'Ciekła woda i tlen', 'Chroniona polem magnetycznym'] }
+          slides: [
+            { heading: 'Moje TOP 3 Planety', bullets: ['Wielka Premiera · Podróż przez kosmos'] },
+            { heading: '🥉 Miejsce 3: Mars', bullets: ['Czerwona planeta skalista', 'Najwyższy wulkan Olympus Mons', 'Badany przez łaziki kosmiczne'], photo: 'kosmos', short: '#3 Mars' },
+            { heading: '🥈 Miejsce 2: Ziemia', bullets: ['Jedyna znana planeta z życiem', 'Ciekła woda i tlen w atmosferze', 'Chroniona polem magnetycznym'], photo: 'kosmos', short: '#2 Ziemia' },
+            { heading: '🥇 Miejsce 1: Saturn', bullets: ['Słynne pierścienie z lodu', 'Gazowy olbrzym w Układzie Słonecznym', 'Ponad sto odkrytych księżyców'], photo: 'kosmos', short: '#1 Saturn' },
+            { heading: 'Dziękuję za uwagę!', bullets: [CREDIT_FOOTER] }
           ]
         },
         sportowcy: {
-          title: 'Moje TOP 3 Sportowcy',
-          items: [
-            { icon: '🎾', name: 'Iga Świątek', points: ['Liderka światowego tenisa', 'Niesamowita koncentracja na korcie', 'Zwyciężczyni turniejów Wielkiego Szlema'] },
-            { icon: '🏐', name: 'Tomasz Fornal', points: ['Kluczowy przyjmujący reprezentacji', 'Świetna gra zespołowa', 'Waleczność w każdym secie'] },
-            { icon: '⚽', name: 'Robert Lewandowski', points: ['Kapitan reprezentacji Polski', 'Setki strzelonych bramek', 'Wzór ciężkiego treningu'] }
+          slides: [
+            { heading: 'Moje TOP 3 Sportowcy', bullets: ['Wielka Premiera · Emocje na stadionie'] },
+            { heading: '🥉 Miejsce 3: Iga Świątek', bullets: ['Liderka światowego tenisa', 'Niesamowita koncentracja na korcie', 'Zwyciężczyni turniejów Wielkiego Szlema'], photo: 'sport', short: '#3 Iga Świątek' },
+            { heading: '🥈 Miejsce 2: Tomasz Fornal', bullets: ['Kluczowy przyjmujący reprezentacji', 'Świetna gra zespołowa', 'Waleczność w każdym secie'], photo: 'sport', short: '#2 Tomasz Fornal' },
+            { heading: '🥇 Miejsce 1: Robert Lewandowski', bullets: ['Kapitan reprezentacji Polski', 'Setki strzelonych bramek', 'Wzór ciężkiego treningu'], photo: 'sport', short: '#1 R. Lewandowski' },
+            { heading: 'Dziękuję za uwagę!', bullets: [CREDIT_FOOTER] }
           ]
         },
         wynalazki: {
-          title: 'Moje TOP 3 Wynalazki',
-          items: [
-            { icon: '🖨️', name: 'Druk 3D', points: ['Tworzy przedmioty warstwa po warstwie', 'Pomaga w medycynie i nauce', 'Pozwala budować prototypy'] },
-            { icon: '🛰️', name: 'Satelity GPS', points: ['Dokładna nawigacja na świecie', 'Pomagają służbom ratunkowym', 'Krążą na orbicie Ziemi'] },
-            { icon: '💻', name: 'Komputer', points: ['Łączy wiedzę, naukę i twórczość', 'Przetwarza dane w milisekundach', 'Otwiera drzwi do programowania'] }
+          slides: [
+            { heading: 'Moje TOP 3 Wynalazki', bullets: ['Wielka Premiera · Technologia przyszłości'] },
+            { heading: '🥉 Miejsce 3: Oświetlenie LED', bullets: ['Rozświetla wielkie stadiony nocą', 'Zużywa znacznie mniej energii', 'Długa żywotność i ekologia'], photo: 'sport', short: '#3 Oświetlenie LED' },
+            { heading: '🥈 Miejsce 2: Sondy i satelity GPS', bullets: ['Dokładna nawigacja na całym świecie', 'Badają odległe planety jak Saturn', 'Pomagają służbom ratunkowym'], photo: 'kosmos', short: '#2 Satelity GPS' },
+            { heading: '🥇 Miejsce 1: Komputer i konsole', bullets: ['Łączą wiedzę, naukę i twórczość', 'Przetwarzają dane w milisekundach', 'Otwierają drzwi do programowania'], photo: 'gry', short: '#1 Komputer' },
+            { heading: 'Dziękuję za uwagę!', bullets: [CREDIT_FOOTER] }
           ]
         }
       };
@@ -1149,24 +1649,129 @@
         { name: 'Miejsce 3', text: 'Slajd 2 · Przejście: Wypchnięcie (Z prawej, 01,00) · Druga połowa koła wchodzi z lewej krawędzi · Tekst: Wylot z dołu (00,50, Po poprzedniej).' },
         { name: 'Miejsce 2', text: 'Slajd 3 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Rozjaśnienie (00,50, Po poprzedniej) · Tekst: Wylot z dołu (00,50, Po poprzedniej).' },
         { name: 'Miejsce 1 – Zwycięzca', text: 'Slajd 4 · Przejście: Wypchnięcie (Z prawej, 01,25) + dźwięk (Aplauz / Dzwonek) · Złota gwiazda: Powiększenie (00,75, Po poprzedniej).' },
-        { name: 'Kurtyna i Finał', text: 'Slajd 5 · Przejście: Wypchnięcie (Z prawej, 01,00), [Bez dźwięku] · 3 miniatury w linii, WordArt „Dziękuję za uwagę!” oraz źródła grafik.' }
+        { name: 'Kurtyna i Finał', text: 'Slajd 5 · Przejście: Wypchnięcie (Z prawej, 01,00), [Bez dźwięku] · 3 miniatury w linii, WordArt „Dziękuję za uwagę!” oraz dyskretne źródła grafik.' }
       ];
 
-      let state = {
-        name: '', klass: 'V', date: '', desk: '',
-        topic: 'gry', bg: 'navy', slide: 0,
-        focusStage: false, stageIndex: 0, checks: {}, pro: {}
-      };
+      function cloneTopics(src) {
+        const out = {};
+        for (const [k, v] of Object.entries(src)) {
+          out[k] = {
+            slides: v.slides.map(s => ({
+              heading: s.heading,
+              bullets: [...s.bullets],
+              photo: s.photo,
+              short: s.short
+            }))
+          };
+        }
+        return out;
+      }
+
+      function freshState() {
+        return {
+          name: '', klass: 'V', date: new Date().toLocaleDateString('pl-PL'), desk: '',
+          topic: 'odkrycia', bg: 'navy', slide: 0, bankIdx: 0,
+          focusStage: false, stageIndex: 0, checks: {}, pro: {}, selfEval: ''
+        };
+      }
+
+      let state = freshState();
       try {
         const saved = sessionStorage.getItem(STORAGE_KEY);
-        if (saved) state = { ...state, ...JSON.parse(saved) };
+        if (saved) state = Object.assign(freshState(), JSON.parse(saved));
+      } catch {}
+      if (!DEFAULT_TOPICS[state.topic]) state.topic = 'odkrycia';
+      if (!state.checks || typeof state.checks !== 'object') state.checks = {};
+      if (!state.pro || typeof state.pro !== 'object') state.pro = {};
+
+      let topicsData = cloneTopics(DEFAULT_TOPICS);
+      let customEdits = {};
+      const bankPanelEl = document.getElementById('bank-panel');
+      try {
+        if (bankPanelEl.dataset.savedBank) {
+          const embedded = JSON.parse(bankPanelEl.dataset.savedBank);
+          if (embedded && typeof embedded === 'object') {
+            for (const k of Object.keys(DEFAULT_TOPICS)) {
+              if (embedded[k] && Array.isArray(embedded[k].slides) && embedded[k].slides.length === 5) {
+                topicsData[k] = embedded[k];
+              }
+            }
+          }
+        }
+      } catch {}
+      try {
+        const rawEd = localStorage.getItem(EDIT_KEY);
+        if (rawEd) {
+          const parsed = JSON.parse(rawEd);
+          if (parsed.topics && typeof parsed.topics === 'object') {
+            for (const k of Object.keys(DEFAULT_TOPICS)) {
+              if (parsed.topics[k] && Array.isArray(parsed.topics[k].slides) && parsed.topics[k].slides.length === 5) {
+                topicsData[k] = parsed.topics[k];
+              }
+            }
+          }
+          if (parsed.fields && typeof parsed.fields === 'object') customEdits = parsed.fields;
+        }
       } catch {}
 
       function save() {
         try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
+      function saveEdits() {
+        try { localStorage.setItem(EDIT_KEY, JSON.stringify({ topics: topicsData, fields: customEdits })); } catch {}
+        try { bankPanelEl.dataset.savedBank = JSON.stringify(topicsData); } catch {}
+      }
 
-      // Metryczka i generator nazwy pliku
+      function el(tag, attrs = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'className') node.className = v;
+          else node.setAttribute(k, v);
+        }
+        children.forEach(ch => { if (ch !== null && ch !== undefined) node.append(ch); });
+        return node;
+      }
+
+      // Przywróć zapisane edycje pól tekstowych
+      document.querySelectorAll('[data-editable]').forEach(node => {
+        const key = node.dataset.editable;
+        if (key === 'bank-heading' || key === 'bank-bullets') return;
+        if (customEdits[key]) node.textContent = customEdits[key];
+      });
+
+      // Toast i schowek
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      async function copyToClipboard(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(msg || 'Skopiowano do schowka!');
+          return true;
+        } catch {
+          showToast('Zaznacz tekst ręcznie i naciśnij Ctrl + C');
+          return false;
+        }
+      }
+
+      // ===== Metryczka i generator nazwy pliku =====
       const nameIn = document.getElementById('student-name');
       const classIn = document.getElementById('student-class');
       const dateIn = document.getElementById('student-date');
@@ -1175,96 +1780,126 @@
 
       function cleanPart(str, fallback) {
         const out = String(str || '').trim().normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '').replace(/[łŁ]/g, 'l')
+          .replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L')
           .replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
         return out || fallback;
       }
 
+      function updateAuthorLine() {
+        const s0 = activeSlides()[0];
+        const sub = (s0.bullets && s0.bullets[0]) || 'Wielka Premiera';
+        const kl = String(state.klass || '').trim() || 'V';
+        const authorLine = state.name.trim()
+          ? `${sub} · ${state.name.trim()} (klasa ${kl})`
+          : `${sub} · Klasa ${kl}`;
+        document.getElementById('sim-s1-author').textContent = authorLine;
+      }
+
       function updateFilename() {
-        const parts = (state.name || '').trim().split(/\s+/).filter(Boolean);
+        const parts = String(state.name || '').trim().split(/\s+/).filter(Boolean);
         const imie = cleanPart(parts[0], 'Imie');
         const nazw = cleanPart(parts.slice(1).join('_'), 'Nazwisko');
         const full = `TOP3_${imie}_${nazw}.pptx`;
         filePreview.textContent = full;
-        document.querySelectorAll('[data-filename-slot]').forEach(el => { el.textContent = full; });
-        const authorLine = (state.name.trim() ? `${state.name.trim()} · ` : 'Wielka Premiera · ') + `Klasa ${state.klass.trim() || 'V'}`;
-        document.getElementById('sim-s1-author').textContent = authorLine;
+        document.querySelectorAll('[data-filename-slot]').forEach(slot => { slot.textContent = full; });
+        updateAuthorLine();
       }
 
-      nameIn.value = state.name; classIn.value = state.klass; dateIn.value = state.date; deskIn.value = state.desk;
-      nameIn.oninput = () => { state.name = nameIn.value; updateFilename(); save(); };
-      classIn.oninput = () => { state.klass = classIn.value; updateFilename(); save(); };
-      dateIn.oninput = () => { state.date = dateIn.value; save(); };
-      deskIn.oninput = () => { state.desk = deskIn.value; save(); };
+      function activeSlides() {
+        return (topicsData[state.topic] || topicsData.odkrycia).slides;
+      }
 
-      document.getElementById('btn-copy-filename').onclick = async () => {
+      nameIn.value = state.name;
+      classIn.value = state.klass;
+      dateIn.value = state.date;
+      deskIn.value = state.desk;
+
+      nameIn.addEventListener('input', () => { state.name = nameIn.value; updateFilename(); save(); });
+      classIn.addEventListener('input', () => { state.klass = classIn.value; updateFilename(); save(); });
+      dateIn.addEventListener('input', () => { state.date = dateIn.value; save(); });
+      deskIn.addEventListener('input', () => { state.desk = deskIn.value; save(); });
+
+      document.getElementById('btn-copy-filename').addEventListener('click', async () => {
         const txt = filePreview.textContent;
+        const ok = await copyToClipboard(txt, `Skopiowano nazwę: ${txt}`);
         const status = document.getElementById('copy-status');
-        try {
-          await navigator.clipboard.writeText(txt);
-          status.textContent = '✓ Skopiowano nazwę pliku!';
-        } catch {
-          status.textContent = 'Zaznacz i skopiuj nazwę: ' + txt;
-        }
+        status.textContent = ok ? '✓ Skopiowano!' : 'Zaznacz i skopiuj ręcznie';
         setTimeout(() => { status.textContent = ''; }, 3000);
-      };
+      });
+      document.getElementById('btn-copy-credits').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('credits-text').textContent, 'Skopiowano dyskretną stopkę ze źródłami (CC BY / PD)!');
+      });
 
-      // Symulator Bezszwowej Taśmy
+      // ===== Symulator 16:9 Bezszwowej Taśmy =====
       const stageEl = document.getElementById('sim-stage');
       const trackEl = document.getElementById('sim-track');
       const slides = [...trackEl.querySelectorAll('.sim-slide')];
-      const planRows = [...document.querySelectorAll('#plan-tbody tr')];
+      const planRows = [...document.querySelectorAll('#plan-tbody tr[data-jump-slide]')];
       const BG_ORDER = ['navy', 'light', 'emerald'];
+      const BG_NAMES = { navy: 'granatowe', light: 'jasnoszare', emerald: 'szmaragdowe' };
       let playTimer = null;
 
       function renderTopic() {
-        const t = TOPICS[state.topic] || TOPICS.gry;
-        document.getElementById('sim-s1-title').textContent = t.title;
-        [0, 1, 2].forEach(idx => {
-          const item = t.items[idx];
-          const sNum = idx + 2;
-          const photo = document.getElementById(`sim-s${sNum}-photo`);
-          photo.textContent = '';
-          photo.append(document.createTextNode(item.icon));
-          const sm = document.createElement('small');
-          sm.textContent = idx === 2 ? 'Zwycięzca (nr 3)' : `Zdjęcie nr ${idx + 1}`;
-          photo.append(sm);
-          document.getElementById(`sim-s${sNum}-name`).textContent = item.name;
+        const sArr = activeSlides();
+        document.getElementById('sim-s1-title').textContent = sArr[0].heading;
+        updateAuthorLine();
+
+        [1, 2, 3].forEach(idx => {
+          const s = sArr[idx];
+          const sNum = idx + 1;
+          const photoInfo = PHOTOS[s.photo] || PHOTOS.gry;
+          const img = document.getElementById(`sim-s${sNum}-img`);
+          img.src = photoInfo.src;
+          img.alt = photoInfo.alt;
+          document.getElementById(`sim-s${sNum}-cap`).textContent = idx === 3 ? 'Zwycięzca (nr 3)' : `Zdjęcie nr ${idx}`;
+          document.getElementById(`sim-s${sNum}-credit`).textContent = photoInfo.credit;
+          document.getElementById(`sim-s${sNum}-heading`).textContent = s.heading;
+
           const ul = document.getElementById(`sim-s${sNum}-bullets`);
           ul.textContent = '';
-          item.points.forEach(pt => {
-            const li = document.createElement('li');
-            li.textContent = pt;
-            ul.append(li);
-          });
+          s.bullets.slice(0, 3).forEach(pt => ul.append(el('li', {}, pt)));
         });
+
+        document.getElementById('sim-s5-title').textContent = sArr[4].heading;
+        document.getElementById('sim-s5-credits').textContent = (sArr[4].bullets && sArr[4].bullets[0]) || CREDIT_FOOTER;
+
         const minis = document.getElementById('sim-s5-minis');
         minis.textContent = '';
-        t.items.forEach((item, idx) => {
-          const box = document.createElement('div');
-          box.className = 'sim-mini';
-          box.textContent = item.icon;
-          const sm = document.createElement('small');
-          sm.textContent = `#${3 - idx} ${item.name}`;
-          box.append(sm);
-          minis.append(box);
+        [1, 2, 3].forEach(idx => {
+          const s = sArr[idx];
+          const photoInfo = PHOTOS[s.photo] || PHOTOS.gry;
+          const shortCap = s.heading.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^Miejsce\s+\d:\s*/i, `#${4 - idx} `);
+          minis.append(
+            el('figure', { className: 'sim-mini' },
+              el('img', { src: photoInfo.src, alt: photoInfo.alt }),
+              el('figcaption', {}, shortCap || s.short || `Zdjęcie ${idx}`)
+            )
+          );
         });
+
         document.querySelectorAll('[data-topic]').forEach(b => {
           b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic));
         });
+        renderBankPrintAll();
       }
 
       function renderSlide() {
-        if (state.slide < 0) state.slide = 0;
+        if (!Number.isInteger(state.slide) || state.slide < 0) state.slide = 0;
         if (state.slide > 4) state.slide = 4;
+        if (!BG_ORDER.includes(state.bg)) state.bg = 'navy';
         trackEl.style.transform = `translateX(-${state.slide * 20}%)`;
         slides.forEach((s, i) => s.classList.toggle('is-active', i === state.slide));
-        planRows.forEach((r, i) => r.classList.toggle('active-row', i === state.slide));
+        planRows.forEach((r, i) => {
+          const active = i === state.slide;
+          r.classList.toggle('active-row', active);
+          if (active) r.setAttribute('aria-current', 'true');
+          else r.removeAttribute('aria-current');
+        });
         document.getElementById('sim-prev').disabled = state.slide === 0;
         document.getElementById('sim-next').disabled = state.slide === 4;
         const spec = SLIDE_SPECS[state.slide];
         document.getElementById('sim-counter').textContent = `Slajd ${state.slide + 1} z 5 · ${spec.name}`;
-        document.getElementById('sim-spec').textContent = spec.text;
+        document.getElementById('sim-spec').textContent = `${spec.text} Tło: ${BG_NAMES[state.bg]}.`;
         stageEl.dataset.themeBg = state.bg;
       }
 
@@ -1276,42 +1911,111 @@
       }
 
       document.querySelectorAll('[data-topic]').forEach(btn => {
-        btn.onclick = () => { state.topic = btn.dataset.topic; renderTopic(); save(); };
+        btn.addEventListener('click', () => {
+          state.topic = btn.dataset.topic;
+          renderTopic();
+          renderBank();
+          save();
+        });
       });
-      document.getElementById('btn-sim-bg').onclick = () => {
+      document.getElementById('btn-sim-bg').addEventListener('click', () => {
         const nextIdx = (BG_ORDER.indexOf(state.bg) + 1) % BG_ORDER.length;
         state.bg = BG_ORDER[nextIdx];
         renderSlide();
         save();
-      };
-      document.getElementById('btn-sim-seam').onclick = e => {
+      });
+      document.getElementById('btn-sim-seam').addEventListener('click', e => {
         const on = stageEl.classList.toggle('show-seam');
         e.currentTarget.setAttribute('aria-pressed', String(on));
-      };
-      document.getElementById('sim-prev').onclick = () => { stopAutoPlay(); state.slide--; renderSlide(); save(); };
-      document.getElementById('sim-next').onclick = () => { stopAutoPlay(); state.slide++; renderSlide(); save(); };
-      document.getElementById('sim-play').onclick = e => {
+      });
+      document.getElementById('sim-prev').addEventListener('click', () => { stopAutoPlay(); state.slide--; renderSlide(); save(); });
+      document.getElementById('sim-next').addEventListener('click', () => { stopAutoPlay(); state.slide++; renderSlide(); save(); });
+      document.getElementById('sim-play').addEventListener('click', e => {
         if (playTimer) { stopAutoPlay(); return; }
         state.slide = 0; renderSlide();
         e.currentTarget.setAttribute('aria-pressed', 'true');
         e.currentTarget.textContent = '⏹ Zatrzymaj pokaz';
         playTimer = setInterval(() => {
-          if (state.slide >= 4) { stopAutoPlay(); return; }
+          if (state.slide >= 4) { stopAutoPlay(); save(); return; }
           state.slide++;
           renderSlide();
-        }, 2000);
-      };
-      planRows.forEach(row => {
-        row.onclick = () => {
-          stopAutoPlay();
-          state.slide = Number(row.dataset.jumpSlide);
-          renderSlide();
-          save();
-          stageEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        };
+        }, 2100);
       });
 
-      // Tryb skupienia SPE (1 etap naraz)
+      function jumpToSlideRow(row) {
+        stopAutoPlay();
+        state.slide = Number(row.dataset.jumpSlide);
+        renderSlide();
+        save();
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        stageEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+      }
+      planRows.forEach(row => {
+        row.addEventListener('click', e => {
+          if (document.body.classList.contains('edit-mode') && e.target.closest('[data-editable]')) return;
+          jumpToSlideRow(row);
+        });
+        row.addEventListener('keydown', e => {
+          if (document.body.classList.contains('edit-mode')) return;
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            jumpToSlideRow(row);
+          }
+        });
+      });
+
+      // ===== Bank gotowych haseł (SPE + live sync z symulatorem) =====
+      const bankTabs = [...document.querySelectorAll('[data-bank-idx]')];
+      const bankHeadingEl = document.getElementById('bank-slide-heading');
+      const bankBulletsEl = document.getElementById('bank-slide-bullets');
+      const bankPrintAllEl = document.getElementById('bank-print-all');
+
+      function renderBankPrintAll() {
+        bankPrintAllEl.textContent = '';
+        activeSlides().forEach((s, i) => {
+          bankPrintAllEl.append(
+            el('p', {}, el('strong', {}, `Slajd ${i + 1}: `), `${s.heading} — ${s.bullets.join(' · ')}`)
+          );
+        });
+      }
+
+      function renderBank() {
+        const i = Math.max(0, Math.min(4, Number(state.bankIdx) || 0));
+        state.bankIdx = i;
+        bankTabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', String(k === i));
+        });
+        const d = activeSlides()[i];
+        bankHeadingEl.textContent = d.heading;
+        bankBulletsEl.textContent = '';
+        d.bullets.forEach(b => bankBulletsEl.append(el('li', {}, b)));
+      }
+
+      bankTabs.forEach((t, idx) => {
+        t.addEventListener('click', () => {
+          state.bankIdx = Number(t.dataset.bankIdx);
+          renderBank();
+          save();
+        });
+        t.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = e.key === 'ArrowRight' ? (idx + 1) % bankTabs.length : (idx - 1 + bankTabs.length) % bankTabs.length;
+            state.bankIdx = next;
+            renderBank();
+            save();
+            bankTabs[next].focus();
+          }
+        });
+      });
+
+      document.getElementById('btn-copy-bank').addEventListener('click', () => {
+        const d = activeSlides()[state.bankIdx];
+        const plain = [d.heading, ...d.bullets.map(b => `• ${b}`)].join('\n');
+        copyToClipboard(plain, `Skopiowano hasła Slajdu ${state.bankIdx + 1}! Wklej w PowerPoincie (Ctrl + V).`);
+      });
+
+      // ===== Tryb skupienia SPE (1 etap naraz) =====
       const stages = [...document.querySelectorAll('.stage-block')];
       const focusBtn = document.getElementById('btn-focus-stage');
       const prevStageBtn = document.getElementById('btn-stage-prev');
@@ -1320,6 +2024,8 @@
 
       function renderStages() {
         const single = Boolean(state.focusStage);
+        if (!Number.isInteger(state.stageIndex) || state.stageIndex < 0) state.stageIndex = 0;
+        if (state.stageIndex > stages.length - 1) state.stageIndex = stages.length - 1;
         focusBtn.setAttribute('aria-pressed', String(single));
         focusBtn.textContent = single ? '📋 Pokaż wszystkie 4 etapy naraz' : '🎯 Tryb skupienia SPE: pokazuj 1 etap naraz';
         prevStageBtn.hidden = !single;
@@ -1327,13 +2033,13 @@
         prevStageBtn.disabled = state.stageIndex <= 0;
         nextStageBtn.disabled = state.stageIndex >= stages.length - 1;
         stageCounter.textContent = single ? `Etap ${state.stageIndex + 1} z ${stages.length}` : '';
-        stages.forEach((el, idx) => { el.hidden = single && idx !== state.stageIndex; });
+        stages.forEach((s, idx) => { s.hidden = single && idx !== state.stageIndex; });
       }
-      focusBtn.onclick = () => { state.focusStage = !state.focusStage; renderStages(); save(); };
-      prevStageBtn.onclick = () => { if (state.stageIndex > 0) { state.stageIndex--; renderStages(); save(); } };
-      nextStageBtn.onclick = () => { if (state.stageIndex < stages.length - 1) { state.stageIndex++; renderStages(); save(); } };
+      focusBtn.addEventListener('click', () => { state.focusStage = !state.focusStage; renderStages(); save(); });
+      prevStageBtn.addEventListener('click', () => { if (state.stageIndex > 0) { state.stageIndex--; renderStages(); save(); } });
+      nextStageBtn.addEventListener('click', () => { if (state.stageIndex < stages.length - 1) { state.stageIndex++; renderStages(); save(); } });
 
-      // Check-listy i pasek postępu
+      // ===== Check-listy (26 data-check + 2 data-pro) i samoocena =====
       const mainChecks = [...document.querySelectorAll('input[data-check]')];
       const proChecks = [...document.querySelectorAll('input[data-pro]')];
       const progressLabel = document.getElementById('progress-label');
@@ -1343,43 +2049,118 @@
       function updateProgress() {
         const done = mainChecks.filter(c => c.checked).length;
         const total = mainChecks.length;
-        const pct = Math.round((done / total) * 100);
-        progressLabel.innerHTML = `Postęp na karcie pracy: <strong>${pct}%</strong> (${done} / ${total} kroków)`;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressLabel.textContent = '';
+        progressLabel.append('Postęp na karcie pracy: ', el('strong', {}, `${pct}%`), ` (${done} / ${total} kroków)`);
         progressFill.style.width = `${pct}%`;
         mainChecks.forEach(c => c.closest('.step-item')?.classList.toggle('done', c.checked));
         proChecks.forEach(c => c.closest('.step-item')?.classList.toggle('done', c.checked));
         celebrateBanner.textContent = done === total
-          ? '🎉 Brawo! Wszystkie kroki warsztatu i check-lista sukcesu są gotowe — naciśnij F5 w PowerPoincie i pokaż pokaz nauczycielowi!'
+          ? '🎉 Brawo! Wszystkie 26 kroków warsztatu i check-listy sukcesu są gotowe — naciśnij F5 w PowerPoincie i pokaż pokaz nauczycielowi!'
           : '';
       }
 
       mainChecks.forEach(c => {
         c.checked = Boolean(state.checks[c.dataset.check]);
-        c.onchange = () => { state.checks[c.dataset.check] = c.checked; updateProgress(); save(); };
+        c.addEventListener('change', () => { state.checks[c.dataset.check] = c.checked; updateProgress(); save(); });
       });
       proChecks.forEach(c => {
         c.checked = Boolean(state.pro[c.dataset.pro]);
-        c.onchange = () => { state.pro[c.dataset.pro] = c.checked; updateProgress(); save(); };
+        c.addEventListener('change', () => { state.pro[c.dataset.pro] = c.checked; updateProgress(); save(); });
+      });
+      document.querySelectorAll('input[name="self_eval"]').forEach(r => {
+        if (state.selfEval === r.value) r.checked = true;
+        r.addEventListener('change', () => { state.selfEval = r.value; save(); });
       });
 
-      document.getElementById('btn-print').onclick = () => window.print();
-      document.getElementById('btn-new-student').onclick = () => {
+      // ===== Tryb edycji karty na żywo + Eksport HTML =====
+      const btnEdit = document.getElementById('btn-edit-mode');
+      const editables = [...document.querySelectorAll('[data-editable]')];
+
+      function setEditMode(enabled) {
+        document.body.classList.toggle('edit-mode', enabled);
+        btnEdit.setAttribute('aria-pressed', String(enabled));
+        editables.forEach(node => {
+          node.contentEditable = enabled ? 'true' : 'false';
+        });
+      }
+      btnEdit.addEventListener('click', () => {
+        const next = !document.body.classList.contains('edit-mode');
+        setEditMode(next);
+        showToast(next ? 'Tryb edycji włączony — kliknij tekst, aby go zmienić.' : 'Tryb edycji wyłączony.');
+      });
+
+      document.querySelectorAll('label[data-editable]').forEach(lbl => {
+        lbl.addEventListener('click', e => {
+          if (document.body.classList.contains('edit-mode')) e.preventDefault();
+        });
+      });
+
+      editables.forEach(node => {
+        node.addEventListener('input', () => {
+          const key = node.dataset.editable;
+          if (key === 'bank-heading') {
+            activeSlides()[state.bankIdx].heading = node.textContent.trim();
+            renderTopic();
+          } else if (key === 'bank-bullets') {
+            const items = [...node.querySelectorAll('li')].map(li => li.textContent.trim()).filter(Boolean);
+            activeSlides()[state.bankIdx].bullets = items.length ? items : [node.textContent.trim()].filter(Boolean);
+            renderTopic();
+          } else {
+            customEdits[key] = node.textContent;
+          }
+          saveEdits();
+        });
+      });
+
+      document.getElementById('btn-reset-edits').addEventListener('click', () => {
+        if (!window.confirm('Przywrócić oryginalne treści karty pracy?')) return;
+        try { localStorage.removeItem(EDIT_KEY); } catch {}
+        window.location.reload();
+      });
+
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        const wasEdit = document.body.classList.contains('edit-mode');
+        setEditMode(false);
+        const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        const html = '<!doctype html>\n' + docClone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'bezszwowa-tasma-edytowana.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (wasEdit) setEditMode(true);
+        showToast('Zapisano edytowaną wersję karty (.html)!');
+      });
+
+      // ===== Drukowanie i Nowy uczeń =====
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-new-student').addEventListener('click', () => {
+        if (!window.confirm('Rozpocząć pracę nowego ucznia? Metryczka, odhaczone kroki i samoocena zostaną wyczyszczone.')) return;
         stopAutoPlay();
-        state = {
-          name: '', klass: 'V', date: '', desk: '',
-          topic: 'gry', bg: 'navy', slide: 0,
-          focusStage: false, stageIndex: 0, checks: {}, pro: {}
-        };
+        state = freshState();
         try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
-        nameIn.value = ''; classIn.value = 'V'; dateIn.value = ''; deskIn.value = '';
+        nameIn.value = ''; classIn.value = 'V'; dateIn.value = state.date; deskIn.value = '';
         mainChecks.forEach(c => { c.checked = false; });
         proChecks.forEach(c => { c.checked = false; });
-        updateFilename(); renderTopic(); renderSlide(); renderStages(); updateProgress();
-      };
+        document.querySelectorAll('input[name="self_eval"]').forEach(r => { r.checked = false; });
+        stageEl.classList.remove('show-seam');
+        document.getElementById('btn-sim-seam').setAttribute('aria-pressed', 'false');
+        document.getElementById('copy-status').textContent = '';
+        updateFilename(); renderTopic(); renderSlide(); renderBank(); renderStages(); updateProgress();
+        nameIn.focus();
+        showToast('Wyczyszczono kartę dla nowego ucznia.');
+      });
 
       updateFilename();
       renderTopic();
       renderSlide();
+      renderBank();
       renderStages();
       updateProgress();
     })();

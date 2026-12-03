@@ -1,840 +1,2549 @@
-<!DOCTYPE html>
-<html lang="pl" class="h-full">
+<!doctype html>
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karta pracy: Tekst i obraz. Najprostsza prezentacja • Klasa V • PowerPoint</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        html { scroll-behavior: smooth; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Interaktywna, edytowalna karta pracy dla klasy V: Tekst i obraz. Najprostsza prezentacja w PowerPoint 2016 (Moje hobby) – symulator 16:9, quiz, paczka zdjęć na otwartych licencjach i szablon .pptx.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <title>Tekst i obraz. Najprostsza prezentacja w PowerPoint 2016 – Moje hobby | Klasa V</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='4' y='7' width='24' height='18' rx='3' fill='none' stroke='%23facc15' stroke-width='2'/%3E%3Ctext x='11' y='21' font-size='13' fill='%23facc15' font-family='Arial' font-weight='bold'%3E5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../lesson-theme.css">
+  <link rel="stylesheet" href="../portal-design.css">
+  <script defer src="../theme.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --soft: #eef2ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #143fd9;
+      --accent-dark: #0e2fa6;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn-bg: #fff1f2;
+      --warn-border: #fda4af;
+      --warn-ink: #881337;
+    }
+    body.dark {
+      --bg: #0b1222;
+      --surface: #131f36;
+      --soft: #1d2d4d;
+      --ink: #f1f5ff;
+      --muted: #b7c5df;
+      --line: #334668;
+      --accent: #9bb4ff;
+      --accent-dark: #c5d5ff;
+      --gold: #fcd34d;
+      --gold-bg: #35270c;
+      --gold-border: #d97706;
+      --ok: #86efac;
+      --ok-bg: #113022;
+      --warn-bg: #341320;
+      --warn-border: #9f1239;
+      --warn-ink: #fecdd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--portal-font, "Segoe UI", Arial, sans-serif);
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 700;
+      z-index: 999;
+    }
+    .skip-link:focus { left: 8px; top: 8px; border-radius: 8px; }
 
-        /* Stylizacja przycisków Prawda / Fałsz */
-        .pf-radio:checked + .pf-label {
-            background-color: #ea580c;
-            border-color: #c2410c;
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
-        }
+    /* Pasek górny portalu */
+    header[data-portal-bar] {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    header[data-portal-bar] a[data-portal-return] {
+      text-decoration: none;
+      font-weight: 700;
+      background: #173baa;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    header[data-portal-bar] a[data-portal-return]:hover { background: #0d267a; color: #ffffff; }
+    .bar-spacer {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-        /* Stylizacja samooceny */
-        .self-radio:checked + .self-card {
-            background-color: #fff7ed;
-            border-color: #ea580c;
-            box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25);
-        }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
 
-        /* Czytelny wydruk na kartce A4 */
-        @media print {
-            header, footer, #toast, .no-print, #teacher-key-section {
-                display: none !important;
-            }
-            body {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                font-size: 11pt;
-            }
-            main {
-                padding: 0 !important;
-                max-width: 100% !important;
-            }
-            section {
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-                break-inside: avoid;
-                margin-bottom: 12px !important;
-                padding: 14px !important;
-            }
-            .hero-print {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                border: 2px solid #0f172a !important;
-            }
-            .hero-print * {
-                color: #0f172a !important;
-            }
-            select, input {
-                border: 1px solid #64748b !important;
-                background: #ffffff !important;
-                color: #0f172a !important;
-            }
-        }
-    
-        :focus-visible {outline:3px solid #0284c7;outline-offset:3px}
-        .pf-radio:focus-visible + .pf-label,.self-radio:focus-visible + .self-card{outline:3px solid #0284c7;outline-offset:3px}
-        @media(max-width:480px){header h1{font-size:11px!important}header a[title]{flex-shrink:0}header button{padding:8px!important}select{max-width:100%}}
-        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-        @media print{section{break-inside:auto!important}label.step-card,[id^="row-t"]{break-inside:avoid}h2,h3{break-after:avoid}}
-    </style>
-<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
-<body class="bg-slate-50 text-slate-800 min-h-full flex flex-col antialiased selection:bg-orange-600 selection:text-white">
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover { background: var(--soft); border-color: var(--accent); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .table-wrap:focus-visible, [contenteditable="true"]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn.primary {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: #0e2fa6; border-color: #0e2fa6; }
+    .btn.gold {
+      background: #facc15;
+      border-color: #ca8a04;
+      color: #0f172a;
+    }
+    .btn.gold:hover { background: #eab308; border-color: #a16207; color: #0f172a; }
+    .btn[aria-pressed="true"], .btn[aria-selected="true"] {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    .btn.gold[aria-pressed="true"] {
+      background: #ca8a04;
+      border-color: #a16207;
+      color: #ffffff;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    body.dark .btn.primary, body.dark .btn[aria-pressed="true"], body.dark .btn[aria-selected="true"] {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    body.dark .btn.gold {
+      background: #facc15;
+      border-color: #ca8a04;
+      color: #0f172a;
+    }
+    body.dark .btn.gold:hover {
+      background: #eab308;
+      color: #0f172a;
+    }
 
-    <!-- Powiadomienie (Toast) -->
-    <div role="status" aria-live="polite" id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm font-medium border border-slate-700 pointer-events-none">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
-        <span id="toast-msg">Gotowe!</span>
+    /* Tryb edycji nauczyciela */
+    .edit-banner {
+      display: none;
+      background: var(--gold-bg);
+      border: 2px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    body.edit-mode .edit-banner { display: flex; }
+    body.edit-mode [data-editable] {
+      outline: 2px dashed var(--gold-border);
+      outline-offset: 2px;
+      border-radius: 6px;
+      padding-inline: 4px;
+      cursor: text;
+    }
+
+    /* Hero kinowy */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: clamp(22px, 3.2vw, 34px);
+      background: linear-gradient(135deg, #0b132b 0%, #172546 58%, #1e293b 100%);
+      color: #f8fafc;
+      margin-bottom: 20px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.16), transparent 46%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+    .hero-card h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .hero-card h1 .hl { color: #facc15; }
+    .hero-card p {
+      margin: 0 0 14px;
+      max-width: 74ch;
+      color: #e2e8f0;
+    }
+    .hero-goals {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .hero-goals-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+    .hero-goals ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+    }
+    .hero-goals li::before { content: "✓ "; color: #facc15; font-weight: 800; }
+
+    /* Sekcje kart */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(16px, 2.4vw, 24px);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.18rem, 2.1vw, 1.48rem);
+      line-height: 1.25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 { margin: 14px 0 8px; font-size: 1.05rem; }
+    .muted { color: var(--muted); }
+
+    /* Metryczka + postęp */
+    .student-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 650;
+      min-width: 0;
+    }
+    .field input {
+      width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 500;
+    }
+    .filename-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .filename-bar code {
+      font-weight: 700;
+      padding: 3px 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+    .progress-wrap { margin-top: 14px; }
+    .progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 11px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #16a34a);
+      transition: width 0.25s ease;
+    }
+    .status-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      font-weight: 700;
+    }
+    .status-banner:empty { display: none; }
+
+    /* ============================================================
+       SYMULATOR 16:9 — MOJE HOBBY (PRAWDZIWE ZDJĘCIA)
+       ============================================================ */
+    .sim-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+    .sim-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .sim-group-label {
+      font-weight: 750;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sim-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b132b;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #334155;
+      color: #ffffff;
+    }
+    .sim-slide-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transition: background 0.25s ease;
+    }
+    .sim-theme-navy {
+      background: linear-gradient(135deg, #0b132b 0%, #172546 58%, #1e293b 100%);
+      --sim-accent: #facc15;
+      --sim-accent-soft: rgba(250, 204, 21, 0.2);
+      --sim-accent-border: rgba(250, 204, 21, 0.5);
+    }
+    .sim-theme-emerald {
+      background: linear-gradient(135deg, #042f2e 0%, #0f4c45 55%, #134e4a 100%);
+      --sim-accent: #5eead4;
+      --sim-accent-soft: rgba(94, 234, 212, 0.18);
+      --sim-accent-border: rgba(94, 234, 212, 0.5);
+    }
+    .sim-theme-amber {
+      background: linear-gradient(135deg, #271508 0%, #451f0a 55%, #5c280c 100%);
+      --sim-accent: #fbbf24;
+      --sim-accent-soft: rgba(251, 191, 36, 0.2);
+      --sim-accent-border: rgba(251, 191, 36, 0.5);
+    }
+    .sim-cover {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6% 10%;
+    }
+    .sim-cover-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.24;
+      filter: blur(1px) saturate(1.1);
+    }
+    .sim-cover-stripe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: var(--sim-accent);
+    }
+    .sim-cover-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 86%;
+      animation: simFade 0.5s ease-out both;
+    }
+    @keyframes simFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sim-tag {
+      display: inline-block;
+      font-size: clamp(0.62rem, 1.05vw, 0.76rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sim-accent, #fde68a);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--sim-accent-border, rgba(250, 204, 21, 0.45));
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    .sim-hero-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.8vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+    .sim-hero-sub {
+      margin: 10px 0 0;
+      font-size: clamp(0.8rem, 1.5vw, 1.12rem);
+      color: #f1f5f9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+    .sim-content-slide {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 5%;
+      align-items: center;
+      padding: 5% 6% 8%;
+      animation: simFade 0.45s ease-out both;
+    }
+    .sim-text-col h3 {
+      margin: 4px 0 10px;
+      font-size: clamp(1.08rem, 2.5vw, 1.95rem);
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .sim-text-col ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: clamp(0.76rem, 1.35vw, 1.02rem);
+      color: #f1f5f9;
+    }
+    .sim-text-col li::before { content: "▸ "; color: var(--sim-accent, #facc15); font-weight: 800; }
+    .sim-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sim-photo-frame {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #0b132b;
+      transition: border-radius 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, border 0.25s ease;
+    }
+    .sim-photo-frame.has-style {
+      border-radius: 14px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--sim-accent, #facc15);
+      transform: rotate(-1.5deg);
+    }
+    .sim-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sim-photo-src {
+      font-size: clamp(0.6rem, 0.95vw, 0.74rem);
+      color: rgba(241, 245, 249, 0.9);
+      text-align: center;
+    }
+
+    /* Tryb porównania: Zły slajd (błędy czytelności) */
+    .sim-bad-slide {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, #fef08a 0%, #fde047 50%, #fb923c 100%);
+      color: #fefce8;
+      padding: 4% 5%;
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 12px;
+      align-items: start;
+      position: relative;
+    }
+    .sim-bad-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 6;
+      background: #991b1b;
+      color: #ffffff;
+      border: 2px solid #fecaca;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: clamp(0.65rem, 1.05vw, 0.8rem);
+      font-weight: 800;
+    }
+    .sim-bad-text {
+      color: #9a3412;
+      font-size: clamp(0.58rem, 0.92vw, 0.72rem);
+      line-height: 1.28;
+      background: rgba(255, 255, 255, 0.35);
+      padding: 8px;
+      border-radius: 4px;
+    }
+    .sim-bad-text h3 {
+      margin: 0 0 4px;
+      font-size: clamp(0.8rem, 1.3vw, 1rem);
+      color: #ea580c;
+      text-decoration: underline;
+    }
+    .sim-bad-notes {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fecdd3;
+      border: 1px solid #fb7185;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: clamp(0.66rem, 1vw, 0.8rem);
+      font-weight: 700;
+    }
+
+    .sim-credit {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      z-index: 7;
+      font-size: clamp(0.58rem, 0.9vw, 0.72rem);
+      color: rgba(241, 245, 249, 0.9);
+      background: rgba(11, 19, 43, 0.72);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .sim-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sim-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sim-pill {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sim-pill[aria-pressed="true"] {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    body.dark .sim-pill[aria-pressed="true"] { background: #2563eb; border-color: #60a5fa; }
+    .sim-spec {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       PACZKA ZDJĘĆ I SZABLON .PPTX
+       ============================================================ */
+    .pack-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      align-items: center;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .photo-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card-media {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .photo-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fde68a;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .photo-card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .photo-card-body strong { font-size: 0.95rem; line-height: 1.3; }
+    .photo-credit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .photo-credit a { color: var(--accent); text-decoration: underline; }
+    .photo-card-body .btn { margin-top: auto; width: 100%; min-height: 38px; font-size: 0.85rem; }
+
+    .credit-copy-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .credit-copy-bar > div { min-width: 0; flex: 1 1 240px; }
+
+    /* Tabela scenariusza */
+    .table-wrap { overflow-x: auto; border-radius: 10px; }
+    table.plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+    table.plan-table th, table.plan-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.plan-table thead th { background: var(--soft); font-weight: 750; }
+    table.plan-table tbody tr[data-jump-slide] { cursor: pointer; }
+    table.plan-table tbody tr[data-jump-slide]:hover { background: var(--soft); }
+    table.plan-table tbody tr.active-row {
+      outline: 2px solid var(--accent);
+      background: var(--soft);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .rule-tile {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .rule-tile strong { display: block; margin-bottom: 4px; }
+
+    /* Bank haseł SPE */
+    .bank-box {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+    }
+    .bank-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .bank-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .bank-content { flex: 1 1 260px; min-width: 0; }
+    .bank-content h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .bank-content ul { margin: 0; padding-left: 20px; }
+    .bank-print-all { display: none; }
+
+    /* ============================================================
+       ZADANIA INTERAKTYWNE (ZADANIA 1, 2, 3)
+       ============================================================ */
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .task-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #143fd9;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      flex: 0 0 auto;
+    }
+    body.dark .task-badge { background: #2563eb; }
+    .task-pill {
+      font-size: 0.78rem;
+      font-weight: 750;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .worked-example {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: 14px;
+    }
+    .match-col {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-col-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .option-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+    .quiz-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .quiz-row.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+    .quiz-row.is-err {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .quiz-select {
+      min-height: 38px;
+      max-width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .word-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cloze-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .cloze-list li {
+      line-height: 1.8;
+      display: block;
+    }
+    .pf-list {
+      display: grid;
+      gap: 10px;
+    }
+    .pf-list p {
+      margin: 0;
+      flex: 1 1 260px;
+    }
+    .task-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .feedback-msg {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .feedback-msg.is-ok { color: var(--ok); }
+    .feedback-msg.is-err { color: var(--warn-ink); }
+
+    /* Warsztat krok po kroku */
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stage-block {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--bg);
+    }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stage-head h3 { margin: 0; font-size: 1.08rem; }
+    .time-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .step-item.is-done { background: var(--ok-bg); border-color: var(--ok); }
+    .step-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex: 0 0 auto;
+      accent-color: #15803d;
+      cursor: pointer;
+    }
+    .step-item label { cursor: pointer; flex: 1; }
+    .verify-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      font-size: 0.92rem;
+    }
+
+    /* Debugowanie */
+    .debug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .debug-card {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+    .debug-card strong { display: block; color: var(--warn-ink); margin-bottom: 4px; }
+
+    /* Wyzwanie PRO & Podpowiedź */
+    details.pro-box {
+      border: 2px solid var(--gold-border);
+      border-radius: 14px;
+      background: var(--gold-bg);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    details.hint-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 12px 16px;
+      margin-top: 14px;
+    }
+    details.pro-box summary, details.teacher-box summary, details.hint-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1.02rem;
+      list-style-position: outside;
+    }
+    .pro-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    /* Radio pills & Samoocena */
+    .radio-group { display: flex; gap: 8px; flex-shrink: 0; }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .radio-pill input { accent-color: #ffffff; cursor: pointer; }
+    .radio-pill:has(input:checked) {
+      background: #143fd9;
+      border-color: #143fd9;
+      color: #ffffff;
+    }
+    body.dark .radio-pill:has(input:checked) { background: #2563eb; border-color: #60a5fa; }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .eval-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .eval-card:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--soft);
+    }
+    .closing-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Moduł nauczyciela */
+    details.teacher-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 14px 18px;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .key-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .key-panel h4 { margin: 0 0 8px; font-size: 0.95rem; }
+    .key-panel ul, .key-panel ol { margin: 0; padding-left: 18px; }
+    .spe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .spe-tile {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+    }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--soft);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+
+    /* Toast status */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #34d399;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 650;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      .student-grid { grid-template-columns: 1fr 1fr; }
+      .sim-stage { aspect-ratio: auto; min-height: 250px; }
+      .sim-content-slide, .sim-bad-slide { grid-template-columns: 1fr; gap: 10px; padding: 14px 14px 44px; }
+      .sim-photo-frame { aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 520px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sim-cover-inner, .sim-content-slide, .progress-fill, .sim-photo-frame {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    @media print {
+      header[data-portal-bar], .edit-banner, .sim-section, .pack-actions, .photo-card-body .btn, .credit-copy-bar button, .stage-toolbar, .bank-tabs, .bank-panel, #btn-copy-filename, .progress-wrap, .task-footer, .no-print, .toast {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; font-size: 10pt; }
+      main { max-width: none; padding: 0; }
+      .hero-card { background: #fff !important; color: #000 !important; border: 2px solid #000; padding: 12px; }
+      .hero-card *, .hero-goals { color: #000 !important; background: #fff !important; border-color: #666 !important; }
+      .card, .stage-block { break-inside: avoid; border-color: #666; }
+      .stage-block[hidden] { display: block !important; }
+      .bank-print-all { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści karty pracy</a>
+
+  <header data-portal-bar>
+    <a data-portal-return href="../#class/5/task">← Klasa V · Zadania</a>
+    <div class="bar-spacer">
+      <button type="button" class="btn" id="btn-edit-mode" aria-pressed="false">✏️ Tryb edycji</button>
+      <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
+      <button type="button" class="btn" id="btn-print">🖨️ Drukuj A4</button>
+      <button type="button" class="btn" id="btn-new-student"><span aria-hidden="true">🔄</span> Nowy uczeń / wyczyść kartę</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="edit-banner" role="region" aria-label="Pasek trybu edycji karty">
+      <div><strong>✏️ Tryb edycji aktywny:</strong> kliknij dowolny zaznaczony tekst, tabelę, bank haseł lub krok warsztatu, aby go poprawić. Zmiany w Banku haseł od razu widać w Symulatorze 16:9.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn primary" id="btn-export-html">💾 Pobierz edytowaną kartę (.html)</button>
+        <button type="button" class="btn" id="btn-reset-edits">↺ Przywróć oryginalną treść</button>
+      </div>
     </div>
 
-    <!-- Górny pasek nawigacji -->
-    <header data-portal-bar class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md no-print">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-3">
-                <a href="../#class/5/task" class="w-10 h-10 rounded-xl bg-orange-600 hover:bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-600/30 transition" title="Powrót do zadań klasy V">
-                    <i class="fa-solid fa-file-powerpoint text-white text-xl"></i>
-                </a>
-                <div>
-                    <h1 class="font-bold text-sm sm:text-base tracking-tight leading-tight">Tekst i obraz. Najprostsza prezentacja</h1>
-                    <p class="text-xs text-slate-400">Klasa V • Dział 2 • Temat 2.1 • MS PowerPoint</p>
-                </div>
-            </div>
-
-            <div class="flex items-center space-x-2">
-                <a href="../#class/5/task" class="hidden sm:inline-flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-house text-orange-400"></i>
-                    <span>Klasa V — zadania</span>
-                </a>
-                <button onclick="scrollToSection('zadanie-4')" class="hidden md:inline-flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-laptop text-emerald-400"></i>
-                    <span>Zadanie przy komputerze</span>
-                </button>
-                <button onclick="window.print()" class="inline-flex items-center space-x-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-md shadow-orange-600/20 transition">
-                    <i class="fa-solid fa-print"></i>
-                    <span>Drukuj A4</span>
-                </button>
-            </div>
+    <section class="hero-card">
+      <div class="hero-inner">
+        <span class="hero-kicker">Klasa V · PowerPoint 2016 · Dział 2: Prawie jak w kinie · Temat 2.1 · maks. 25 min</span>
+        <h1 data-editable="hero-h1">🎬 Tekst i obraz. <span class="hl">Najprostsza prezentacja</span></h1>
+        <p data-editable="hero-lead">Stwórz swoją pierwszą, czytelną prezentację <strong>„Moje hobby”</strong> w programie <strong>MS PowerPoint 2016</strong>. Wybierzesz spójny motyw i jego wariant kolorystyczny, zamienisz długie zdania na krótkie hasła, a na 2. slajdzie wstawisz zdjęcie na otwartej licencji wraz z podaniem źródła.</p>
+        <div class="hero-goals">
+          <div class="hero-goals-title">Po wykonaniu tej karty potrafię:</div>
+          <ul>
+            <li data-editable="goal-1">dodać nowy slajd, wpisać tekst oraz wstawić obraz w programie <strong>MS PowerPoint</strong>,</li>
+            <li data-editable="goal-2">wybrać <strong>motyw</strong> prezentacji oraz jego <strong>wariant</strong> kolorystyczny,</li>
+            <li data-editable="goal-3">zastosować zasady tworzenia czytelnej prezentacji i podać źródło obrazu.</li>
+          </ul>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <p id="save-state" role="status" class="no-print max-w-5xl mx-auto px-4 pt-4 text-sm text-slate-600">Postęp zostaje po odświeżeniu tej karty. Przed kolejnym uczniem wyczyść kartę przyciskiem na dole.</p>
-    <!-- Główna treść karty pracy -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-
-        <!-- Nagłówek karty, metryczka i cele (UDL) -->
-        <section class="hero-print bg-gradient-to-r from-orange-950 via-red-900 to-slate-900 rounded-3xl text-white p-6 sm:p-8 shadow-xl space-y-6">
-            <div class="space-y-3">
-                <div class="flex flex-wrap gap-2">
-                    <span class="inline-flex items-center space-x-2 bg-orange-500/20 border border-orange-400/30 px-3 py-1 rounded-full text-xs font-semibold text-orange-200">
-                        <i class="fa-solid fa-clock text-amber-300"></i>
-                        <span>Czas pracy: maksymalnie 25 minut</span>
-                    </span>
-                    <span class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-semibold text-slate-200">
-                        <i class="fa-solid fa-film text-orange-300"></i>
-                        <span>Dział 2: Prawie jak w kinie • MS PowerPoint</span>
-                    </span>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Karta pracy: Tekst i obraz. Jak stworzyć najprostszą prezentację?</h2>
-            </div>
-
-            <!-- Dane ucznia -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white/10 p-4 rounded-2xl border border-white/15">
-                <div>
-                    <label for="student-name" class="block text-xs font-medium text-orange-100 mb-1">Imię i nazwisko:</label>
-                    <input type="text" id="student-name" placeholder="Wpisz swoje imię i nazwisko" class="w-full bg-slate-900/60 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-orange-400">
-                </div>
-                <div>
-                    <label for="student-class" class="block text-xs font-medium text-orange-100 mb-1">Klasa:</label>
-                    <input type="text" id="student-class" placeholder="np. V a" class="w-full bg-slate-900/60 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-orange-400">
-                </div>
-                <div>
-                    <label for="student-date" class="block text-xs font-medium text-orange-100 mb-1">Data:</label>
-                    <input type="date" id="student-date" class="w-full bg-slate-900/60 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-400">
-                </div>
-            </div>
-
-            <!-- Cele ucznia (UDL) -->
-            <div class="bg-slate-900/50 border border-white/15 rounded-2xl p-5 space-y-2.5">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300 flex items-center space-x-2">
-                    <i class="fa-solid fa-bullseye"></i>
-                    <span>Po wykonaniu tej karty potrafię:</span>
-                </h3>
-                <ul class="space-y-2 text-sm text-slate-100 leading-relaxed">
-                    <li class="flex items-start space-x-2.5">
-                        <i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i>
-                        <span>dodać nowy slajd, wpisać tekst oraz wstawić obraz w programie <strong>MS PowerPoint</strong>,</span>
-                    </li>
-                    <li class="flex items-start space-x-2.5">
-                        <i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i>
-                        <span>wybrać <strong>motyw</strong> prezentacji oraz jego <strong>wariant</strong> kolorystyczny,</span>
-                    </li>
-                    <li class="flex items-start space-x-2.5">
-                        <i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i>
-                        <span>zastosować zasady tworzenia czytelnej prezentacji i podać źródło obrazu.</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- ZADANIE 1: Dopasowywanie -->
-        <section id="zadanie-1" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div class="flex items-center space-x-3">
-                    <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center shrink-0">1</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">Zadanie 1. Rozpoznaj narzędzia programu MS PowerPoint</h3>
-                </div>
-                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Dopasowywanie</span>
-            </div>
-
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                <strong>Połącz</strong> nazwę elementu lub polecenia (<strong>1–4</strong>) z jego zastosowaniem (<strong>A–D</strong>). <strong>Wybierz</strong> właściwą literę przy każdym numerze.
-            </p>
-
-            <!-- Wzór (Worked Example) -->
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-sm text-amber-950 flex items-start space-x-2.5">
-                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
-                <div><strong>Wzór:</strong> <strong>0.</strong> Pokaz slajdów — <strong>W.</strong> Uruchamiasz pełny ekran, aby wyświetlić gotową prezentację.</div>
-            </div>
-
-            <!-- Tabela opcji A-D -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Lewa kolumna: opisy A-D -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-sm">
-                    <div class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-1">Zastosowanie (A–D)</div>
-                    <div class="p-2.5 bg-white rounded-xl border border-slate-200">
-                        <strong class="text-orange-700">A.</strong> Zmieniasz wersję kolorystyczną wybranego motywu.
-                    </div>
-                    <div class="p-2.5 bg-white rounded-xl border border-slate-200">
-                        <strong class="text-orange-700">B.</strong> Dodajesz zdjęcie z dysku komputera na slajd.
-                    </div>
-                    <div class="p-2.5 bg-white rounded-xl border border-slate-200">
-                        <strong class="text-orange-700">C.</strong> Dodajesz kolejną stronę do swojej prezentacji.
-                    </div>
-                    <div class="p-2.5 bg-white rounded-xl border border-slate-200">
-                        <strong class="text-orange-700">D.</strong> Zmieniasz gotowy wzór wyglądu wszystkich slajdów naraz.
-                    </div>
-                </div>
-
-                <!-- Prawa kolumna: wybieranie odpowiedzi 1-4 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 text-sm">
-                    <div class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-1">Twoje dopasowanie (1–4)</div>
-
-                    <div id="row-t1-1" class="flex items-center justify-between gap-3 p-2.5 bg-white rounded-xl border border-slate-200 transition">
-                        <label for="t1-1" class="font-medium text-slate-800"><strong>1.</strong> Nowy slajd</label>
-                        <select id="t1-1" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-slate-800 focus:outline-none focus:border-orange-500">
-                            <option value="">— wybierz —</option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-
-                    <div id="row-t1-2" class="flex items-center justify-between gap-3 p-2.5 bg-white rounded-xl border border-slate-200 transition">
-                        <label for="t1-2" class="font-medium text-slate-800"><strong>2.</strong> Motyw</label>
-                        <select id="t1-2" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-slate-800 focus:outline-none focus:border-orange-500">
-                            <option value="">— wybierz —</option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-
-                    <div id="row-t1-3" class="flex items-center justify-between gap-3 p-2.5 bg-white rounded-xl border border-slate-200 transition">
-                        <label for="t1-3" class="font-medium text-slate-800"><strong>3.</strong> Wariant motywu</label>
-                        <select id="t1-3" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-slate-800 focus:outline-none focus:border-orange-500">
-                            <option value="">— wybierz —</option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-
-                    <div id="row-t1-4" class="flex items-center justify-between gap-3 p-2.5 bg-white rounded-xl border border-slate-200 transition">
-                        <label for="t1-4" class="font-medium text-slate-800"><strong>4.</strong> Wstawianie → Obrazy</label>
-                        <select id="t1-4" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-slate-800 focus:outline-none focus:border-orange-500">
-                            <option value="">— wybierz —</option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
-                <div role="status" aria-live="polite" id="feedback-t1" class="text-sm font-medium text-slate-600"></div>
-                <button onclick="checkTask1()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center space-x-2">
-                    <i class="fa-solid fa-check-double text-emerald-400"></i>
-                    <span>Sprawdź Zadanie 1</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- ZADANIE 2: Uzupełnianie luk z bankiem słów -->
-        <section id="zadanie-2" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div class="flex items-center space-x-3">
-                    <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center shrink-0">2</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">Zadanie 2. Zasady tworzenia prezentacji — uzupełnij luki</h3>
-                </div>
-                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Bank słów</span>
-            </div>
-
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                <strong>Uzupełnij</strong> zdania wyrazami z banku słów. Każdego wyrazu użyj <strong>tylko raz</strong>.
-            </p>
-
-            <!-- Bank słów (dokładnie 4 pojęcia, bez dystraktorów) -->
-            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center gap-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Bank słów:</span>
-                <span class="bg-white border border-slate-300 text-slate-800 font-semibold text-sm px-3 py-1 rounded-lg shadow-xs">krótkie hasła</span>
-                <span class="bg-white border border-slate-300 text-slate-800 font-semibold text-sm px-3 py-1 rounded-lg shadow-xs">slajd</span>
-                <span class="bg-white border border-slate-300 text-slate-800 font-semibold text-sm px-3 py-1 rounded-lg shadow-xs">tytuł</span>
-                <span class="bg-white border border-slate-300 text-slate-800 font-semibold text-sm px-3 py-1 rounded-lg shadow-xs">źródła</span>
-            </div>
-
-            <!-- Wzór -->
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-sm text-amber-950 flex items-start space-x-2.5">
-                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
-                <div><strong>Wzór:</strong> Prezentacja multimedialna łączy na ekranie tekst oraz <strong>obraz</strong>.</div>
-            </div>
-
-            <!-- Zdania z lukami -->
-            <ol class="space-y-3.5 text-sm sm:text-base text-slate-800 leading-loose">
-                <li id="row-t2-1" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 transition">
-                    <strong>1.</strong> Pojedyncza strona wyświetlana w prezentacji to
-                    <select id="t2-1" class="mx-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-orange-800 focus:outline-none focus:border-orange-500">
-                        <option value="">— wybierz —</option>
-                        <option value="krótkie hasła">krótkie hasła</option>
-                        <option value="slajd">slajd</option>
-                        <option value="tytuł">tytuł</option>
-                        <option value="źródła">źródła</option>
-                    </select>.
-                </li>
-
-                <li id="row-t2-2" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 transition">
-                    <strong>2.</strong> Na pierwszym slajdzie prezentacji zawsze wpisujemy jej
-                    <select id="t2-2" class="mx-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-orange-800 focus:outline-none focus:border-orange-500">
-                        <option value="">— wybierz —</option>
-                        <option value="krótkie hasła">krótkie hasła</option>
-                        <option value="slajd">slajd</option>
-                        <option value="tytuł">tytuł</option>
-                        <option value="źródła">źródła</option>
-                    </select>.
-                </li>
-
-                <li id="row-t2-3" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 transition">
-                    <strong>3.</strong> Aby slajd był czytelny, zamiast długich wypracowań umieszczamy na nim
-                    <select id="t2-3" class="mx-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-orange-800 focus:outline-none focus:border-orange-500">
-                        <option value="">— wybierz —</option>
-                        <option value="krótkie hasła">krótkie hasła</option>
-                        <option value="slajd">slajd</option>
-                        <option value="tytuł">tytuł</option>
-                        <option value="źródła">źródła</option>
-                    </select>.
-                </li>
-
-                <li id="row-t2-4" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 transition">
-                    <strong>4.</strong> Gdy wykorzystujesz zdjęcia z internetu, zanotuj i podaj ich
-                    <select id="t2-4" class="mx-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-orange-800 focus:outline-none focus:border-orange-500">
-                        <option value="">— wybierz —</option>
-                        <option value="krótkie hasła">krótkie hasła</option>
-                        <option value="slajd">slajd</option>
-                        <option value="tytuł">tytuł</option>
-                        <option value="źródła">źródła</option>
-                    </select>.
-                </li>
-            </ol>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
-                <div role="status" aria-live="polite" id="feedback-t2" class="text-sm font-medium text-slate-600"></div>
-                <button onclick="checkTask2()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center space-x-2">
-                    <i class="fa-solid fa-check-double text-emerald-400"></i>
-                    <span>Sprawdź Zadanie 2</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- ZADANIE 3: Prawda czy Fałsz -->
-        <section id="zadanie-3" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div class="flex items-center space-x-3">
-                    <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center shrink-0">3</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">Zadanie 3. Zasady w praktyce — Prawda czy Fałsz</h3>
-                </div>
-                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Prawda / Fałsz</span>
-            </div>
-
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                <strong>Przeczytaj</strong> zdania i <strong>zaznacz</strong> wybraną odpowiedź: <strong>P</strong> (Prawda) albo <strong>F</strong> (Fałsz).
-            </p>
-
-            <div class="space-y-3 text-sm sm:text-base">
-                <!-- Zdanie 1 -->
-                <div id="row-t3-1" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 transition">
-                    <p class="text-slate-800 leading-relaxed"><strong>1.</strong> Zmiana <strong>motywu</strong> zmienia wygląd tylko jednego, wybranego slajdu.</p>
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-1" value="P" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">P</span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-1" value="F" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">F</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Zdanie 2 -->
-                <div id="row-t3-2" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 transition">
-                    <p class="text-slate-800 leading-relaxed"><strong>2.</strong> Przed tworzeniem prezentacji warto zaplanować <strong>kolejność slajdów</strong> oraz najistotniejsze treści.</p>
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-2" value="P" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">P</span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-2" value="F" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">F</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Zdanie 3 -->
-                <div id="row-t3-3" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 transition">
-                    <p class="text-slate-800 leading-relaxed"><strong>3.</strong> Po wstawieniu zdjęcia na slajd możesz zmienić jego położenie oraz <strong>styl obrazu</strong>.</p>
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-3" value="P" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">P</span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-3" value="F" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">F</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Zdanie 4 -->
-                <div id="row-t3-4" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 transition">
-                    <p class="text-slate-800 leading-relaxed"><strong>4.</strong> Czytelny slajd zawiera bardzo dużo tekstu pisanego małymi literami.</p>
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-4" value="P" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">P</span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-4" value="F" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">F</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Zdanie 5 -->
-                <div id="row-t3-5" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 transition">
-                    <p class="text-slate-800 leading-relaxed"><strong>5.</strong> Kolory czcionki i tła należy dobrać tak, aby tekst był dobrze widoczny na ekranie.</p>
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-5" value="P" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">P</span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="t3-5" value="F" class="sr-only pf-radio">
-                            <span class="pf-label inline-flex items-center justify-center w-12 h-10 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-700 hover:border-orange-400 transition">F</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
-                <div role="status" aria-live="polite" id="feedback-t3" class="text-sm font-medium text-slate-600"></div>
-                <button onclick="checkTask3()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center space-x-2">
-                    <i class="fa-solid fa-check-double text-emerald-400"></i>
-                    <span>Sprawdź Zadanie 3</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- ZADANIE 4: Praktyczne przy komputerze -->
-        <section id="zadanie-4" class="bg-white rounded-3xl border-2 border-orange-200 shadow-md p-6 sm:p-8 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-                <div class="flex items-center space-x-3">
-                    <span class="w-9 h-9 rounded-xl bg-orange-600 text-white font-extrabold flex items-center justify-center shrink-0">4</span>
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Zadanie 4. Zadanie praktyczne przy komputerze — Moje hobby</h3>
-                        <p class="text-xs text-slate-500">Program: MS PowerPoint • Praca krok po kroku</p>
-                    </div>
-                </div>
-
-                <!-- Licznik postępu -->
-                <div class="bg-orange-50 border border-orange-200 px-4 py-2 rounded-2xl flex items-center space-x-3 no-print">
-                    <div class="text-right">
-                        <div class="text-[11px] font-semibold text-orange-800 uppercase">Postęp kroków</div>
-                        <div class="text-sm font-extrabold text-orange-950"><span id="steps-done">0</span> / 6 gotowe</div>
-                    </div>
-                    <div id="steps-pct" class="w-11 h-11 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center text-xs font-extrabold text-orange-700">
-                        0%
-                    </div>
-                </div>
-            </div>
-
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                <strong>Stwórz</strong> prostą, dwuslajdową prezentację o swoim hobby w programie <strong>MS PowerPoint</strong>. <strong>Wykonuj</strong> kroki po kolei i <strong>odhaczaj</strong> wykonane pola.
-            </p>
-
-            <!-- Pasek postępu -->
-            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden no-print">
-                <div id="steps-bar" class="bg-orange-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-
-            <!-- Lista 6 kroków -->
-            <div class="space-y-3 text-sm sm:text-base">
-                <label class="step-card flex items-start space-x-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-orange-50/50 border border-slate-200 cursor-pointer transition">
-                    <input type="checkbox" onchange="updatePracticalProgress(this)" class="practical-step mt-1 w-5 h-5 rounded border-slate-400 text-orange-600 focus:ring-orange-500 shrink-0">
-                    <div class="leading-relaxed text-slate-800">
-                        <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md mr-1.5">Krok 1</span>
-                        <strong>Uruchom</strong> program <strong>MS PowerPoint</strong> i <strong>kliknij</strong> <strong>Pusta prezentacja</strong>.
-                    </div>
-                </label>
-
-                <label class="step-card flex items-start space-x-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-orange-50/50 border border-slate-200 cursor-pointer transition">
-                    <input type="checkbox" onchange="updatePracticalProgress(this)" class="practical-step mt-1 w-5 h-5 rounded border-slate-400 text-orange-600 focus:ring-orange-500 shrink-0">
-                    <div class="leading-relaxed text-slate-800">
-                        <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md mr-1.5">Krok 2</span>
-                        <strong>Kliknij</strong> kartę <strong>Projektowanie</strong>, <strong>wybierz</strong> jeden <strong>Motyw</strong>, a następnie <strong>wybierz</strong> jego <strong>Wariant</strong> kolorystyczny.
-                    </div>
-                </label>
-
-                <label class="step-card flex items-start space-x-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-orange-50/50 border border-slate-200 cursor-pointer transition">
-                    <input type="checkbox" onchange="updatePracticalProgress(this)" class="practical-step mt-1 w-5 h-5 rounded border-slate-400 text-orange-600 focus:ring-orange-500 shrink-0">
-                    <div class="leading-relaxed text-slate-800">
-                        <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md mr-1.5">Krok 3</span>
-                        Na <strong>1. slajdzie</strong> <strong>wpisz</strong> tytuł prezentacji <strong>Moje hobby</strong> oraz swoje imię i klasę jako podtytuł. <strong>Zaznacz</strong> tytuł i <strong>zmień</strong> krój lub kolor czcionki na karcie <strong>Narzędzia główne</strong>.
-                    </div>
-                </label>
-
-                <label class="step-card flex items-start space-x-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-orange-50/50 border border-slate-200 cursor-pointer transition">
-                    <input type="checkbox" onchange="updatePracticalProgress(this)" class="practical-step mt-1 w-5 h-5 rounded border-slate-400 text-orange-600 focus:ring-orange-500 shrink-0">
-                    <div class="leading-relaxed text-slate-800">
-                        <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md mr-1.5">Krok 4</span>
-                        <strong>Kliknij</strong> na karcie <strong>Narzędzia główne</strong> przycisk <strong>Nowy slajd</strong>. Na <strong>2. slajdzie</strong> <strong>wpisz</strong> nazwę swojego hobby jako tytuł oraz <strong>2–3 krótkie hasła</strong> opisujące to zajęcie.
-                    </div>
-                </label>
-
-                <label class="step-card flex items-start space-x-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-orange-50/50 border border-slate-200 cursor-pointer transition">
-                    <input type="checkbox" onchange="updatePracticalProgress(this)" class="practical-step mt-1 w-5 h-5 rounded border-slate-400 text-orange-600 focus:ring-orange-500 shrink-0">
-                    <div class="leading-relaxed text-slate-800">
-                        <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md mr-1.5">Krok 5</span>
-                        <strong>Kliknij</strong> kartę <strong>Wstawianie</strong>, wybierz <strong>Obrazy</strong> i <strong>wstaw</strong> na 2. slajd jedno zdjęcie pasujące do tematu. <strong>Kliknij</strong> zdjęcie, otwórz kartę <strong>Formatowanie</strong>, <strong>wybierz</strong> gotowy styl obrazu (na przykład ramkę) i <strong>dopisz</strong> pod zdjęciem źródło obrazu.
-                    </div>
-                </label>
-
-                <label class="step-card flex items-start space-x-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-orange-50/50 border border-slate-200 cursor-pointer transition">
-                    <input type="checkbox" onchange="updatePracticalProgress(this)" class="practical-step mt-1 w-5 h-5 rounded border-slate-400 text-orange-600 focus:ring-orange-500 shrink-0">
-                    <div class="leading-relaxed text-slate-800">
-                        <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-0.5 rounded-md mr-1.5">Krok 6</span>
-                        <strong>Kliknij</strong> kartę <strong>Pokaz slajdów</strong> i przycisk <strong>Od początku</strong>, aby sprawdzić czytelność prezentacji. Następnie <strong>kliknij</strong> kartę <strong>Plik</strong>, wybierz <strong>Zapisz jako</strong> i <strong>zapisz</strong> plik (<code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded text-xs">.pptx</code>) w <strong>Teczce ucznia</strong> lub folderze wskazanym przez nauczyciela.
-                    </div>
-                </label>
-            </div>
-
-            <!-- Baner po ukończeniu wszystkich 6 kroków -->
-            <div id="steps-complete-banner" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-900 p-4 rounded-2xl flex items-center space-x-3 no-print">
-                <i class="fa-solid fa-trophy text-amber-500 text-2xl shrink-0"></i>
-                <div class="text-sm">
-                    <strong>Wszystkie 6 kroków gotowe!</strong> Zgłoś nauczycielowi zakończenie pracy nad prezentacją.
-                </div>
-            </div>
-
-            <!-- Rozwijana ściągawka ścieżek (SPE / Scaffolding) -->
-            <details class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm text-slate-700 no-print">
-                <summary class="font-bold text-slate-900 cursor-pointer select-none flex items-center space-x-2">
-                    <i class="fa-solid fa-circle-question text-orange-600"></i>
-                    <span>Podpowiedź: Szybka mapa kart w MS PowerPoint</span>
-                </summary>
-                <ul class="mt-3 space-y-1.5 pl-6 list-disc text-slate-700">
-                    <li><strong>Wygląd całej prezentacji:</strong> karta <strong>Projektowanie</strong> → <strong>Motywy</strong> oraz <strong>Warianty</strong>.</li>
-                    <li><strong>Nowa strona i wygląd liter:</strong> karta <strong>Narzędzia główne</strong> → <strong>Nowy slajd</strong> oraz sekcja <strong>Czcionka</strong>.</li>
-                    <li><strong>Dodanie i ramka zdjęcia:</strong> karta <strong>Wstawianie</strong> → <strong>Obrazy</strong>, a po kliknięciu zdjęcia karta <strong>Formatowanie</strong> → <strong>Style obrazów</strong>.</li>
-                    <li><strong>Podgląd i zapis:</strong> karta <strong>Pokaz slajdów</strong> → <strong>Od początku</strong> oraz karta <strong>Plik</strong> → <strong>Zapisz jako</strong>.</li>
-                </ul>
-            </details>
-        </section>
-
-        <!-- SAMOOCENA I ZAKOŃCZENIE -->
-        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
-            <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                <i class="fa-solid fa-star text-amber-500"></i>
-                <span>Samoocena</span>
-            </h3>
-            <p class="text-sm text-slate-700"><strong>Zaznacz</strong> jedną odpowiedź, która najlepiej opisuje Twoją pracę:</p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label class="cursor-pointer">
-                    <input type="radio" name="samoocena" value="samodzielnie" class="sr-only self-radio">
-                    <div class="self-card p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-orange-300 transition text-center space-y-1">
-                        <div class="text-2xl">🙂</div>
-                        <div class="text-sm font-semibold text-slate-800">Zrobiłem / Zrobiłam samodzielnie</div>
-                    </div>
-                </label>
-
-                <label class="cursor-pointer">
-                    <input type="radio" name="samoocena" value="pomoc" class="sr-only self-radio">
-                    <div class="self-card p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-orange-300 transition text-center space-y-1">
-                        <div class="text-2xl">🤔</div>
-                        <div class="text-sm font-semibold text-slate-800">Potrzebowałem / Potrzebowałam małej pomocy</div>
-                    </div>
-                </label>
-
-                <label class="cursor-pointer">
-                    <input type="radio" name="samoocena" value="pocwiczyc" class="sr-only self-radio">
-                    <div class="self-card p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-orange-300 transition text-center space-y-1">
-                        <div class="text-2xl">💪</div>
-                        <div class="text-sm font-semibold text-slate-800">Muszę jeszcze poćwiczyć</div>
-                    </div>
-                </label>
-            </div>
-
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center text-sm sm:text-base font-semibold text-emerald-900">
-                Dobra robota — Twoja pierwsza czytelna prezentacja multimedialna w programie MS PowerPoint jest gotowa.
-            </div>
-        </section>
-
-        <!-- KLUCZ ODPOWIEDZI DLA NAUCZYCIELA (ukryty domyślnie) -->
-        <section id="teacher-key-section" class="no-print pt-2">
-            <details class="bg-slate-900 text-slate-200 rounded-3xl border border-slate-700 p-6 shadow-lg">
-                <summary class="cursor-pointer select-none font-bold text-sm sm:text-base text-amber-300 flex items-center justify-between">
-                    <span class="flex items-center space-x-2">
-                        <i class="fa-solid fa-key"></i>
-                        <span>Strefa nauczyciela — Klucz odpowiedzi i lista kontrolna (kliknij, aby rozwinąć)</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
-                </summary>
-
-                <div class="mt-6 pt-5 border-t border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white uppercase text-xs tracking-wider">Zadanie 1 (Dopasowywanie)</h4>
-                        <ul class="space-y-1 text-slate-300">
-                            <li><strong>1 – C</strong> (Nowy slajd — Dodajesz kolejną stronę do swojej prezentacji.)</li>
-                            <li><strong>2 – D</strong> (Motyw — Zmieniasz gotowy wzór wyglądu wszystkich slajdów naraz.)</li>
-                            <li><strong>3 – A</strong> (Wariant motywu — Zmieniasz wersję kolorystyczną wybranego motywu.)</li>
-                            <li><strong>4 – B</strong> (Wstawianie → Obrazy — Dodajesz zdjęcie z dysku komputera na slajd.)</li>
-                        </ul>
-
-                        <h4 class="font-bold text-white uppercase text-xs tracking-wider pt-3">Zadanie 2 (Uzupełnianie luk)</h4>
-                        <ol class="list-decimal list-inside space-y-1 text-slate-300">
-                            <li><strong>slajd</strong></li>
-                            <li><strong>tytuł</strong></li>
-                            <li><strong>krótkie hasła</strong></li>
-                            <li><strong>źródła</strong></li>
-                        </ol>
-                    </div>
-
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white uppercase text-xs tracking-wider">Zadanie 3 (Prawda / Fałsz)</h4>
-                        <ul class="space-y-1 text-slate-300">
-                            <li><strong>1. F</strong> (Motyw zmienia wygląd wszystkich slajdów.)</li>
-                            <li><strong>2. P</strong></li>
-                            <li><strong>3. P</strong></li>
-                            <li><strong>4. F</strong> (Czytelny slajd zawiera krótkie hasła zamiast długich bloków tekstu.)</li>
-                            <li><strong>5. P</strong></li>
-                        </ul>
-
-                        <h4 class="font-bold text-white uppercase text-xs tracking-wider pt-3">Zadanie 4 — Lista kontrolna</h4>
-                        <ul class="space-y-1.5 text-slate-300 text-xs leading-relaxed">
-                            <li>[ ] Prezentacja ma 2 slajdy, wybrany <strong>Motyw</strong> oraz <strong>Wariant</strong> kolorystyczny.</li>
-                            <li>[ ] Slajd 1 zawiera tytuł, podtytuł oraz zmodyfikowany krój lub kolor czcionki tytułu.</li>
-                            <li>[ ] Slajd 2 zawiera tytuł i 2–3 czytelne, <strong>krótkie hasła</strong> dopasowane do tła.</li>
-                            <li>[ ] Na slajdzie 2 wstawiono pasujący <strong>obraz</strong>, nadano mu gotowy <strong>styl obrazu</strong> i dopisano <strong>źródło</strong>.</li>
-                            <li>[ ] Plik zapisano w formacie <code>.pptx</code> w <strong>Teczce ucznia</strong> lub wskazanym folderze.</li>
-                        </ul>
-                    </div>
-                </div>
-            </details>
-        </section>
-
-    </main>
-
-    <!-- Stopka -->
-    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-10 no-print">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div>
-                <span class="text-white font-bold">Klasa V • Dział 2: Prawie jak w kinie</span> &bull; MS PowerPoint
-            </div>
-            <div class="flex items-center space-x-4">
-                <a data-portal-return href="../#class/5/task" class="hover:text-white transition">Powrót do zadań klasy V</a>
-                <button onclick="resetWorksheet()" class="hover:text-amber-300 transition"><i class="fa-solid fa-rotate-left mr-1"></i>Nowy uczeń / wyczyść kartę</button>
-                <button onclick="window.print()" class="hover:text-white transition"><i class="fa-solid fa-print mr-1"></i>Drukuj A4</button>
-            </div>
+    <section class="card" aria-labelledby="metryczka-title">
+      <h2 id="metryczka-title">🪪 Metryczka i nazwa Twojego pliku</h2>
+      <div class="student-grid">
+        <label class="field">Imię i nazwisko
+          <input type="text" id="student-name" placeholder="np. Jan Kowalski" autocomplete="off">
+        </label>
+        <label class="field">Klasa
+          <input type="text" id="student-class" placeholder="np. V a" autocomplete="off">
+        </label>
+        <label class="field">Data
+          <input type="text" id="student-date" placeholder="np. 02.12.2026" autocomplete="off">
+        </label>
+        <label class="field">Stanowisko nr
+          <input type="text" id="student-desk" placeholder="np. 8" autocomplete="off">
+        </label>
+      </div>
+      <div class="filename-bar">
+        <span>Zapisz prezentację od razu jako:</span>
+        <code id="filename-preview">MojeHobby_Imie_Nazwisko.pptx</code>
+        <button type="button" class="btn" id="btn-copy-filename">📋 Kopiuj nazwę</button>
+        <span id="copy-status" role="status" aria-live="polite" class="muted"></span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="progress-label" role="status" aria-live="polite">Postęp kroków praktycznych: <strong id="steps-pct">0%</strong> (<span id="steps-done">0</span> / 6 kroków)</span>
+          <span class="muted">Zapis tymczasowy na czas lekcji (F5 zachowuje stan)</span>
         </div>
-    </footer>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <div id="celebrate-banner" class="status-banner" role="status" aria-live="polite"></div>
+      </div>
+    </section>
 
-    <!-- Logika interaktywna -->
-    <script>
-        let toastTimer;
+    <!-- 1. SYMULATOR 16:9 -->
+    <section class="card sim-section" aria-labelledby="sim-title">
+      <div class="sim-top">
+        <div>
+          <h2 id="sim-title" style="margin-bottom:4px">🎞️ Interaktywny Symulator 16:9 — „Moje hobby” (na prawdziwych zdjęciach)</h2>
+          <p class="muted" style="margin:0">Przetestuj warianty kolorystyczne motywu, wybierz jedno z 4 hobby, włącz ramkę obrazu i porównaj <strong>dobry</strong> oraz <strong>zły</strong> slajd.</p>
+        </div>
+        <button type="button" class="btn gold" id="btn-sim-compare" aria-pressed="false">⚠️ Zły slajd vs Dobry slajd</button>
+      </div>
 
-        function showToast(message, isSuccess = true) {
-            const toast = document.getElementById('toast');
-            const msg = document.getElementById('toast-msg');
-            const icon = document.getElementById('toast-icon');
-            msg.textContent = message;
-            icon.className = isSuccess
-                ? "fa-solid fa-circle-check text-emerald-400 text-lg"
-                : "fa-solid fa-circle-info text-amber-400 text-lg";
+      <div class="sim-toolbar" aria-label="Ustawienia symulatora prezentacji">
+        <div class="sim-group" role="group" aria-label="Wariant kolorystyczny motywu">
+          <span class="sim-group-label">Wariant:</span>
+          <button type="button" class="sim-pill" data-theme-variant="navy" aria-pressed="true">Granat kinowy</button>
+          <button type="button" class="sim-pill" data-theme-variant="emerald" aria-pressed="false">Szmaragd</button>
+          <button type="button" class="sim-pill" data-theme-variant="amber" aria-pressed="false">Ciemny bursztyn</button>
+        </div>
+        <div class="sim-group" role="group" aria-label="Wybierz hobby na slajd 2">
+          <span class="sim-group-label">Hobby:</span>
+          <button type="button" class="sim-pill" data-hobby-idx="0" aria-pressed="true">♟️ Szachy</button>
+          <button type="button" class="sim-pill" data-hobby-idx="1" aria-pressed="false">🎸 Gitara</button>
+          <button type="button" class="sim-pill" data-hobby-idx="2" aria-pressed="false">📷 Fotografia</button>
+          <button type="button" class="sim-pill" data-hobby-idx="3" aria-pressed="false">🚵 Rower</button>
+        </div>
+        <div class="sim-group">
+          <button type="button" class="sim-pill" id="btn-sim-frame" aria-pressed="true">🖼️ Styl obrazu / ramka</button>
+        </div>
+      </div>
 
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3000);
+      <div id="sim-stage" class="sim-stage" aria-live="polite"></div>
+
+      <div class="sim-nav">
+        <button type="button" class="btn" id="sim-prev">◀ Poprzedni</button>
+        <div class="sim-pills" role="group" aria-label="Wybierz slajd w symulatorze">
+          <button type="button" class="sim-pill" data-sim-idx="0" aria-pressed="true">1. Slajd tytułowy (Okładka)</button>
+          <button type="button" class="sim-pill" data-sim-idx="1" aria-pressed="false">2. Moje hobby (Tekst + Obraz)</button>
+        </div>
+        <button type="button" class="btn primary" id="sim-next">Następny ▶</button>
+      </div>
+      <div id="sim-spec" class="sim-spec" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. PACZKA ZDJĘĆ I EDYTOWALNY SZABLON PPTX -->
+    <section class="card" id="paczka-zasobow" aria-labelledby="pack-title">
+      <h2 id="pack-title">📸 Paczka zdjęć „Moje hobby” (otwarte licencje) i szablon PowerPoint 2016</h2>
+      <p class="muted" style="margin-top:0">Wybierz zdjęcie pasujące do Twojego hobby albo pobierz całą paczkę ZIP i gotowy szablon <code>.pptx</code> — wszystkie zdjęcia są wolne od znaków wodnych i mają przygotowane opisy źródeł.</p>
+
+      <div class="pack-actions">
+        <a class="btn primary" id="btn-download-zip" href="./assets/pp-2-1-hobby/Hobby_Zdjecia_PP2016.zip" download="Hobby_Zdjecia_PP2016.zip">📦 Pobierz wszystkie 4 zdjęcia + źródła (.zip)</a>
+        <a class="btn gold" id="btn-download-pptx" href="./assets/pp-2-1-hobby/Hobby_Szablon_Startowy_PP2016.pptx" download="Hobby_Szablon_Startowy_PP2016.pptx">🎞️ Pobierz edytowalny szablon PowerPoint 2016 (.pptx)</a>
+        <span class="muted" style="font-size:0.84rem">Szablon <code>.pptx</code> ma gotowy układ 2 slajdów i miejsce na dyskretne źródło obrazu — wystarczy wybrać motyw, wstawić zdjęcie i dopisać swoje hasła.</span>
+      </div>
+
+      <div class="photo-grid">
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-1-hobby/01-hobby-szachy.jpg" alt="Drewniana szachownica z figurami szachowymi w zbliżeniu" loading="lazy">
+            <span class="photo-badge">Hobby 1 · Szachy</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Szachy i strategia</strong>
+            <p class="photo-credit">Fot. <strong>Dietmar Rabich</strong> · <a href="https://commons.wikimedia.org/wiki/File:Schachbrett_--_2021_--_9676.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (Wikimedia)</a></p>
+            <a class="btn" href="./assets/pp-2-1-hobby/01-hobby-szachy.jpg" download="01-hobby-szachy.jpg">⬇ Pobierz zdjęcie 1 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-1-hobby/02-hobby-gitara.jpg" alt="Gitara akustyczna w ciepłym świetle" loading="lazy">
+            <span class="photo-badge">Hobby 2 · Muzyka</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Muzyka i gitara</strong>
+            <p class="photo-credit">Fot. <strong>Paulina Lohunko</strong> · <a href="https://stocksnap.io/photo/guitar-music-8N3NW8ZGRT" target="_blank" rel="noopener noreferrer">CC0 1.0 (StockSnap)</a></p>
+            <a class="btn" href="./assets/pp-2-1-hobby/02-hobby-gitara.jpg" download="02-hobby-gitara.jpg">⬇ Pobierz zdjęcie 2 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-1-hobby/03-hobby-fotografia.jpg" alt="Aparat fotograficzny lustrzanka cyfrowa z obiektywem" loading="lazy">
+            <span class="photo-badge">Hobby 3 · Fotografia</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Fotografia</strong>
+            <p class="photo-credit">Fot. <strong>Anıl Öztaş</strong> · <a href="https://commons.wikimedia.org/wiki/File:Sony_Alpha_380_--_2014_--_0055A.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (Wikimedia)</a></p>
+            <a class="btn" href="./assets/pp-2-1-hobby/03-hobby-fotografia.jpg" download="03-hobby-fotografia.jpg">⬇ Pobierz zdjęcie 3 (.jpg)</a>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-card-media">
+            <img src="./assets/pp-2-1-hobby/04-hobby-rower.jpg" alt="Kolarze górscy jadący na rowerach po leśnym szlaku" loading="lazy">
+            <span class="photo-badge">Hobby 4 · Sport</span>
+          </div>
+          <div class="photo-card-body">
+            <strong>Kolarstwo górskie</strong>
+            <p class="photo-credit">Fot. <strong>Pfc. Justin Rodriguez</strong> · <a href="https://commons.wikimedia.org/wiki/File:Racers_tackle_mountain_bike_trail_for_first_time_130317-M-JR212-008.jpg" target="_blank" rel="noopener noreferrer">Public Domain (Wikimedia)</a></p>
+            <a class="btn" href="./assets/pp-2-1-hobby/04-hobby-rower.jpg" download="04-hobby-rower.jpg">⬇ Pobierz zdjęcie 4 (.jpg)</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="credit-copy-bar">
+        <div><strong>Dyskretna stopka ze źródłami (do wklejenia pod zdjęciem):</strong> <code id="credits-text">Fot. (otwarte licencje): Dietmar Rabich (CC BY-SA 4.0), Paulina Lohunko (CC0), Anıl Öztaş (CC BY-SA 4.0), Pfc. Justin Rodriguez (PD) · Wikimedia/Openverse</code></div>
+        <button type="button" class="btn" id="btn-copy-credits">📋 Kopiuj źródła</button>
+      </div>
+    </section>
+
+    <!-- 3. PLAN PREZENTACJI + ZASADY -->
+    <section class="card" aria-labelledby="plan-title">
+      <h2 id="plan-title">📋 Plan prezentacji (Scenariusz 2 slajdów)</h2>
+      <p class="muted">Kliknij wiersz (lub naciśnij <kbd>Enter</kbd>), aby od razu podejrzeć ten slajd w Symulatorze 16:9 powyżej.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="plan-title">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Slajd</th>
+              <th>Rola w prezentacji</th>
+              <th>Elementy na slajdzie</th>
+              <th>Narzędzia w MS PowerPoint 2016</th>
+            </tr>
+          </thead>
+          <tbody id="plan-tbody">
+            <tr data-jump-slide="0" tabindex="0" class="active-row">
+              <td><strong>1</strong></td>
+              <td data-editable="plan-t0"><strong>Okładka</strong><br><span class="muted">Slajd tytułowy</span></td>
+              <td data-editable="plan-c0">Tytuł <strong>„Moje hobby”</strong> oraz Twoje imię i klasa jako podtytuł. Wyrazisty krój lub kolor czcionki tytułu.</td>
+              <td>Karta <strong>Projektowanie</strong> → <strong>Motywy</strong> + <strong>Warianty</strong>.<br>Karta <strong>Narzędzia główne</strong> → grupa <strong>Czcionka</strong>.</td>
+            </tr>
+            <tr data-jump-slide="1" tabindex="0">
+              <td><strong>2</strong></td>
+              <td data-editable="plan-t1"><strong>Prezentacja pasji</strong><br><span class="muted">Tekst + obraz + źródło</span></td>
+              <td data-editable="plan-c1">Nazwa hobby w tytule, <strong>2–3 krótkie hasła</strong> (zamiast wypracowania), jedno pasujące zdjęcie w ramce i dopisane <strong>źródło obrazu</strong>.</td>
+              <td><strong>Narzędzia główne → Nowy slajd</strong>.<br><strong>Wstawianie → Obrazy</strong> + <strong>Formatowanie → Style obrazów</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-tile"><strong>💾 Zapis pliku</strong>Zapisz prezentację jako <code data-filename-slot>MojeHobby_Imie_Nazwisko.pptx</code>. Wciskaj <kbd>Ctrl</kbd> + <kbd>S</kbd> po każdym kroku.</div>
+        <div class="rule-tile"><strong>👀 Kontrast i czytelność</strong>Dobierz kolor czcionki do tła tak, aby tekst był dobrze widoczny nawet z ostatniej ławki (min. 20 pt).</div>
+        <div class="rule-tile"><strong>✂️ Krótkie hasła</strong>Zamiast długich akapitów wpisz 2–3 zwięzłe punkty — slajd ma wspierać wypowiedź, a nie być wypracowaniem.</div>
+        <div class="rule-tile"><strong>📜 Źródło obrazu</strong>Pod każdym zdjęciem z internetu zanotuj i dopisz dyskretnie jego autora oraz licencję.</div>
+      </div>
+    </section>
+
+    <!-- 4. BANK GOTOWYCH HASEŁ (SPE) -->
+    <section class="card bank-box" aria-labelledby="bank-title">
+      <h2 id="bank-title">📋 Bank gotowych haseł (Wsparcie SPE – Kopiuj 1 kliknięciem)</h2>
+      <p class="muted" style="margin-top:0">Wybierz zakładkę, kliknij <strong>Kopiuj tekst slajdu</strong> i wklej w PowerPoincie skrótem <kbd>Ctrl</kbd> + <kbd>V</kbd>. W <em>Trybie edycji</em> możesz zmienić hasła — Symulator 16:9 od razu się zaktualizuje!</p>
+
+      <div class="bank-tabs" role="tablist" aria-label="Zakładki banku haseł">
+        <button type="button" class="btn" role="tab" data-bank-idx="0" aria-selected="true">Slajd 1 · Okładka</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="1" aria-selected="false">Slajd 2 · Szachy</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="2" aria-selected="false">Slajd 2 · Gitara</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="3" aria-selected="false">Slajd 2 · Fotografia</button>
+        <button type="button" class="btn" role="tab" data-bank-idx="4" aria-selected="false">Slajd 2 · Rower</button>
+      </div>
+
+      <div id="bank-panel" class="bank-panel" role="tabpanel">
+        <div class="bank-content">
+          <h3 id="bank-slide-heading" data-editable="bank-heading"></h3>
+          <ul id="bank-slide-bullets" data-editable="bank-bullets"></ul>
+        </div>
+        <button type="button" class="btn primary" id="btn-copy-bank">📋 Kopiuj tekst slajdu</button>
+      </div>
+
+      <div class="bank-print-all">
+        <p><strong>Slajd 1 (Okładka):</strong> Moje hobby | Imię i nazwisko, klasa V</p>
+        <p><strong>Slajd 2 (Szachy):</strong> Ćwiczą logiczne myślenie i koncentrację · Każda partia to nowa strategia · Gram w kółku szkolnym i z rodziną | Fot. Dietmar Rabich (CC BY-SA 4.0)</p>
+        <p><strong>Slajd 2 (Gitara):</strong> Gram ulubione melodie i akordy · Ćwiczę rytm po 15 minut dziennie · Muzyka relaksuje po szkole | Fot. Paulina Lohunko (CC0 1.0)</p>
+        <p><strong>Slajd 2 (Fotografia):</strong> Zatrzymuję w kadrze ciekawe chwile · Lubię fotografować przyrodę i światło · Uczę się ustawiać ostrość i kompozycję | Fot. Anıl Öztaş (CC BY-SA 4.0)</p>
+        <p><strong>Slajd 2 (Kolarstwo górskie):</strong> Aktywny wypoczynek na świeżym powietrzu · Wycieczki leśnymi trasami z rodziną · Pamiętam o kasku i bezpieczeństwie | Fot. Pfc. Justin Rodriguez (Public Domain)</p>
+      </div>
+    </section>
+
+    <!-- 5. ZADANIE 1: Dopasowywanie -->
+    <section class="card" id="zadanie-1" aria-labelledby="t1-title">
+      <div class="task-head">
+        <h2 id="t1-title" style="margin:0"><span class="task-badge">1</span> Zadanie 1. Rozpoznaj narzędzia programu MS PowerPoint</h2>
+        <span class="task-pill">Dopasowywanie</span>
+      </div>
+
+      <p data-editable="t1-intro"><strong>Połącz</strong> nazwę elementu lub polecenia (<strong>1–4</strong>) z jego zastosowaniem (<strong>A–D</strong>). <strong>Wybierz</strong> właściwą literę przy każdym numerze.</p>
+
+      <div class="worked-example">
+        <strong>💡 Wzór:</strong> <strong>0.</strong> Pokaz slajdów — <strong>W.</strong> Uruchamiasz pełny ekran, aby wyświetlić gotową prezentację.
+      </div>
+
+      <div class="match-grid">
+        <div class="match-col">
+          <div class="match-col-title">Zastosowanie (A–D)</div>
+          <div class="option-card"><strong>A.</strong> Zmieniasz wersję kolorystyczną wybranego motywu.</div>
+          <div class="option-card"><strong>B.</strong> Dodajesz zdjęcie z dysku komputera na slajd.</div>
+          <div class="option-card"><strong>C.</strong> Dodajesz kolejną stronę do swojej prezentacji.</div>
+          <div class="option-card"><strong>D.</strong> Zmieniasz gotowy wzór wyglądu wszystkich slajdów naraz.</div>
+        </div>
+
+        <div class="match-col">
+          <div class="match-col-title">Twoje dopasowanie (1–4)</div>
+
+          <div id="row-t1-1" class="quiz-row">
+            <label for="t1-1"><strong>1.</strong> Nowy slajd</label>
+            <select id="t1-1" class="quiz-select">
+              <option value="">— wybierz —</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+
+          <div id="row-t1-2" class="quiz-row">
+            <label for="t1-2"><strong>2.</strong> Motyw</label>
+            <select id="t1-2" class="quiz-select">
+              <option value="">— wybierz —</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+
+          <div id="row-t1-3" class="quiz-row">
+            <label for="t1-3"><strong>3.</strong> Wariant motywu</label>
+            <select id="t1-3" class="quiz-select">
+              <option value="">— wybierz —</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+
+          <div id="row-t1-4" class="quiz-row">
+            <label for="t1-4"><strong>4.</strong> Wstawianie → Obrazy</label>
+            <select id="t1-4" class="quiz-select">
+              <option value="">— wybierz —</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-footer">
+        <div id="feedback-t1" class="feedback-msg" role="status" aria-live="polite"></div>
+        <button type="button" class="btn primary" id="btn-check-t1">Sprawdź Zadanie 1</button>
+      </div>
+    </section>
+
+    <!-- 6. ZADANIE 2: Uzupełnianie luk z bankiem słów -->
+    <section class="card" id="zadanie-2" aria-labelledby="t2-title">
+      <div class="task-head">
+        <h2 id="t2-title" style="margin:0"><span class="task-badge">2</span> Zadanie 2. Zasady tworzenia prezentacji — uzupełnij luki</h2>
+        <span class="task-pill">Bank słów</span>
+      </div>
+
+      <p data-editable="t2-intro"><strong>Uzupełnij</strong> zdania wyrazami z banku słów. Każdego wyrazu użyj <strong>tylko raz</strong>.</p>
+
+      <div class="word-bank" aria-label="Bank słów do Zadania 2">
+        <span class="match-col-title" style="margin-right:4px">Bank słów:</span>
+        <span class="word-chip">krótkie hasła</span>
+        <span class="word-chip">slajd</span>
+        <span class="word-chip">tytuł</span>
+        <span class="word-chip">źródła</span>
+      </div>
+
+      <div class="worked-example">
+        <strong>💡 Wzór:</strong> Prezentacja multimedialna łączy na ekranie tekst oraz <strong>obraz</strong>.
+      </div>
+
+      <ol class="cloze-list">
+        <li id="row-t2-1" class="quiz-row">
+          <strong>1.</strong> Pojedyncza strona wyświetlana w prezentacji to
+          <select id="t2-1" class="quiz-select" aria-label="Zadanie 2, luka 1">
+            <option value="">— wybierz —</option>
+            <option value="krótkie hasła">krótkie hasła</option>
+            <option value="slajd">slajd</option>
+            <option value="tytuł">tytuł</option>
+            <option value="źródła">źródła</option>
+          </select>.
+        </li>
+
+        <li id="row-t2-2" class="quiz-row">
+          <strong>2.</strong> Na pierwszym slajdzie prezentacji zawsze wpisujemy jej
+          <select id="t2-2" class="quiz-select" aria-label="Zadanie 2, luka 2">
+            <option value="">— wybierz —</option>
+            <option value="krótkie hasła">krótkie hasła</option>
+            <option value="slajd">slajd</option>
+            <option value="tytuł">tytuł</option>
+            <option value="źródła">źródła</option>
+          </select>.
+        </li>
+
+        <li id="row-t2-3" class="quiz-row">
+          <strong>3.</strong> Aby slajd był czytelny, zamiast długich wypracowań umieszczamy na nim
+          <select id="t2-3" class="quiz-select" aria-label="Zadanie 2, luka 3">
+            <option value="">— wybierz —</option>
+            <option value="krótkie hasła">krótkie hasła</option>
+            <option value="slajd">slajd</option>
+            <option value="tytuł">tytuł</option>
+            <option value="źródła">źródła</option>
+          </select>.
+        </li>
+
+        <li id="row-t2-4" class="quiz-row">
+          <strong>4.</strong> Gdy wykorzystujesz zdjęcia z internetu, zanotuj i podaj ich
+          <select id="t2-4" class="quiz-select" aria-label="Zadanie 2, luka 4">
+            <option value="">— wybierz —</option>
+            <option value="krótkie hasła">krótkie hasła</option>
+            <option value="slajd">slajd</option>
+            <option value="tytuł">tytuł</option>
+            <option value="źródła">źródła</option>
+          </select>.
+        </li>
+      </ol>
+
+      <div class="task-footer">
+        <div id="feedback-t2" class="feedback-msg" role="status" aria-live="polite"></div>
+        <button type="button" class="btn primary" id="btn-check-t2">Sprawdź Zadanie 2</button>
+      </div>
+    </section>
+
+    <!-- 7. ZADANIE 3: Prawda czy Fałsz -->
+    <section class="card" id="zadanie-3" aria-labelledby="t3-title">
+      <div class="task-head">
+        <h2 id="t3-title" style="margin:0"><span class="task-badge">3</span> Zadanie 3. Zasady w praktyce — Prawda czy Fałsz</h2>
+        <span class="task-pill">Prawda / Fałsz</span>
+      </div>
+
+      <p data-editable="t3-intro"><strong>Przeczytaj</strong> zdania i <strong>zaznacz</strong> wybraną odpowiedź: <strong>P</strong> (Prawda) albo <strong>F</strong> (Fałsz).</p>
+
+      <div class="pf-list">
+        <div id="row-t3-1" class="quiz-row">
+          <p><strong>1.</strong> Zmiana <strong>motywu</strong> zmienia wygląd tylko jednego, wybranego slajdu.</p>
+          <div class="radio-group" role="radiogroup" aria-label="Zdanie 1: Prawda czy Fałsz">
+            <label class="radio-pill"><input type="radio" name="t3-1" value="P"> P</label>
+            <label class="radio-pill"><input type="radio" name="t3-1" value="F"> F</label>
+          </div>
+        </div>
+
+        <div id="row-t3-2" class="quiz-row">
+          <p><strong>2.</strong> Przed tworzeniem prezentacji warto zaplanować <strong>kolejność slajdów</strong> oraz najistotniejsze treści.</p>
+          <div class="radio-group" role="radiogroup" aria-label="Zdanie 2: Prawda czy Fałsz">
+            <label class="radio-pill"><input type="radio" name="t3-2" value="P"> P</label>
+            <label class="radio-pill"><input type="radio" name="t3-2" value="F"> F</label>
+          </div>
+        </div>
+
+        <div id="row-t3-3" class="quiz-row">
+          <p><strong>3.</strong> Po wstawieniu zdjęcia na slajd możesz zmienić jego położenie oraz <strong>styl obrazu</strong>.</p>
+          <div class="radio-group" role="radiogroup" aria-label="Zdanie 3: Prawda czy Fałsz">
+            <label class="radio-pill"><input type="radio" name="t3-3" value="P"> P</label>
+            <label class="radio-pill"><input type="radio" name="t3-3" value="F"> F</label>
+          </div>
+        </div>
+
+        <div id="row-t3-4" class="quiz-row">
+          <p><strong>4.</strong> Czytelny slajd zawiera bardzo dużo tekstu pisanego małymi literami.</p>
+          <div class="radio-group" role="radiogroup" aria-label="Zdanie 4: Prawda czy Fałsz">
+            <label class="radio-pill"><input type="radio" name="t3-4" value="P"> P</label>
+            <label class="radio-pill"><input type="radio" name="t3-4" value="F"> F</label>
+          </div>
+        </div>
+
+        <div id="row-t3-5" class="quiz-row">
+          <p><strong>5.</strong> Kolory czcionki i tła należy dobrać tak, aby tekst był dobrze widoczny na ekranie.</p>
+          <div class="radio-group" role="radiogroup" aria-label="Zdanie 5: Prawda czy Fałsz">
+            <label class="radio-pill"><input type="radio" name="t3-5" value="P"> P</label>
+            <label class="radio-pill"><input type="radio" name="t3-5" value="F"> F</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-footer">
+        <div id="feedback-t3" class="feedback-msg" role="status" aria-live="polite"></div>
+        <button type="button" class="btn primary" id="btn-check-t3">Sprawdź Zadanie 3</button>
+      </div>
+    </section>
+
+    <!-- 8. ZADANIE 4: WARSZTAT KROK PO KROKU (6 KROKÓW + TRYB SKUPIENIA SPE) -->
+    <section class="card" id="zadanie-4" aria-labelledby="t4-title">
+      <div class="task-head">
+        <h2 id="t4-title" style="margin:0"><span class="task-badge">4</span> Zadanie 4. Warsztat przy komputerze — Moje hobby (6 kroków)</h2>
+        <span class="task-pill">MS PowerPoint 2016</span>
+      </div>
+
+      <p data-editable="t4-intro"><strong>Stwórz</strong> prostą, dwuslajdową prezentację o swoim hobby w programie <strong>MS PowerPoint</strong>. Możesz zacząć od <em>Pustej prezentacji</em> albo otworzyć pobrany szablon <code>Hobby_Szablon_Startowy_PP2016.pptx</code>. <strong>Wykonuj</strong> kroki po kolei i <strong>odhaczaj</strong> wykonane pola.</p>
+
+      <div class="stage-toolbar">
+        <button type="button" class="btn" id="btn-focus-stage" aria-pressed="false">🎯 Tryb skupienia SPE: pokazuj 1 etap naraz</button>
+        <button type="button" class="btn" id="btn-stage-prev" hidden>← Poprzedni etap</button>
+        <span id="stage-counter" role="status" aria-live="polite" class="muted"></span>
+        <button type="button" class="btn primary" id="btn-stage-next" hidden>Następny etap →</button>
+      </div>
+
+      <!-- ETAP 1 -->
+      <article class="stage-block" data-stage="0">
+        <div class="stage-head">
+          <h3>Etap 1 — Start, wybór motywu i Slajd 1 (okładka)</h3>
+          <span class="time-badge">⏱️ Kroki 1–3 · ok. 6 min</span>
+        </div>
+        <ol class="step-list">
+          <li class="step-item">
+            <input type="checkbox" class="practical-step" id="step-1" data-step="1">
+            <label for="step-1" data-editable="step-1"><strong>Krok 1.</strong> <strong>Uruchom</strong> program <strong>MS PowerPoint</strong> i <strong>kliknij</strong> <strong>Pusta prezentacja</strong>.</label>
+          </li>
+          <li class="step-item">
+            <input type="checkbox" class="practical-step" id="step-2" data-step="2">
+            <label for="step-2" data-editable="step-2"><strong>Krok 2.</strong> <strong>Kliknij</strong> kartę <strong>Projektowanie</strong>, <strong>wybierz</strong> jeden <strong>Motyw</strong>, a następnie <strong>wybierz</strong> jego <strong>Wariant</strong> kolorystyczny.</label>
+          </li>
+          <li class="step-item">
+            <input type="checkbox" class="practical-step" id="step-3" data-step="3">
+            <label for="step-3" data-editable="step-3"><strong>Krok 3.</strong> Na <strong>1. slajdzie</strong> <strong>wpisz</strong> tytuł prezentacji <strong>Moje hobby</strong> oraz swoje imię i klasę jako podtytuł. <strong>Zaznacz</strong> tytuł i <strong>zmień</strong> krój lub kolor czcionki na karcie <strong>Narzędzia główne</strong>.</label>
+          </li>
+        </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź na ekranie:</strong> 1. slajd ma wybrany motyw z wariantem kolorystycznym, wyraźny tytuł <em>Moje hobby</em> oraz Twoje imię i klasę.</div>
+      </article>
+
+      <!-- ETAP 2 -->
+      <article class="stage-block" data-stage="1">
+        <div class="stage-head">
+          <h3>Etap 2 — Slajd 2 (hasła + zdjęcie), pokaz i zapis pliku</h3>
+          <span class="time-badge">⏱️ Kroki 4–6 · ok. 8 min</span>
+        </div>
+        <ol class="step-list">
+          <li class="step-item">
+            <input type="checkbox" class="practical-step" id="step-4" data-step="4">
+            <label for="step-4" data-editable="step-4"><strong>Krok 4.</strong> <strong>Kliknij</strong> na karcie <strong>Narzędzia główne</strong> przycisk <strong>Nowy slajd</strong>. Na <strong>2. slajdzie</strong> <strong>wpisz</strong> nazwę swojego hobby jako tytuł oraz <strong>2–3 krótkie hasła</strong> opisujące to zajęcie.</label>
+          </li>
+          <li class="step-item">
+            <input type="checkbox" class="practical-step" id="step-5" data-step="5">
+            <label for="step-5" data-editable="step-5"><strong>Krok 5.</strong> <strong>Kliknij</strong> kartę <strong>Wstawianie</strong>, wybierz <strong>Obrazy</strong> i <strong>wstaw</strong> na 2. slajd jedno zdjęcie pasujące do tematu. <strong>Kliknij</strong> zdjęcie, otwórz kartę <strong>Formatowanie</strong>, <strong>wybierz</strong> gotowy styl obrazu (na przykład ramkę) i <strong>dopisz</strong> pod zdjęciem źródło obrazu.</label>
+          </li>
+          <li class="step-item">
+            <input type="checkbox" class="practical-step" id="step-6" data-step="6">
+            <label for="step-6" data-editable="step-6"><strong>Krok 6.</strong> <strong>Kliknij</strong> kartę <strong>Pokaz slajdów</strong> i przycisk <strong>Od początku</strong>, aby sprawdzić czytelność prezentacji. Następnie <strong>kliknij</strong> kartę <strong>Plik</strong>, wybierz <strong>Zapisz jako</strong> i <strong>zapisz</strong> plik (<code data-filename-slot>MojeHobby_Imie_Nazwisko.pptx</code>) w <strong>Teczce ucznia</strong> lub folderze wskazanym przez nauczyciela.</label>
+          </li>
+        </ol>
+        <div class="verify-tip"><strong>✔ Sprawdź klawiszem <kbd>F5</kbd>:</strong> oba slajdy są czytelne na pełnym ekranie, zdjęcie ma ramkę i podpis ze źródłem, a plik <code>.pptx</code> jest zapisany.</div>
+      </article>
+
+      <div id="steps-complete-banner" class="status-banner no-print" role="status" aria-live="polite"></div>
+
+      <details class="hint-box no-print">
+        <summary>💡 Podpowiedź: Szybka mapa kart w MS PowerPoint</summary>
+        <ul style="margin:10px 0 0;padding-left:20px">
+          <li><strong>Wygląd całej prezentacji:</strong> karta <strong>Projektowanie</strong> → <strong>Motywy</strong> oraz <strong>Warianty</strong>.</li>
+          <li><strong>Nowa strona i wygląd liter:</strong> karta <strong>Narzędzia główne</strong> → <strong>Nowy slajd</strong> oraz sekcja <strong>Czcionka</strong>.</li>
+          <li><strong>Dodanie i ramka zdjęcia:</strong> karta <strong>Wstawianie</strong> → <strong>Obrazy</strong>, a po kliknięciu zdjęcia karta <strong>Formatowanie</strong> → <strong>Style obrazów</strong>.</li>
+          <li><strong>Podgląd i zapis:</strong> karta <strong>Pokaz slajdów</strong> → <strong>Od początku</strong> (<kbd>F5</kbd>) oraz karta <strong>Plik</strong> → <strong>Zapisz jako</strong>.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 9. PRÓBA GENERALNA I DEBUGOWANIE -->
+    <section class="card" aria-labelledby="debug-title">
+      <h2 id="debug-title">🔧 Próba generalna i debugowanie (Klawisz <kbd>F5</kbd>)</h2>
+      <div class="debug-grid">
+        <div class="debug-card">
+          <strong>1. Nie widzisz u góry karty „Formatowanie” dla zdjęcia?</strong>
+          Karta <em>Narzędzia obrazów → Formatowanie</em> pojawia się tylko wtedy, gdy <strong>klikniesz samo zdjęcie</strong> na slajdzie.
+        </div>
+        <div class="debug-card">
+          <strong>2. Tekst zlewa się z tłem wybranego motywu?</strong>
+          Zmień <strong>Wariant</strong> motywu na karcie <em>Projektowanie</em> albo rozjaśnij kolor czcionki na karcie <em>Narzędzia główne</em>.
+        </div>
+        <div class="debug-card">
+          <strong>3. Zdjęcie zasłania Twoje hasła na 2. slajdzie?</strong>
+          Chwyć za <strong>narożny</strong> biały uchwyt zdjęcia, aby zmniejszyć je bez rozciągania, a potem przesuń obok tekstu.
+        </div>
+        <div class="debug-card">
+          <strong>4. Jak włączyć pełny ekran i z niego wyjść?</strong>
+          Naciśnij <kbd>F5</kbd> (lub <em>Pokaz slajdów → Od początku</em>), przechodź dalej klawiszem <kbd>Spacja</kbd>, a na końcu zamknij pokaz klawiszem <kbd>Esc</kbd>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. WYZWANIE DLA MISTRZA (PRO) -->
+    <details class="pro-box">
+      <summary>🏆 Wyzwanie dla Mistrza (Poziom PRO – nieobowiązkowe, ocena celująca)</summary>
+      <div class="pro-card">
+        <strong>Zadanie PRO 1 — Trzeci slajd „Dlaczego warto?”</strong>
+        <p style="margin:6px 0 0" data-editable="pro-1">Dodaj <strong>3. slajd</strong> w układzie <strong>Dwie zawartości</strong> (<em>Narzędzia główne → Nowy slajd</em>). Po lewej stronie wpisz 2 krótkie korzyści z Twojego hobby, a po prawej wstaw drugie zdjęcie z pobranej paczki z ramką i podpisem źródła.</p>
+      </div>
+      <div class="pro-card">
+        <strong>Zadanie PRO 2 — Subtelne przejście i efekt obrazu</strong>
+        <p style="margin:6px 0 0" data-editable="pro-2">Kliknij zdjęcie → <strong>Formatowanie → Efekty obrazu → Cień</strong> lub <strong>Odbicie</strong>. Na karcie <strong>Przejścia</strong> ustaw delikatne przejście <strong>Zanikanie</strong> lub <strong>Wypchnięcie</strong> (<code>00,75</code>) dla wszystkich slajdów i sprawdź efekt klawiszem <kbd>F5</kbd>.</p>
+      </div>
+    </details>
+
+    <!-- 11. SAMOOCENA -->
+    <section class="card" aria-labelledby="self-title">
+      <h2 id="self-title">⭐ Samoocena</h2>
+      <p><strong>Zaznacz</strong> jedną odpowiedź, która najlepiej opisuje Twoją pracę:</p>
+      <div class="eval-grid" role="radiogroup" aria-label="Samoocena pracy">
+        <label class="eval-card"><input type="radio" name="samoocena" value="samodzielnie"> 🙂 Zrobiłem / Zrobiłam samodzielnie</label>
+        <label class="eval-card"><input type="radio" name="samoocena" value="pomoc"> 🤔 Potrzebowałem / Potrzebowałam małej pomocy</label>
+        <label class="eval-card"><input type="radio" name="samoocena" value="pocwiczyc"> 💪 Muszę jeszcze poćwiczyć</label>
+      </div>
+      <div class="closing-banner">
+        Dobra robota — Twoja pierwsza czytelna prezentacja multimedialna w programie MS PowerPoint jest gotowa.
+      </div>
+    </section>
+
+    <!-- 12. MODUŁ METODYCZNY DLA NAUCZYCIELA -->
+    <details class="teacher-box no-print" id="teacher-key-section">
+      <summary>📚 Moduł metodyczny dla nauczyciela (Klucz odpowiedzi, Podstawa programowa, „Lubię to!” i SPE)</summary>
+
+      <h3>Klucz odpowiedzi (Zadania 1–3)</h3>
+      <div class="key-grid">
+        <div class="key-panel">
+          <h4>Zadanie 1 (Dopasowywanie)</h4>
+          <ul>
+            <li><strong>1 – C</strong> (Nowy slajd — Dodajesz kolejną stronę do swojej prezentacji.)</li>
+            <li><strong>2 – D</strong> (Motyw — Zmieniasz gotowy wzór wyglądu wszystkich slajdów naraz.)</li>
+            <li><strong>3 – A</strong> (Wariant motywu — Zmieniasz wersję kolorystyczną wybranego motywu.)</li>
+            <li><strong>4 – B</strong> (Wstawianie → Obrazy — Dodajesz zdjęcie z dysku komputera na slajd.)</li>
+          </ul>
+          <h4 style="margin-top:12px">Zadanie 2 (Uzupełnianie luk)</h4>
+          <ol>
+            <li><strong>slajd</strong></li>
+            <li><strong>tytuł</strong></li>
+            <li><strong>krótkie hasła</strong></li>
+            <li><strong>źródła</strong></li>
+          </ol>
+        </div>
+        <div class="key-panel">
+          <h4>Zadanie 3 (Prawda / Fałsz)</h4>
+          <ul>
+            <li><strong>1. F</strong> (Motyw zmienia wygląd wszystkich slajdów.)</li>
+            <li><strong>2. P</strong></li>
+            <li><strong>3. P</strong></li>
+            <li><strong>4. F</strong> (Czytelny slajd zawiera krótkie hasła zamiast długich bloków tekstu.)</li>
+            <li><strong>5. P</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Podstawa programowa (klasy IV–VI)</h3>
+      <ul>
+        <li><strong>II.3d:</strong> Tworzenie krótkich prezentacji multimedialnych łączących tekst z grafiką według własnych pomysłów.</li>
+        <li><strong>III.2a:</strong> Korzystanie z zasobów edukacyjnych udostępnianych na otwartych licencjach.</li>
+        <li><strong>V.2:</strong> Respektowanie prawa do własności intelektualnej poprzez podanie autora i źródła użytego obrazu.</li>
+      </ul>
+
+      <h3>Wymagania „Lubię to!” (Dział 2 · Temat 2.1: Tekst i obraz. Najprostsza prezentacja)</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Wymagania edukacyjne programu Lubię to dla tematu 2.1">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Ocena</th>
+              <th>Wymagania realizowane w karcie pracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dopuszczająca</strong></td><td>Tworzy prostą prezentację z dwoma slajdami, wpisuje tytuł oraz podstawowy tekst.</td></tr>
+            <tr><td><strong>Dostateczna</strong></td><td>Wybiera <strong>Motyw</strong> i jego <strong>Wariant</strong> kolorystyczny, formatuje czcionkę tytułu oraz wstawia obraz na 2. slajd.</td></tr>
+            <tr><td><strong>Dobra</strong></td><td>Stosuje zasady czytelnej prezentacji (krótkie hasła, kontrast), nadaje zdjęciu gotowy <strong>styl obrazu</strong> i uruchamia pokaz od początku (<kbd>F5</kbd>).</td></tr>
+            <tr><td><strong>Bardzo dobra</strong></td><td>Podaje dyskretne <strong>źródło obrazu</strong>, bezbłędnie rozwiązuje zadania kontrolne 1–3 i zapisuje plik <code>.pptx</code> pod poprawną nazwą.</td></tr>
+            <tr><td><strong>Celująca</strong></td><td>Wykonuje Poziom PRO: rozbudowuje prezentację o 3. slajd w układzie <em>Dwie zawartości</em> z drugim zdjęciem, efektem obrazu i subtelnym przejściem.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>15-sekundowa checklista sprawdzania przy stanowisku ucznia (Zadanie 4)</h3>
+      <ul>
+        <li>Prezentacja ma 2 slajdy, wybrany <strong>Motyw</strong> oraz <strong>Wariant</strong> kolorystyczny.</li>
+        <li>Slajd 1 zawiera tytuł, podtytuł oraz zmodyfikowany krój lub kolor czcionki tytułu.</li>
+        <li>Slajd 2 zawiera tytuł i 2–3 czytelne, <strong>krótkie hasła</strong> dopasowane do tła.</li>
+        <li>Na slajdzie 2 wstawiono pasujący <strong>obraz</strong>, nadano mu gotowy <strong>styl obrazu</strong> i dopisano <strong>źródło</strong>.</li>
+        <li>Plik zapisano w formacie <code>.pptx</code> w <strong>Teczce ucznia</strong> lub wskazanym folderze.</li>
+      </ul>
+
+      <h3>Wskazówki wsparcia SPE (Scaffolding)</h3>
+      <div class="spe-grid">
+        <div class="spe-tile"><strong>1. Tryb skupienia SPE</strong><br>Dla uczniów łatwo się rozpraszających włącz przycisk <em>Tryb skupienia SPE</em> w Zadaniu 4 — na ekranie widoczny jest tylko jeden etap (3 kroki).</div>
+        <div class="spe-tile"><strong>2. Bank haseł i porównanie</strong><br>Uczniowie z trudnościami w pisaniu mogą skopiować gotowe 3 hasła z Banku 1 kliknięciem, a przycisk <em>Zły slajd vs Dobry slajd</em> od razu obrazuje pojęcie kontrastu.</div>
+        <div class="spe-tile"><strong>3. Gotowy szablon .pptx</strong><br>Przy wolniejszym tempie pracy udostępnij plik <code>Hobby_Szablon_Startowy_PP2016.pptx</code>, aby uczeń skupił się na wyborze motywu, wstawieniu zdjęcia i nadaniu ramki.</div>
+      </div>
+    </details>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'k5-pp-2-1-v2';
+      const EDIT_KEY = 'k5-pp-2-1-edits-v2';
+
+      const HOBBIES = [
+        {
+          id: 'szachy',
+          label: 'Szachy i strategia',
+          src: './assets/pp-2-1-hobby/01-hobby-szachy.jpg',
+          alt: 'Drewniana szachownica z figurami szachowymi',
+          credit: 'Fot. Dietmar Rabich (CC BY-SA 4.0 · Wikimedia)'
+        },
+        {
+          id: 'gitara',
+          label: 'Muzyka i gitara',
+          src: './assets/pp-2-1-hobby/02-hobby-gitara.jpg',
+          alt: 'Gitara akustyczna w ciepłym świetle',
+          credit: 'Fot. Paulina Lohunko (CC0 1.0 · StockSnap)'
+        },
+        {
+          id: 'fotografia',
+          label: 'Fotografia',
+          src: './assets/pp-2-1-hobby/03-hobby-fotografia.jpg',
+          alt: 'Lustrzanka cyfrowa z obiektywem',
+          credit: 'Fot. Anıl Öztaş (CC BY-SA 4.0 · Wikimedia)'
+        },
+        {
+          id: 'rower',
+          label: 'Kolarstwo górskie',
+          src: './assets/pp-2-1-hobby/04-hobby-rower.jpg',
+          alt: 'Kolarze górscy na leśnym szlaku',
+          credit: 'Fot. Pfc. Justin Rodriguez (Public Domain · Wikimedia)'
+        }
+      ];
+
+      const DEFAULT_BANK = [
+        {
+          heading: 'Moje hobby',
+          bullets: ['Jan Kowalski · Klasa V a'],
+          spec: 'PowerPoint 2016 · Slajd 1 (Okładka): Karta Projektowanie → Motyw i Wariant kolorystyczny. Wpisz tytuł „Moje hobby” oraz swoje imię i klasę jako podtytuł.'
+        },
+        {
+          heading: 'Szachy i strategia',
+          bullets: [
+            'Ćwiczą logiczne myślenie i koncentrację',
+            'Każda partia to nowa strategia i plan',
+            'Gram w kółku szkolnym i z rodziną'
+          ],
+          spec: 'PowerPoint 2016 · Slajd 2: Narzędzia główne → Nowy slajd. Wpisz 2–3 krótkie hasła, wstaw zdjęcie (Wstawianie → Obrazy), nadaj ramkę (Formatowanie → Style obrazów) i dopisz źródło.'
+        },
+        {
+          heading: 'Muzyka i gitara',
+          bullets: [
+            'Gram ulubione melodie i proste akordy',
+            'Ćwiczę rytm po 15 minut dziennie',
+            'Muzyka pomaga odpocząć po szkole'
+          ],
+          spec: 'PowerPoint 2016 · Slajd 2: Zamiast długiego wypracowania użyj 3 krótkich punktów. Wyraziste litery i ramka zdjęcia poprawiają czytelność.'
+        },
+        {
+          heading: 'Fotografia',
+          bullets: [
+            'Zatrzymuję w kadrze ciekawe chwile',
+            'Lubię fotografować przyrodę i światło',
+            'Uczę się kompozycji oraz ustawiania ostrości'
+          ],
+          spec: 'PowerPoint 2016 · Slajd 2: Dobre zdjęcie zajmuje ok. połowy slajdu, nie zasłania tekstu i ma podane źródło poniżej.'
+        },
+        {
+          heading: 'Kolarstwo górskie',
+          bullets: [
+            'Aktywny wypoczynek na świeżym powietrzu',
+            'Wycieczki leśnymi szlakami w weekendy',
+            'Zawsze pamiętam o kasku i bezpieczeństwie'
+          ],
+          spec: 'PowerPoint 2016 · Slajd 2: Sprawdź kontrast tekstu z tłem na pełnym ekranie (klawisz F5) i zapisz prezentację jako plik .pptx.'
+        }
+      ];
+
+      function todayStr() {
+        return new Date().toLocaleDateString('pl-PL');
+      }
+
+      function freshState() {
+        return {
+          name: '',
+          cls: '',
+          date: todayStr(),
+          desk: '',
+          slide: 0,
+          variant: 'navy',
+          hobbyIdx: 0,
+          showFrame: true,
+          compareBad: false,
+          bankIdx: 0,
+          focusMode: false,
+          stage: 0,
+          t1: { 't1-1': '', 't1-2': '', 't1-3': '', 't1-4': '' },
+          t2: { 't2-1': '', 't2-2': '', 't2-3': '', 't2-4': '' },
+          t3: { 't3-1': '', 't3-2': '', 't3-3': '', 't3-4': '', 't3-5': '' },
+          steps: {},
+          samoocena: ''
+        };
+      }
+
+      let state = freshState();
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(freshState(), parsed);
+          state.t1 = Object.assign(freshState().t1, parsed.t1 || {});
+          state.t2 = Object.assign(freshState().t2, parsed.t2 || {});
+          state.t3 = Object.assign(freshState().t3, parsed.t3 || {});
+          state.steps = Object.assign({}, parsed.steps || {});
+        }
+      } catch {}
+
+      let bankData = DEFAULT_BANK.map(x => ({ heading: x.heading, bullets: [...x.bullets], spec: x.spec }));
+      let customEdits = {};
+      try {
+        const rawEd = localStorage.getItem(EDIT_KEY);
+        if (rawEd) {
+          const parsed = JSON.parse(rawEd);
+          if (parsed.bank && Array.isArray(parsed.bank) && parsed.bank.length === DEFAULT_BANK.length) {
+            bankData = parsed.bank;
+          }
+          if (parsed.fields && typeof parsed.fields === 'object') {
+            customEdits = parsed.fields;
+          }
+        }
+      } catch {}
+
+      function saveState() {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+      function saveEdits() {
+        try { localStorage.setItem(EDIT_KEY, JSON.stringify({ bank: bankData, fields: customEdits })); } catch {}
+      }
+
+      // Apply saved inline text edits
+      document.querySelectorAll('[data-editable]').forEach(node => {
+        const key = node.dataset.editable;
+        if (key === 'bank-heading' || key === 'bank-bullets') return;
+        if (customEdits[key]) node.textContent = customEdits[key];
+      });
+
+      function el(tag, attrs = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'className') node.className = v;
+          else node.setAttribute(k, v);
+        }
+        children.forEach(ch => { if (ch !== null && ch !== undefined) node.append(ch); });
+        return node;
+      }
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      async function copyToClipboard(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(msg || 'Skopiowano do schowka!');
+        } catch {
+          showToast('Zaznacz tekst ręcznie i naciśnij Ctrl + C');
+        }
+      }
+
+      // ===== Metryczka i nazwa pliku =====
+      const nameIn = document.getElementById('student-name');
+      const classIn = document.getElementById('student-class');
+      const dateIn = document.getElementById('student-date');
+      const deskIn = document.getElementById('student-desk');
+      const fnameEl = document.getElementById('filename-preview');
+      const fnameSlots = [...document.querySelectorAll('[data-filename-slot]')];
+
+      nameIn.value = state.name;
+      classIn.value = state.cls;
+      dateIn.value = state.date;
+      deskIn.value = state.desk;
+
+      function cleanToken(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      }
+      function updateFilename() {
+        const token = cleanToken(nameIn.value);
+        const fname = token ? `MojeHobby_${token}.pptx` : 'MojeHobby_Imie_Nazwisko.pptx';
+        fnameEl.textContent = fname;
+        fnameSlots.forEach(s => { s.textContent = fname; });
+      }
+      [nameIn, classIn, dateIn, deskIn].forEach(inp => {
+        inp.addEventListener('input', () => {
+          state.name = nameIn.value;
+          state.cls = classIn.value;
+          state.date = dateIn.value;
+          state.desk = deskIn.value;
+          updateFilename();
+          if (state.slide === 0) renderSimulator();
+          saveState();
+        });
+      });
+      document.getElementById('btn-copy-filename').addEventListener('click', () => {
+        copyToClipboard(fnameEl.textContent, `Skopiowano nazwę: ${fnameEl.textContent}`);
+        document.getElementById('copy-status').textContent = 'Skopiowano!';
+      });
+      document.getElementById('btn-copy-credits').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('credits-text').textContent, 'Skopiowano stopkę ze źródłami zdjęć!');
+      });
+
+      // ===== Symulator 16:9 (Moje hobby) =====
+      const simStage = document.getElementById('sim-stage');
+      const simPills = [...document.querySelectorAll('[data-sim-idx]')];
+      const themeBtns = [...document.querySelectorAll('[data-theme-variant]')];
+      const hobbyBtns = [...document.querySelectorAll('[data-hobby-idx]')];
+      const btnFrame = document.getElementById('btn-sim-frame');
+      const btnCompare = document.getElementById('btn-sim-compare');
+      const simPrev = document.getElementById('sim-prev');
+      const simNext = document.getElementById('sim-next');
+      const simSpec = document.getElementById('sim-spec');
+      const planRows = [...document.querySelectorAll('tr[data-jump-slide]')];
+
+      function renderSimulator() {
+        const idx = Math.max(0, Math.min(1, Number(state.slide) || 0));
+        const hIdx = Math.max(0, Math.min(HOBBIES.length - 1, Number(state.hobbyIdx) || 0));
+        state.slide = idx;
+        state.hobbyIdx = hIdx;
+        const hobby = HOBBIES[hIdx];
+        const variantClass = `sim-theme-${state.variant || 'navy'}`;
+
+        simStage.textContent = '';
+        const root = el('div', { className: `sim-slide-root ${variantClass}` });
+
+        if (idx === 0) {
+          const coverBank = bankData[0];
+          const coverBg = el('div', { className: 'sim-cover-bg', 'aria-hidden': 'true' });
+          coverBg.style.backgroundImage = `url('${hobby.src}')`;
+          const studentLine = state.name.trim()
+            ? `${state.name.trim()}${state.cls.trim() ? ' · klasa ' + state.cls.trim() : ''}`
+            : (coverBank.bullets[0] || 'Imię i nazwisko · Klasa V');
+          const variantLabel = { navy: 'Granat kinowy', emerald: 'Szmaragd', amber: 'Ciemny bursztyn' }[state.variant] || 'Granat kinowy';
+          const cover = el('div', { className: 'sim-cover' },
+            coverBg,
+            el('div', { className: 'sim-cover-stripe', 'aria-hidden': 'true' }),
+            el('div', { className: 'sim-cover-inner' },
+              el('span', { className: 'sim-tag' }, `Slajd 1 · Motyw: ${variantLabel}`),
+              el('p', { className: 'sim-hero-title' }, coverBank.heading),
+              el('p', { className: 'sim-hero-sub' }, studentLine)
+            )
+          );
+          root.append(cover, el('span', { className: 'sim-credit' }, hobby.credit));
+          simSpec.textContent = coverBank.spec;
+        } else if (state.compareBad) {
+          const badSlide = el('div', { className: 'sim-bad-slide' },
+            el('span', { className: 'sim-bad-badge' }, '❌ ZŁY SLAJD — tak NIE rób!'),
+            el('div', { className: 'sim-bad-text' },
+              el('h3', {}, `Moje ulubione hobby to ${hobby.label.toLowerCase()} i opowiem wam o nim wszystko w długim tekście:`),
+              el('p', { style: 'margin:0' }, 'Bardzo lubię moje hobby, ponieważ zajmuję się nim od dawna i spędzam na tym mnóstwo czasu po szkole oraz w weekendy. Zawsze kiedy mam wolną chwilę, czytam o tym w internecie, rozmawiam z kolegami i koleżankami oraz ćwiczę nowe umiejętności, bo uważam, że to najciekawsze zajęcie na świecie i każdy powinien kiedyś spróbować. Na dodatek wkleiłem tutaj całe wypracowanie bardzo małymi literami na jaskrawym żółtym tle bez kontrastu i zapomniałem dopisać źródła zdjęcia!')
+            ),
+            el('div', { className: 'sim-photo-frame', style: 'border-radius:0;margin-top:26px' },
+              el('img', { src: hobby.src, alt: hobby.alt })
+            ),
+            el('div', { className: 'sim-bad-notes' }, 'Błędy: za długi blok tekstu (brak krótkich haseł), słaby kontrast liter z jaskrawym tłem, za mała czcionka i brak źródła obrazu!')
+          );
+          root.append(badSlide);
+          simSpec.textContent = 'Porównanie: Zły slajd ma ścianę małego tekstu, słaby kontrast i brak źródła. Kliknij ponownie „Zły slajd vs Dobry slajd”, aby wrócić do poprawnego wzoru!';
+        } else {
+          const slideBank = bankData[hIdx + 1] || bankData[1];
+          const ul = el('ul');
+          slideBank.bullets.slice(0, 3).forEach(b => ul.append(el('li', {}, b)));
+          const textCol = el('div', { className: 'sim-text-col' },
+            el('span', { className: 'sim-tag' }, '✅ Dobry slajd · Krótkie hasła'),
+            el('h3', {}, slideBank.heading),
+            ul
+          );
+          const photoFrame = el('div', { className: state.showFrame ? 'sim-photo-frame has-style' : 'sim-photo-frame' },
+            el('img', { src: hobby.src, alt: hobby.alt })
+          );
+          const photoWrap = el('div', { className: 'sim-photo-wrap' },
+            photoFrame,
+            el('div', { className: 'sim-photo-src' }, `Źródło: ${hobby.credit}`)
+          );
+          const wrap = el('div', { className: 'sim-content-slide' }, textCol, photoWrap);
+          root.append(wrap);
+          simSpec.textContent = `${slideBank.spec} (${state.showFrame ? 'Styl obrazu: ramka + cień włączone' : 'Styl obrazu: zwykłe zdjęcie bez ramki'})`;
         }
 
-        function scrollToSection(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-        }
+        simStage.append(root);
+        simPills.forEach((p, i) => p.setAttribute('aria-pressed', String(i === idx)));
+        themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeVariant === state.variant)));
+        hobbyBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.hobbyIdx) === hIdx)));
+        btnFrame.setAttribute('aria-pressed', String(Boolean(state.showFrame)));
+        btnCompare.setAttribute('aria-pressed', String(Boolean(state.compareBad)));
+        planRows.forEach((r, i) => r.classList.toggle('active-row', i === idx));
+        simPrev.disabled = idx === 0;
+        simNext.disabled = idx === 1;
+      }
 
-        function setRowState(rowId, isCorrect) {
-            const row = document.getElementById(rowId);
-            row.classList.remove('border-slate-200', 'bg-slate-50', 'bg-white', 'border-emerald-400', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
-            if (isCorrect) {
-                row.classList.add('border-emerald-400', 'bg-emerald-50');
-            } else {
-                row.classList.add('border-rose-400', 'bg-rose-50');
+      simPills.forEach(p => p.addEventListener('click', () => {
+        state.slide = Number(p.dataset.simIdx);
+        renderSimulator();
+        saveState();
+      }));
+      themeBtns.forEach(b => b.addEventListener('click', () => {
+        state.variant = b.dataset.themeVariant;
+        state.compareBad = false;
+        renderSimulator();
+        saveState();
+      }));
+      hobbyBtns.forEach(b => b.addEventListener('click', () => {
+        state.hobbyIdx = Number(b.dataset.hobbyIdx);
+        state.slide = 1;
+        state.bankIdx = state.hobbyIdx + 1;
+        renderBank();
+        renderSimulator();
+        saveState();
+      }));
+      btnFrame.addEventListener('click', () => {
+        state.showFrame = !state.showFrame;
+        state.slide = 1;
+        state.compareBad = false;
+        renderSimulator();
+        saveState();
+      });
+      btnCompare.addEventListener('click', () => {
+        state.compareBad = !state.compareBad;
+        if (state.compareBad) state.slide = 1;
+        renderSimulator();
+        saveState();
+      });
+      simPrev.addEventListener('click', () => { if (state.slide > 0) { state.slide--; renderSimulator(); saveState(); } });
+      simNext.addEventListener('click', () => { if (state.slide < 1) { state.slide++; renderSimulator(); saveState(); } });
+
+      planRows.forEach(row => {
+        const jump = () => {
+          state.slide = Number(row.dataset.jumpSlide);
+          renderSimulator();
+          saveState();
+          document.getElementById('sim-title').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+        row.addEventListener('click', e => {
+          if (document.body.classList.contains('edit-mode') && e.target.closest('[data-editable]')) return;
+          jump();
+        });
+        row.addEventListener('keydown', e => {
+          if (document.body.classList.contains('edit-mode')) return;
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); }
+        });
+      });
+
+      // ===== Bank haseł (SPE + synchronizacja z symulatorem) =====
+      const bankTabs = [...document.querySelectorAll('[data-bank-idx]')];
+      const bankHeadingEl = document.getElementById('bank-slide-heading');
+      const bankBulletsEl = document.getElementById('bank-slide-bullets');
+
+      function renderBank() {
+        const i = Math.max(0, Math.min(bankData.length - 1, Number(state.bankIdx) || 0));
+        state.bankIdx = i;
+        bankTabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', String(k === i));
+        });
+        bankHeadingEl.textContent = bankData[i].heading;
+        bankBulletsEl.textContent = '';
+        bankData[i].bullets.forEach(b => bankBulletsEl.append(el('li', {}, b)));
+      }
+      bankTabs.forEach(t => t.addEventListener('click', () => {
+        state.bankIdx = Number(t.dataset.bankIdx);
+        if (state.bankIdx >= 1) state.hobbyIdx = state.bankIdx - 1;
+        renderBank();
+        renderSimulator();
+        saveState();
+      }));
+      document.getElementById('btn-copy-bank').addEventListener('click', () => {
+        const d = bankData[state.bankIdx];
+        const plain = [d.heading, ...d.bullets.map(b => `• ${b}`)].join('\n');
+        copyToClipboard(plain, `Skopiowano hasła: ${d.heading}! Wklej w PowerPoincie (Ctrl + V).`);
+      });
+
+      // ===== Zadania 1, 2 i 3 (Quiz + zapis w sessionStorage) =====
+      const t1Key = { 't1-1': 'C', 't1-2': 'D', 't1-3': 'A', 't1-4': 'B' };
+      const t2Key = { 't2-1': 'slajd', 't2-2': 'tytuł', 't2-3': 'krótkie hasła', 't2-4': 'źródła' };
+      const t3Key = { 't3-1': 'F', 't3-2': 'P', 't3-3': 'P', 't3-4': 'F', 't3-5': 'P' };
+
+      function setRowFeedback(rowId, ok) {
+        const row = document.getElementById(rowId);
+        if (!row) return;
+        row.classList.remove('is-ok', 'is-err');
+        row.classList.add(ok ? 'is-ok' : 'is-err');
+      }
+
+      // Restore & bind Zadanie 1
+      Object.keys(t1Key).forEach(id => {
+        const sel = document.getElementById(id);
+        sel.value = state.t1[id] || '';
+        sel.addEventListener('change', () => {
+          state.t1[id] = sel.value;
+          saveState();
+        });
+      });
+
+      // Restore & bind Zadanie 2
+      Object.keys(t2Key).forEach(id => {
+        const sel = document.getElementById(id);
+        sel.value = state.t2[id] || '';
+        sel.addEventListener('change', () => {
+          state.t2[id] = sel.value;
+          saveState();
+        });
+      });
+
+      // Restore & bind Zadanie 3
+      Object.keys(t3Key).forEach(name => {
+        const radios = document.querySelectorAll(`input[name="${name}"]`);
+        radios.forEach(r => {
+          if (state.t3[name] === r.value) r.checked = true;
+          r.addEventListener('change', () => {
+            if (r.checked) {
+              state.t3[name] = r.value;
+              saveState();
             }
+          });
+        });
+      });
+
+      document.getElementById('btn-check-t1').addEventListener('click', () => {
+        let score = 0;
+        Object.entries(t1Key).forEach(([id, expected]) => {
+          const ok = document.getElementById(id).value === expected;
+          if (ok) score++;
+          setRowFeedback('row-' + id, ok);
+        });
+        const fb = document.getElementById('feedback-t1');
+        fb.textContent = score === 4
+          ? 'Świetnie! Wszystkie 4 dopasowania są poprawne (4/4).'
+          : `Poprawne odpowiedzi: ${score} z 4. Sprawdź pola zaznaczone na czerwono.`;
+        fb.className = score === 4 ? 'feedback-msg is-ok' : 'feedback-msg is-err';
+        showToast(`Zadanie 1: wynik ${score}/4`);
+      });
+
+      document.getElementById('btn-check-t2').addEventListener('click', () => {
+        let score = 0;
+        Object.entries(t2Key).forEach(([id, expected]) => {
+          const ok = document.getElementById(id).value === expected;
+          if (ok) score++;
+          setRowFeedback('row-' + id, ok);
+        });
+        const fb = document.getElementById('feedback-t2');
+        fb.textContent = score === 4
+          ? 'Brawo! Wszystkie luki uzupełnione bezbłędnie (4/4).'
+          : `Poprawne odpowiedzi: ${score} z 4. Popraw zdania zaznaczone na czerwono.`;
+        fb.className = score === 4 ? 'feedback-msg is-ok' : 'feedback-msg is-err';
+        showToast(`Zadanie 2: wynik ${score}/4`);
+      });
+
+      document.getElementById('btn-check-t3').addEventListener('click', () => {
+        let score = 0;
+        Object.entries(t3Key).forEach(([name, expected]) => {
+          const checked = document.querySelector(`input[name="${name}"]:checked`);
+          const ok = Boolean(checked && checked.value === expected);
+          if (ok) score++;
+          setRowFeedback('row-' + name, ok);
+        });
+        const fb = document.getElementById('feedback-t3');
+        fb.textContent = score === 5
+          ? 'Znakomicie! Wszystkie zdania ocenione poprawnie (5/5).'
+          : `Poprawne odpowiedzi: ${score} z 5. Sprawdź zdania zaznaczone na czerwono.`;
+        fb.className = score === 5 ? 'feedback-msg is-ok' : 'feedback-msg is-err';
+        showToast(`Zadanie 3: wynik ${score}/5`);
+      });
+
+      // ===== Zadanie 4: 6 kroków praktycznych + Tryb skupienia SPE =====
+      const stepChecks = [...document.querySelectorAll('.practical-step')];
+      const stepsPctEl = document.getElementById('steps-pct');
+      const stepsDoneEl = document.getElementById('steps-done');
+      const progressFill = document.getElementById('progress-fill');
+      const celebrateEl = document.getElementById('celebrate-banner');
+      const completeBannerEl = document.getElementById('steps-complete-banner');
+      const stages = [...document.querySelectorAll('.stage-block')];
+      const btnFocus = document.getElementById('btn-focus-stage');
+      const btnPrevStage = document.getElementById('btn-stage-prev');
+      const btnNextStage = document.getElementById('btn-stage-next');
+      const stageCounter = document.getElementById('stage-counter');
+
+      function updateProgress(announce) {
+        const total = stepChecks.length;
+        const done = stepChecks.filter(c => c.checked).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        stepsDoneEl.textContent = String(done);
+        stepsPctEl.textContent = `${pct}%`;
+        progressFill.style.width = `${pct}%`;
+        stepChecks.forEach(c => {
+          const li = c.closest('.step-item');
+          if (li) li.classList.toggle('is-done', c.checked);
+        });
+        const doneMsg = done === total
+          ? '🏆 Wszystkie 6 kroków gotowe! Zgłoś nauczycielowi zakończenie pracy nad prezentacją.'
+          : '';
+        celebrateEl.textContent = doneMsg;
+        completeBannerEl.textContent = doneMsg;
+        if (announce && done === total) showToast('Brawo! Ukończyłeś wszystkie 6 kroków prezentacji!');
+      }
+
+      stepChecks.forEach(c => {
+        c.checked = Boolean(state.steps[c.dataset.step]);
+        c.addEventListener('change', () => {
+          state.steps[c.dataset.step] = c.checked;
+          updateProgress(true);
+          saveState();
+        });
+      });
+
+      function renderStages() {
+        const on = Boolean(state.focusMode);
+        btnFocus.setAttribute('aria-pressed', String(on));
+        btnPrevStage.hidden = !on;
+        btnNextStage.hidden = !on;
+        if (!on) {
+          stages.forEach(s => { s.hidden = false; });
+          stageCounter.textContent = '';
+          return;
         }
+        state.stage = Math.max(0, Math.min(stages.length - 1, Number(state.stage) || 0));
+        stages.forEach((s, i) => { s.hidden = i !== state.stage; });
+        btnPrevStage.disabled = state.stage === 0;
+        btnNextStage.disabled = state.stage === stages.length - 1;
+        stageCounter.textContent = `Etap ${state.stage + 1} z ${stages.length}`;
+      }
+      btnFocus.addEventListener('click', () => { state.focusMode = !state.focusMode; renderStages(); saveState(); });
+      btnPrevStage.addEventListener('click', () => { if (state.stage > 0) { state.stage--; renderStages(); saveState(); } });
+      btnNextStage.addEventListener('click', () => { if (state.stage < stages.length - 1) { state.stage++; renderStages(); saveState(); } });
 
-        function checkTask1() {
-            const key = { 't1-1': 'C', 't1-2': 'D', 't1-3': 'A', 't1-4': 'B' };
-            let score = 0;
-            Object.entries(key).forEach(([id, expected]) => {
-                const val = document.getElementById(id).value;
-                const ok = val === expected;
-                if (ok) score++;
-                setRowState('row-' + id, ok);
-            });
-            const fb = document.getElementById('feedback-t1');
-            fb.textContent = score === 4
-                ? 'Świetnie! Wszystkie 4 dopasowania są poprawne (4/4).'
-                : `Poprawne odpowiedzi: ${score} z 4. Sprawdź pola zaznaczone na czerwono.`;
-            fb.className = score === 4 ? 'text-sm font-bold text-emerald-700' : 'text-sm font-semibold text-rose-700';
-            showToast(`Zadanie 1: wynik ${score}/4`, score === 4);
-        }
+      // ===== Samoocena =====
+      const selfRadios = [...document.querySelectorAll('input[name="samoocena"]')];
+      selfRadios.forEach(r => {
+        if (state.samoocena === r.value) r.checked = true;
+        r.addEventListener('change', () => {
+          if (r.checked) {
+            state.samoocena = r.value;
+            saveState();
+          }
+        });
+      });
 
-        function checkTask2() {
-            const key = {
-                't2-1': 'slajd',
-                't2-2': 'tytuł',
-                't2-3': 'krótkie hasła',
-                't2-4': 'źródła'
-            };
-            let score = 0;
-            Object.entries(key).forEach(([id, expected]) => {
-                const val = document.getElementById(id).value;
-                const ok = val === expected;
-                if (ok) score++;
-                setRowState('row-' + id, ok);
-            });
-            const fb = document.getElementById('feedback-t2');
-            fb.textContent = score === 4
-                ? 'Brawo! Wszystkie luki uzupełnione bezbłędnie (4/4).'
-                : `Poprawne odpowiedzi: ${score} z 4. Popraw zdania zaznaczone na czerwono.`;
-            fb.className = score === 4 ? 'text-sm font-bold text-emerald-700' : 'text-sm font-semibold text-rose-700';
-            showToast(`Zadanie 2: wynik ${score}/4`, score === 4);
-        }
+      // ===== Tryb edycji karty na żywo + Eksport HTML =====
+      const btnEdit = document.getElementById('btn-edit-mode');
+      const editables = [...document.querySelectorAll('[data-editable]')];
 
-        function checkTask3() {
-            const key = { 't3-1': 'F', 't3-2': 'P', 't3-3': 'P', 't3-4': 'F', 't3-5': 'P' };
-            let score = 0;
-            Object.entries(key).forEach(([name, expected]) => {
-                const checked = document.querySelector(`input[name="${name}"]:checked`);
-                const ok = checked && checked.value === expected;
-                if (ok) score++;
-                setRowState('row-' + name, ok);
-            });
-            const fb = document.getElementById('feedback-t3');
-            fb.textContent = score === 5
-                ? 'Znakomicie! Wszystkie zdania ocenione poprawnie (5/5).'
-                : `Poprawne odpowiedzi: ${score} z 5. Sprawdź zdania zaznaczone na czerwono.`;
-            fb.className = score === 5 ? 'text-sm font-bold text-emerald-700' : 'text-sm font-semibold text-rose-700';
-            showToast(`Zadanie 3: wynik ${score}/5`, score === 5);
-        }
+      function setEditMode(enabled) {
+        document.body.classList.toggle('edit-mode', enabled);
+        btnEdit.setAttribute('aria-pressed', String(enabled));
+        editables.forEach(node => {
+          node.contentEditable = enabled ? 'true' : 'false';
+        });
+      }
+      btnEdit.addEventListener('click', () => {
+        const next = !document.body.classList.contains('edit-mode');
+        setEditMode(next);
+        showToast(next ? 'Tryb edycji włączony — kliknij tekst, aby go zmienić.' : 'Tryb edycji wyłączony.');
+      });
 
-        function updatePracticalProgress(checkbox) {
-            const card = checkbox.closest('.step-card');
-            if (checkbox.checked) {
-                card.classList.add('bg-emerald-50', 'border-emerald-300');
-                card.classList.remove('bg-slate-50', 'border-slate-200');
-            } else {
-                card.classList.remove('bg-emerald-50', 'border-emerald-300');
-                card.classList.add('bg-slate-50', 'border-slate-200');
-            }
+      editables.forEach(node => {
+        node.addEventListener('input', () => {
+          const key = node.dataset.editable;
+          if (key === 'bank-heading') {
+            bankData[state.bankIdx].heading = node.textContent.trim();
+            renderSimulator();
+          } else if (key === 'bank-bullets') {
+            const items = [...node.querySelectorAll('li')].map(li => li.textContent.trim()).filter(Boolean);
+            bankData[state.bankIdx].bullets = items.length ? items : [node.textContent.trim()].filter(Boolean);
+            renderSimulator();
+          } else {
+            customEdits[key] = node.textContent;
+          }
+          saveEdits();
+        });
+      });
 
-            const steps = document.querySelectorAll('.practical-step');
-            let done = 0;
-            steps.forEach(s => { if (s.checked) done++; });
+      document.getElementById('btn-reset-edits').addEventListener('click', () => {
+        if (!window.confirm('Przywrócić oryginalne treści karty pracy?')) return;
+        try { localStorage.removeItem(EDIT_KEY); } catch {}
+        window.location.reload();
+      });
 
-            const pct = Math.round((done / steps.length) * 100);
-            document.getElementById('steps-done').textContent = done;
-            document.getElementById('steps-pct').textContent = pct + '%';
-            document.getElementById('steps-bar').style.width = pct + '%';
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        const wasEdit = document.body.classList.contains('edit-mode');
+        setEditMode(false);
+        const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        const html = '<!doctype html>\n' + docClone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'powerpoint-tekst-i-obraz-edytowana.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (wasEdit) setEditMode(true);
+        showToast('Zapisano edytowaną wersję karty (.html)!');
+      });
 
-            const banner = document.getElementById('steps-complete-banner');
-            if (done === steps.length) {
-                banner.classList.remove('hidden');
-                showToast('Brawo! Ukończyłeś wszystkie 6 kroków prezentacji!');
-            } else {
-                banner.classList.add('hidden');
-            }
-        }
+      // ===== Drukowanie i Nowy uczeń / wyczyść kartę =====
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-new-student').addEventListener('click', () => {
+        if (!window.confirm('Wyczyścić odpowiedzi, kroki i dane ucznia w tej karcie?')) return;
+        state = freshState();
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
+        nameIn.value = '';
+        classIn.value = '';
+        dateIn.value = state.date;
+        deskIn.value = '';
+        document.querySelectorAll('select').forEach(s => { s.value = ''; });
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(i => { i.checked = false; });
+        document.querySelectorAll('[id^="row-t"]').forEach(r => r.classList.remove('is-ok', 'is-err'));
+        ['feedback-t1', 'feedback-t2', 'feedback-t3'].forEach(id => {
+          const elFb = document.getElementById(id);
+          elFb.textContent = '';
+          elFb.className = 'feedback-msg';
+        });
+        document.getElementById('copy-status').textContent = '';
+        updateFilename();
+        renderSimulator();
+        renderBank();
+        renderStages();
+        updateProgress(false);
+        nameIn.focus();
+        showToast('Wyczyszczono kartę dla nowego ucznia.');
+      });
 
-        function resetWorksheet() {
-            if (!confirm('Wyczyścić odpowiedzi i dane ucznia w tej karcie?')) return;
-            document.getElementById('student-name').value='';
-            document.getElementById('student-class').value='';
-            document.getElementById('student-date').value=localDate();
-            document.querySelectorAll('select').forEach(s => s.value = '');
-            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(i => i.checked = false);
-            document.querySelectorAll('[id^="row-t"]').forEach(r => {
-                r.classList.remove('border-emerald-400', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
-                r.classList.add('border-slate-200');
-                if (r.id.startsWith('row-t1')) r.classList.add('bg-white');
-                else r.classList.add('bg-slate-50');
-            });
-            document.querySelectorAll('.step-card').forEach(c => {
-                c.classList.remove('bg-emerald-50', 'border-emerald-300');
-                c.classList.add('bg-slate-50', 'border-slate-200');
-            });
-            ['feedback-t1', 'feedback-t2', 'feedback-t3'].forEach(id => {
-                document.getElementById(id).textContent = '';
-            });
-            document.getElementById('steps-done').textContent = '0';
-            document.getElementById('steps-pct').textContent = '0%';
-            document.getElementById('steps-bar').style.width = '0%';
-            document.getElementById('steps-complete-banner').classList.add('hidden');
-            saveCard(); showToast('Wyczyszczono wszystkie odpowiedzi.', false);
-        }
-
-        // Sesja tej karty: zapis po F5, niezależnie od innych materiałów.
-        const cardKey='inf-pruszcz-klasa5-ppt-2-1-v1';
-        const cardFields=[...document.querySelectorAll('input,select')];
-        function localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-        function saveCard(){try{sessionStorage.setItem(cardKey,JSON.stringify(cardFields.map(f=>['radio','checkbox'].includes(f.type)?f.checked:f.value)));document.getElementById('save-state').textContent='Zapisano w tej karcie przeglądarki. Przed kolejnym uczniem użyj przycisku „Nowy uczeń / wyczyść kartę” na dole.';}catch{document.getElementById('save-state').textContent='Zapis jest niedostępny. Pozostaw kartę otwartą lub wydrukuj pracę.';}}
-        document.getElementById('student-date').value=localDate();
-        try{const saved=JSON.parse(sessionStorage.getItem(cardKey)||'null');if(Array.isArray(saved))cardFields.forEach((f,i)=>{if(['radio','checkbox'].includes(f.type))f.checked=saved[i]===true;else if(typeof saved[i]==='string')f.value=saved[i].slice(0,200);});}catch{}
-        document.querySelectorAll('.practical-step').forEach(c=>updatePracticalProgress(c));
-        cardFields.forEach(f=>f.addEventListener('change',saveCard));
-        document.querySelectorAll('input[type=text]').forEach(f=>f.addEventListener('input',saveCard));
-        document.querySelectorAll('[id^="t2-"]').forEach((s,i)=>s.setAttribute('aria-label','Zadanie 2, luka '+(i+1)));
-        document.querySelectorAll('input.pf-radio').forEach(r=>{const question=document.getElementById('row-'+r.name).querySelector('p').textContent;r.setAttribute('aria-label',question+' — '+(r.value==='P'?'Prawda':'Fałsz'));});
-    </script>
+      updateFilename();
+      renderSimulator();
+      renderBank();
+      renderStages();
+      updateProgress(false);
+    })();
+  </script>
 </body>
 </html>

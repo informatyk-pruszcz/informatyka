@@ -1,0 +1,27 @@
+ŹRÓDŁA I LICENCJE ZDJĘĆ — TEMAT 2.5 – PODZESPOŁY JEDNOSTKI CENTRALNEJ (POWERPOINT 2016)
+======================================================================
+Wszystkie zdjęcia udostępniono na otwartych licencjach (CC BY / CC0 / Domena publiczna).
+W swojej prezentacji w PowerPoint 2016 zachowaj dyskretną informację o autorze i licencji.
+
+1. 01-plyta-glowna-uklady.jpg
+   Rola: Slajd 2 — Płyta główna i Zasilacz (ścieżki danych)
+   Autor: derekGavey | Licencja: CC BY 2.0
+   Źródło: https://www.flickr.com/photos/45170709@N06/5528275910
+
+2. 02-procesor-cpu.jpg
+   Rola: Slajd 3 — Procesor (CPU) – mózg komputera
+   Autor: maushammer | Licencja: CC BY 2.0
+   Źródło: https://www.flickr.com/photos/8728129@N05/2854419743
+
+3. 03-pamiec-ram-ddr4.jpg
+   Rola: Slajd 4 — Pamięć RAM DDR4 i Dysk
+   Autor: Diego3336 | Licencja: CC BY 2.0
+   Źródło: https://www.flickr.com/photos/31018257@N00/39147521871
+
+4. 04-karta-graficzna-gpu.jpg
+   Rola: Slajd 5 — Karta graficzna (GPU) – Gwiazda Ekranu
+   Autor: TheStriker | Licencja: CC BY 4.0
+   Źródło: https://commons.wikimedia.org/w/index.php?curid=153333066
+
+Gotowa, dyskretna stopka ze źródłami:
+Fot. (CC BY): derekGavey (CC BY 2.0), maushammer (CC BY 2.0), Diego3336 (CC BY 2.0), TheStriker (CC BY 4.0) · Openverse/Wikimedia

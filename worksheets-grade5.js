@@ -619,22 +619,22 @@ export function renderWorksheet(id) {
       <h2>Wielka Premiera Technologiczna – Podzespoły jednostki centralnej</h2>
       <p>Wystąp jako prezenter technologiczny: w PowerPoincie 2016 przygotuj 6 slajdów o <strong>płycie głównej, zasilaczu, procesorze, pamięci RAM, dysku i karcie graficznej</strong> z efektem <strong>Bezszwowej Taśmy</strong>. Pod każdym slajdem wpisz swoje <strong>notatki mówcy</strong>.</p>
       <a class="btn primary" href="./klasa5/powerpoint-podzespoly-komputera.html">Otwórz kartę pracy →</a>
-      <p class="muted">15–18 minut (+ 5 min wyzwanie PRO). Symulator pokazu z widokiem prezentera, quiz „Dopasuj podzespół do funkcji”, trener notatek mówcy, szablon startowy w Google Slides, tryb skupienia SPE, zapis po F5 i wydruk A4.</p>
+      <p class="muted">15–18 minut (+ 5 min wyzwanie PRO). Symulator 16:9 na zdjęciach sprzętu (CC BY) z widokiem prezentera, paczka zdjęć (.zip), szablon (.pptx i Google Slides), bank haseł, tryb edycji, quiz, trener notatek, tryb skupienia SPE, zapis po F5 i wydruk A4.</p>
     </section>`;
   if (id === 'karta-5-2-3-bezszwowa-tasma') return `
     <section class="cloud-box">
       <h2>Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy!</h2>
       <p>Stwórz 5-slajdową prezentację <strong>„Moje TOP 3…”</strong>, w której slajdy łączą się w jedną płynącą scenę za pomocą przejścia <strong>Wypchnięcie (Z prawej)</strong> i automatycznych animacji <strong>Po poprzedniej</strong>.</p>
       <a class="btn primary" href="./klasa5/powerpoint-bezszwowa-tasma.html">Otwórz kartę pracy →</a>
-      <p class="muted">15–18 minut (+ 5 min wyzwanie PRO). Interaktywny symulator Bezszwowej Taśmy, tryb skupienia SPE, zapis postępu po F5, check-lista ucznia, moduł metodyczny i wydruk A4.</p>
+      <p class="muted">15–18 minut (+ 5 min wyzwanie PRO). Symulator Bezszwowej Taśmy na prawdziwych zdjęciach (CC BY/PD), paczka zdjęć (.zip), szablon (.pptx), bank haseł, tryb edycji, tryb skupienia SPE, zapis po F5 i wydruk A4.</p>
     </section>`;
   if (id === 'karta-5-2-2-album') return `
     <section class="cloud-box"><h2>Karta pracy 1 · Wspomnienia z wakacji</h2>
-      <p>Rozpoznaj narzędzia PowerPointa, a następnie przygotuj własny album ze zdjęciami.</p>
+      <p>Rozpoznaj narzędzia PowerPointa 2016 (3 quizy), przetestuj układ zdjęć i „Usuń tło” w symulatorze 16:9, pobierz paczkę 4 zdjęć wakacyjnych CC BY 2.0 (.zip) oraz szablon (.pptx) i stwórz własny album.</p>
       <a class="btn primary" href="./klasa5/album-fotograficzny-1.html">Otwórz kartę pracy 1 →</a>
     </section>
-    <section class="cloud-box"><h2>Karta pracy 2 · Album krok po kroku</h2><p>Utwórz album z 3–4 zdjęć, dodaj podpisy, zmień kształt fotografii i usuń tło. Na koniec sprawdź gotową prezentację.</p><a class="btn primary" href="./klasa5/album-fotograficzny-2.html">Otwórz kartę pracy 2 →</a></section>`;
-  if (id === 'karta-5-2-1-prezentacja') return '<section class="cloud-box"><h2>Tekst i obraz. Jak stworzyć najprostszą prezentację?</h2><p>Wykonaj trzy krótkie zadania, a następnie przygotuj w PowerPoincie prezentację o swoim hobby: dwa slajdy, tekst, obraz, motyw i wariant kolorystyczny.</p><a class="btn primary" href="./klasa5/powerpoint-tekst-i-obraz.html">Otwórz kartę pracy →</a><p class="muted">Około 25 minut. Zapis odpowiedzi po odświeżeniu, sześć kroków praktycznych, samoocena i wydruk A4.</p></section>';
+    <section class="cloud-box"><h2>Karta pracy 2 · Album krok po kroku</h2><p>Warsztat 16 kroków z symulatorem albumu 16:9, paczką 4 zdjęć CC BY 2.0 (.zip), szablonem (.pptx), trybem edycji na żywo i trybem skupienia SPE.</p><a class="btn primary" href="./klasa5/album-fotograficzny-2.html">Otwórz kartę pracy 2 →</a></section>`;
+  if (id === 'karta-5-2-1-prezentacja') return '<section class="cloud-box"><h2>Tekst i obraz. Jak stworzyć najprostszą prezentację?</h2><p>Wykonaj trzy krótkie zadania, przetestuj warianty motywu w symulatorze 16:9 i przygotuj w PowerPoint 2016 prezentację o swoim hobby: dwa slajdy, tekst, obraz, motyw i wariant kolorystyczny.</p><a class="btn primary" href="./klasa5/powerpoint-tekst-i-obraz.html">Otwórz kartę pracy →</a><p class="muted">Około 25 minut. Paczka 4 zdjęć hobby (.zip) i szablon (.pptx), tryb edycji, tryb skupienia SPE, zapis po F5, samoocena i wydruk A4.</p></section>';
   if (id === 'powtorzenie-5-1-edytor-tekstu') return `<section aria-label="Powtórzenie praktyczne z edytora tekstu">
     <h2>Cztery małe zadania. Jeden własny dokument.</h2>
     <p>Otwórz Worda i przygotuj plik <strong>Powtorzenie_Imie_Nazwisko.docx</strong>. Pracuj we własnym tempie, około 25 minut. Jeśli utkniesz, przejdź do kolejnego zadania.</p>

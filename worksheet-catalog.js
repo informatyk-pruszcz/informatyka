@@ -12,7 +12,7 @@ export const grade5Worksheets = [
     title: '2.5. Wielka Premiera Technologiczna – Podzespoły jednostki centralnej (PowerPoint 2016)',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
     tags: ['PowerPoint', 'Przejścia', 'Animacje', 'Notatki', 'Budowa komputera', 'KartaPracy'],
-    summary: 'Przygotuj 6-slajdową prezentację o płycie głównej, zasilaczu, CPU, RAM, dysku i GPU z efektem Bezszwowej Taśmy oraz notatkami mówcy. Symulator, quiz podzespołów, trener notatek i tryb krokowy SPE.',
+    summary: 'Przygotuj 6-slajdową prezentację o płycie głównej, zasilaczu, CPU, RAM, dysku i GPU z efektem Bezszwowej Taśmy oraz notatkami mówcy. Symulator na prawdziwych zdjęciach CC BY, paczka zdjęć (.zip), szablon (.pptx i Google Slides), quiz, trener notatek, tryb edycji i wsparcie SPE.',
     body: '', source: 'Karta pracy nauczyciela · Klasa V · Tematy 2.1, 2.3, 2.5 · podstawa III.1 · „Lubię to!” (Nowa Era)'
   },
   {
@@ -20,7 +20,7 @@ export const grade5Worksheets = [
     title: '2.3. Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
     tags: ['PowerPoint', 'Przejścia', 'Animacje', 'KartaPracy'],
-    summary: 'Stwórz 5-slajdową prezentację „Moje TOP 3…” z efektem Bezszwowej Taśmy, przejściem Wypchnięcie i automatycznymi animacjami. Zawiera symulator na żywo, tryb krokowy SPE i wyzwanie PRO.',
+    summary: 'Stwórz 5-slajdową prezentację „Moje TOP 3…” z efektem Bezszwowej Taśmy, przejściem Wypchnięcie i automatycznymi animacjami. Symulator 16:9 na prawdziwych zdjęciach CC BY/PD, paczka zdjęć (.zip), szablon (.pptx), bank haseł, tryb edycji i wsparcie SPE.',
     body: '', source: 'Karta pracy nauczyciela · Klasa V · Temat 2.3 (oraz 2.1, 2.5) · „Lubię to!” (Nowa Era)'
   },
   {
@@ -28,10 +28,10 @@ export const grade5Worksheets = [
     title: '2.2. Wspomnienia z… Tworzymy album fotograficzny',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
     tags: ['PowerPoint', 'Album fotograficzny', 'KartaPracy'],
-    summary: 'Wybierz kartę pracy do lekcji o tworzeniu albumu fotograficznego w PowerPoincie.',
+    summary: 'Wybierz kartę pracy do lekcji o tworzeniu albumu fotograficznego w PowerPoint 2016: symulator 16:9 (układ 1/2 obrazy, ramki, „Usuń tło”), paczka zdjęć wakacyjnych CC BY 2.0 (.zip), szablon (.pptx), tryb edycji i wsparcie SPE.',
     body: '', source: 'Karta pracy nauczyciela · Klasa V · Temat 2.2'
   },
-  {id:'karta-5-2-1-prezentacja',type:'task',grades:[5],title:'2.1. Tekst i obraz — moja pierwsza prezentacja',section:'2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',tags:['PowerPoint','Prezentacje','KartaPracy'],summary:'Rozpoznaj narzędzia PowerPointa, sprawdź zasady czytelnego slajdu i przygotuj dwuslajdową prezentację o hobby. Quizy, sześć kroków i samoocena.',body:'',source:'Karta pracy nauczyciela · Klasa V · Temat 2.1'},
+  {id:'karta-5-2-1-prezentacja',type:'task',grades:[5],title:'2.1. Tekst i obraz — moja pierwsza prezentacja',section:'2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',tags:['PowerPoint','Prezentacje','KartaPracy'],summary:'Rozpoznaj narzędzia PowerPointa 2016, przetestuj warianty motywu w symulatorze 16:9 na zdjęciach hobby (CC BY/CC0/PD), pobierz paczkę zdjęć (.zip) i szablon (.pptx), rozwiąż 3 quizy i wykonaj 6 kroków praktycznych.',body:'',source:'Karta pracy nauczyciela · Klasa V · Temat 2.1'},
   {
     id: 'powtorzenie-5-1-edytor-tekstu', type: 'review', grades: [5],
     title: 'Mistrz edytora tekstu — alternatywne powtórzenie działu I',
