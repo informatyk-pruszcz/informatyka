@@ -1,6 +1,7 @@
 name: Sprawdzenie ćwiczeń praktycznych
 on:
   push:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +17,7 @@ jobs:
       - name: Przygotuj testy i przeglądarkę
         working-directory: tests
         run: |
-          npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+          npm ci --ignore-scripts --no-audit --no-fund
           if [ -x /usr/bin/google-chrome ]; then
             echo 'BROWSER_EXE=/usr/bin/google-chrome' >> "$GITHUB_ENV"
           else
@@ -24,10 +25,11 @@ jobs:
           fi
       - name: Sprawdź scenariusze ucznia i dostępność
         run: |
-          python3 -m http.server 4218 --bind 127.0.0.1 > "$RUNNER_TEMP/portal-http.log" 2>&1 &
-          npm run --prefix tests test:praktyka
+          node scripts/validate-content.mjs
+          node scripts/validate-agent-setup.mjs
+          node scripts/test-local.mjs
       - name: Sprawdź opublikowane karty w GitHub Pages
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           BASE_URL: https://informatyk-pruszcz.github.io/informatyka/
         run: |

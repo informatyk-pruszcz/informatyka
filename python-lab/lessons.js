@@ -33,7 +33,7 @@ export const lessons = [
     "title": "Program krok po kroku",
     "intro": "Każde print() zaczyna nowy wiersz. Komentarz po # jest wskazówką dla człowieka — Python go pomija.",
     "example": "print(\"Start\")\n# Krótka przerwa w opowieści\nprint(\"Meta\")",
-    "task": "Wyświetl w osobnych wierszach: Jestem oraz programistą.",
+    "task": "Wyświetl w osobnych wierszach dokładnie: „Jestem” oraz „programistą.” (z kropką na końcu drugiego słowa).",
     "starter": "# Wpisz dwa polecenia\n",
     "solution": "print(\"Jestem\")\nprint(\"programistą.\")",
     "tests": [
@@ -710,8 +710,8 @@ export const lessons = [
     ],
     "requirements": [
       {
-        "feature": "For",
-        "label": "Sprawdź kolejne elementy w pętli."
+        "feature": "For|While",
+        "label": "Sprawdź kolejne elementy w pętli (for lub while)."
       },
       {
         "feature": "If",
@@ -839,7 +839,8 @@ export const lessons = [
           "9",
           "5"
         ],
-        "output": "Wynik: 3/3"
+        "output": "Wynik: 3/3",
+        "matchLastLine": true
       },
       {
         "input": [
@@ -847,7 +848,8 @@ export const lessons = [
           "0",
           "5"
         ],
-        "output": "Wynik: 2/3"
+        "output": "Wynik: 2/3",
+        "matchLastLine": true
       },
       {
         "input": [
@@ -855,13 +857,14 @@ export const lessons = [
           "0",
           "0"
         ],
-        "output": "Wynik: 0/3"
+        "output": "Wynik: 0/3",
+        "matchLastLine": true
       }
     ],
     "requirements": [
       {
-        "feature": "For",
-        "label": "Przeprowadź quiz w pętli."
+        "feature": "For|While",
+        "label": "Przeprowadź quiz w pętli (for lub while)."
       },
       {
         "feature": "If",
@@ -872,7 +875,7 @@ export const lessons = [
       "Zacznij z wynikiem 0.",
       "Porównuj tekst z tekstem, np. \"4\"."
     ],
-    "experiment": "Dodaj pytania do osobnej listy i wyświetlaj je podczas quizu."
+    "experiment": "Dodaj czwarte pytanie oraz komunikat pochwalny dla wyniku 100% i przetestuj w Swobodnej pracowni."
   },
   {
     "id": "projekt-przygoda",
@@ -880,7 +883,7 @@ export const lessons = [
     "title": "Projekt: wyprawa po skarb",
     "intro": "Gra tekstowa reaguje na decyzje gracza. Najpierw zaplanuj warunki. Sprawdź wszystkie zakończenia, także nietypową odpowiedź.",
     "example": "droga → czy masz klucz? → zakończenie",
-    "task": "Odczytaj drogę (las albo jaskinia) i liczbę kluczy. Dla las wypisz Docierasz do obozu. Dla jaskinia z co najmniej 1 kluczem: Znajdujesz skarb! Dla jaskinia bez klucza: Drzwi są zamknięte. Dla innej drogi: Nieznana droga.",
+    "task": "Odczytaj drogę („las” albo „jaskinia”) i liczbę kluczy. Dla „las” wypisz „Docierasz do obozu.”, dla „jaskinia” z co najmniej 1 kluczem: „Znajdujesz skarb!”, dla „jaskinia” bez klucza: „Drzwi są zamknięte.”, a dla innej drogi: „Nieznana droga.”.",
     "starter": "# Wybierz drogę i podaj liczbę kluczy.\n",
     "solution": "droga = input(\"Las czy jaskinia? \")\nklucze = int(input(\"Ile kluczy? \"))\nif droga == \"las\":\n    print(\"Docierasz do obozu.\")\nelif droga == \"jaskinia\":\n    if klucze >= 1:\n        print(\"Znajdujesz skarb!\")\n    else:\n        print(\"Drzwi są zamknięte.\")\nelse:\n    print(\"Nieznana droga.\")",
     "tests": [

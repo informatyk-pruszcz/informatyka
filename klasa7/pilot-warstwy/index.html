@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
 <title>Zaginiony tytuł · GIMP · Klasa VII</title>
 <style>
-:root{color-scheme:light dark;font:1.07rem/1.55 system-ui,sans-serif}body{max-width:48rem;margin:auto;padding:1rem;color:CanvasText;background:Canvas}nav,p,li{margin-block:.6rem}h1{line-height:1.15}h2{font-size:1.3rem;margin-bottom:.4rem}section{border-top:1px solid;padding:.45rem 0}a{color:LinkText}a:focus-visible,summary:focus-visible{outline:3px solid;outline-offset:3px}summary{cursor:pointer;font-weight:650}details{margin:.8rem 0}li{padding-left:.2rem}small{font-size:.88em}code{overflow-wrap:anywhere}@media print{body{font-size:10pt}nav{display:none}h2{break-after:avoid}section{break-inside:avoid}}
+:root{color-scheme:light;font:1.07rem/1.55 system-ui,sans-serif}body{max-width:48rem;margin:auto;padding:1rem;color:var(--portal-ink,#101d39);background:var(--portal-paper,#fcfbf7)}body.dark{color-scheme:dark}nav,p,li{margin-block:.6rem}h1{line-height:1.15}h2{font-size:1.3rem;margin-bottom:.4rem}section{border-top:1px solid var(--portal-line,#c6cddd);padding:.45rem 0}a{color:var(--portal-blue,#143fd9)}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--portal-blue,#143fd9);outline-offset:3px}summary{cursor:pointer;font-weight:650}details{margin:.8rem 0}li{padding-left:.2rem}small{font-size:.88em}code{overflow-wrap:anywhere}.skip-link{position:absolute;left:-9999px;top:0;background:#143fd9;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none;z-index:99}.skip-link:focus{left:10px;top:10px}.nav-tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}button{font:inherit;cursor:pointer;min-height:2.25rem;padding:.35rem .65rem;border:1px solid var(--portal-line,#c6cddd);border-radius:6px;background:var(--portal-surface,#fff);color:var(--portal-ink,#101d39)}@media print{body{font-size:10pt}nav,.skip-link{display:none}h2{break-after:avoid}section{break-inside:avoid}}
 </style>
 <link rel="stylesheet" href="../../portal-design.css">
 <script defer src="../../theme.js"></script>
 </head>
 <body>
-<nav data-portal-bar style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding-bottom:.4rem"><a href="../../#item/karta-7-3-1-gimp">← Karta tematu 3.1</a></nav>
-<main>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<nav data-portal-bar style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding-bottom:.6rem"><a data-portal-return href="../../#item/karta-7-3-1-gimp">← Karta tematu 3.1</a><div class="nav-tools"><button type="button" id="theme" aria-pressed="false">Ciemny motyw</button></div></nav>
+<main id="main" tabindex="-1">
 <p>Klasa VII · GIMP · 25 minut</p>
 <h1>Zaginiony tytuł</h1>
 <p>Na plakacie jest robot, lecz zniknął tytuł. Naprawisz plakat, a potem samodzielnie poprawisz mapę. Na koniec pokażesz dwa projekty, w których można osobno ukryć jeden element.</p>

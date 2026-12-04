@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <meta name="theme-color" content="#10B981">
   <meta name="description" content="Interaktywna karta pracy z informatyki dla klasy VI: Temat 2.1. Kartka w kratkę. Tworzymy tygodniowy plan lekcji w MS Excel 2016.">
   <title>Temat 2.1: Kartka w kratkę – Tworzymy plan lekcji w MS Excel 2016 | Klasa 6</title>
@@ -468,6 +470,7 @@
 
     .hud-keys {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -555,6 +558,8 @@
 
     .step-content {
       flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .step-meta {
@@ -997,15 +1002,32 @@
 .ergo-badge, .excel-sheetbar span {color:#475569;}
 .step-card.star-step .step-number {background:#92400e;color:white;}
 #generate-cert-btn {background:#047553;color:#fff;}
+.skip-link {position:absolute;left:-9999px;top:0;background:#143fd9;color:#fff;padding:10px 14px;font-weight:700;text-decoration:none;z-index:999;border-radius:8px;}
+.skip-link:focus {left:8px;top:8px;}
+.table-scroll {overflow-x:auto;max-width:100%;}
+.step-card, .hud-tile, .section-card {min-width:0;overflow-wrap:anywhere;}
+.step-instructions strong, .step-instructions code {overflow-wrap:anywhere;}
+@media (max-width: 850px) { .top-nav { position: static; } }
+@media (max-width: 600px) {
+  .container { padding: 14px 12px; }
+  .section-card { padding: 16px 14px; }
+  .step-card { padding: 14px 12px; }
+  .step-top { gap: 10px; }
+  .hud-grid { grid-template-columns: minmax(0, 1fr); }
+  .criteria-table th, .criteria-table td { padding: 8px 10px; font-size: 0.88rem; }
+  kbd { white-space: normal; overflow-wrap: anywhere; }
+  .excel-sheetbar, .excel-formula-bar { flex-wrap: wrap; }
+}
 </style>
 <link rel="stylesheet" href="../lesson-theme.css"><script defer src="../theme.js"></script><link rel="stylesheet" href="../portal-design.css"></head>
 <body data-lesson-ui="plan">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
   <!-- 1. NAWIGACJA I PASEK POWROTU -->
   <nav data-portal-bar class="top-nav" aria-label="Nawigacja portalu">
     <div class="top-nav-inner">
       <a data-portal-return href="../index.html#class/6" class="back-link" id="portal-back-link">
-        ← Powrót do informatyk-pruszcz.github.io/informatyka | Klasa 6
+        ← Klasa VI · Zadania
       </a>
 
       <div class="top-actions">
@@ -1027,7 +1049,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container" id="main-content" tabindex="-1">
 
     <!-- NAGŁÓWEK LEKCJI -->
     <header class="hero-card">
@@ -1073,7 +1095,7 @@
           </span>
         </div>
       </div>
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+      <div class="progress-track" role="progressbar" aria-label="Postęp laboratorium" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <div class="badges-strip" id="badges-strip">
@@ -1434,7 +1456,7 @@
             <span class="excel-formula-val" id="excel-active-val">Poniedziałek (Kliknij dowolną komórkę w tabeli poniżej, aby sprawdzić jej adres!)</span>
           </div>
 
-          <div class="excel-grid-wrap" id="excel-grid-mount"></div>
+          <div class="excel-grid-wrap" id="excel-grid-mount" tabindex="0" role="region" aria-label="Podgląd arkusza MS Excel"></div>
 
           <div class="excel-sheetbar">
             <span>Karty arkuszy (Krok 5):</span>
@@ -1462,6 +1484,7 @@
         </div>
       </div>
 
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Kryteria oceny">
       <table class="criteria-table">
         <thead>
           <tr>
@@ -1498,6 +1521,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div style="margin-top:18px">
         <label for="student-notes" style="font-weight:700;display:block">

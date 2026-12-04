@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <title>Akademia Cyber-Detektywów: Misja Bezpieczna Sieć · Klasa 4</title>
   <style>
     :root {
@@ -101,6 +103,11 @@
       border-color: #94a3b8;
     }
 
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; background: #2563eb; color: #fff;
+      padding: 10px 14px; font-weight: 700; text-decoration: none; z-index: 999; border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; top: 8px; }
     /* STICKY CYBER-DETECTIVE HUD */
     .cyber-hud {
       position: sticky;
@@ -114,6 +121,11 @@
       margin-bottom: 18px;
       box-shadow: 0 12px 30px rgba(2, 132, 199, 0.25);
     }
+    @media (max-width: 900px) {
+      .cyber-hud { position: static; }
+    }
+    .agent-avatar-box, .avatar-emoji { overflow: hidden; flex-shrink: 0; }
+    .portal-nav .spe-font-toggle { background: #1e293b; color: #f8fafc; border-color: #475569; }
     .hud-top {
       display: flex;
       align-items: center;
@@ -833,12 +845,13 @@
   </style>
 <link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body>
+  <a class="skip-link" href="#missionNav">Przejdź do treści</a>
   <canvas id="confettiCanvas" hidden></canvas>
 
   <div class="app-shell" id="appRoot">
     <!-- Pasek powrotu portalu -->
     <nav data-portal-bar class="portal-nav" id="portalNav">
-      <a data-portal-return href="../#class/4">← Powrót do informatyk-pruszcz.github.io/informatyka | Klasa 4 (Powtórzenie wiadomości)</a>
+      <a data-portal-return href="../#class/4">← Klasa IV · Powtórzenie</a>
       <div class="portal-nav-right">
         <span>🕵️ Dział II: <b>Korzystanie z internetu</b></span>
         <button type="button" class="btn-new-student" id="btnResetAll" title="Zeruje postęp dla nowego ucznia na tym komputerze">🔄 Nowy uczeń / Od nowa</button>
@@ -849,7 +862,7 @@
     <header class="cyber-hud" aria-label="Panel dowodzenia Cyber-Detektywa">
       <div class="hud-top">
         <div class="agent-identity">
-          <div class="agent-avatar-box" id="hudAvatar">🐱‍💻</div>
+          <div class="agent-avatar-box" id="hudAvatar">🐱</div>
           <div>
             <h1 class="agent-title" id="hudTitle">Akademia Cyber-Detektywów: Misja Bezpieczna Sieć</h1>
             <p class="agent-sub" id="hudAgentName">Agent: Młody Detektyw (Klasa 4)</p>
@@ -869,7 +882,7 @@
         </div>
       </div>
       <div class="hud-progress-row">
-        <div class="hud-progress-track" aria-label="Pasek ukończenia misji">
+        <div class="hud-progress-track" role="progressbar" aria-label="Pasek ukończenia misji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="hud-progress-fill" id="hudProgressFill"></div>
         </div>
         <div class="hud-progress-label" id="hudProgressText">Postęp: 0%</div>
@@ -877,7 +890,7 @@
     </header>
 
     <!-- Nawigacja po ekranach i 4 misjach -->
-    <nav class="mission-nav" aria-label="Wybór misji">
+    <nav class="mission-nav" id="missionNav" tabindex="-1" aria-label="Wybór misji">
       <button type="button" class="mission-tab active" data-goto="start" id="tab-start">
         <span class="tab-icon">🚀</span>
         <span>Baza Startowa</span>
@@ -907,6 +920,7 @@
     <!-- ==========================================
          EKRAN 1: EKRAN STARTOWY
          ========================================== -->
+    <main id="main">
     <section class="screen active" id="screen-start">
       <div class="panel-card">
         <div class="mission-header">
@@ -928,8 +942,8 @@
 
         <p style="font-weight:700;font-size:15px;margin-bottom:8px">2. Wybierz swojego cyfrowego pomocnika (Awatara):</p>
         <div class="avatar-grid" id="avatarGrid">
-          <button type="button" class="avatar-card selected" data-avatar="🐱‍💻" data-avname="Cyber-Kot">
-            <span class="avatar-emoji">🐱‍💻</span>
+          <button type="button" class="avatar-card selected" data-avatar="🐱" data-avname="Cyber-Kot">
+            <span class="avatar-emoji">🐱</span>
             <div>
               <b>Cyber-Kot</b>
               <small>Czujny tropiciel podejrzanych linków i wirusów.</small>
@@ -1222,7 +1236,7 @@
     <section class="screen" id="screen-final">
       <div class="panel-card">
         <div class="certificate-box">
-          <div style="font-size:48px;line-height:1" id="certAvatar">🐱‍💻</div>
+          <div style="font-size:48px;line-height:1" id="certAvatar">🐱</div>
           <span class="mission-kicker" style="margin-top:8px">AKADEMIA CYBER-DETEKTYWÓW · KLASA 4</span>
           <h2 style="font-size:clamp(22px,3vw,30px);margin:6px 0;color:#0f172a" id="certMainTitle">Certyfikat Mistrza Internetu</h2>
           <p style="font-size:17px;margin:4px 0">Niniejszy dyplom potwierdza, że Agent:</p>
@@ -1288,6 +1302,7 @@
         </div>
       </div>
     </section>
+    </main>
   </div>
 
   <script>
@@ -1299,7 +1314,7 @@
       const defaultState = () => ({
         screen: 'start',
         agentName: '',
-        avatarEmoji: '🐱‍💻',
+        avatarEmoji: '🐱',
         avatarTitle: 'Cyber-Kot',
         m1ChainStep: 0,
         m1Matches: {},
@@ -1319,7 +1334,7 @@
 
       let state = loadState();
 
-      const ALLOWED_AVATARS = new Set(['🐱‍💻', '🦉', '🤖', '🦊', '🚀', '🛡️', '🦸', '🕵️']);
+      const ALLOWED_AVATARS = new Set(['🐱', '🦉', '🤖', '🦊', '🚀', '🛡️', '🦸', '🕵️', '🥷']);
 
       function loadState() {
         try {
@@ -1332,7 +1347,7 @@
             return defaultState();
           }
           const safe = { ...defaultState(), ...parsed, m2PasswordText: '' };
-          if (!ALLOWED_AVATARS.has(safe.avatarEmoji)) safe.avatarEmoji = '🐱‍💻';
+          if (safe.avatarEmoji === '🐱‍💻' || !ALLOWED_AVATARS.has(safe.avatarEmoji)) safe.avatarEmoji = '🐱';
           return safe;
         } catch {
           return defaultState();
@@ -1795,9 +1810,9 @@
         state.m2PasswordText = raw;
         const val = raw || '';
         const hasLen = val.length >= 10;
-        const hasCase = /[a-zà-ž]/.test(val) && /[A-ZÀ-Ž]/.test(val);
+        const hasCase = /\p{Ll}/u.test(val) && /\p{Lu}/u.test(val);
         const hasNum = /\d/.test(val);
-        const hasSpec = /[^a-zA-Z0-9\s]/.test(val);
+        const hasSpec = /[^\p{L}\p{N}\s]/u.test(val);
         const isTrivial = /^(piesek123|123456|qwerty|haslo123|admin)$/i.test(val.trim());
 
         $('pwReqLen').className = 'pw-check-item' + (hasLen ? ' met' : '');
@@ -1903,6 +1918,7 @@
         $('hudPoints').textContent = points;
         $('hudBadgeCount').textContent = `${badgeCount}/4`;
         $('hudProgressFill').style.width = `${pct}%`;
+        $('hudProgressFill').parentElement?.setAttribute('aria-valuenow', String(pct));
         $('hudProgressText').textContent = `Postęp: ${pct}%`;
 
         badges.forEach((earned, i) => {
@@ -1927,12 +1943,13 @@
           const tab = $('tab-' + s);
           if (tab) tab.classList.toggle('active', state.screen === s);
         });
+        const defaultStatus = ['Odznaka: Architekt Sieci 🌐', 'Odznaka: Strażnik Tarczy 🛡️', 'Odznaka: Mistrz Wyszukiwania 🔍', 'Odznaka: Ambasador Netykiety 💬'];
         ['m1', 'm2', 'm3', 'm4'].forEach((m, idx) => {
           $('tab-' + m).classList.toggle('completed', badges[idx]);
           const st = $('status-' + m);
           if (st) {
             st.classList.toggle('done', badges[idx]);
-            if (badges[idx]) st.textContent = '✅ Misja ukończona! Odznaka zdobyta!';
+            st.textContent = badges[idx] ? '✅ Misja ukończona! Odznaka zdobyta!' : defaultStatus[idx];
           }
         });
 
@@ -1997,7 +2014,7 @@
           const sender = document.createElement('span');
           sender.className = 'chat-sender';
           sender.style.color = '#a7f3d0';
-          sender.textContent = `${ALLOWED_AVATARS.has(state.avatarEmoji) ? state.avatarEmoji : '🐱‍💻'} Ty – Cyber-Detektyw (16:15)`;
+          sender.textContent = `${ALLOWED_AVATARS.has(state.avatarEmoji) ? state.avatarEmoji : '🐱'} Ty – Cyber-Detektyw (16:15)`;
           replyPreview.append(sender, document.createTextNode('Hej Kacper, nie pisz proszę wielkimi literami 🙂 Już kończę rundę i zgodnie z umową przesyłam skina!'));
         } else {
           replyPreview.style.display = 'none';

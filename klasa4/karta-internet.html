@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <title>Karta pracy – Dział II: Korzystanie z internetu (Klasa 4)</title>
   <style>
     :root {
@@ -328,11 +330,12 @@
     }
 
   </style>
-<link rel="stylesheet" href="../portal-design.css"></head>
+<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body>
+<a class="portal-skip" href="#main">Przejdź do treści</a>
 
 <nav data-portal-bar class="topbar" aria-label="Nawigacja"><a data-portal-return href="../#class/4">← Klasa 4 — menu główne</a><div><button type="button" id="theme" aria-pressed="false">Ciemny motyw</button> <button type="button" id="new-student">Nowy uczeń</button></div></nav>
-<main class="worksheet-container">
+<main id="main" tabindex="-1" class="worksheet-container">
   <h1>🌐 KARTA PRACY: Korzystanie z internetu (Dział II)</h1>
 
   <div class="student-info">
@@ -715,12 +718,7 @@
    fields[0].value='';fields[1].value='4';fields[2].value=new Date().toLocaleDateString('pl-PL');checkedAll=false;
    document.getElementById('feedbackBox').style.display='none';selects.forEach(verify);progress();save();fields[0].focus();
   };
-  // Wspólny wybór motywu z portalem; bez zależności zewnętrznych.
-  const theme=document.getElementById('theme');
-  function applyTheme(v){const dark=v==='dark';document.body.classList.toggle('dark',dark);theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'Jasny motyw':'Ciemny motyw';}
-  try{applyTheme(localStorage.getItem('informatyka-theme'));}catch{}
-  theme.onclick=()=>{const v=document.body.classList.contains('dark')?'light':'dark';applyTheme(v);try{localStorage.setItem('informatyka-theme',v);}catch{}};
-  window.addEventListener('storage',e=>{if(e.key==='informatyka-theme')applyTheme(e.newValue);});
+  // Wspólny wybór motywu i czcionki SPE obsługuje ../theme.js
 
 </script>
 

@@ -132,15 +132,15 @@ table caption{text-align:left;font-weight:600}.tools+table{margin-top:0}.criteri
 .warning{border-left:4px solid #d97706;padding:12px;background:#fff4da;color:#54340c}.selected tr>:is(:first-child,:last-child){background:#dbeafe;color:#12345a;box-shadow:inset 0 0 0 1px #3672af}
 #symulator [aria-pressed=true]{outline:2px solid #2563eb}#chart{margin:18px 0}figcaption{font-weight:700;margin:12px 0}figure svg{width:100%;display:block;fill:currentColor;font:12px system-ui}.scroll svg{min-width:570px}.legend,.pie-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.legend i,.pie-grid i{width:13px;height:13px;display:inline-block;margin-right:6px;border-radius:3px}.pie-grid svg{width:min(200px,100%)}.pie-grid li{padding:3px}select{background:Canvas;color:CanvasText;padding:6px;border:1px solid;border-radius:5px}#dataTable th[scope=row]{background:transparent;color:inherit}#dataTable.selected th[scope=row]{background:#dbeafe;color:#12345a}progress::-webkit-progress-value{transition:width .25s}@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
 </style>
-<link rel="stylesheet" href="./portal-design.css"></head><body data-lesson-ui="channels"><main>
-<nav data-portal-bar><a data-portal-return href="./#home">← Strona główna</a> / <a href="./#class/6">Klasa 6</a> / <a href="./#item/karta-6-2-4-wykresy">Zadania praktyczne</a> / Dział 2 <button id="theme">Ciemny motyw</button></nav>
+<link rel="stylesheet" href="./portal-design.css"><script defer src="./theme.js"></script></head><body data-lesson-ui="channels"><a class="portal-skip" href="#main">Przejdź do treści</a><main id="main" tabindex="-1">
+<nav data-portal-bar><a data-portal-return href="./#home">← Strona główna</a> / <a href="./#class/6">Klasa 6</a> / <a href="./#item/karta-6-2-4-wykresy">Zadania praktyczne</a> / Dział 2 <button type="button" id="theme" aria-pressed="false">Ciemny motyw</button></nav>
 <header><div><p class="meta">Klasa VI · Dział 2 · Temat 2.4 · Zadanie 1</p><h1>Demokratyczne wybory</h1><p class="subtitle">Tworzenie i analiza wykresów w MS Excel 2016</p><p>Kto wygrał wybory? Co czytają trzy szóste klasy? Zbuduj dwa wykresy i odczytaj z nich odpowiedzi.</p></div><div class="session"><strong>Czas pracy · 25–30 min</strong><div class="tools"><time id="clock">30:00</time><button id="timer">Start</button></div><label for="progress" id="progressText"></label><progress id="progress" max="6"></progress></div></header>
 <nav class="jump"><a href="#pliki">Pobierz dane</a><a href="#instrukcja">Kroki w Excelu</a><a href="#symulator">Porównaj wykresy</a><a href="#ocena">Sprawdź się</a></nav>
 <section id="pliki"><h2>Pliki startowe · Szkolna biblioteka</h2><div class="tools"><button id="xlsx" class="primary">Pobierz ksiazki.xlsx · Excel 2016</button><button id="csv">Pobierz ksiazki.csv</button></div><p id="notice" role="status"></p><p class="warning">Jeśli Excel wyświetli żółty pasek, kliknij <b>Włącz edytowanie</b>. Gotową pracę zapisz jako <b>.xlsx</b>. Format CSV zachowuje dane, ale pomija wykresy.</p></section>
 <section><h2>Ściągawka przy klawiaturze</h2><div class="shortcuts"><p><kbd>Alt + F1</kbd><br>Wykres na bieżącym arkuszu</p><p><kbd>F11</kbd><br>Wykres na osobnej karcie</p><p><kbd>Ctrl + mysz</kbd><br>Zaznacz osobno kolumny A i E</p><p><kbd>+ przy wykresie</kbd><br>Dodaj tytuł, legendę i etykiety</p><p><kbd>Pędzelek</kbd><br>Wybierz kolory i styl wykresu</p><p><kbd>Alt + =</kbd><br>Wstaw Autosumę</p></div></section>
 <section id="instrukcja"><h2>Twoja praca w Excelu</h2><div class="step"><label><input type="checkbox" data-step="0">Krok 1. Rozgrzewka · Wybory do samorządu</label><p>W pustym skoroszycie wpisz w A1 i B1 nagłówki <b>Kandydat</b> i <b>Liczba głosów</b>. W kolejnych wierszach wpisz pary: Kasia – 11, Tomek – 6, Zosia – 8, Michał – 3. Zaznacz A1:B5 i naciśnij <kbd>Alt + F1</kbd>. Kto ma najwyższą kolumnę? Wybierz <b>Projektowanie → Zmień typ wykresu → Kołowy</b>. Przyciskiem <b>+</b> włącz etykiety danych.</p></div><div class="step"><label><input type="checkbox" data-step="1">Krok 2. Oblicz wypożyczenia</label><p>Otwórz pobrany plik. Dwukrotnie kliknij granicę nagłówków kolumn, aby dopasować szerokość. W E2 naciśnij <kbd>Alt + =</kbd>. Sprawdź zakres <code>=SUMA(B2:D2)</code> i naciśnij Enter. Zaznacz ponownie E2. Kliknij dwukrotnie mały kwadrat w prawym dolnym rogu komórki. Sprawdź, czy wyniki sięgają E7.</p></div><div class="step"><label><input type="checkbox" data-step="2">Krok 3. Porównaj trzy klasy</label><p>Zaznacz <b>A1:D7</b>. Wybierz <b>Wstawianie → Kolumnowy grupowany</b>. Przenieś wykres pod tabelę. Przy każdym gatunku powinny stać trzy kolumny, po jednej dla każdej klasy.</p></div><div class="step"><label><input type="checkbox" data-step="3">Krok 4. Podpisz wykres i wybierz styl</label><p>Kliknij wykres, potem zielony <b>+</b>. Włącz tytuł wykresu, tytuły osi i legendę u dołu. Wpisz tytuł <b>Ulubione gatunki książek w klasach 6A, 6B i 6C</b>. Podpisz oś pionową „Liczba wypożyczonych książek”, a poziomą „Gatunek książki”. Kliknij <b>pędzelek</b> i wybierz czytelny styl.</p></div><div class="step"><label><input type="checkbox" data-step="4">Krok 5. Pokaż udział każdego gatunku</label><p>Zaznacz <b>A1:A7</b>. Przytrzymaj <kbd>Ctrl</kbd> i zaznacz <b>E1:E7</b>. Puść klawisz. Wybierz <b>Wstawianie → Kołowy → Kołowy 2-W</b>. Umieść wykres obok pierwszego. Nadaj mu tytuł „Podział wszystkich wypożyczeń w klasach VI”. Kliknij <b>+ → Etykiety danych</b>.</p></div><div class="step"><label><input type="checkbox" data-step="5">Krok 6. Zapisz wykresy</label><p>Wybierz <b>Plik → Zapisz jako → Skoroszyt programu Excel (*.xlsx)</b>. W Teczce ucznia zapisz plik <code>wykresy_ksiazki_Nazwisko_Imie.xlsx</code> ze swoim nazwiskiem i imieniem.</p></div><div class="step"><label><input type="checkbox" data-step="6">⭐ Zadanie dla Mistrza · Wyciągnij wnioski</label><p>Pod wykresami zaznacz A24:E26, scal komórki i włącz zawijanie tekstu. Napisz trzy zdania. Który gatunek ma najwięcej, a który najmniej wypożyczeń łącznie? Która klasa najczęściej wybierała fantastykę i przygodę? Dlaczego używasz kolumn do porównania klas, a koła do pokazania udziałów? Poprzyj odpowiedź liczbami i zapisz plik.</p></div></section>
 <section id="symulator"><h2>Jak z tabeli powstaje wykres?</h2><p>Sprawdź swoje wyniki z Excela. W tym podglądzie kolumna E zawiera już obliczone sumy.</p><button id="select" aria-pressed="false">Pokaż zaznaczenie z Ctrl · A + E</button><div class="scroll"><table id="dataTable"></table></div><div class="tools"><button id="bars">Kolumnowy · porównaj klasy</button><button id="pie">Kołowy · pokaż udział w całości</button></div><figure id="chart" aria-live="polite"></figure></section>
-<section id="ocena"><h2>Sprawdź swój odczyt</h2><label for="quiz">Która klasa najczęściej wypożyczała fantastykę i przygodę?</label> <select id="quiz"><option value="">Wybierz klasę</option><option>6A</option><option>6B</option><option>6C</option></select><p role="status" id="feedback"></p><h3>Checklista sukcesu</h3><ul class="criteria"><li>2 · Przedstawiam dane na wykresie.</li><li><label><input type="checkbox" id="styled"> 3 · Zmieniam styl lub kolor wykresu.</label></li><li>4 · Ustawiam tytuł, podpisy osi, legendę i etykiety.</li><li>5 · Porównuję klasy kolumnami, a udziały pokazuję na kole. Zapisuję skoroszyt.</li><li>6 · Odczytuję wartości i zapisuję trzy uzasadnione wnioski.</li></ul><p id="grade" role="status"></p><div class="tools"><button onclick="print()">Drukuj kartę</button><button id="reset">Resetuj postęp lekcji</button></div></section></main>
+<section id="ocena"><h2>Sprawdź swój odczyt</h2><label for="quiz">Która klasa najczęściej wypożyczała fantastykę i przygodę?</label> <select id="quiz"><option value="">Wybierz klasę</option><option>6A</option><option>6B</option><option>6C</option></select><p role="status" id="feedback"></p><h3>Checklista sukcesu</h3><ul class="criteria"><li>2 · Przedstawiam dane na wykresie.</li><li><label><input type="checkbox" id="styled"> 3 · Zmieniam styl lub kolor wykresu.</label></li><li>4 · Ustawiam tytuł, podpisy osi, legendę i etykiety.</li><li>5 · Porównuję klasy kolumnami, a udziały pokazuję na kole. Zapisuję skoroszyt.</li><li>6 · Odczytuję wartości i zapisuję trzy uzasadnione wnioski.</li></ul><p id="grade" role="status"></p><div class="tools"><button type="button" id="printBtn">Drukuj kartę</button><button type="button" id="reset">Resetuj postęp lekcji</button></div></section></main>
 <script>
 const $ = id => document.getElementById(id);
 const data = [["Gatunek książki","Klasa 6A","Klasa 6B","Klasa 6C","Razem wypożyczeń"],["Fantastyka i przygoda",28,34,25,null],["Komedie i humor",19,22,24,null],["Kryminały i zagadki",15,18,21,null],["Komiksy i manga",24,20,27,null],["Książki popularnonaukowe",12,15,10,null],["Biografie sportowców",14,11,16,null]];
@@ -232,35 +232,7 @@ function refresh(){ $('styled').checked=!!state.styled;update();draw();tick(); }
 document.querySelectorAll('[data-step]').forEach((box,i)=>box.onchange=()=>{state.steps[i]=box.checked;update();save();});
 $('styled').onchange=()=>{state.styled=$('styled').checked;save();update();};
 $('quiz').onchange=()=>{state.quiz=$('quiz').value;update();save();};
+$('printBtn').onclick=()=>window.print();
 $('reset').onclick=()=>{if(confirm('Wyczyścić postęp tej lekcji?')){state=blank();save();refresh();}};
 refresh();setInterval(tick,1000);
-</script><script>// Wszystkie podstrony korzystają z ustawienia portalu, także w drugiej karcie.
-(() => {
-  const key = 'informatyka-theme';
-  const button = document.getElementById('theme');
-  if (!button) return;
-
-  function apply(value) {
-    const dark = value === 'dark';
-    document.body.classList.toggle('dark',dark);
-    button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label','Ciemny motyw');
-    button.title = dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw';
-    button.textContent = button.dataset.compact !== undefined ? (dark ? '☀' : '☾') : 'Ciemny motyw';
-  }
-  let initial;
-  try {
-    initial = localStorage.getItem(key);
-    if (!initial) {
-      initial = localStorage.getItem('html-theme');
-      if (initial) localStorage.setItem(key,initial);
-    }
-  } catch {}
-  apply(initial);
-  button.addEventListener('click', () => {
-    const value = document.body.classList.contains('dark') ? 'light' : 'dark';
-    apply(value);
-    try { localStorage.setItem(key,value); } catch {}
-  });
-  window.addEventListener('storage', e => { if (e.key === key || e.key === null) apply(e.newValue); });
-})();</script></body></html>
+</script></body></html>

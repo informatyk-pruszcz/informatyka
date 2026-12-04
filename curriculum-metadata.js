@@ -1,3 +1,4 @@
+import {modularNotes,recordForMaterial} from './src/content/lessons.js';
 import {auditNotes} from './notes-audit.js';
 
 // Punkty przepisano z odpowiedniego rozkładu Nowej Ery. Produkt i kryterium są propozycją do pracy w klasie.
@@ -57,14 +58,14 @@ const lessonRows = {
   "topic-6-4-3": ["II.3a, II.3d","Canva","Projekt graficzny dla wybranego odbiorcy","Uzasadnij wybór kompozycji i odczytaj informacje w eksporcie."],
   "topic-6-4-4": ["II.3a, II.4","edytor grafiki","Zespołowy obraz pamiątkowy","Wskaż pochodzenie elementów oraz poprawkę po uwadze grupy."],
   "topic-7-1-1": ["I.3, III.3, V.1, V.2, V.3","karty binarne lub edytor tekstu","Zapis kodowania i odkodowania liczby","Sprawdź wyniki sumą wartości pozycji."],
-  "topic-7-2-1": ["II.3.d, II.4","Pracownia HTML","Pierwsza strona z nagłówkiem i akapitem","Zmień tytuł karty oraz nagłówek i porównaj efekty."],
-  "topic-7-2-2": ["II.3.d, II.4","edytor HTML i przeglądarka","Samodzielna strona WWW","Otwórz pobrany plik, sprawdź odsyłacze i opis obrazu."],
-  "topic-7-4-1": ["II.3.b, II.4","edytor tekstu","Dokument ze stylami akapitów","Zmień jeden styl i oceń spójność tekstu."],
-  "topic-7-4-2": ["II.3.b, II.4","edytor tekstu","Tekst z obiektami i podpisami","Sprawdź układ i odczyt podpisów po eksporcie."],
-  "topic-7-4-3": ["II.3.b, II.4","edytor tekstu","Dokument wielostronicowy","Sprawdź numerację stron, nagłówki i spis treści."],
-  "topic-7-4-4": ["II.3.b, II.4, IV.1","edytor tekstu","Wspólna e-gazetka","Oceń jakość źródeł, skład stron i wkład zespołu."],
-  "topic-7-5-1": ["II.3.d, II.4","edytor prezentacji","Pokaz multimedialny","Odtwórz pokaz i przetestuj multimedia na drugim stanowisku."],
-  "topic-7-5-2": ["II.3.a, II.4, III.2","edytor wideo","Zmontowany film","Odtwórz wyeksportowany plik i sprawdź obraz oraz dźwięk."],
+  "topic-7-2-1": ["II.3d, II.4","Pracownia HTML","Pierwsza strona z nagłówkiem i akapitem","Zmień tytuł karty oraz nagłówek i porównaj efekty."],
+  "topic-7-2-2": ["II.3d, II.4","edytor HTML i przeglądarka","Samodzielna strona WWW","Otwórz pobrany plik, sprawdź odsyłacze i opis obrazu."],
+  "topic-7-4-1": ["II.3b, II.4","edytor tekstu","Dokument ze stylami akapitów","Zmień jeden styl i oceń spójność tekstu."],
+  "topic-7-4-2": ["II.3b, II.4","edytor tekstu","Tekst z obiektami i podpisami","Sprawdź układ i odczyt podpisów po eksporcie."],
+  "topic-7-4-3": ["II.3b, II.4","edytor tekstu","Dokument wielostronicowy","Sprawdź numerację stron, nagłówki i spis treści."],
+  "topic-7-4-4": ["II.3b, II.4, IV.1","edytor tekstu","Wspólna e-gazetka","Oceń jakość źródeł, skład stron i wkład zespołu."],
+  "topic-7-5-1": ["II.3d, II.4","edytor prezentacji","Pokaz multimedialny","Odtwórz pokaz i przetestuj multimedia na drugim stanowisku."],
+  "topic-7-5-2": ["II.3a, II.4, III.2","edytor wideo","Zmontowany film","Odtwórz wyeksportowany plik i sprawdź obraz oraz dźwięk."],
   "topic-8-1-1": ["II.3c, II.4","Microsoft Excel","Tabela z kopiowanymi formułami","Zmień dane i sprawdź przeliczenie co najmniej dwóch wierszy."],
   "topic-8-1-2": ["II.3c, II.4","Microsoft Excel","Skoroszyt z funkcjami i stałym adresem","Skopiuj formułę i porównaj adresy w dwóch komórkach."],
   "topic-8-1-3": ["II.3c, II.4, II.5","Microsoft Excel","Wykres z opisem i wnioskiem","Porównaj etykiety z danymi oraz uzasadnij typ wykresu."],
@@ -75,9 +76,10 @@ const lessonRows = {
 };
 
 export function lessonMetadata(item) {
-  const rawId = typeof item === 'string' ? item : item?.id;
+  const itemId = typeof item === 'string' ? item : item?.id;
+  const rawId = recordForMaterial(itemId)?.id || itemId;
   const id = (lessonRows[rawId] || auditNotes[rawId]) ? rawId : (typeof item === 'object' && item?.topicId ? item.topicId : rawId);
-  const authored = auditNotes[id];
+  const authored = modularNotes[id] || auditNotes[id];
   const row = lessonRows[id];
   if (!row && !authored) return null;
   const grade = Number(id.split('-')[1]);

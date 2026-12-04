@@ -1,4 +1,6 @@
-# Odbiór po audycie pracowni, 9 listopada 2026
+# Odbiór po audycie pracowni, 9 listopada 2026 (dokument historyczny)
+
+> Dokument archiwalny z 9.11.2026 (stan 70/82). Nowsze podsumowanie audytu technicznego znajduje się w [docs/audit-2026-11-28.md](docs/audit-2026-11-28.md) — wszystkie 82 tematy mają już pełne notatki.
 
 Audyt wersji ee488b8 potwierdził 70 tematów z treścią na 82. Oceniał dostępność materiału i wybrane zachowania programu. Skuteczność nauczania wymaga obserwacji uczniów.
 

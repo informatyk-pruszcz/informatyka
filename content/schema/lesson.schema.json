@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "grade", "number", "title", "source", "sourceIds", "note", "metadata", "quiz", "practiceCard", "worksheet", "attachments", "support", "successCriteria"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^topic-[4-8]-[0-9]+-[0-9]+$"},
+    "grade": {"type": "integer", "minimum": 4, "maximum": 8},
+    "number": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+    "title": {"$ref": "#/definitions/text"},
+    "source": {"$ref": "#/definitions/text"},
+    "sourceIds": {"$ref": "#/definitions/texts"},
+    "note": {
+      "type": "object", "additionalProperties": false, "required": ["summary", "body"],
+      "properties": {"summary": {"$ref": "#/definitions/text"}, "body": {"$ref": "#/definitions/text"}}
+    },
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["curriculumVersion", "curriculumPoints", "schoolYear", "application", "outcome", "assessment"],
+      "properties": {
+        "curriculumVersion": {"$ref": "#/definitions/text"}, "curriculumPoints": {"$ref": "#/definitions/text"},
+        "schoolYear": {"$ref": "#/definitions/text"}, "application": {"$ref": "#/definitions/text"},
+        "outcome": {"$ref": "#/definitions/text"}, "assessment": {"$ref": "#/definitions/text"}
+      }
+    },
+    "quiz": {
+      "type": "array", "minItems": 1, "items": {
+        "type": "object", "additionalProperties": false, "required": ["q", "a", "wrong", "hint"],
+        "properties": {"q": {"$ref": "#/definitions/text"}, "a": {"$ref": "#/definitions/text"}, "wrong": {"$ref": "#/definitions/text"}, "hint": {"$ref": "#/definitions/text"}}
+      }
+    },
+    "practiceCard": {
+      "type": "object", "additionalProperties": false, "required": ["href", "label"],
+      "properties": {"href": {"type": "string", "pattern": "^\\./[a-zA-Z0-9/_-]+\\.html$"}, "label": {"$ref": "#/definitions/text"}}
+    },
+    "worksheet": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "section", "tags", "summary"],
+      "properties": {"id": {"type": "string", "pattern": "^karta-[a-z0-9-]+$"}, "title": {"$ref": "#/definitions/text"}, "section": {"$ref": "#/definitions/text"}, "tags": {"$ref": "#/definitions/texts"}, "summary": {"$ref": "#/definitions/text"}}
+    },
+    "attachments": {
+      "type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "label"],
+        "properties": {"path": {"$ref": "#/definitions/text"}, "label": {"$ref": "#/definitions/text"}}}
+    },
+    "support": {"$ref": "#/definitions/texts"},
+    "successCriteria": {"$ref": "#/definitions/texts"}
+  },
+  "definitions": {
+    "text": {"type": "string", "minLength": 1},
+    "texts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/text"}}
+  }
+}

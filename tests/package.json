@@ -2,10 +2,16 @@
   "name": "informatyka-testy-portalu",
   "private": true,
   "scripts": {
-    "test:praktyka": "node --test praktyka.test.cjs && node praktyka-ui.cjs"
+    "test:praktyka": "node --test praktyka.test.cjs && node praktyka-ui.cjs",
+    "test:local": "node ../scripts/test-local.mjs",
+    "test:exam": "node ../scripts/test-local.mjs --suite=exam,teacher",
+    "fixtures": "node fixtures/exam/generate.cjs"
   },
   "devDependencies": {
+    "ajv": "8.20.0",
     "axe-core": "4.10.3",
-    "playwright": "1.56.1"
+    "playwright": "1.56.1",
+    "smol-toml": "1.9.1",
+    "yaml": "2.9.1"
   }
 }

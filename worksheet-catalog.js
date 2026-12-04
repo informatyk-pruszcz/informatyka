@@ -1,7 +1,8 @@
+import {modularWorksheets} from './src/content/lessons.js';
 export const grade5Worksheets = [
   {
     id: 'karta-5-2-6-za-kulisami-swiat', type: 'task', grades: [5],
-    title: '2.5. Za kulisami Świąt w PowerPoint 2016 – Parallax, Zoom i Fałszywy Morph',
+    title: '2.5 (projekt). Za kulisami Świąt w PowerPoint 2016 – Parallax, Zoom i Fałszywy Morph',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
     tags: ['PowerPoint', 'Parallax', 'Zoom', 'Morph', 'Animacje', 'KartaPracy'],
     summary: 'Stwórz 5-slajdową, kinową prezentację w PowerPoint 2016 z efektem Parallax 3D, przejściem Powiększenie (Zoom In/Out) i Fałszywym Morphem. Zawiera symulator 16:9 na prawdziwych zdjęciach CC BY 2.0, paczkę zdjęć (.zip), edytowalny szablon (.pptx), tryb edycji i wsparcie SPE.',
@@ -201,7 +202,7 @@ export function isWorksheet(id) {
 }
 
 export const extraWorksheets = [
-  {id:'karta-7-3-2-animacje',type:'task',grades:[7],section:'3. Grafika komputerowa',title:'3.2. Animacje w programie GIMP',tags:['GIMP','Animacja','GIF','KartaPracy'],summary:'Dodaj efekt Fale, porównaj ruch fragmentów obrazu i przygotuj animację poklatkową ludzika.',body:'',source:'Karta pracy nauczyciela · Klasa VII · Temat 3.2'},
+  ...modularWorksheets,
   {id:'karta-7-3-1-gimp',type:'task',grades:[7],section:'3. Grafika komputerowa',title:'3.1. Tworzenie i modyfikowanie obrazów (GIMP)',tags:['GIMP','Warstwy','KartaPracy'],summary:'Porównaj XCF i JPEG, obrób zdjęcie lasu i narysuj scenę ze statkiem na warstwach.',body:'',source:'Karta pracy nauczyciela · Klasa VII · Temat 3.1'},
   {id:'powtorzenie-4-3-grafika',type:'review',grades:[4],title:'Grafika komputerowa — podsumowanie działu III',section:'3. Grafika komputerowa',tags:['Grafika','Powtórzenie','Warstwy','Projekt'],summary:'Wielki finał grafiki: 14 pytań z podpowiedziami i projekt ekranu startowego gry. Kształty, odbicie lustrzane, warstwy oraz bohater z przezroczystym tłem.',body:'',source:'Karta pracy nauczyciela · Klasa IV · Dział III · Lekcja 15'},
   {id:'karta-4-3-3-warstwy',type:'task',grades:[4],title:'3.3. Obrazy z warstw — plansza i bohater',section:'3. Grafika komputerowa',tags:['Grafika','Warstwy','AI','KartaPracy'],summary:'Dwie lekcje: plansza z trzech warstw, symulator kolejności i widoczności, bohater z pomocą AI oraz 12 pytań z podpowiedziami.',body:'',source:'Karta pracy nauczyciela · Klasa IV · Dział III · Temat 3'},
@@ -234,9 +235,9 @@ export const extraWorksheets = [
     title: 'KARTA PRACY: W świecie urządzeń cyfrowych • Programy, pliki i foldery',
     section: '1. Komputer i Ty',
     tags: ['Komputer', 'Urządzenia', 'Pliki', 'Foldery', 'KartaPracy'],
-    summary: 'Rozdział 1: W świecie urządzeń cyfrowych oraz Rozdział 2 & 3: Programy, pliki i foldery • 9 interaktywnych zadań z automatycznym liczeniem punktów (25 pkt).',
+    summary: 'Rozdział 1: W świecie urządzeń cyfrowych oraz Rozdział 2 & 3: Programy, pliki i foldery • 9 interaktywnych zadań z automatycznym liczeniem punktów (28 pkt).',
     body: `<h2>KARTA PRACY: INFORMATYKA — Rozdział 1: W świecie urządzeń cyfrowych • Klasa 4</h2>
-<p>Część 1: Urządzenia cyfrowe (Zadania 1–4) oraz Część 2: Programy, pliki i foldery (Zadania 5–9). Łącznie 25 punktów.</p>`,
+<p>Część 1: Urządzenia cyfrowe (Zadania 1–4) oraz Część 2: Programy, pliki i foldery (Zadania 5–9). Łącznie 28 punktów.</p>`,
     source: 'Karta pracy dla klasy 4 • Część 1: Urządzenia cyfrowe • Część 2: Programy, pliki i foldery • Strona 1–2 z 2'
   },
   {
@@ -325,7 +326,7 @@ export const extraWorksheets = [
     title: 'KARTA PRACY: MS EXCEL — Kosztorys Balu Ósmoklasisty',
     section: '1. Arkusz kalkulacyjny',
     tags: ['ArkuszKalkulacyjny', 'Excel', 'JEŻELI', 'SUMA', 'KartaPracy'],
-    summary: 'Temat: Kosztorys Balu Ósmoklasisty – obliczenia i analiza danych • Formuły mnożenia, SUMA, funkcja logiczna JEŻELI, formatowanie warunkowe oraz ŚREDNIA i MAX.',
+    summary: 'Temat: Kosztorys Balu Ósmoklasisty – obliczenia i analiza danych • Formuły mnożenia, SUMA, funkcja logiczna JEŻELI, formatowanie warunkowe oraz ŚREDNIA i MAKS.',
     body: `<h2>KARTA PRACY: MS EXCEL — Temat: Kosztorys Balu Ósmoklasisty – obliczenia i analiza danych</h2>
 <p>Kontekst: Komitet organizacyjny Balu Ósmoklasisty planuje budżet na dekoracje, poczęstunek oraz sprzęt. Twoim zadaniem jest przygotowanie arkusza kalkulacyjnego, który zsumuje wydatki i wyłoni pozycje o wysokim koszcie.</p>`,
     source: 'Informatyka – Klasa VIII | Arkusz kalkulacyjny MS Excel • Strona 1 z 1'

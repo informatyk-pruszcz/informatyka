@@ -22,7 +22,7 @@ function csvCell(v){const t=typeof v==='number'?String(v).replace('.',','):Strin
 pilots.dane={name:'Zadania na danych w Excelu',tasks:dataExercises,render(i){
   const s=state();s.seed??=17;const data=dataset(i,s.seed);
   $('#activity').innerHTML='<p>Zestaw '+s.seed+'. Pobierz dane i otwórz je w Excelu. Przy imporcie wybierz separator średnik.</p>'
-    +table(data.headers,data.rows)+(data.note?'<p>'+escapeText(data.note)+'</p>':'')+'<div class="actions"><button id="csv">Pobierz dane CSV</button><button id="variant">Kolejny zestaw</button><a href="../#item/topic-8-1-2">Jak działa adresowanie?</a></div>'
+    +table(data.headers,data.rows)+(data.note?'<p>'+escapeText(data.note)+'</p>':'')+'<div class="actions"><button id="csv">Pobierz dane CSV</button><button id="variant">Kolejny zestaw</button>'+(i===1?'<a href="../#item/topic-8-1-2">Jak działa adresowanie?</a>':'')+'</div>'
     + field('forecast','Co przewidujesz przed obliczeniem?')+field('answer',data.ask)
     +(i===4?'<label>Wykres do porównania pomysłów <select id="chart">'+options([['','Wybierz'],['column','Kolumnowy'],['bar','Słupkowy'],['line','Liniowy']],s.chart)+'</select></label>':'')
     +'<button class="primary" id="verify">Sprawdź wynik</button>';

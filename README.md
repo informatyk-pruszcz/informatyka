@@ -1,6 +1,21 @@
 # Informatyka w akcji
 
-Statyczna platforma dla klas IV–VIII. Uruchom lokalne HTTP z katalogu repozytorium (np. `python -m http.server 4218`). Adresy `#item/…` identyfikują materiały również po aktualizacji notatek.
+Statyczna platforma dla klas IV–VIII. Uruchom lokalny podgląd przez `node scripts/test-local.mjs --serve`. Adresy `#item/…` identyfikują materiały również po aktualizacji notatek.
+
+## Praca z agentami i lokalny podgląd
+
+Instrukcje dla Codex: [AGENTS.md](AGENTS.md). Mapa: [architektura](docs/architecture.md), [rekord lekcji](docs/content-model.md), [testowanie](docs/testing.md). Repo zawiera role `metodyk`, `projektant-interakcji`, `tester-ucznia` oraz skille `lekcja-spe`, `interaktywna-pracownia`, `odbior-portalu`, `material-do-portalu`. Pracuj z katalogu tego repo. Potwierdzono wykrywanie wszystkich sześciu skilli; pliki ról przeszły walidację TOML, a ich wykrywanie należy sprawdzić w używanym kliencie. Zachowano wcześniejsze procedury i recenzenta.
+
+```sh
+npm ci --prefix tests
+node scripts/validate-content.mjs
+node scripts/validate-agent-setup.mjs
+node scripts/test-local.mjs --serve --port=4218
+```
+
+Otwórz adres `/informatyka/` wypisany przez runner. Ten podgląd **odłącza produkcyjny Firebase**. Ctrl+C zatrzymuje serwer. Do pełnego lokalnego odbioru użyj `node scripts/test-local.mjs`; wybór prób: `--suite=content,gimp,library`. Dokumentacja opisuje instalację przeglądarki i znaczenie zestawów.
+
+**Wdrożenie lokalne, 28.11.2026 — bez publikacji.** Pilot GIMP VII 3.2 korzysta z [jednego rekordu](content/lessons/7/topic-7-3-2.json) dla notatki, quizu, metryki i wpisu karty. Po edycji rekordu wykonaj `node scripts/build-content.mjs`. Karta zachowuje adres `klasa7/gimp-animacje.html`; ćwiczy przewidywanie, tempo, kolejność i własny GIF. Fale pozostają rozszerzeniem. Zachowano pierwszeństwo edycji nauczyciela i postęp. Szczegóły decyzji: [001](docs/decisions/001-modulowa-lekcja.md).
 
 ## Biblioteka i jej kopia
 
@@ -43,6 +58,8 @@ W widoku klasy „Co chcesz przećwiczyć?” prowadzi do trzech umiejętności.
 
 Budżet jest sprawdzany lokalnie. Czytnik odróżnia liczbę od formuły, uwzględnia adresy, zakresy i sumowanie. Inne zapisy uczeń może sprawdzić w Excelu. W zadaniu z pętlą lista klawiaturowa i bloczki opisują ten sam program. F5 odtwarza program w tej samej karcie przeglądarki. „Nowa próba” przygotowuje stanowisko dla kolejnej osoby. Dostosowanie czasu, sposobu odpowiedzi i celu indywidualnego pozostaje decyzją nauczyciela.
 
-Na lokalnym serwerze wykonaj `npm install --prefix tests`, następnie z katalogu `tests` uruchom `npx playwright install chromium` i `npm run test:praktyka`. Test obejmuje pobieranie i odczyt rzeczywistego XLSX, równoważne formuły, trasę robota, obsługę klawiaturą, zmianę motywu i skan axe nowych elementów. Przed lekcją sprawdź również czytnik ekranu i szkolną wersję Excela.
+Na lokalnym serwerze wykonaj `npm ci --prefix tests`, następnie z katalogu `tests` uruchom `npx playwright install chromium` i `npm run test:praktyka`. Test obejmuje pobieranie i odczyt rzeczywistego XLSX, równoważne formuły, trasę robota, obsługę klawiaturą, zmianę motywu i skan axe nowych elementów. Przed lekcją sprawdź również czytnik ekranu i szkolną wersję Excela.
 
 Biblioteki ładowane na żądanie z `praktyka/vendor` to Blockly 12.3.1 (polski pakiet językowy, dystrybucja cdnjs) i SheetJS CE 0.20.3 (dystrybucja `xlsx.full.min.js`, SHA-256 `cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41`). Licencje są dołączone obok bibliotek.
+
+Audyt lokalny 28.11.2026: [wyniki, poprawki i ograniczenia](docs/audit-2026-11-28.md). Dodatkowy test sanitizera i metadanych: `node tests/security-audit.cjs`.

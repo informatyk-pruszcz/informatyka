@@ -15,13 +15,14 @@ export async function changePassword(oldPassword,newPassword,config){
 }
 export async function configFrom(items){
  const saved=items?.find(i=>i.id===EXAM_ID);
- const candidate=saved?JSON.parse(saved.body):null;
+ let candidate=null;
+ if(saved){try{candidate=JSON.parse(saved.body);}catch{candidate=null;}}
  // Hasło zapisane dla poprzednich arkuszy nie może otwierać nowego zestawu.
  const c=candidate?.dataset===EXAM_SET?candidate:await fetch('./sprawdziany/'+EXAM_SET+'/default.json').then(r=>{if(!r.ok)throw Error();return r.json();});
  if(c.version!==1||!['round','salt','iv','data'].every(k=>typeof c[k]==='string'))throw Error('Nieprawidłowa konfiguracja sprawdzianu.');
  return c;
 }
-export function examPage(){return `<a class="text-link" href="#class/8">← Klasa 8</a><section class="exam-card"><span class="eyebrow">KLASA 8 · MICROSOFT EXCEL · ZESTAW 16.11.2026</span><h1>Sprawdzian wiadomości</h1><p>Wpisz hasło od nauczyciela. Następnie wylosuj swoją grupę i pobierz arkusz.</p><ol class="exam-steps"><li>Wpisz hasło</li><li>Wylosuj grupę</li><li>Pobierz plik</li></ol><div id="exam-content"><p role="status">Sprawdzam aktualne ustawienia…</p><button class="btn" onclick="location.reload()">Odśwież połączenie</button></div><p class="muted">Pracuj samodzielnie. Przeczytaj polecenia w pobranym arkuszu.</p></section>`;}
+export function examPage(){return `<a class="text-link" href="#class/8">← Klasa 8</a><section class="exam-card"><span class="eyebrow">KLASA 8 · MICROSOFT EXCEL · ZESTAW 16.11.2026</span><h1>Sprawdzian wiadomości</h1><p>Wpisz hasło od nauczyciela. Następnie wylosuj swoją grupę i pobierz arkusz.</p><ol class="exam-steps"><li>Wpisz hasło</li><li>Wylosuj grupę</li><li>Pobierz plik</li></ol><div id="exam-content"><p role="status">Sprawdzam aktualne ustawienia…</p><button type="button" class="btn" id="exam-reload">Odśwież połączenie</button></div><p class="muted">Pracuj samodzielnie. Przeczytaj polecenia w pobranym arkuszu.</p></section>`;}
 export async function mountExam(host,items){
  try{
  const config=await configFrom(items);if(!host.isConnected)return;

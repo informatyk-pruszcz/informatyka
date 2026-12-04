@@ -5,7 +5,12 @@ function scanSource(code) {
   const pattern = /<!--[\s\S]*?(?:-->|$)|<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>|<!doctype\b[^>]*>|<\/?[a-z][\w:-]*(?:"[^"]*"|'[^']*'|[^<>"'])*(?:>|(?=<)|$)|<\/?[a-z][^<>]*/gi;
   const issue = (t,msg) => problems.push({...t,msg});
   for (const m of code.matchAll(pattern)) {
-    const raw=m[0], head=/^<(\/?)([\w:-]+)/.exec(raw);
+    const raw=m[0];
+    if (raw.startsWith('<!--')) {
+      if (!raw.endsWith('-->')) issue({tag:'komentarz',raw,start:m.index,end:m.index+raw.length,closing:false},'Ten komentarz nie ma zamknięcia. Dopisz --> na końcu komentarza.');
+      continue;
+    }
+    const head=/^<(\/?)([\w:-]+)/.exec(raw);
     if (!head || m[1]) continue;
     const tag=head[2].toLowerCase(), t={tag,raw,start:m.index,end:m.index+raw.length,closing:!!head[1]};
     tokens.push(t);
@@ -47,7 +52,7 @@ function lessonSuggestions(code,lesson,result) {
       if(!el)return false;
       if(r.attr==='css-color')return !el.style.color;
       const val=(el.getAttribute(r.attr)||'').trim();
-      return r.value==='*'?!val:val!==r.value;
+      return !matchRuleAttr(r.attr,val,r.value);
     });
     if(t) items.push({...t,msg:r.attr==='css-color'?'Sprawdź zapis koloru w atrybucie style.':'Sprawdź atrybut '+r.attr+' w tym znaczniku. '+r.label});
     else if(!problems.length) {

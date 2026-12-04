@@ -22,6 +22,7 @@ const variants = `
 4-5-2|Żeby obie postacie zaczęły mówić jednocześnie.|Kiedy ma zacząć się odpowiedź?|?|Czy ukryty duszek nadal jest na liście?|Usunąć duszka z projektu.|Poszukaj bloczka w kategorii Wygląd.
 4-5-3|Zwiększyć y o 10.|Która oś biegnie poziomo?|Żeby wykryć spotkanie tylko przy starcie.|Kiedy w grze może dojść do spotkania?|?|Czy kostka może dwa razy pokazać trzy?
 4-5-4|Żeby duszek zaczynał tam, gdzie skończył ostatnio.|Porównaj start dwóch prób.|Zmienić wszystkie bloczki naraz.|Jak rozpoznasz, która poprawka pomogła?|?|Położenie i widoczność to różne cechy.
+4-6-1|Zapytam tylko, czy podoba się kolor plakatu.|Jak sprawdzisz, czy młodszy odbiorca naprawdę potrafi zareagować?
 5-1-1|?|Co oznaczają symbole końca akapitu?|Przesuwając margines strony.|Wybierz najpierw fragment do zmiany.|?|Czy poprawnie zapisane słowo zawsze pasuje do zdania?
 5-1-2|?|Jak rozpoznasz punkt należący do innego punktu?|W ustawieniach drukarki.|Gdzie edytor grupuje gotowe wyglądy tekstu?|Gdy wszystkie punkty mają być bez kolejności.|Pomyśl o przepisie z kolejnymi krokami.
 5-1-3|?|Wyobraź sobie plan zajęć wpisany w kilka pól.|Poziomo, od lewej do prawej.|Pomyśl o kolumnie podtrzymującej dach.|6 komórek.|Policz po dwa pola w każdym wierszu.
@@ -56,10 +57,11 @@ const variants = `
 6-4-3|?|Jak przygotujesz kilka części projektu?|Zmienię nazwę zdjęcia.|Co umożliwia przejście do innej strony?|Zmniejszę czytelność podpisu.|Co zasłania napis?
 6-4-4|?|Czy każdy element możesz poprawić osobno?|Wyłącznie zmianą nazwy pliku na swoim komputerze.|Jak plik dotrze do drugiej osoby?|Każdy przygotuje oba napisy ponownie.|Jak uniknąć dublowania pracy?
 7-1-1|?|Policz widoczne kropki.|10, bo dodaję 8 i 2.|Dopasuj cyfry kolejno do 8, 4, 2 i 1.|1000₂.|Których kart potrzebujesz do sumy 15?
-7-2-1|?|Porównaj napis na karcie z nagłówkiem w treści.|<p/>|Gdzie umieszczasz ukośnik w znaczniku zamykającym?|<p><strong>Witaj!</p></strong>|Zamknij najpierw ostatni otwarty element.
+7-1-2|?|Co łączy komputer z drukarką w tej samej pracowni?
+7-1-3|?|Jakie uprawnienie pozwala dopisywać lub zmieniać treść?
+7-2-1|?|Porównaj napis na karcie z nagłówkiem w treści.|Wpisz <p/>.|Gdzie umieszczasz ukośnik w znaczniku zamykającym?|<p><strong>Witaj!</strong>|Zamknij najpierw ostatni otwarty element i nie zapomnij o zewnętrznym.
 7-2-2|?|Przypomnij sobie zapis przykładu z park.svg.|Podaje adres pliku obrazu.|Co otrzyma osoba, która nie widzi ilustracji?|Dodam href="plan" do nagłówka.|Link potrzebuje pasującego identyfikatora.
 7-3-1|Usunę napis z projektu.|Przy każdej warstwie jest przełącznik widoczności.|W wyeksportowanym PNG.|Który plik otwiera się z osobnymi warstwami?|Zmniejszę powiększenie widoku.|Co leży wyżej na liście warstw?
-7-3-2|Na górze listy warstw.|Przypomnij sobie, od której strony GIMP zaczyna odtwarzanie.|Piłka będzie poruszać się szybciej.|Czy 500 ms oznacza krótszy, czy dłuższy czas?|Zmienię kolor pierwszej klatki.|Sprawdź opcję, która zmienia pojedynczy obraz w animację.
 7-3-3|Widok z góry.|W którym widoku widać wysokość obu brył?|Centymetry, czyli cm.|Poszukaj jednostki obok wymiarów podstawy.|Wyłącznie nazwę pliku.|Jak drukarka buduje bryłę od dołu?
 7-3-4|Sama ilustracja z podpisem.|O co zapyta ktoś, kto chce przyjść na spacer?|Dodam kolejne zdjęcie pod godziną.|Czy litery wyraźnie odcinają się od tła?|Zapytam, czy podoba mu się kolor.|Poproś o odczytanie informacji potrzebnych do dotarcia na spacer.
 7-4-1|?|Jak poprawisz nazwę klubu w kilku akapitach?|Policzę numery stron.|Które narzędzie podaje długość tekstu?|Ponieważ edytor zamienia wyłącznie pierwsze słowo.|Czy nowy wyraz pasuje do zdania?
@@ -85,6 +87,7 @@ export function fastQuestions(item,topics){
  if(item.id==='pisanie-z-ai')key='ai';
  if(extra[item.id]&&!quiz.length){[key,...indices]=extra[item.id];quiz=topics['topic-'+key].quiz;}
  const original=topics[item.id]?.quiz;
+ if(quiz.length && quiz.every(({q,a,wrong,hint})=>[q,a,wrong,hint].every(v=>typeof v==='string'&&v.trim())))return quiz;
  if(original && original.some((entry,i)=>entry.q!==quiz[i]?.q || entry.a!==quiz[i]?.a))return [];
  const fields=pairs.get(key);
  if(!fields)return [];

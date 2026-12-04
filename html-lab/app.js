@@ -19,7 +19,7 @@ function toast(text){$('#toast').textContent=text;$('#toast').style.display='blo
 function save(){if(!labSession.check())return;store.drafts[current.id]=$('#code').value;const draft = store.drafts[current.id];
 if (current !== free && draft !== current.starter && store.passed[current.id] !== draft && inspect(draft,current).ok) {
   store.passed[current.id] = draft;
-}try{localStorage.setItem(KEY,JSON.stringify(store));$('#save-state').textContent='Zapisano na tym urządzeniu.';}catch{$('#save-state').textContent='Nie zapisano w przeglądarce — wyeksportuj prace.';}}
+}try{localStorage.setItem(KEY,JSON.stringify(store));$('#save-state').textContent='Zapisano na tym urządzeniu.';}catch{$('#save-state').textContent='Nie zapisano w przeglądarce — wybierz „Zapisz postęp (.json)”.';}}
 function passed(id){return typeof store.passed[id]==='string';}
 function sidebar(){const count=LESSONS.filter(l=>passed(l.id)).length;$('#progress').value=count;$('#progress-text').textContent=`${count} / ${LESSONS.length} ukończonych`;$('#lesson-nav').innerHTML=GROUPS.map((g,idx)=>`<div class="nav-group">${g}</div>`+LESSONS.filter(l=>l.group===idx).map(l=>`<a href="#${l.id}" class="lesson-link ${l.id===current.id?'active':''} ${passed(l.id)?'done':''}" ${l.id===current.id?'aria-current="step"':''}><span class="lesson-num">${passed(l.id)?'✓':String(LESSONS.indexOf(l)+1).padStart(2,'0')}</span><span>${escapeHTML(l.title)}</span></a>`).join('')).join('');}
 function goals(results){const rows=results||[...current.rules.map(r=>({label:r.label})),...(current.full?[{label:'Dokument ma DOCTYPE HTML5, html lang="pl", head, body i UTF-8.'}]:[])];$('#requirements').innerHTML='<ul class="requirements">'+rows.map(r=>`<li class="${r.ok===true?'good':r.ok===false?'bad':''}"><span>${r.ok===true?'✓':r.ok===false?'○':'□'}</span>${escapeHTML(r.label)}</li>`).join('')+'</ul>';}
@@ -77,7 +77,7 @@ document.querySelector('.skip').onclick=e=>{e.preventDefault();$('#code').focus(
 window.addEventListener('hashchange',openLesson);openLesson();labSession.check();
 $('#export-now').onclick=()=>$('#backup').click();
 $('#new-student').onclick=()=>{
-  modal('Przekazać stanowisko?', '<p>Kod i postęp tej sesji znikną ze wszystkich kart pracowni. Jeśli chcesz wrócić do zadań, najpierw wybierz „Eksportuj prace”.</p><button id="cancel-session">Wróć do pracy</button> <button class="primary" id="confirm-session">Zacznij nową sesję</button>');
+  modal('Przekazać stanowisko?', '<p>Kod i postęp tej sesji znikną ze wszystkich kart pracowni. Jeśli chcesz wrócić do zadań, najpierw wybierz „Zapisz postęp (.json)”.</p><button id="cancel-session">Wróć do pracy</button> <button class="primary" id="confirm-session">Zacznij nową sesję</button>');
   $('#cancel-session').onclick=()=>$('#modal').close();
   $('#confirm-session').onclick=labSession.restart;
 };

@@ -403,10 +403,10 @@
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-emerald {
-      background: var(--emerald);
+      background: #047857;
       color: #ffffff;
     }
-    .btn-emerald:hover { background: var(--emerald-dark); }
+    .btn-emerald:hover { background: #065f46; }
     .btn-outline {
       background: var(--surface-alt);
       color: var(--ink);
@@ -546,7 +546,7 @@
       padding: 24px;
       max-width: 520px;
       width: calc(100vw - 32px);
-      background: var(--card);
+      background: var(--surface);
       color: var(--ink);
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
     }
@@ -569,22 +569,79 @@
       gap: 10px;
       margin-top: 16px;
     }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; background: #2563eb; color: #fff;
+      padding: 10px 14px; font-weight: 700; text-decoration: none; z-index: 999; border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; top: 8px; }
+    .topbar .spe-font-toggle {
+      background: #1e293b; color: #f8fafc; border-color: #475569; font-size: 0.83rem; padding: 6px 12px;
+    }
+    .gen-question-card { border-color: var(--primary); background: var(--surface-alt); }
+    .exam-timeout-alert {
+      margin-bottom: 14px; padding: 12px 14px; border-radius: 10px;
+      background: var(--amber-soft); border: 1px solid #f59e0b; color: #78350f;
+      font-weight: 700; display: none;
+    }
+    .exam-timeout-alert.show { display: block; }
+    body.dark {
+      --bg: #0b1623;
+      --surface: #132234;
+      --surface-alt: #1b2f45;
+      --ink: #ecf3fa;
+      --muted: #b3c4d6;
+      --border: #2f4963;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: #1a3554;
+      --emerald-soft: #113a2d;
+      --amber-soft: #3b2a10;
+    }
+    body.dark .question-card { background: var(--surface); }
+    body.dark .gen-question-card { background: var(--surface-alt); }
+    body.dark .question-card.solved-ok { background: #103328; border-color: #34d399; }
+    body.dark .opt-btn:hover { background: var(--surface-alt); }
+    body.dark .opt-btn.correct { background: #113a2d; color: #d1fae5; border-color: #34d399; }
+    body.dark .opt-btn.wrong { background: #3b2a10; color: #fef3c7; border-color: #f59e0b; }
+    body.dark .ans-input { background: var(--surface-alt); color: var(--ink); border-color: var(--border); }
+    body.dark .btn-primary { background: #2563eb; color: #ffffff; }
+    body.dark .btn-primary:hover { background: #1d4ed8; }
+    body.dark .btn-emerald { background: #047857; color: #ffffff; }
+    body.dark .btn-emerald:hover { background: #065f46; }
+    body.dark .chip.active { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
+    body.dark .feedback-box.ok { background: #113a2d; border-color: #34d399; color: #d1fae5; }
+    body.dark .feedback-box.hint { background: #3b2a10; border-color: #f59e0b; color: #fef3c7; }
+    body.dark .exam-timeout-alert { background: #3b2a10; color: #fef3c7; border-color: #f59e0b; }
+    body.dark kbd, body.dark .code-pill { background: #1e344b; color: #ecf3fa; border-color: #4b6a88; box-shadow: 0 2px 0 #4b6a88; }
+    body.dark .scratchpad textarea { background: #1a2d3d; color: #ecf3fa; border-color: #3b5875; }
+    body.dark .q-pill.stage-szkolny { background: #1a3554; color: #bfdbfe; }
+    body.dark .q-pill.stage-rejonowy { background: #42300e; color: #fde68a; }
+    body.dark .q-pill.stage-final { background: #31215a; color: #ddd6fe; }
+    body.dark .q-pill.stage-gen { background: #113a2d; color: #a7f3d0; }
+    body.dark .task-note { background: #1a3554; color: #dbeafe; }
+    body.dark .comp-card h3 { color: #93c5fd; }
+    body.dark .session-dialog { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    @media (max-width: 900px) {
+      .topbar { position: static; }
+    }
   </style>
 <link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
   <header data-portal-bar class="topbar">
     <div class="topbar-inner">
-      <a data-portal-return class="back-link" href="../index.html#contest">← Powrót do informatyk-pruszcz.github.io/informatyka | Konkursy (Klasy 6–8)</a>
+      <a data-portal-return class="back-link" href="../index.html#contest">← Konkursy · Klasy VI–VIII</a>
       <div class="topbar-stats">
         <span class="stat-badge">🏆 Rozwiązane zadania: <b id="stat-solved">0</b></span>
         <span class="stat-badge">🎲 Wygenerowane misje: <b id="stat-gen">0</b></span>
         <span class="stat-badge">⭐ Punkty Mistrza: <b id="stat-pts">0</b> pkt</span>
+        <button class="btn-reset" id="theme" type="button" aria-pressed="false">Ciemny motyw</button>
         <button class="btn-reset" id="btn-reset-all" type="button">🔄 Nowy uczeń / Wyczyść postęp</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-content" tabindex="-1">
     <section class="hero-card">
       <span class="hero-eyebrow">Kuratoryjny Konkurs Informatyczny • Klasy 6–8</span>
       <h1>🎯 Centrum Treningowe i Generator Zadań Konkursowych</h1>
@@ -833,7 +890,7 @@
         q: '4. [Etap rejonowy 2022] W turnieju bierze udział 48 drużyn podzielonych na 8 grup po 6 drużyn. W grupie gra „każdy z każdym” po jednym meczu. Do ćwierćfinałów (1/4) wychodzi tylko zwycięzca każdej z 8 grup, a dalej gra się systemem pucharowym (przegrany odpada: 1/4 finału → 1/2 finału → finał, bez meczu o 3. miejsce). Podaj kolejno po przecinku: (1) ile meczów rozegra mistrz turnieju, (2) ile meczów odbędzie się w jednej grupie, (3) ile wszystkich meczów odbędzie się w całym turnieju.',
         type: 'text',
         accepted: ['8, 15, 127', '8,15,127', '8 15 127'],
-        placeholder: 'Wpisz 3 liczby, np.: 8, 15, 127',
+        placeholder: 'Wpisz 3 liczby po przecinku, np.: 5, 10, 80',
         explain: '1) Mistrz gra 5 meczów w swojej 6-zespołowej grupie + 1 ćwierćfinał + 1 półfinał + 1 finał = <strong>8 meczów</strong>.<br>2) W grupie 6 drużyn „każdy z każdym”: n·(n-1)/2 = 6·5/2 = <strong>15 meczów</strong>.<br>3) Wszystkie mecze: 8 grup × 15 meczów = 120 meczów grupowych + 4 ćwierćfinały + 2 półfinały + 1 finał = <strong>127 meczów</strong>.'
       },
       {
@@ -1722,20 +1779,38 @@
         }
       },
       clock: {
-        name: '8. Kombinatoryka haseł i Kostka Rubika',
-        desc: 'Zliczanie kombinacji i potęgi dwójki na sześcianie',
+        name: '8. Kombinatoryka haseł i Potęgi dwójki',
+        desc: 'Wariacje bez powtórzeń (hasła) i potęgi dwójki na kostce',
         generate() {
-          const pool = [36, 52, 62, 72][randInt(0, 3)];
-          const len = randInt(3, 4);
-          let expr = [];
-          for (let i = 0; i < len; i++) expr.push(pool - i);
-          return {
-            title: `[Generator Kombinatoryki Haseł – styl Finał 2022] Tworzymy hasło z ${len} RÓŻNYCH znaków wybranych z puli ${pool} dostępnych znaków (znaki nie mogą się powtarzać). Zapisz iloczyn określający liczbę możliwych haseł (np. 10*9*8):`,
-            answer: expr.join('*'),
-            accepted: [expr.join('*'), expr.join(' * '), String(expr.reduce((a, b) => a * b, 1))],
-            placeholder: 'Np. 10*9*8',
-            explain: `Na pierwszym miejscu mamy ${pool} możliwości, na drugim ${pool - 1} itd. Liczba haseł wynosi: <strong>${expr.join('*')}</strong> (czyli ${expr.reduce((a, b) => a * b, 1)}).`
-          };
+          if (Math.random() < 0.5) {
+            const pool = [36, 52, 62, 72][randInt(0, 3)];
+            const len = randInt(3, 4);
+            const expr = [];
+            for (let i = 0; i < len; i++) expr.push(pool - i);
+            const prod = expr.reduce((a, b) => a * b, 1);
+            return {
+              title: `[Generator Kombinatoryki Haseł – styl Finał 2022] Tworzymy hasło z ${len} RÓŻNYCH znaków wybranych z puli ${pool} dostępnych znaków (znaki nie mogą się powtarzać). Zapisz iloczyn określający liczbę możliwych haseł (np. 10*9*8):`,
+              answer: expr.join('*'),
+              accepted: [expr.join('*'), expr.join(' * '), String(prod)],
+              placeholder: 'Np. 10*9*8',
+              explain: `To wariacja bez powtórzeń: na pierwszym miejscu mamy ${pool} możliwości, na drugim ${pool - 1} itd. Liczba haseł wynosi: <strong>${expr.join('*')}</strong> (czyli ${prod}).`
+            };
+          } else {
+            const startExp = randInt(0, 4);
+            const faces = [];
+            let sum = 0;
+            for (let i = 0; i < 6; i++) {
+              const val = 2 ** (startExp + i);
+              faces.push(`2^${startExp + i}=${val}`);
+              sum += val;
+            }
+            return {
+              title: `[Generator Potęg Dwójki na Kostce] Na 6 ścianach sześcianu (kostki) wpisano kolejne potęgi dwójki: od 2^${startExp} do 2^${startExp + 5}. Oblicz sumę wszystkich liczb na ścianach tej kostki:`,
+              answer: String(sum),
+              placeholder: 'Wpisz sumę liczb z 6 ścian',
+              explain: `Kolejne ściany mają wartości: ${faces.join(', ')}. Suma: <strong>${sum}</strong> (wzór: 2^${startExp} · (2⁶ − 1) = ${2 ** startExp} · 63 = ${sum}).`
+            };
+          }
         }
       }
     };
@@ -1848,9 +1923,18 @@
             card.querySelector('.q-meta').append(badge);
           }
         };
+        const FALLBACK_HINTS = {
+          bin: 'Przelicz wartości pozycji binarnych/szesnastkowych (potęgi 2 lub 16) albo zamień najpierw wszystkie liczby na system dziesiętny.',
+          algo: 'Prześledź algorytm krok po kroku w brudnopisie na małych wartościach, zapisując stan zmiennych po każdej iteracji.',
+          excel: 'Sprawdź polską nazwę funkcji, średniki między argumentami oraz zakresy komórek w MS Excel.',
+          hw: 'Zwróć uwagę na jednostki (bity vs bajty, 1 B = 8 bitów) oraz rolę podzespołów i protokołów sieciowych.',
+          app: 'Przypomnij sobie standardowe znaczniki, rozszerzenia plików lub zasady działania opisanej aplikacji.',
+          logic: 'Rozpisz warunki zadania w brudnopisie na mniejsze etapy i sprawdź wzory w zakładce Kompendium.'
+        };
         const showHint = () => {
           fb.className = 'feedback-box show hint';
-          fb.innerHTML = `<strong>💡 Wskazówka — spróbuj jeszcze raz:</strong><br>${item.hint || item.explain}`;
+          const hintText = item.hint || `${FALLBACK_HINTS[item.cat] || 'Przeanalizuj dokładnie treść zadania i spróbuj jeszcze raz.'} Jeśli potrzebujesz pełnego wyjaśnienia, kliknij „Pokaż rozwiązanie”.`;
+          fb.innerHTML = `<strong>💡 Wskazówka — spróbuj jeszcze raz:</strong><br>${hintText}`;
         };
         const showSuccess = () => {
           const alreadySolved = state.solvedIds.includes(item.id);
@@ -1924,7 +2008,7 @@
             `).join('')}
           </div>
 
-          <div class="question-card" style="border-color: var(--primary); background: #f8fafc;">
+          <div class="question-card gen-question-card">
             <div class="q-meta">
               <span class="q-pill stage-gen">🎲 Wygenerowane zadanie treningowe</span>
               <span class="q-pill">⭐ +2 pkt za rozwiązanie</span>
@@ -1936,7 +2020,7 @@
               <button type="button" class="btn btn-emerald" id="btn-gen-next">🎲 Losuj nowe zadanie →</button>
               <button type="button" class="btn btn-outline" id="btn-gen-explain">Pokaż jak policzyć 💡</button>
             </div>
-            <div class="feedback-box" id="gen-fb"></div>
+            <div class="feedback-box" id="gen-fb" role="status" aria-live="polite" aria-atomic="true"></div>
           </div>
         </div>
       `;
@@ -2008,6 +2092,11 @@
         if (examSecondsLeft === 0) {
           clearInterval(examTimer);
           examRunning = false;
+          const alertEl = document.getElementById('exam-timeout-alert');
+          if (alertEl) {
+            alertEl.textContent = '⏱️ Czas treningu minął! Możesz spokojnie przejrzeć odpowiedzi i rozwiązania krok po kroku.';
+            alertEl.classList.add('show');
+          }
         }
       }, 1000);
     }
@@ -2031,6 +2120,7 @@
               <button type="button" class="btn btn-primary" id="exam-start-60">▶ Dłuższy trening (60 min • 18 zadań)</button>
             </div>
           </div>
+          <div class="exam-timeout-alert${!examRunning && examQuestions.length && examSecondsLeft === 0 ? ' show' : ''}" id="exam-timeout-alert" role="alert">${!examRunning && examQuestions.length && examSecondsLeft === 0 ? '⏱️ Czas treningu minął! Możesz spokojnie przejrzeć odpowiedzi i rozwiązania krok po kroku.' : ''}</div>
 
           <div id="exam-questions-slot">
             ${examQuestions.length

@@ -9,6 +9,7 @@
   for(let step=1;step<=5;step++) add(['topic-8-2-'+step],'algorytmy',step,'Prześledź algorytm krok po kroku');
   add(['topic-4-2-3'],'siec',4,'Porównaj zdjęcie i nagłówek');
   add(['topic-4-2-2','topic-6-1-2','topic-7-1-3'],'siec',1,'Sprawdź podejrzaną wiadomość');
+  add(['topic-7-1-3'],'siec',3,'Dobierz podpis do ilustracji');
   add(['topic-4-2-4'],'siec',2,'Wybierz odbiorców zdjęcia');
   add(['topic-6-1-3'],'siec',5,'Sprawdź twierdzenie o zbiórce');
   add(['topic-6-1-4'],'model',1,'Wytrenuj model na przykładach');

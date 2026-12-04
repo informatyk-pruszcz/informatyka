@@ -3,7 +3,7 @@ const fileTasks=[
  ['Załóż folder projektu','Utwórz folder na gotowe materiały w katalogu Pracownia. Nadaj mu podaną nazwę.','W Eksploratorze utwórz taki sam folder na szkolnym dysku.'],
  ['Zachowaj oryginał','Skopiuj ilustrację z folderu Źródła do folderu projektu.','Wykonaj kopiowanie w Eksploratorze. Sprawdź oba foldery.'],
  ['Przenieś dokument','Przenieś dokument tekstowy do folderu projektu.','Użyj Wytnij i Wklej w Eksploratorze oraz sprawdź miejsce początkowe.'],
- ['Wybierz plik do edycji','Skopiuj do projektu plik, w którym można wygodnie zmienić treść plakatu.','Otwórz własny dokument w edytorze i wyeksportuj PDF. Porównaj przeznaczenie plików.'],
+ ['Wybierz plik do edycji','Skopiuj do projektu plik, w którym można wygodnie zmienić treść dokumentu.','Otwórz własny dokument w edytorze i wyeksportuj PDF. Porównaj przeznaczenie plików.'],
  ['Przygotuj pracę do oddania','W folderze projektu pozostaw tylko edytowalny dokument i ilustrację. Usuń zbędne kopie.','Powtórz te czynności na własnych plikach w szkolnym folderze. Pokaż nauczycielowi wynik.']
 ].map(([title,goal,transfer])=>({title,goal,transfer,lesson:'karta-4-1-urzadzenia-pliki'}));
 function fileConfig(seed){
@@ -17,7 +17,7 @@ function initialTree(i,c) {
 }
 function fileGoals(i,t,c){
  const dest=t[c.dir]||[],src=t[c.source]||[];
- if(i===0)return [Object.hasOwn(t,c.dir),'W katalogu głównym utwórz folder '+c.dir+'.'];
+ if(i===0)return [Object.keys(t).some(k=>k.toLowerCase()===c.dir.toLowerCase()),'W katalogu głównym utwórz folder '+c.dir+'.'];
  if(i===1)return [src.includes(c.pic)&&dest.includes(c.pic),'Ilustracja '+c.pic+' powinna być w obu folderach.'];
  if(i===2)return [!src.includes(c.doc)&&dest.includes(c.doc),'Po przeniesieniu dokument powinien być tylko w folderze '+c.dir+'.'];
  if(i===3)return [src.includes(c.doc)&&dest.includes(c.doc)&&!dest.includes(c.pdf),'Wybierz oryginał z rozszerzeniem .odt. Sprawdź oba foldery.'];

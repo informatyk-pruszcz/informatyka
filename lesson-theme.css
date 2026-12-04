@@ -30,6 +30,11 @@
   body.dark[data-lesson-ui="keyboard"] .hint {color:#173b31;}
   body.dark[data-lesson-ui="keyboard"] .level.current {outline:2px solid var(--link);outline-offset:-2px;}
   body.dark[data-lesson-ui="keyboard"] .stars {color:#ffe093;}
+  body.dark[data-lesson-ui="keyboard"] button[aria-pressed="true"]:not(#theme):not(#spe-font-toggle) {background:#134e4a;color:#ccfbf1;border-color:#2dd4bf;}
+  body.dark[data-lesson-ui="keyboard"] .entry {caret-color:#67e8f9;}
+  body.dark[data-lesson-ui="keyboard"] .entry:focus {background:#142830;border-color:var(--link);}
+  body.dark[data-lesson-ui="keyboard"] .char.done {background:#134e4a;color:#99f6e4;}
+  body.dark[data-lesson-ui="keyboard"] .char.now {background:#0f766e;color:#f0fdfa;border-bottom-color:#5eead4;}
 
   body.dark[data-lesson-ui="plan"] {
     --bg-page:var(--night);--bg-card:var(--panel);--bg-muted:var(--soft-panel);
@@ -44,7 +49,7 @@
   body.dark[data-lesson-ui="plan"] .excel-window {
     color-scheme:light; color:#142331;--text-main:#172737;--text-muted:#475569;--bg-muted:#edf2f6;--bg-card:white;
   }
-  body.dark[data-lesson-ui="plan"] kbd {color:#102129;}
+  body.dark[data-lesson-ui="plan"] kbd {background:#1d3744;color:#f8fafc;border-color:#4a7082;}
   body.dark[data-lesson-ui="plan"] .cert-stat {background:var(--panel);}
 }
 @media print { #theme{display:none;} }

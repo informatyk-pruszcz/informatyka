@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <title>Obrazy z warstw — Klasa 4, dział III, temat 3</title>
   <style>
     :root {
@@ -346,8 +348,8 @@
 #scene{width:100%;max-height:280px;background:repeating-conic-gradient(#e2e8f0 0% 25%,#fff 0% 50%) 0/24px 24px;border-radius:10px}.demo-actions{display:flex;gap:8px;flex-wrap:wrap}.muted{font-size:15px}kbd{border:1px solid var(--border);border-bottom-width:3px;padding:2px 6px;border-radius:5px}button:disabled{opacity:.5} .print-only{display:none}
 @media print{.layer-row button,.demo-actions,#demo-status,#save-status{display:none!important}.print-only{display:block}#scene{max-height:180px}.layer-row{padding:4px}.visual{margin:8px 0}}
 </style>
-<link rel="stylesheet" href="../portal-design.css"></head>
-<body><nav data-portal-bar class="topbar" aria-label="Nawigacja"><a data-portal-return href="../#class/4">← Klasa 4 — menu główne</a><div><button id="theme" aria-pressed="false">Ciemny motyw</button> <button id="new-student">Nowy uczeń</button></div></nav><main class="worksheet-container">
+<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
+<body><a class="portal-skip" href="#main">Przejdź do treści</a><nav data-portal-bar class="topbar" aria-label="Nawigacja"><a data-portal-return href="../#class/4">← Klasa 4 — menu główne</a><div><button id="theme" aria-pressed="false">Ciemny motyw</button> <button id="new-student">Nowy uczeń</button></div></nav><main id="main" tabindex="-1" class="worksheet-container">
 <header><p class="eyebrow">KLASA 4 · DZIAŁ III · TEMAT 3 · 2 LEKCJE</p><h1>Obrazy z warstw</h1><p>Jedna plansza. Kilka warstw. Łatwe poprawki!</p><div class="student-info"><div><label for="stName">Imię:</label><input id="stName" maxlength="60"></div><div><label for="stClass">Klasa:</label><input id="stClass" value="4" maxlength="12"></div><div><label for="stDate">Data:</label><input id="stDate" maxlength="20"></div></div></header>
 <div class="goals-box"><strong>🎯 Twoja misja</strong><p>Zbuduj planszę do przyszłej gry w Scratchu. Dodaj tło, obiekt oraz napis na osobnych warstwach. Na drugiej lekcji dodasz bohatera przygotowanego z pomocą AI.</p><p><strong>Przygotuj:</strong> edytor z warstwami, narzędzie AI wskazane przez nauczyciela, swój folder i szkolną chmurę.</p></div>
 <div class="progress-area"><label for="progress">Postęp: <strong id="progress-text"></strong></label><progress id="progress" value="0"></progress><p class="muted">Liczymy poprawne odpowiedzi i kroki, które samodzielnie odhaczysz. Symulator służy do prób — nie ocenia Twojej pracy w edytorze.</p></div><p id="save-status" role="status">Postęp zostaje po odświeżeniu tej karty przeglądarki.</p>
@@ -371,5 +373,5 @@ $('layers').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {i
 $('erase').onclick=()=>{demo.erased=true;draw();save();$('demo-status').textContent='Usunięto lewy statecznik rakiety. Tło pozostało całe. Jeśli obiekt jest ukryty lub zasłonięty, najpierw go pokaż.';};$('undo').onclick=()=>{demo.erased=false;draw();save();$('demo-status').textContent='Przywrócono statecznik rakiety.';};$('demo-reset').onclick=()=>{demo=initial();draw();save();$('demo-status').textContent='Przywrócono trzy widoczne warstwy.';};
 fields.forEach(f=>f.addEventListener('input',()=>{update();save();}));
 $('new-student').onclick=()=>{if(!confirm('Usunąć odpowiedzi i próby w tej karcie dla nowego ucznia?'))return;fields.forEach(f=>{if(f.type==='checkbox')f.checked=false;else f.value='';});$('stClass').value='4';$('stDate').value=new Date().toLocaleDateString('pl-PL');demo=initial();draw();update();save();$('demo-status').textContent='Wybierz przycisk przy warstwie.';$('stName').focus();};
-function theme(v){document.body.classList.toggle('dark',v==='dark');$('theme').textContent=v==='dark'?'Jasny motyw':'Ciemny motyw';$('theme').setAttribute('aria-pressed',String(v==='dark'));}try{theme(localStorage.getItem('informatyka-theme'));}catch{}$('theme').onclick=()=>{const v=document.body.classList.contains('dark')?'light':'dark';theme(v);try{localStorage.setItem('informatyka-theme',v);}catch{}};window.addEventListener('storage',e=>{if(e.key==='informatyka-theme')theme(e.newValue);});$('print').onclick=()=>window.print();window.addEventListener('beforeprint',update);draw();update();
+$('print').onclick=()=>window.print();window.addEventListener('beforeprint',update);draw();update();
 </script></body></html>

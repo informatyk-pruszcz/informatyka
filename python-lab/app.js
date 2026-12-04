@@ -64,9 +64,13 @@ function render(){
   current=id==='naprawa'?repairLessons[0]:byId.get(id)??lessons[0];
   const repairing=repairLessons.includes(current);
   course=repairing?repairLessons:lessons;
+  const isFree=current===free;
   const position=course.indexOf(current);
-  (repairing?$('#course-learn'):$('#course-repair')).removeAttribute('aria-current');
-  (repairing?$('#course-repair'):$('#course-learn')).setAttribute('aria-current','page');
+  $('#course-learn').removeAttribute('aria-current');
+  $('#course-repair').removeAttribute('aria-current');
+  $('.playground').removeAttribute('aria-current');
+  if(isFree)$('.playground').setAttribute('aria-current','page');
+  else (repairing?$('#course-repair'):$('#course-learn')).setAttribute('aria-current','page');
   $('#course-title').textContent=repairing?'Napraw kod':'Ćwiczenia Python';
   $('#lesson-nav').setAttribute('aria-label',repairing?'Ćwiczenia z poprawiania błędów':'Ćwiczenia Python');
   $('#repair-steps').hidden=!repairing;
@@ -83,8 +87,8 @@ function render(){
   $('#check').hidden=$('#solution').hidden=current===free;$('#experiment-box').open=false;
   $('#example-box').open=!repairing;
   $('#hint').textContent=repairing?'Pokaż wskazówkę':'Potrzebuję podpowiedzi';
-  $('#previous').disabled=position<=0;
-  $('#next').textContent=current===course.at(-1)?(repairing?'Wróć do ćwiczeń Pythona →':'Swobodna pracownia →'):'Następne ćwiczenie →';
+  $('#previous').disabled=!isFree&&position<=0;
+  $('#next').textContent=isFree?'Napraw kod →':(current===course.at(-1)?(repairing?'Wróć do ćwiczeń Pythona →':'Swobodna pracownia →'):'Następne ćwiczenie →');
   issueLine=0;hintIndex=0;lineNumbers();renderNav();
   document.title=current.title+' · Pracownia Python';
 }
@@ -108,13 +112,21 @@ async function execute(check=false){
     const cases=check?lesson.tests:[{input:$('#stdin').value===''?[]:$('#stdin').value.replace(/\r/g,'').split('\n')}];
     const results=await runtime.run({code,cases});
     if(token!==runToken||!checkSession())return;
-    const result=results[0];$('#output').textContent=result.transcript||'(Program niczego nie wypisał.)';
-    $('#variables').innerHTML=Object.entries(result.variables).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')||'<dt>—</dt><dd>Brak prostych zmiennych do pokazania.</dd>';
     const failure=results.findIndex(r=>r.error);
+    const matchesCase=(r,c)=>{
+      const actual=normalize(r.output),expected=normalize(c.output);
+      if(actual===expected)return true;
+      if(c.matchLastLine){const lines=actual.split('\n').filter(Boolean);if(lines.at(-1)===expected)return true;}
+      return false;
+    };
+    const wrong=failure<0&&check?results.findIndex((r,i)=>!matchesCase(r,cases[i])):-1;
+    const shown=failure>=0?results[failure]:(wrong>=0?results[wrong]:results[0]);
+    const result=results[0];$('#output').textContent=shown.transcript||'(Program niczego nie wypisał.)';
+    $('#variables').innerHTML=Object.entries(shown.variables).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')||'<dt>—</dt><dd>Brak prostych zmiennych do pokazania.</dd>';
     if(failure>=0){showError(results[failure].error);if(check){delete session.work.passed[lesson.id];feedback(`Test ${failure+1}: program wymaga poprawki. Dane: <code>${esc(cases[failure].input.join(' | ')||'brak')}</code>.`,true);}}
     else if(check){
-      const wrong=results.findIndex((r,i)=>normalize(r.output)!==normalize(cases[i].output));
-      const missing=lesson.requirements.filter(r=>!result.features.includes(r.feature));
+      const hasFeature=f=>f.split('|').some(name=>result.features.includes(name));
+      const missing=lesson.requirements.filter(r=>!hasFeature(r.feature));
       if(wrong>=0){
         delete session.work.passed[lesson.id];
         const tip=course===repairLessons?lesson.hints[0]:'Porównaj wynik z poleceniem. Sprawdź kolejność, granice warunków i pisownię.';
@@ -126,7 +138,7 @@ async function execute(check=false){
     }else if(!result.error){feedback('Program zakończył działanie. Aby odhaczyć ćwiczenie, kliknij <strong>„Sprawdź zadanie”</strong>.');if(lesson===free)feedback('Program zakończył działanie. Możesz go rozbudować lub pobrać jako plik .py.');}
     if(failure>=0&&check){persist();renderNav();}
     $('#runtime-status').textContent='Python gotowy';
-  }catch(error){if(token!==runToken)return;$('#output').textContent='';const messages={STOP:'Program zatrzymany. Możesz poprawić kod i uruchomić ponownie.',TIMEOUT:'Program trwał ponad 6 sekund i został zatrzymany. Sprawdź, czy pętla zmienia licznik lub warunek.',LOAD:'Nie udało się pobrać Pythona. Sprawdź internet i dostęp do unpkg.com w sieci szkolnej. Kod pozostaje w edytorze. Kliknij „Uruchom”, aby spróbować ponownie.'};feedback(esc(messages[error.message]||'Nie udało się wykonać programu. Spróbuj ponownie.'),true);}
+  }catch(error){if(token!==runToken)return;$('#output').textContent='';const messages={STOP:'Program zatrzymany. Możesz poprawić kod i uruchomić ponownie.',TIMEOUT:'Program trwał ponad 6 sekund i został zatrzymany. Sprawdź, czy pętla zmienia licznik lub warunek.',LOAD:'Nie udało się pobrać Pythona. Sprawdź internet i dostęp do unpkg.com w sieci szkolnej. Kod pozostaje w edytorze. Kliknij „Uruchom”, aby spróbować ponownie.',RUN:'Wystąpił nieoczekiwany błąd środowiska podczas uruchamiania programu. Spróbuj ponownie.'};feedback(esc(messages[error.message]||'Nie udało się wykonać programu. Spróbuj ponownie.'),true);}
   finally{if(token===runToken)setBusy(false);}
 }
 function modal(title,html,actions=[]){$('#modal-title').textContent=title;$('#modal-body').innerHTML=html;$('#modal-actions').replaceChildren();for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('#modal').close();fn();};$('#modal-actions').append(b);}if(!$('#modal').open)$('#modal').showModal();}
@@ -145,12 +157,12 @@ $('#hint').onclick=()=>{
   if(!checkSession())return;
   $('#hint-text').hidden=false;
   $('#hint-text').textContent=current.hints[Math.min(hintIndex++,current.hints.length-1)];
-  if(course===repairLessons)$('#hint').textContent=hintIndex<current.hints.length?'Pokaż kolejną wskazówkę':'Pokaż ostatnią wskazówkę';
+  if(course===repairLessons)$('#hint').textContent=hintIndex<current.hints.length?'Pokaż kolejną wskazówkę':'Wyświetlono wszystkie wskazówki';
 };
 $('#reset-code').onclick=()=>confirmAction('Wrócić do kodu startowego?','Obecny kod tego ćwiczenia zostanie zastąpiony. Najpierw możesz pobrać plik .py.',()=>{if(!checkSession())return;$('#code').value=current.starter;saveDraft();issueLine=0;lineNumbers();$('#feedback').hidden=$('#error').hidden=true;});
 $('#solution').onclick=()=>modal('Jedno z możliwych rozwiązań','<p>Najpierw porównaj je ze swoją próbą. Zwróć uwagę na wcięcia i kolejność poleceń.</p><pre>'+esc(current.solution)+'</pre>');
-$('#previous').onclick=()=>location.hash=course[Math.max(0,course.indexOf(current)-1)].id;
-$('#next').onclick=()=>location.hash=course[course.indexOf(current)+1]?.id||(course===repairLessons?lessons[0].id:free.id);
+$('#previous').onclick=()=>location.hash=current===free?lessons.at(-1).id:course[Math.max(0,course.indexOf(current)-1)].id;
+$('#next').onclick=()=>location.hash=current===free?'naprawa':(course[course.indexOf(current)+1]?.id||(course===repairLessons?lessons[0].id:free.id));
 $('.skip').onclick=event=>{event.preventDefault();$('#code').focus();};
 window.addEventListener('hashchange',()=>{checkSession();render();window.scrollTo({top:0,behavior:'instant'});});
 $('#extend').onclick=()=>{if(checkSession()){session.end+=15*60000;persist();checkSession();}};
@@ -181,5 +193,5 @@ $('#restore-file').onchange=async e=>{
 $('#cheatsheet').onclick=()=>modal('Python pod ręką',`<table><thead><tr><th>Chcesz…</th><th>Napisz</th></tr></thead><tbody>${[
   ['Pokazać tekst','print("Cześć!")'],['Zapamiętać liczbę','punkty = 5'],['Wstawić zmienną do tekstu','print(f"Masz {punkty} punktów")'],['Odczytać odpowiedź','imie = input("Imię: ")'],['Odczytać liczbę','n = int(input())'],['Podjąć decyzję','if n >= 10:\n    print("Bonus")\nelse:\n    print("Ćwicz dalej")'],['Powtórzyć 3 razy','for i in range(3):\n    print(i)'],['Zmniejszać licznik','while n > 0:\n    n = n - 1'],['Użyć listy','rzeczy = ["mapa", "woda"]\nprint(rzeczy[0])'],['Zwrócić wynik funkcji','def podwoj(n):\n    return n * 2'],['Posortować liczby','liczby.sort()']
 ].map(([a,b])=>'<tr><td>'+a+'</td><td><code>'+esc(b).replace(/\n/g,'<br>').replace(/    /g,'&nbsp;&nbsp;&nbsp;&nbsp;')+'</code></td></tr>').join('')}</tbody></table><p><strong>Pamiętaj:</strong> <code>=</code> przypisuje wartość, <code>==</code> porównuje. Wielkość liter i wcięcia mają znaczenie.</p><p><kbd>Tab</kbd> w edytorze dodaje 4 spacje. <kbd>Shift</kbd> + <kbd>Tab</kbd> pozwala opuścić edytor. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> uruchamia program.</p>`);
-$('#teacher').onclick=()=>modal('Pracownia dla klas 7–8',`<p><strong>24 ćwiczenia:</strong> pierwsze programy (1–6), dane i decyzje (7–12), pętle, listy i funkcje (13–18), algorytmy i projekty (19–24). To ścieżka od podstaw, a nie pełny kurs wszystkich zagadnień programowania.</p><p><strong>Proponowany rytm:</strong> przewidź wynik → uruchom przykład we własnym kodzie → wykonaj misję → sprawdź → zmień jeden element. Ćwiczenia nie są sprawdzianem na ocenę. Testy pomagają w nauce; nie dowodzą poprawności każdego możliwego programu.</p><p><strong>Sesja trwa 45 minut</strong> i działa po F5. Po upływie czasu resetuje się automatycznie. „Nowy uczeń” usuwa postęp, „+15 min” przedłuża sesję. Uczeń może pobrać kod .py oraz pełny postęp .json i później je wczytać. Dane i wyniki nie są wysyłane nauczycielowi.</p><p><strong>Uruchamianie:</strong> prawdziwy Python przez Pyodide. Przy pierwszym starcie potrzebny jest dostęp do <code>unpkg.com</code>. Program ma limit 6 sekund i 20 000 znaków wyniku. Obsługujemy tekstową konsolę i podstawowe biblioteki Pythona; nie instalujemy pakietów, nie obsługujemy okien pulpitu ani turtle. Odpowiedzi do input() wpisuje się przed uruchomieniem.</p><h3>Inspiracje metodyczne i dokumentacja</h3><p>Ćwiczenia i polskie objaśnienia opracowano dla tej strony. Inspiracją są małe kroki, działające przykłady, informacja zwrotna i własne projekty:</p><ul><li><a href="https://code.org/en-US/tools/python-lab" target="_blank" rel="noopener noreferrer">Code.org / CodeAI — Python Lab</a></li><li><a href="https://blog.khanacademy.org/introducing-khan-academys-new-intro-to-computer-science-course-with-python/" target="_blank" rel="noopener noreferrer">Khan Academy — kurs Python i nauka przez projekty</a></li><li><a href="https://projects.raspberrypi.org/en/pathways/python-intro" target="_blank" rel="noopener noreferrer">Raspberry Pi Foundation — Introduction to Python</a></li><li><a href="https://pyodide.org/en/stable/" target="_blank" rel="noopener noreferrer">Pyodide — środowisko wykonawcze Python</a></li></ul>`);
+$('#teacher').onclick=()=>modal('Pracownia dla klas 7–8',`<p><strong>24 ćwiczenia w ścieżce głównej oraz 12 zadań w dziale „Napraw kod”:</strong> pierwsze programy (1–6), dane i decyzje (7–12), pętle, listy i funkcje (13–18), algorytmy i projekty (19–24) oraz osobny moduł wykrywania i poprawiania błędów. To ścieżka od podstaw, a nie pełny kurs wszystkich zagadnień programowania.</p><p><strong>Proponowany rytm:</strong> przewidź wynik → uruchom przykład we własnym kodzie → wykonaj misję → sprawdź → zmień jeden element. Ćwiczenia nie są sprawdzianem na ocenę. Testy pomagają w nauce; nie dowodzą poprawności każdego możliwego programu.</p><p><strong>Sesja trwa 45 minut</strong> i działa po F5. Po upływie czasu resetuje się automatycznie. „Nowy uczeń” usuwa postęp, „+15 min” przedłuża sesję. Uczeń może pobrać kod .py oraz pełny postęp .json i później je wczytać. Dane i wyniki nie są wysyłane nauczycielowi.</p><p><strong>Uruchamianie:</strong> prawdziwy Python przez Pyodide. Przy pierwszym starcie potrzebny jest dostęp do <code>unpkg.com</code>. Program ma limit 6 sekund i 20 000 znaków wyniku. Obsługujemy tekstową konsolę i podstawowe biblioteki Pythona; nie instalujemy pakietów, nie obsługujemy okien pulpitu ani turtle. Odpowiedzi do input() wpisuje się przed uruchomieniem.</p><h3>Inspiracje metodyczne i dokumentacja</h3><p>Ćwiczenia i polskie objaśnienia opracowano dla tej strony. Inspiracją są małe kroki, działające przykłady, informacja zwrotna i własne projekty:</p><ul><li><a href="https://code.org/en-US/tools/python-lab" target="_blank" rel="noopener noreferrer">Code.org / CodeAI — Python Lab</a></li><li><a href="https://blog.khanacademy.org/introducing-khan-academys-new-intro-to-computer-science-course-with-python/" target="_blank" rel="noopener noreferrer">Khan Academy — kurs Python i nauka przez projekty</a></li><li><a href="https://projects.raspberrypi.org/en/pathways/python-intro" target="_blank" rel="noopener noreferrer">Raspberry Pi Foundation — Introduction to Python</a></li><li><a href="https://pyodide.org/en/stable/" target="_blank" rel="noopener noreferrer">Pyodide — środowisko wykonawcze Python</a></li></ul>`);
 render();checkSession();setBusy(false);$('#export-now').disabled=false;

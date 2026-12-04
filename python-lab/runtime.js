@@ -31,7 +31,16 @@ export class PythonRuntime {
           if (data?.type==='status') this.status(data.message);
           if (data?.type==='bridge') frame.contentWindow.postMessage({type:'init',source},'*');
           if (data?.type==='ready') { clearTimeout(this.timer); this.pending=null; this.status('Python gotowy'); resolve(); }
-          if (data?.type==='failure') { console.error(data.message || 'Nie udało się uruchomić wątku Python.'); this.fail('LOAD'); }
+          if (data?.type==='failure') {
+            console.error(data.message || 'Nie udało się uruchomić wątku Python.');
+            if (data.id && this.pending?.id===data.id) {
+              clearTimeout(this.timer); const p=this.pending; this.pending=null;
+              this.status('Python gotowy');
+              p.reject(new Error('RUN'));
+            } else {
+              this.fail('LOAD');
+            }
+          }
           if (data?.type==='result' && this.pending?.id===data.id) {
             clearTimeout(this.timer); const p=this.pending; this.pending=null; p.resolve(data.results);
           }

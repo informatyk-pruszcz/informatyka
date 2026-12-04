@@ -2,6 +2,14 @@ export const aiWriting = {
   id: 'pisanie-z-ai', type: 'note', grades: [6, 7, 8],
   title: 'Pisanie tekstów z pomocą AI', section: 'Warsztat pisania',
   tags: ['AI', 'pisanie', 'prompty'], pending: false,
+  study: {
+    basis: 'Podstawa dotychczasowa · IV–VIII',
+    point: 'III.2a, V.1, V.2',
+    year: '2026/2027',
+    tool: 'edytor tekstu i narzędzie AI',
+    product: 'Zredagowane zaproszenie na wymianę książek',
+    assessment: 'Porównaj szkic z faktami, wskaż poprawki i uzasadnij wybór.'
+  },
   summary: 'Przygotuj zaproszenie na szkolną wymianę książek. Ty wybierasz pomysł i decydujesz o ostatecznym tekście.',
   body: `<h2>Jak poprosić AI o pomoc?</h2>
 <p><strong>Prompt</strong> to polecenie, które wpisujesz do narzędzia AI. Spróbuj najpierw na kartce. Z kim rozmawiasz? Co ta osoba powinna wiedzieć po przeczytaniu tekstu?</p>

@@ -7,6 +7,10 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/,'
  try {
   const ctx = await browser.newContext({ignoreHTTPSErrors:true});
   const p = await ctx.newPage();
+  p.setDefaultTimeout(20000);
+  // Zmieniamy tylko źródło czasu sesji. Nie przejmujemy timerów sandboxowanych podglądów.
+  await p.addInitScript(() => { const now=Date.now.bind(Date); window.testTimeOffset=0; Date.now=()=>now()+window.testTimeOffset; });
+  const advance = milliseconds => p.evaluate(ms=>{window.testTimeOffset+=ms;window.dispatchEvent(new Event("pageshow"));},milliseconds);
   await p.goto(base);
   await p.waitForSelector('.grade-grid');
   assert(!await p.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('worksheets-478.js'))));
@@ -18,6 +22,7 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/,'
    assert(!((await p.locator('.article').innerText()).includes('Notatka z lekcji jest w przygotowaniu')),id);
   }
   assert.equal(topics.length,82);
+  console.log('School: 82 tematy OK; sprawdzam załączniki i VAT.');
   await p.goto(base+'#item/karta-8-1-tabele-przestawne');
   const downloading=p.waitForEvent('download');
   await p.click('#piv-download-xlsx');
@@ -36,7 +41,7 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/,'
   await p.getByRole('button',{name:'Następne rekordy'}).click();
   assert.equal(await dataRows.first().locator('td').first().textContent(),'27');
   await p.goto(base+'html-lab/');
-  await p.clock.install();
+  console.log('School: XLSX i VAT OK; sprawdzam sesje HTML.');
   await p.fill('#code','<h1>Test</h1>');
   await p.keyboard.press('Tab');
   assert(await p.locator('#reset').evaluate(e=>e===document.activeElement));
@@ -46,9 +51,9 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/,'
   await p.keyboard.press('Control+Enter');
   assert.equal(await p.locator('#progress').getAttribute('value'),'1');
   const second=await ctx.newPage(); await second.goto(base+'html-lab/');
-  await p.clock.fastForward(41*60000);
+  await advance(41*60000);
   await p.waitForFunction(()=>document.querySelector('#expiry-notice').textContent.length>0);
-  await p.click('#extend-session'); await p.clock.fastForward(5*60000);
+  await p.click('#extend-session'); await advance(5*60000);
   assert.equal(await p.inputValue('#code'),'<h1>Test</h1>');
   assert.equal(await second.inputValue('#code'),'<h1>Test</h1>');
   await p.click('#new-student'); await p.click('#confirm-session');
@@ -57,11 +62,11 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4218/').replace(/\/?$/,'
   await p.click('#start');await p.keyboard.insertText('ą');
   await p.reload();
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('pracownia-klawiatury-lekcja-v2')).index),1);
-  await p.clock.fastForward(41*60000);
+  await advance(41*60000);
   await p.locator('#typing-warning:not([hidden])').waitFor();
-  await p.click('#typing-extend');await p.clock.fastForward(5*60000);
+  await p.click('#typing-extend');await advance(5*60000);
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('pracownia-klawiatury-lekcja-v2')).index),1);
-  await p.clock.fastForward(41*60000);
+  await advance(41*60000);
   assert.equal(await p.evaluate(()=>localStorage.getItem('pracownia-klawiatury-lekcja-v2')),null);
   console.log('OK: 82 tematy, XLSX, VAT, strony danych, Tab, kopie i czas sesji.');
  } finally { await browser.close(); }

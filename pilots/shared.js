@@ -18,7 +18,13 @@ function remember(key, value) { try { sessionStorage.setItem('inf-pilots:'+key,J
 function random(seed) { let k=seed; return () => (k=(Math.imul(k,1664525)+1013904223)>>>0)/4294967296; }
 function shuffled(values,seed) {const arr=[...values],rng=random(seed); for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr;}
 function keyOf(id,index) { return id+'/'+(index+1); }
-function refresh() { const draft = state(); remember(routeKey(),draft); show(false); }
+function refresh() {
+  const focusId = document.activeElement?.id;
+  const draft = state(); remember(routeKey(),draft); show(false);
+  const target = focusId ? document.getElementById(focusId) : null;
+  if (target && !target.disabled) target.focus();
+  else if (focusId) $('#heading')?.focus();
+}
 let active = {id:'algorytmy', index:0}, currentDraft;
 const state = () => currentDraft;
 const routeKey = () => keyOf(active.id,active.index);

@@ -990,8 +990,15 @@
       padding: 1px 5px;
       border-radius: 4px;
       background: var(--soft);
+      color: var(--ink);
       font-family: ui-monospace, Consolas, monospace;
       font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+    .hero-card code, .hero-goals code {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
 
     /* Toast status */
@@ -1152,7 +1159,7 @@
       <div class="pack-actions">
         <a class="btn primary" id="btn-download-zip" href="./assets/swieta-parallax/Swieta_Zdjecia_PP2016.zip" download="Swieta_Zdjecia_PP2016.zip">📦 Pobierz wszystkie 4 zdjęcia + źródła (.zip)</a>
         <a class="btn gold" id="btn-download-pptx" href="./assets/swieta-parallax/Swieta_Szablon_Startowy_PP2016.pptx" download="Swieta_Szablon_Startowy_PP2016.pptx">🎞️ Pobierz edytowalny szablon PowerPoint 2016 (.pptx)</a>
-        <span class="muted" style="font-size:0.84rem">Szablon <code>.pptx</code> ma już ustawione tło i panele <em>Wypełnienie tłem slajdu</em> (Slajd 1), przejścia <em>Powiększenie</em> i dyskretne źródła CC BY 2.0 — wystarczy dodać animacje i dopasować teksty.</span>
+        <span class="muted" style="font-size:0.84rem">Szablon <code>.pptx</code> ma już ustawione tło i panele <em>Wypełnienie tłem slajdu</em> (Slajd 1) oraz dyskretne źródła CC BY 2.0 — przejścia <em>Powiększenie</em> i animacje dodasz krok po kroku poniżej.</span>
       </div>
 
       <div class="photo-grid">
@@ -1236,7 +1243,7 @@
               <td><strong>2</strong></td>
               <td data-editable="plan-t1"><strong>Gorączka zakupów</strong><br><span class="muted">Reklamy i konsumpcjonizm</span></td>
               <td data-editable="plan-c1">Ciemne tło pełne, zdjęcie nr 2 po lewej (galeria i prezenty), tytuł i maks. 3 krótkie hasła po prawej.</td>
-              <td>Przejście: <strong>Powiększenie (Do wewnątrz, <code>01,00</code>)</strong>.<br>Tekst: <strong>Wylot (Z dołu, <code>00,50</code>, Po poprzedniej)</strong>.</td>
+              <td>Przejście: <strong>Powiększenie (Do wewnątrz, <code>01,00</code>)</strong>.<br>Tekst: <strong>Przylot (Z dołu, <code>00,50</code>, Po poprzedniej)</strong>.</td>
             </tr>
             <tr data-jump-slide="2" tabindex="0">
               <td><strong>3</strong></td>
@@ -1339,8 +1346,8 @@
           <li class="step-item"><input type="checkbox" id="s9" data-check="s9"><label for="s9" data-editable="step-9"><strong>9. Dodaj nowy slajd:</strong> kliknij <strong>Narzędzia główne → Nowy slajd → Pusty</strong>.</label></li>
           <li class="step-item"><input type="checkbox" id="s10" data-check="s10"><label for="s10" data-editable="step-10"><strong>10. Ustaw ciemne, spójne tło:</strong> kliknij PPM na slajd → <strong>Formatuj tło → Wypełnienie pełne</strong> (ciemny granat <code>#0F172A</code>) — <em>nie klikaj Zastosuj do wszystkich</em>, żeby nie skasować tła Parallax ze Slajdu 1!</label></li>
           <li class="step-item"><input type="checkbox" id="s11" data-check="s11"><label for="s11" data-editable="step-11"><strong>11. Wstaw zdjęcie nr 2 i hasła:</strong> kliknij <strong>Wstawianie → Obrazy</strong> → wybierz <code>02-goraczka-zakupow.jpg</code> po lewej stronie i nadaj mu styl obrazu (np. cień / zaokrąglone rogi). Po prawej wstaw <strong>Pole tekstowe</strong> z nagłówkiem <em>Gorączka zakupów</em> i 3 hasłami z Banku.</label></li>
-          <li class="step-item"><input type="checkbox" id="s12" data-check="s12"><label for="s12" data-editable="step-12"><strong>12. Włącz przejście Powiększenie (Zoom In):</strong> karta <strong>Przejścia</strong> → rozwiń pełną galerię → grupa <strong>Atrakcyjne → Powiększenie</strong> → <strong>Opcje efektu → Do wewnątrz</strong> → <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s13" data-check="s13"><label for="s13" data-editable="step-13"><strong>13. Zanimuj hasła:</strong> zaznacz pole tekstowe → <strong>Animacje → Wylot → Opcje efektu → Z dołu</strong>, ustaw <strong>Początek: Po poprzedniej</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s12" data-check="s12"><label for="s12" data-editable="step-12"><strong>12. Włącz przejście Powiększenie (Zoom In):</strong> karta <strong>Przejścia</strong> → rozwiń pełną galerię → grupa <strong>Efektywne → Powiększenie</strong> → <strong>Opcje efektu → Do wewnątrz</strong> → <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s13" data-check="s13"><label for="s13" data-editable="step-13"><strong>13. Zanimuj hasła:</strong> zaznacz pole tekstowe → <strong>Animacje → Przylot → Opcje efektu → Z dołu</strong>, ustaw <strong>Początek: Po poprzedniej</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
         </ol>
         <div class="verify-tip"><strong>✔ Sprawdź klawiszem <kbd>F5</kbd>:</strong> kamera wpływa w głąb Slajdu 2 (Zoom In), a po chwili od dołu automatycznie wlatują 3 krótkie hasła.</div>
       </article>
@@ -1357,7 +1364,7 @@
           <li class="step-item"><input type="checkbox" id="s16" data-check="s16"><label for="s16" data-editable="step-16"><strong>16. Fałszywy Morph – część 1 (przesuw):</strong> zaznacz zdjęcie → <strong>Animacje → Ścieżki ruchu → Linie → Opcje efektu → W lewo</strong>. Przeciągnij czerwoną kropkę docelową w miejsce, gdzie zdjęcie ma się zatrzymać.</label></li>
           <li class="step-item"><input type="checkbox" id="s17" data-check="s17"><label for="s17" data-editable="step-17"><strong>17. Fałszywy Morph – część 2 (skalowanie):</strong> nadal mając zaznaczone zdjęcie, kliknij przycisk <strong>Dodaj animację</strong> (z zielonym plusem!) → grupa <em>Wyróżnienie</em> → <strong>Powiększ/Zmniejsz</strong>.</label></li>
           <li class="step-item"><input type="checkbox" id="s18" data-check="s18"><label for="s18" data-editable="step-18"><strong>18. Zsynchronizuj oba efekty:</strong> w <strong>Okienku animacji</strong> ustaw dla <em>Linie</em> oraz <em>Powiększ/Zmniejsz</em>: <strong>Początek: Z poprzednią</strong> i <strong>Czas trwania: <code>01,25</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s19" data-check="s19"><label for="s19" data-editable="step-19"><strong>19. Wygładź ruch jak w prawdziwym Morphie:</strong> przy obu wpisach w <em>Okienku animacji</em> kliknij strzałkę → <strong>Opcje efektu...</strong> → ustaw <strong>Płynny początek: <code>0,6 s</code></strong> i <strong>Płynny koniec: <code>0,6 s</code></strong> (w <em>Powiększ/Zmniejsz</em> ustaw Rozmiar <code>120%</code>). Hasła poniżej zostaw na <strong>Po poprzedniej</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s19" data-check="s19"><label for="s19" data-editable="step-19"><strong>19. Wygładź ruch jak w prawdziwym Morphie:</strong> przy obu wpisach w <em>Okienku animacji</em> kliknij strzałkę → <strong>Opcje efektu...</strong> → ustaw <strong>Płynny początek: <code>0,6 s</code></strong> i <strong>Płynny koniec: <code>0,6 s</code></strong> (w <em>Powiększ/Zmniejsz</em> ustaw Rozmiar <code>120%</code>). W <em>Okienku animacji</em> upewnij się, że zduplikowane pole tekstowe z hasłami znajduje się <strong>pod</strong> obiema animacjami zdjęcia (przeciągnij je na dół listy) i ma ustawienie <strong>Po poprzedniej</strong>.</label></li>
         </ol>
         <div class="verify-tip"><strong>✔ Sprawdź klawiszem <kbd>F5</kbd>:</strong> zdjęcie płynnie przejeżdża w lewo i rośnie w locie bez żadnego szarpnięcia — dokładnie jak w funkcji Morph!</div>
       </article>
@@ -1531,7 +1538,7 @@
             'Kupujemy rzeczy, których nie potrzebujemy',
             'Pośpiech zabiera radość ze Świąt'
           ],
-          spec: 'PowerPoint 2016 · Slajd 2: Przejście Powiększenie (Do wewnątrz, 01,00). Pole tekstowe: Wylot (Z dołu, 00,50, Po poprzedniej).'
+          spec: 'PowerPoint 2016 · Slajd 2: Przejście Powiększenie (Do wewnątrz, 01,00). Pole tekstowe: Przylot (Z dołu, 00,50, Po poprzedniej).'
         },
         {
           heading: 'Marnowanie i planeta',
@@ -1577,6 +1584,13 @@
 
       let bankData = DEFAULT_BANK.map(x => ({ heading: x.heading, bullets: [...x.bullets], spec: x.spec }));
       let customEdits = {};
+      const bankPanelEl = document.getElementById('bank-panel');
+      try {
+        if (bankPanelEl && bankPanelEl.dataset.savedBank) {
+          const embedded = JSON.parse(bankPanelEl.dataset.savedBank);
+          if (Array.isArray(embedded) && embedded.length === DEFAULT_BANK.length) bankData = embedded;
+        }
+      } catch {}
       try {
         const rawEd = localStorage.getItem(EDIT_KEY);
         if (rawEd) {
@@ -1589,15 +1603,38 @@
       function saveState() {
         try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
+      function sanitizeEditableHtml(html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = String(html || '');
+        const allowed = new Set(['STRONG', 'B', 'EM', 'I', 'CODE', 'KBD', 'BR', 'SPAN']);
+        const walk = root => {
+          for (const child of [...root.childNodes]) {
+            if (child.nodeType === 3) continue;
+            if (child.nodeType !== 1 || !allowed.has(child.tagName)) {
+              child.replaceWith(document.createTextNode(child.textContent || ''));
+              continue;
+            }
+            for (const attr of [...child.attributes]) {
+              const keep = (child.tagName === 'SPAN' && attr.name === 'class' && /^(hl|muted)$/.test(attr.value))
+                || (child.tagName === 'CODE' && attr.name === 'data-filename-slot');
+              if (!keep) child.removeAttribute(attr.name);
+            }
+            walk(child);
+          }
+        };
+        walk(tpl.content);
+        return tpl.innerHTML;
+      }
       function saveEdits() {
         try { localStorage.setItem(EDIT_KEY, JSON.stringify({ bank: bankData, fields: customEdits })); } catch {}
+        try { if (bankPanelEl) bankPanelEl.dataset.savedBank = JSON.stringify(bankData); } catch {}
       }
 
       // Apply saved inline text edits
       document.querySelectorAll('[data-editable]').forEach(el => {
         const key = el.dataset.editable;
         if (key === 'bank-heading' || key === 'bank-bullets') return;
-        if (customEdits[key]) el.textContent = customEdits[key];
+        if (customEdits[key]) el.innerHTML = sanitizeEditableHtml(customEdits[key]);
       });
 
       // Toast helper
@@ -1883,7 +1920,13 @@
       function setEditMode(enabled) {
         document.body.classList.toggle('edit-mode', enabled);
         btnEdit.setAttribute('aria-pressed', String(enabled));
-        editables.forEach(node => {
+        document.querySelectorAll('label[data-editable]').forEach(lbl => {
+        lbl.addEventListener('click', e => {
+          if (document.body.classList.contains('edit-mode')) e.preventDefault();
+        });
+      });
+
+      editables.forEach(node => {
           node.contentEditable = enabled ? 'true' : 'false';
         });
       }
@@ -1904,7 +1947,7 @@
             bankData[state.bankIdx].bullets = items.length ? items : [node.textContent.trim()].filter(Boolean);
             renderSimulator();
           } else {
-            customEdits[key] = node.textContent;
+            customEdits[key] = sanitizeEditableHtml(node.innerHTML);
           }
           saveEdits();
         });
@@ -1921,6 +1964,12 @@
         setEditMode(false);
         const docClone = document.documentElement.cloneNode(true);
         docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        docClone.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(n => n.removeAttribute('checked'));
+        docClone.querySelectorAll('input[type="text"], textarea').forEach(n => {
+          if (n.id !== 'student-class') n.removeAttribute('value');
+          if (n.tagName === 'TEXTAREA') n.textContent = '';
+        });
+        docClone.querySelectorAll('option[selected]').forEach(n => n.removeAttribute('selected'));
         const html = '<!doctype html>\n' + docClone.outerHTML;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);

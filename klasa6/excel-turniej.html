@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <meta name="theme-color" content="#10B981">
   <meta name="description" content="Interaktywna karta pracy dla klasy VI: Temat 2.3 (Zadanie 2) – Wielki Turniej Szkolny. Obliczenia na pobranym pliku bazowym turniej.xlsx w MS Excel 2016.">
   <title>Temat 2.3 (Zadanie 2): Wielki Turniej Szkolny – Plik turniej.xlsx | Klasa 6</title>
@@ -433,6 +435,7 @@
     /* Karty Zadań Krok po Kroku */
     .steps-list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
     .step-card {
@@ -441,6 +444,8 @@
       border-radius: var(--radius-md);
       padding: 18px 20px;
       transition: all 0.2s ease;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .step-card.completed {
       background: var(--accent-mint-light);
@@ -517,18 +522,87 @@
       border-radius: 12px;
     }
 
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; background: #143fd9; color: #fff;
+      padding: 10px 14px; font-weight: 700; text-decoration: none; z-index: 999; border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; top: 8px; }
+    .step-header > div, .step-body { min-width: 0; overflow-wrap: anywhere; }
+    .step-body code, .step-body strong { overflow-wrap: anywhere; }
+    @media (max-width: 850px) {
+      .top-nav { position: static; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 14px 12px; }
+      .section-card { padding: 16px 14px; min-width: 0; overflow-wrap: anywhere; }
+      .download-hub { min-width: 0; overflow-wrap: anywhere; }
+      .step-card { padding: 14px 12px; }
+      .step-body { padding-left: 0; margin-top: 8px; }
+      kbd { white-space: normal; overflow-wrap: anywhere; }
+    }
+    .dl-lead { margin: 0; color: #1E293B; }
+    .dl-status { font-size: 0.88rem; font-weight: 700; color: #047857; }
+    .hero-banner code { background: rgba(255,255,255,0.16); color: #FEF08A; border: 1px solid rgba(250,204,21,0.35); }
+    body.dark {
+      --bg-page: #0B1920;
+      --bg-card: #13252E;
+      --bg-muted: #1A313D;
+      --text-main: #E9F3F5;
+      --text-secondary: #C5D9DF;
+      --text-muted: #98B6BF;
+      --border-color: #2A4754;
+      --border-strong: #375B6B;
+      --accent-blue: #93C5FD;
+      --accent-blue-hover: #BFDBFE;
+      --accent-blue-light: #163047;
+      --accent-blue-border: #3B6A91;
+      --accent-mint-light: #12332C;
+      --accent-amber-light: #302512;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+    body.dark .back-link { background: var(--accent-blue-light); color: #DBEAFE; border-color: var(--accent-blue-border); }
+    body.dark .back-link:hover { background: #1E3F5E; }
+    body.dark .download-hub { background: linear-gradient(135deg, #102B26 0%, #13283B 100%); border-color: #10B981; color: var(--text-main); }
+    body.dark .download-hub h2 { color: #6EE7B7; }
+    body.dark .dl-lead { color: #E2F1F0; }
+    body.dark .dl-status { color: #6EE7B7; }
+    body.dark .btn-download-csv { background: var(--bg-muted); color: var(--text-main); border-color: var(--border-strong); }
+    body.dark .btn-download-csv:hover { background: #223E4D; border-color: #93C5FD; }
+    body.dark .protected-view-bar { background: #36270D; border-color: #D97706; color: #FDE68A; }
+    body.dark .protected-view-btn { background: #1A2B34; color: #F8FAFC; border-color: #F59E0B; }
+    body.dark code { background: #1D3744; color: #BAE6FD; }
+    body.dark kbd { background: #1D3744 !important; color: #F8FAFC !important; border-color: #4A7082 !important; }
+    body.dark .hero-banner code { background: rgba(255,255,255,0.16); color: #FEF08A; }
+    body.dark .section-card, body.dark .step-card { background: var(--bg-card); color: var(--text-main); border-color: var(--border-strong); }
+    body.dark .step-card.completed { background: var(--accent-mint-light); border-color: #10B981; }
+    body.dark .step-card.master-card { background: var(--accent-amber-light); border-color: #D97706; }
+    body.dark .step-card.master-card.completed { background: var(--accent-mint-light); border-color: #10B981; }
+    body.dark .pro-tip { background: #163047; color: #DBEAFE; border-left-color: #60A5FA; }
+    body.dark .sim-tab { background: var(--bg-muted); color: var(--text-main); border-color: var(--border-strong); }
+    body.dark .sim-tab.active { background: #1D4ED8; color: #FFFFFF; border-color: #60A5FA; }
+    body.dark .btn-sm { background: var(--bg-muted); color: var(--text-main); border-color: var(--border-strong); }
+    body.dark .excel-wrap { background: #FFFFFF; color: #0F172A; }
+    body.dark .excel-table td { color: #0F172A; }
+    body.dark .excel-table .excel-header-row th { color: #FFFFFF; }
+    body.dark .excel-table .cell-formula { color: #1D4ED8; }
+    body.dark .excel-table .cell-result { color: #065F46; }
+    body.dark .excel-table .cell-final { color: #1E3A8A; }
+    body.dark .excel-table .cell-top3 { color: #064E3B !important; }
+    body.dark #student-notes { background: var(--bg-muted); color: var(--text-main); border-color: var(--border-strong); }
     @media print {
-      .top-nav, .sim-controls { display: none !important; }
+      .top-nav, .sim-controls, .skip-link { display: none !important; }
       body { background: #FFFFFF; }
       .section-card, .step-card, .download-hub { box-shadow: none; break-inside: avoid; }
     }
   </style>
-<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
-<body>
+<link rel="stylesheet" href="../lesson-theme.css"><link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
+<body data-lesson-ui="plan">
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
   <!-- Pasek nawigacji i narzędzi -->
   <nav data-portal-bar class="top-nav" aria-label="Nawigacja lekcji">
     <div class="top-nav-inner">
-      <a data-portal-return class="back-link" href="../index.html#class/6">← Powrót do informatyk-pruszcz.github.io/informatyka | Klasa 6</a>
+      <a data-portal-return class="back-link" href="../index.html#class/6">← Klasa VI · Zadania</a>
       <div class="nav-tools">
         <div class="timer-box" role="timer" aria-label="Czas pracy nad zadaniem">
           <span>⏱️ Czas:</span>
@@ -537,6 +611,7 @@
           <button type="button" class="btn-sm" id="timer-pause">Pauza</button>
           <button type="button" class="btn-sm" id="timer-reset">Reset</button>
         </div>
+        <button type="button" class="btn-sm" id="theme" aria-pressed="false">Ciemny motyw</button>
         <button type="button" class="btn-sm" id="btn-font">🔍 Powiększ tekst</button>
         <button type="button" class="btn-sm" id="btn-print">🖨️ Drukuj kartę</button>
         <button type="button" class="btn-sm" id="btn-clear-storage">🔄 Wyczyść / Zacznij od nowa</button>
@@ -544,7 +619,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container" id="main-content" tabindex="-1">
     <!-- Nagłówek i Pasek Postępu -->
     <header class="hero-banner">
       <div class="hero-badges">
@@ -566,7 +641,7 @@
     <!-- Centrum pobierania pliku turniej.xlsx i turniej.csv -->
     <section class="download-hub" aria-labelledby="dl-title">
       <h2 id="dl-title">📥 CENTRUM POBIERANIA DANYCH BAZOWYCH</h2>
-      <p style="margin:0; color:#1E293B;">Pobierz na komputer plik startowy z tabelą 10 zawodników i otwórz go w programie <strong>Microsoft Excel 2016</strong>:</p>
+      <p class="dl-lead">Pobierz na komputer plik startowy z tabelą 10 zawodników i otwórz go w programie <strong>Microsoft Excel 2016</strong>:</p>
       <div class="download-actions">
         <button type="button" class="btn-download-xlsx" id="btn-dl-xlsx">
           📥 Pobierz plik startowy: turniej.xlsx (MS Excel 2016)
@@ -575,7 +650,7 @@
           📄 Pobierz jako turniej.csv (Wersja awaryjna UTF-8)
         </button>
       </div>
-      <div id="dl-status" role="status" aria-live="polite" style="font-size:0.88rem; font-weight:700; color:#047857;"></div>
+      <div id="dl-status" class="dl-status" role="status" aria-live="polite"></div>
 
       <!-- Wizualna symulacja paska Widok Chroniony z MS Excel 2016 -->
       <div class="protected-view-bar">
@@ -630,7 +705,7 @@
         <button type="button" class="sim-tab" data-sim-mode="master">4. Widok Mistrza ⭐ (Posortowany + TOP 3 + Rekord 100 pkt)</button>
       </div>
 
-      <div class="excel-wrap">
+      <div class="excel-wrap" tabindex="0" role="region" aria-label="Podgląd arkusza turniej.xlsx">
         <table class="excel-table" id="sim-table" aria-label="Podgląd arkusza turniej.xlsx"></table>
       </div>
     </section>
@@ -782,7 +857,7 @@
       <h2 id="eval-title">📋 Checklista Sukcesu i Kalkulator Oceny (2–6)</h2>
       <p class="section-sub">Sprawdź kryteria oceniania i zobacz, jaką ocenę zdobywasz za odhaczone etapy zadania:</p>
 
-      <div class="excel-wrap" style="margin-bottom:16px;">
+      <div class="excel-wrap" style="margin-bottom:16px;" tabindex="0" role="region" aria-label="Kryteria oceniania">
         <table class="excel-table" style="min-width:600px;">
           <thead>
             <tr class="excel-header-row">
@@ -866,15 +941,15 @@
         ['Lp.', 'Zawodnik', 'Klasa', 'Runda 1', 'Runda 2', 'Runda 3', 'Runda 4', 'Suma Runda 1-4', 'Średnia na rundę', 'Punkty karne', 'Wynik końcowy']
       ];
       PLAYERS.forEach(p => {
-        aoa.push([p.lp, p.name, p.cls, p.r1, p.r2, p.r3, p.r4, '', '', p.pen, '']);
+        aoa.push([p.lp, p.name, p.cls, p.r1, p.r2, p.r3, p.r4, null, null, p.pen, null]);
       });
-      aoa.push(['', 'Średnia rundy', '', '', '', '', '', '', '', '', '']);
+      aoa.push([null, 'Średnia rundy', null, null, null, null, null, null, null, null, null]);
       return aoa;
     }
 
     function downloadTurniejCsv() {
       const aoa = getRawSheetData();
-      const csvContent = '\uFEFF' + aoa.map(row => row.join(';')).join('\r\n') + '\r\n';
+      const csvContent = '\uFEFF' + aoa.map(row => row.map(v => v ?? '').join(';')).join('\r\n') + '\r\n';
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

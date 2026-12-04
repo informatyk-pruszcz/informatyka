@@ -5,15 +5,19 @@ function result(code, message) {
   return {code, message};
 }
 
+function safeFromCodePoint(cp) {
+  return Number.isInteger(cp) && cp >= 0 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : '';
+}
+
 function decodeXmlEntities(text) {
   return String(text || '')
-    .replace(/&amp;/g, '&')
+    .replace(/&#(\d+);/g, (_, n) => safeFromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => safeFromCodePoint(parseInt(h, 16)))
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+    .replace(/&amp;/g, '&');
 }
 
 function extractWordText(xml) {
@@ -42,8 +46,11 @@ export function inspectWordAnnouncement(xml) {
     return result('no-image', 'W dokumencie nie znaleziono ilustracji robota. Otwórz plik startowy i ustaw zawijanie obrazu zamiast go usuwać.');
   }
 
-  const hasWrapNone = /<wp:wrapNone\b/i.test(xml);
-  const hasSafeWrap = /<(?:wp:wrapSquare|wp:wrapTight|wp:wrapThrough|wp:wrapTopAndBottom|wp:inline)\b/i.test(xml);
+  const drawings = [...xml.matchAll(/<w:drawing\b[\s\S]*?<\/w:drawing>/gi)].map(m => m[0]);
+  const picDrawings = drawings.filter(d => /<pic:pic\b/i.test(d));
+  const wrapScope = picDrawings.length ? picDrawings.join('\n') : xml;
+  const hasWrapNone = /<wp:wrapNone\b/i.test(wrapScope);
+  const hasSafeWrap = /<(?:wp:wrapSquare|wp:wrapTight|wp:wrapThrough|wp:wrapTopAndBottom|wp:inline)\b/i.test(wrapScope);
   if (hasWrapNone || !hasSafeWrap) {
     return result('wrap', 'Obraz nadal ma ustawienie „Przed tekstem” lub „Za tekstem” i może zakrywać godzinę. Zaznacz robota (albo naciśnij Alt+F10) i wybierz Formatowanie → Zawijaj tekst → Kwadrat.');
   }
@@ -56,20 +63,20 @@ export function inspectWordAnnouncement(xml) {
   }
 
   const hasEditorialSentence =
-    /najpierw\s+obejrzymy\s+modele\s+z\s+klock/i.test(lower) ||
-    (/najpierw/i.test(lower) && /model/i.test(lower) && /klock/i.test(lower));
+    /najpierw\s+obejrzym\w*\s+model\w*\s+z\s+klock/i.test(lower) ||
+    lower.split('\n').some(line => /najpierw/i.test(line) && /model/i.test(line) && /klock/i.test(line));
   if (!hasEditorialSentence) {
     return result('sentence', 'Zawijanie obrazu wygląda dobrze! Dopisz jeszcze zdanie redakcji: „Najpierw obejrzymy modele z klocków.” przed godziną otwarcia, zapisz plik i sprawdź ponownie.');
   }
 
   const hasUnderscorePlaceholder = /_{4,}/.test(text);
   const hasKnownSource = /informatyka\s+w\s+akcji|rysunek\s+nauczyciela/i.test(lower);
-  const hasCustomCaption = /(?:podpis\s+ilustracji|ilustracja|autor)\s*:\s*[a-ząćęłńóśźż0-9]{3,}/i.test(lower);
+  const hasCustomCaption = /(?:podpis\s+ilustracji|ilustracja|autor)\s*:\s*["„”'«»]?\s*[\p{L}\p{N}][\p{L}\p{N}\s.,-]{2,}/iu.test(lower);
   if (hasUnderscorePlaceholder || (!hasKnownSource && !hasCustomCaption)) {
     return result('caption', 'Układ i dopisane zdanie są gotowe. Uzupełnij jeszcze podpis źródła ilustracji (usuń podkreślniki i wpisz np. „Ilustracja: Informatyka w akcji”).');
   }
 
-  const squareNote = /<wp:wrapSquare\b/i.test(xml) ? ' (Zawijaj tekst: Kwadrat)' : '';
+  const squareNote = /<wp:wrapSquare\b/i.test(wrapScope) ? ' (Zawijaj tekst: Kwadrat)' : '';
   return result('ok', 'Gotowe! Obraz nie zakrywa już tekstu' + squareNote + ', dopisane zdanie i godzina 14.00 są w dokumencie, a ilustracja ma podpis źródła. Otwórz jeszcze plik w Wordzie i pokaż nauczycielowi efekt.');
 }
 
@@ -139,7 +146,7 @@ function extractBroadcastName(input) {
 function extractRepeatCount(input) {
   if (!Array.isArray(input)) return null;
   for (const part of input) {
-    if (Array.isArray(part) && part.length >= 2 && Number.isFinite(Number(part[1]))) {
+    if (Array.isArray(part) && part.length >= 2 && part[1] !== '' && part[1] !== null && Number.isFinite(Number(part[1]))) {
       return Number(part[1]);
     }
   }
@@ -183,11 +190,13 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
 
   if (cardId === 'praktyka-petla-6') {
     const sent = [];
+    const connectedSent = [];
     const received = [];
-    for (const {target, block} of allBlocks) {
+    for (const {target, id, block} of allBlocks) {
       if (block.opcode === 'event_broadcast' || block.opcode === 'event_broadcastandwait') {
-        const name = extractBroadcastName(block.inputs?.BROADCAST_INPUT);
-        sent.push(name.toLocaleLowerCase('pl'));
+        const name = extractBroadcastName(block.inputs?.BROADCAST_INPUT).toLocaleLowerCase('pl');
+        sent.push(name);
+        if (isConnectedToEvent(target.blocks, id)) connectedSent.push(name);
       }
       if (block.opcode === 'event_whenbroadcastreceived') {
         const field = block.fields?.BROADCAST_OPTION;
@@ -200,10 +209,13 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
     if (!sent.length) {
       return result('no-broadcast', 'Brakuje bloku nadającego komunikat („nadaj komunikat …”). Dodaj go pod zieloną flagą lub zdarzeniem startowym.');
     }
+    if (!connectedSent.length) {
+      return result('no-event', 'Blok „nadaj komunikat …” jest gotowy. Połącz go ze zdarzeniem startowym (np. „kiedy kliknięto zieloną flagę”), aby komunikat faktycznie się wysłał.');
+    }
     if (!received.length) {
       return result('no-receiver', 'Masz nadawcę komunikatu, ale brakuje odbiorcy („kiedy otrzymam …”). Dodaj drugi skrypt reagujący na komunikat.');
     }
-    const matched = received.filter(r => r.name && sent.includes(r.name));
+    const matched = received.filter(r => r.name && connectedSent.includes(r.name));
     if (!matched.length) {
       return result('mismatch', 'Nazwa nadawanego komunikatu różni się od nazwy w bloku „kiedy otrzymam …”. Ustaw tę samą nazwę (np. „Start”) w obu skryptach.');
     }
@@ -217,10 +229,10 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
 
   const hasEvent = allBlocks.some(({block}) => /^event_when/.test(block.opcode));
   const loops = spriteBlocks.filter(({block}) => block.opcode === 'control_repeat');
-  const hasPenDown = spriteBlocks.some(({block}) => block.opcode === 'pen_penDown');
+  const hasPenDown = spriteBlocks.some(({target, id, block}) => block.opcode === 'pen_penDown' && isConnectedToEvent(target.blocks, id));
 
   if (cardId === 'praktyka-petla-5' && !hasPenDown) {
-    return result('no-pen', 'Dodaj rozszerzenie Pióro i blok „przyłóż pisak”, aby duszek zostawiał ślad rysowanej figury.');
+    return result('no-pen', 'Dodaj rozszerzenie Pióro i połącz blok „przyłóż pisak” ze zdarzeniem startowym, aby duszek zostawiał ślad rysowanej figury.');
   }
 
   if (!loops.length) {
@@ -241,7 +253,8 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
     };
   });
 
-  const validLoop = loopInfo.find(l => l.hasMove && l.hasTurn && l.hasEventParent)
+  const validLoop = loopInfo.find(l => l.hasMove && l.hasTurn && l.hasEventParent && (l.count === null || l.count >= 2))
+    || loopInfo.find(l => l.hasMove && l.hasTurn && l.hasEventParent)
     || loopInfo.find(l => l.hasMove && l.hasTurn);
   if (!validLoop) {
     return result('loop-body', 'Masz blok „powtórz”, ale wewnątrz pętli potrzebne są zarówno blok ruchu (np. przesuń o … kroków), jak i obrotu (np. obróć o 90 stopni).');
@@ -249,6 +262,10 @@ export function inspectScratchProject(project, cardId = 'praktyka-petla-4') {
 
   if (!hasEvent || !validLoop.hasEventParent) {
     return result('no-event', 'Pętla z ruchem i obrotem jest gotowa. Połącz ją bezpośrednio ze zdarzeniem startowym (np. „kiedy kliknięto zieloną flagę”) na początku tego samego skryptu.');
+  }
+
+  if (validLoop.count !== null && validLoop.count < 2) {
+    return result('repeat-count', 'Liczba powtórzeń w pętli musi wynosić co najmniej 2 (np. 4 dla kwadratu). Popraw wartość w bloku „powtórz … razy”.');
   }
 
   if (cardId === 'praktyka-petla-5') {

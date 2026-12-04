@@ -71,3 +71,22 @@ body.sidebar-collapsed .app-layout {grid-template-columns:minmax(0,1fr)}
   #workspace {padding:18px 12px}
   .session-strip>span {min-width:0}
 }
+/* Audyt UI/UX: przycisk „Sprawdź zadanie” nad linią zgięcia na 1366×768 i wyrównany przycisk motywu/SPE */
+#theme,#spe-font-toggle{min-width:36px;min-height:40px}
+@media(min-width:851px) and (max-height:820px){
+  .top{min-height:64px;padding:8px 18px}
+  :root{--top-height:64px}
+  main{padding:12px 22px}
+  .breadcrumb{margin-bottom:8px}
+  .lesson-heading{margin-bottom:10px}
+  .lesson-heading h1{font-size:25px;margin:2px 0 4px}
+  .time-pill{margin-top:6px}
+  .session-strip{padding:6px 0;margin-bottom:10px}
+  .panel-label{min-height:44px;padding:10px 14px}
+  .editor-area{height:300px;padding:12px 0}
+  #preview{height:264px}
+  .action-bar{margin-top:10px}
+}
+@media(max-width:850px){
+  .top{position:static}
+}

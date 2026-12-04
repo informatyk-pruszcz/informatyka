@@ -2,7 +2,7 @@ import { bindWorksheetProjector } from './worksheet-projector.js';
 // Interaktywne karty pracy dla klasy 5 — Dział 1: Klawiatura zamiast pióra. Piszemy w edytorze tekstu.
 // Treść zadań, kroków, wskazówek i autotestów zachowana wiernie 1:1 z oryginalnych kart pracy.
 
-import {grade5Worksheets, isWorksheet} from './worksheet-catalog.js?v=wordreview1';
+import {grade5Worksheets, isWorksheet} from './worksheet-catalog.js';
 export {grade5Worksheets, isWorksheet};
 
 const ZUPA_RAW_TEXT = `Przepis na domową zupę ogórkową
@@ -100,9 +100,9 @@ function renderZupaWorksheet() {
   return `
   ${renderTopToolbar('karta-5-1-2-zupa')}
   <div class="ws-sheet ws-theme-green" id="ws-sheet">
-    <header class="ws-header">
+    <header class="ws-header ws-header-compact">
       <div>
-        <h1>KARTA PRACY: Tradycyjna zupa ogórkowa mistrza kuchni</h1>
+        <h2 class="ws-sheet-title ws-print-only-title">KARTA PRACY: Tradycyjna zupa ogórkowa mistrza kuchni</h2>
         <p class="ws-subtitle">Lekcja 1.2 / 2: Kolejno odlicz! Style i numerowanie • Nowa Era „Lubię to!”</p>
       </div>
       <div class="ws-badges">
@@ -228,7 +228,7 @@ Zdejmij garnek z ognia, zabiel zupę śmietaną i posyp świeżym koperkiem</div
           <span class="ws-sim-eyebrow">👁️ INTERAKTYWNY PODGLĄD WZORU</span>
           <h3>Zobacz, jak Twój dokument w Wordzie zmienia się po każdym kroku</h3>
         </div>
-        <div class="ws-sim-tabs" role="tablist">
+        <div class="ws-sim-tabs" role="group" aria-label="Widoki symulatora">
           <button type="button" class="ws-sim-tab active" data-sim-step="1">Krok 1: Tekst</button>
           <button type="button" class="ws-sim-tab" data-sim-step="2">Krok 2: Style</button>
           <button type="button" class="ws-sim-tab" data-sim-step="3">Krok 3: Listy</button>
@@ -251,9 +251,9 @@ function renderTostyWorksheet() {
   return `
   ${renderTopToolbar('karta-5-1-2-tosty')}
   <div class="ws-sheet ws-theme-orange" id="ws-sheet">
-    <header class="ws-header">
+    <header class="ws-header ws-header-compact">
       <div>
-        <h1>KARTA PRACY: Mistrzowski przepis na tosty</h1>
+        <h2 class="ws-sheet-title ws-print-only-title">KARTA PRACY: Mistrzowski przepis na tosty</h2>
         <p class="ws-subtitle">Informatyka • Klasa 5 • Edytor tekstu: Style nagłówków i listy numerowane</p>
       </div>
       <div class="ws-badges">
@@ -368,7 +368,7 @@ Ostrożnie wyjmij tosty drewnianą lub silikonową łopatką</div>
           <span class="ws-sim-eyebrow">👁️ INTERAKTYWNY PODGLĄD WZORU</span>
           <h3>Zobacz, jak Twój przepis na tosty wygląda w edytorze po każdym kroku</h3>
         </div>
-        <div class="ws-sim-tabs" role="tablist">
+        <div class="ws-sim-tabs" role="group" aria-label="Widoki symulatora">
           <button type="button" class="ws-sim-tab active" data-sim-step="1">Krok 1: Tekst</button>
           <button type="button" class="ws-sim-tab" data-sim-step="2">Krok 2: Style</button>
           <button type="button" class="ws-sim-tab" data-sim-step="3">Krok 3: Numeracja (1–6)</button>
@@ -391,9 +391,9 @@ function renderPlanerWorksheet() {
   return `
   ${renderTopToolbar('karta-5-1-3-planer')}
   <div class="ws-sheet ws-theme-blue" id="ws-sheet">
-    <header class="ws-header">
+    <header class="ws-header ws-header-compact">
       <div>
-        <h1>KARTA PRACY: Mój popołudniowy planer aktywności</h1>
+        <h2 class="ws-sheet-title ws-print-only-title">KARTA PRACY: Mój popołudniowy planer aktywności</h2>
         <p class="ws-subtitle">Lekcja 1.3: Komórki, do szeregu! Świat tabel • Nowa Era „Lubię to!” (Klasa 5)</p>
       </div>
       <div class="ws-badges">
@@ -586,7 +586,7 @@ function renderPlanerWorksheet() {
           <span class="ws-sim-eyebrow">👁️ SYMULATOR TABELI W MS WORD 2016</span>
           <h3>Sprawdź, jak Twoja tabela powinna wyglądać po wykonaniu każdego kroku</h3>
         </div>
-        <div class="ws-sim-tabs" role="tablist">
+        <div class="ws-sim-tabs" role="group" aria-label="Widoki symulatora">
           <button type="button" class="ws-sim-tab active" data-sim-step="1">Krok 1: Siatka 4×5</button>
           <button type="button" class="ws-sim-tab" data-sim-step="2">Krok 2: Dane + Nagłówek</button>
           <button type="button" class="ws-sim-tab" data-sim-step="3">Krok 3: +Środa i +Nastrój</button>

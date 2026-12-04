@@ -3,27 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
     <title>Misja Grafika • Karta Ucznia • Word 2016</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="misja-grafika.css">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Segoe UI', system-ui, Arial, sans-serif; }
         .win97-shadow { box-shadow: 2px 2px 0px #000, inset 1px 1px 0px #fff, inset -1px -1px #dfdfdf; }
         .word-ribbon-btn:hover { background-color: rgba(0, 120, 212, 0.1); border-color: #0078d4; }
         /* Custom smooth scroll */
@@ -31,46 +16,50 @@
     </style>
 <link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-blue-500 selection:text-white">
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
     <!-- Toast / Notification banner -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm font-medium border border-slate-700">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg" aria-hidden="true"></i>
         <span id="toast-msg">Akcja wykonana pomyślnie!</span>
     </div>
 
     <!-- Top Navigation / Header -->
     <header data-portal-bar class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center space-x-3">
+                <a data-portal-return href="../#item/karta-5-misja-grafika">← Klasa V · Zadania</a>
                 <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                    <i class="fa-solid fa-file-word text-white text-xl"></i>
+                    <i class="fa-solid fa-file-word text-white text-xl" aria-hidden="true"></i>
                 </div>
                 <div>
                     <h1 class="font-bold text-base sm:text-lg tracking-tight leading-tight">Misja Grafika</h1>
-                    <p class="text-xs text-slate-400">Karta Ucznia • Klasa V • Word 2016</p>
+                    <p class="text-xs text-slate-300">Karta Ucznia • Klasa V • Word 2016</p>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-2 sm:space-x-3">
+            <div class="nav-actions flex flex-wrap items-center gap-2">
                 <button onclick="scrollToSection('symulator')" class="hidden md:flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-desktop text-blue-400"></i>
+                    <i class="fa-solid fa-desktop text-blue-400" aria-hidden="true"></i>
                     <span>Symulator Word</span>
                 </button>
                 <button onclick="scrollToSection('karta')" class="hidden sm:flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-book-open text-amber-400"></i>
+                    <i class="fa-solid fa-book-open text-amber-400" aria-hidden="true"></i>
                     <span>Treść karty</span>
                 </button>
-                <button onclick="copyCardContent()" class="flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-md shadow-blue-600/20 transition">
-                    <i class="fa-solid fa-copy"></i>
-                    <span class="hidden xs:inline">Kopiuj kartę</span>
+                <button onclick="copyCardContent()" aria-label="Kopiuj treść karty pracy" class="flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-md shadow-blue-600/20 transition">
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                    <span>Kopiuj kartę</span>
                 </button>
+                <button type="button" id="theme" aria-pressed="false">Ciemny motyw</button>
+                <button type="button" onclick="resetStudent()" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg border border-slate-700 transition" title="Wyczyść dane i odhaczenia dla nowego ucznia">🔄 Nowy uczeń</button>
             </div>
         </div>
     </header>
 
     <!-- Main Content Layout -->
-    <nav aria-label="Powrót do materiałów" class="max-w-7xl w-full mx-auto px-4 pt-4"><a data-portal-return href="../#item/karta-5-misja-grafika" class="text-blue-700 underline">← Klasa V · Zadania praktyczne</a></nav>
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <main id="main-content" tabindex="-1" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
 
         <!-- Hero Card Info Banner -->
         <section class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
@@ -88,15 +77,15 @@
                 <!-- Quick Student Data Input -->
                 <div class="pt-4 flex flex-wrap gap-4 items-center bg-white/10 p-4 rounded-2xl backdrop-blur-md border border-white/10">
                     <div class="flex-1 min-w-[200px]">
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Imię i nazwisko ucznia:</label>
+                        <label for="student-name" class="block text-xs font-medium text-slate-300 mb-1">Imię i nazwisko ucznia:</label>
                         <input type="text" id="student-name" placeholder="np. Jan Kowalski" class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
                     </div>
                     <div class="w-28">
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Klasa:</label>
+                        <label for="student-class" class="block text-xs font-medium text-slate-300 mb-1">Klasa:</label>
                         <input type="text" id="student-class" placeholder="np. V a" class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
                     </div>
                     <div class="w-36">
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Data:</label>
+                        <label for="student-date" class="block text-xs font-medium text-slate-300 mb-1">Data:</label>
                         <input type="date" id="student-date" class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
@@ -117,23 +106,23 @@
                     <button onclick="setSimMode('tytul')" id="btn-mode-tytul" class="px-3 py-1.5 rounded-lg font-medium bg-blue-600 text-white transition shadow-sm">1. Tytuł</button>
                     <button onclick="setSimMode('obraz')" id="btn-mode-obraz" class="px-3 py-1.5 rounded-lg font-medium bg-slate-200 text-slate-700 hover:bg-slate-300 transition">2. Obrazek (Kwadrat)</button>
                     <button onclick="setSimMode('ksztalt')" id="btn-mode-ksztalt" class="px-3 py-1.5 rounded-lg font-medium bg-slate-200 text-slate-700 hover:bg-slate-300 transition">3. Kształt</button>
-                    <button onclick="resetSimulator()" class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Resetuj podgląd"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button onclick="resetSimulator()" aria-label="Resetuj podgląd" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition" title="Resetuj podgląd"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
                 </div>
             </div>
 
             <!-- Simulated Word Ribbon Toolbar -->
             <div class="bg-slate-50 border-b border-slate-200 p-3 flex flex-wrap gap-4 text-xs text-slate-700">
                 <div class="flex items-center space-x-2 border-r border-slate-300 pr-4">
-                    <span class="font-semibold text-slate-500">Czcionka:</span>
+                    <label for="sim-font-size" class="font-semibold text-slate-600">Czcionka:</label>
                     <select id="sim-font-size" onchange="updateSimStyles()" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs">
                         <option value="16">16 pt</option>
                         <option value="20" selected>20 pt (Pogrubiona)</option>
                         <option value="24">24 pt</option>
                     </select>
-                    <button onclick="toggleBold()" id="btn-bold" class="w-7 h-7 rounded border border-slate-300 bg-slate-200 font-bold hover:bg-slate-300 flex items-center justify-center">B</button>
+                    <button onclick="toggleBold()" id="btn-bold" aria-label="Pogrubienie tytułu" class="w-7 h-7 rounded border border-slate-300 bg-slate-200 font-bold hover:bg-slate-300 flex items-center justify-center">B</button>
                 </div>
                 <div class="flex items-center space-x-2 border-r border-slate-300 pr-4">
-                    <span class="font-semibold text-slate-500">Zawijaj tekst:</span>
+                    <label for="sim-wrap-style" class="font-semibold text-slate-600">Zawijaj tekst:</label>
                     <select id="sim-wrap-style" onchange="updateSimWrap()" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-medium text-blue-700">
                         <option value="kwadrat" selected>Kwadrat</option>
                         <option value="rowniez">Równo z tekstem</option>
@@ -152,14 +141,14 @@
                 <div id="virtual-page" class="bg-white w-[595px] min-h-[842px] p-12 shadow-2xl relative rounded-sm text-slate-800 font-sans transition-all duration-300 select-none border border-slate-300">
                     
                     <!-- Page Header info watermark -->
-                    <div class="text-[10px] text-slate-400 border-b pb-2 mb-6 flex justify-between items-center font-mono">
+                    <div class="text-xs text-slate-600 border-b pb-2 mb-6 flex justify-between items-center font-mono">
                         <span id="page-student-header">Uczeń: Niepodpisano</span>
                         <span>Misja Grafika • Word 2016</span>
                     </div>
 
                     <!-- Editable Title -->
                     <div class="mb-4">
-                        <input type="text" id="sim-title" value="Świat rowerów" oninput="liveUpdate()" class="w-full font-bold text-slate-900 border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none transition py-1 text-2xl">
+                        <input type="text" id="sim-title" aria-label="Tytuł dokumentu w symulatorze" value="Świat rowerów" oninput="liveUpdate()" class="w-full font-bold text-slate-900 border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none transition py-1 text-2xl">
                     </div>
 
                     <!-- Content container with image and text -->
@@ -196,19 +185,19 @@
                     </div>
 
                     <!-- Page Footer watermark -->
-                    <div class="absolute bottom-8 left-12 right-12 text-center text-[10px] text-slate-400 border-t pt-4 font-mono">
-                        Strona 1 z 1 • Gotowe do zapisu jako <span class="font-bold text-slate-600">Moja_Pasja_Imie.docx</span>
+                    <div class="absolute bottom-8 left-12 right-12 text-center text-xs text-slate-600 border-t pt-4 font-mono">
+                        Strona 1 z 1 • Gotowe do zapisu jako <span class="font-bold text-slate-700">Moja_Pasja_Imie.docx</span>
                     </div>
                 </div>
             </div>
             
-            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between text-xs text-slate-600">
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
                 <div class="flex items-center space-x-2">
-                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i>
                     <span>Wskazówka: W symulatorze możesz klikać, edytować tekst i zmieniać tryb zawijania, aby przećwiczyć lekcję przed pracą w Word 2016!</span>
                 </div>
-                <button onclick="triggerSimulateSave()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-2 rounded-lg transition shadow">
-                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Symuluj Zapisz (Ctrl + S)
+                <button onclick="triggerSimulateSave()" class="bg-emerald-700 hover:bg-emerald-600 text-white font-medium px-4 py-2 rounded-lg transition shadow">
+                    <i class="fa-solid fa-floppy-disk mr-1.5" aria-hidden="true"></i> Symuluj Zapisz (Ctrl + S)
                 </button>
             </div>
         </section>
@@ -217,10 +206,10 @@
         <section class="space-y-6">
             <div class="flex items-center justify-between">
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center space-x-3">
-                    <i class="fa-solid fa-list-check text-blue-600"></i>
+                    <i class="fa-solid fa-list-check text-blue-600" aria-hidden="true"></i>
                     <span>Kroki misji krok po kroku</span>
                 </h3>
-                <span class="text-xs font-semibold text-slate-500 bg-slate-200 px-3 py-1 rounded-full">6 Zadań praktycznych</span>
+                <span class="text-xs font-semibold text-slate-700 bg-slate-200 px-3 py-1 rounded-full">6 Zadań praktycznych</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -230,7 +219,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md">Krok 1</span>
-                            <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>1 min</span>
+                            <span class="text-xs text-slate-600 font-mono"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i>1 min</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-base">Twoja misja</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
@@ -247,7 +236,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md">Krok 2</span>
-                            <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>3 min</span>
+                            <span class="text-xs text-slate-600 font-mono"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i>3 min</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-base">Przygotuj bazę</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
@@ -264,7 +253,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md">Krok 3</span>
-                            <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>4 min</span>
+                            <span class="text-xs text-slate-600 font-mono"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i>4 min</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-base">Dodaj ilustrację</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
@@ -281,7 +270,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md">Krok 4</span>
-                            <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>4 min</span>
+                            <span class="text-xs text-slate-600 font-mono"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i>4 min</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-base">Ułóż tekst i obraz</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
@@ -298,7 +287,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md">Krok 5</span>
-                            <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>4 min</span>
+                            <span class="text-xs text-slate-600 font-mono"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i>4 min</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-base">Dodaj coś od siebie</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
@@ -315,7 +304,7 @@
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md">Krok 6</span>
-                            <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock mr-1"></i>2 min</span>
+                            <span class="text-xs text-slate-600 font-mono"><i class="fa-solid fa-clock mr-1" aria-hidden="true"></i>2 min</span>
                         </div>
                         <h4 class="font-bold text-slate-900 text-base">Zapisz i sprawdź</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
@@ -413,7 +402,7 @@
                     <p class="text-xs text-slate-500 mt-1">Najważniejsze ścieżki i polecenia w programie Word.</p>
                 </div>
                 <div class="relative">
-                    <input type="text" id="cheat-search" oninput="filterCheatSheet()" placeholder="Szukasz polecenia..." class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 w-full sm:w-64">
+                    <input type="text" id="cheat-search" aria-label="Szukaj w miniściądze" oninput="filterCheatSheet()" placeholder="Szukasz polecenia..." class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 w-full sm:w-64">
                 </div>
             </div>
 
@@ -499,7 +488,7 @@
             </div>
 
             <!-- Ethics & Privacy footer note -->
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 pt-4 leading-relaxed">
+            <div class="text-xs text-slate-600 border-t border-slate-100 pt-4 leading-relaxed">
                 <strong>Szanuj twórców i prywatność:</strong> Używaj przygotowanych ilustracji zgodnie z zasadami podanymi przez nauczyciela. Sam link do obrazka nie zastępuje zgody lub licencji. Nie dodawaj cudzych prywatnych zdjęć.
             </div>
         </section>
@@ -546,12 +535,64 @@
             document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
         }
 
+        const MG_KEY = 'inf-pruszcz-k5-misja-grafika-v1';
+        function saveMgState() {
+            try {
+                const payload = {
+                    name: document.getElementById('student-name').value,
+                    cls: document.getElementById('student-class').value,
+                    date: document.getElementById('student-date').value,
+                    title: document.getElementById('sim-title').value,
+                    desc: document.getElementById('sim-desc').textContent,
+                    checks: [...document.querySelectorAll('.checklist-item')].map(c => c.checked)
+                };
+                localStorage.setItem(MG_KEY, JSON.stringify(payload));
+            } catch {}
+        }
+        function liveUpdate() {
+            saveMgState();
+        }
+        function loadMgState() {
+            try {
+                const raw = localStorage.getItem(MG_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (typeof d.name === 'string') {
+                    document.getElementById('student-name').value = d.name;
+                    document.getElementById('page-student-header').textContent = d.name.trim() ? `Uczeń: ${d.name.trim()}` : 'Uczeń: Niepodpisano';
+                }
+                if (typeof d.cls === 'string') document.getElementById('student-class').value = d.cls;
+                if (typeof d.date === 'string') document.getElementById('student-date').value = d.date;
+                if (typeof d.title === 'string' && d.title) document.getElementById('sim-title').value = d.title;
+                if (typeof d.desc === 'string' && d.desc) document.getElementById('sim-desc').textContent = d.desc;
+                if (Array.isArray(d.checks)) {
+                    document.querySelectorAll('.checklist-item').forEach((c, i) => { c.checked = d.checks[i] === true; });
+                    updateChecklist(true);
+                }
+            } catch {}
+        }
+        function resetStudent() {
+            if (!window.confirm('Wyczyścić metryczkę, symulator i checklistę dla nowego ucznia?')) return;
+            try { localStorage.removeItem(MG_KEY); } catch {}
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-class').value = '';
+            document.getElementById('student-date').value = '';
+            document.querySelectorAll('.checklist-item').forEach(c => { c.checked = false; });
+            resetSimulator();
+            updateChecklist(true);
+            showToast('Stanowisko gotowe dla nowego ucznia.');
+        }
+
         // Live student name update in simulator header
         document.getElementById('student-name').addEventListener('input', (e) => {
             const val = e.target.value.trim();
             const header = document.getElementById('page-student-header');
             header.textContent = val ? `Uczeń: ${val}` : 'Uczeń: Niepodpisano';
+            saveMgState();
         });
+        document.getElementById('student-class').addEventListener('input', saveMgState);
+        document.getElementById('student-date').addEventListener('input', saveMgState);
+        document.getElementById('sim-desc').addEventListener('input', saveMgState);
 
         // Simulator Modes & Interactions
         function setSimMode(mode) {
@@ -653,7 +694,7 @@
         }
 
         // Checklist State & Counter Management
-        function updateChecklist() {
+        function updateChecklist(silent = false) {
             const items = document.querySelectorAll('.checklist-item');
             let checkedCount = 0;
             items.forEach(item => {
@@ -667,17 +708,53 @@
             const banner = document.getElementById('mission-success-banner');
             if(checkedCount === items.length) {
                 banner.classList.remove('hidden');
-                showToast("Gratulacje! Ukończyłeś wszystkie punkty misji!");
+                if (!silent) showToast("Gratulacje! Ukończyłeś wszystkie punkty misji!");
             } else {
                 banner.classList.add('hidden');
             }
+            if (!silent) saveMgState();
         }
 
         // Download Certificate / Summary action
         function downloadCertificate() {
             const name = document.getElementById('student-name').value.trim() || 'Uczeń';
-            showToast(`Wygenerowano certyfikat ukończenia misji dla: ${name}!`);
+            const cls = document.getElementById('student-class').value.trim() || 'V';
+            const date = document.getElementById('student-date').value || new Date().toLocaleDateString('pl-PL');
+            const title = document.getElementById('sim-title').value.trim() || 'Moja pasja';
+            const desc = document.getElementById('sim-desc').textContent.trim();
+            const checked = [...document.querySelectorAll('.checklist-item')].filter(c => c.checked).length;
+            const total = document.querySelectorAll('.checklist-item').length;
+            const summary = [
+                'PODSUMOWANIE KARTY UCZNIA: MISJA GRAFIKA (WORD 2016)',
+                '====================================================',
+                `Uczeń: ${name}`,
+                `Klasa: ${cls}`,
+                `Data: ${date}`,
+                `Postęp checklisty: ${checked} / ${total} (100%)`,
+                '',
+                `Tytuł w symulatorze: ${title}`,
+                `Opis w symulatorze: ${desc}`,
+                '',
+                'Potwierdzone umiejętności:',
+                '- Wstawianie obrazu i proporcjonalne skalowanie (Shift + narożnik)',
+                '- Zawijanie tekstu: Kwadrat',
+                '- Wstawianie i formatowanie kształtów',
+                '- Zapis dokumentu DOCX we właściwym folderze'
+            ].join('\r\n');
+            const safeName = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_') || 'Uczen';
+            const blob = new Blob(['\uFEFF' + summary], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Podsumowanie_Misja_Grafika_${safeName}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`Pobrano podsumowanie misji dla: ${name}!`);
         }
+
+        window.addEventListener('DOMContentLoaded', loadMgState);
 
         // Cheat Sheet Live Filter
         function filterCheatSheet() {

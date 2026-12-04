@@ -1,20 +1,51 @@
-body { background:#f5f3ee }
-.cover { background:radial-gradient(ellipse at 86% 5%,#415c74,transparent 63%),#172f42;grid-template-columns:1fr 1fr }
+body { background:var(--portal-paper);color:var(--portal-ink);--ink:var(--portal-ink);--muted:var(--portal-muted);--teal:var(--portal-blue);--line:var(--portal-line) }
+body.dark { color-scheme:dark }
+main, nav, .cover > *, .workspace > * { min-width:0 }
+nav { flex-wrap:wrap }
+button, select, input, textarea { font:inherit;max-width:100%;color:var(--portal-ink);background:var(--portal-surface);border:1px solid var(--portal-line);border-radius:9px }
+button,select { min-height:44px }
+textarea { width:100%;padding:10px;resize:vertical;margin:8px 0 16px }
+a { color:var(--portal-blue) }
+.card,.rail { background:var(--portal-surface) }
+.step { background:var(--portal-paper);border-color:var(--portal-line) }
+.step:has(input:checked) { background:var(--portal-tint);border-color:var(--portal-blue);box-shadow:inset 4px 0 var(--portal-blue) }
+aside:not(.rail) { background:var(--portal-tint);border-color:var(--portal-blue) }
+.cover { background:radial-gradient(ellipse at 86% 5%,#415c74,transparent 63%),#172f42;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start }
 .cover h1 em { color:#ffcda9 }
 .studio { background:#182d3a;color:white;border:1px solid #768792;border-radius:15px;overflow:hidden;box-shadow:0 14px 32px #11253455 }
-.studio-head,.transport { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;flex-wrap:wrap }
+.studio-head,.transport { display:flex;align-items:center;gap:8px;flex-wrap:wrap }
+.studio-head { justify-content:space-between;padding:10px 14px }
 .studio-head span { font:13px monospace;color:#cbe4e6 }
 .sea { width:100%;display:block }
-.transport button { font-weight:650;font-size:14px;min-height:40px }
+.studio-controls { padding:12px 14px 18px;font-size:14px;line-height:1.5 }
+.studio-controls p { margin:10px 0;max-width:none }
+.studio-controls button,.studio-controls select { font-size:14px;min-height:44px;background:#2d4656;color:white;border-color:#839ba8;white-space:normal }
+.studio-controls :focus-visible { outline:3px solid #ffe0b9;outline-offset:3px }
+.studio-controls label { font-weight:650 }
+.prediction { min-width:0;margin:0 0 14px;border:1px solid #839ba8;border-radius:9px;padding:10px }
+.prediction legend { font-weight:650 }
+.prediction label { display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400 }
+.prediction input { accent-color:#ffe0b9;min-width:18px;height:18px }
 #play { background:#ffe0b9;color:#23323f;border:0 }
-.frames { display:flex;gap:4px }
-.frames button { color:#fff;background:#2d4656;border:1px solid #839ba8;width:34px;padding:3px }
+#check-prediction { margin-top:10px }
+.studio-order { margin:12px 0 8px;padding:10px 0 0;border-top:1px solid #768792 }
+.frames,.studio-actions { display:flex;gap:8px;flex-wrap:wrap }
+.frames button { width:44px;padding:3px }
 .frames button[aria-pressed=true] { background:#c9eeeb;color:#123a43;border-color:#c9eeeb;text-decoration:underline }
-.card:is(#start,#format,#projekt) { border-top:4px solid var(--stage) }
-#start { --stage:#247e88 } #format { --stage:#a96531 } #projekt { --stage:#7562a2 }
-.card:is(#start,#format,#projekt) h2::before { display:block;font:700 12px/2 system-ui;letter-spacing:.12em;color:var(--stage) }
-#start h2::before {content:"ETAP 1 · FALE"} #format h2::before {content:"ETAP 2 · ZAZNACZENIE"} #projekt h2::before {content:"ETAP 3 · WARSTWY"}
-.card h2 em {display:block;color:#546975;font:500 14px/1.6 system-ui}
-.step:has(input:checked) { box-shadow:inset 4px 0 #43886e }
-@media(max-width:720px){.cover{grid-template-columns:1fr}.cover h1{margin:8px 0}.studio{width:100%;max-width:460px}}
-@media print{.studio{display:none}.cover{background:white}.cover h1 em{color:black}}
+.studio-actions { margin:9px 0 }
+.studio-actions [aria-disabled=true] { color:#becdd4;border-style:dashed;cursor:default }
+#studio-hints p { border-left:3px solid #ffe0b9;padding-left:10px }
+.studio-gimp-link { color:#c9eeeb;display:inline-block;margin-top:12px;font-weight:650 }
+#studio-status,.keyboard-help { color:#cbe4e6 }
+#prediction-result:not(:empty) { padding:10px;border:1px solid #cbe4e6;border-radius:8px }
+#prediction-result[data-correct=true] { background:#143e32;color:#d8ffea }
+#prediction-result[data-correct=false] { background:#5a2532;color:#fff0f2 }
+.card h2 em { display:block;color:var(--portal-muted);font:500 14px/1.6 system-ui }
+.card label:not(.step) { display:block;font-weight:650 }
+.step { display:flex;align-items:flex-start;gap:8px }
+.step input { flex:0 0 18px;margin-top:6px }
+.card p,.card li,.step { overflow-wrap:anywhere }
+:focus-visible { outline:3px solid var(--portal-blue);outline-offset:3px }
+@media(max-width:900px){.cover{grid-template-columns:1fr}.cover h1{margin:8px 0}.studio{width:100%}}
+@media(max-width:540px){.cover{padding:18px}.studio-actions button{flex:1 1 90px}.transport label{flex-basis:100%}}
+@media print{.studio{display:none}.cover,.card,.step,body{background:white!important;color:black!important}.cover h1 em,.card h2 em{color:black}.card details{display:block}textarea{min-height:40px}}

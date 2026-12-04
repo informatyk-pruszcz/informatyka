@@ -2,7 +2,7 @@
 import {esc} from './core.js';
 import {pythonTopics} from './notes-python-audit.js';
 
-const assets = 'https://informatyk-pruszcz.github.io/informatyka/materialy-lekcji/';
+const assets = './materialy-lekcji/';
 const download = (file, label) => '<a href="'+assets+file+'">'+label+'</a>';
 const steps = items => '<ol>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
 const section = (title, text) => '<h3>'+title+'</h3>'+text;
@@ -13,7 +13,6 @@ const examples = {
   'topic-7-1-2':['trasy','Schemat i opis dwóch tras'],
   'topic-7-1-3':['udostepnianie','Plan udostępniania i wzór zgłoszenia'],
   'topic-7-3-1':['ilustracja','Warstwowa ilustracja ORA i gotowy PNG'],
-  'topic-7-3-2':['animacja','Animowany GIF i trzy klatki PNG'],
   'topic-7-3-3':['podporka','Model podpórki STL i jego wymiary'],
   'topic-7-3-4':['zaproszenie','Plakat SVG oraz uwaga odbiorcy'],
   'topic-8-2-1':['czas','Plik czas.py i próby'],
@@ -83,7 +82,7 @@ const notes = [
     section('Lekcja 2 · Sprawdź prośbę',steps(['Odczytaj wiadomość: „Tu administrator. Wklej hasło w odpowiedzi, aby zachować dostęp do pliku”. Wskaż żądanie, które budzi wątpliwość.',
     'Zapisz drogę sprawdzenia prośby znanym kanałem. Przećwicz zgłoszenie nauczycielowi używając fikcyjnych danych.',
     'Porównaj z wiadomością kolegi zawierającą literówkę i prośbę o przeczytanie tekstu na szkolnej platformie. Jakie dowody można sprawdzić?'])),
-    'Czy uprawnienie do czytania wystarczy, aby poprawić tekst?', 'Do wprowadzania zmian potrzebne jest uprawnienie do edycji.'),
+    'Czy uprawnienie do czytania wystarczy, aby poprawić tekst?', 'Nie. Do wprowadzania zmian potrzebne jest uprawnienie do edycji.'),
   note('topic-7-3-1','Przesuń napis, zostaw tło na miejscu','II.3a, II.4','GIMP',
     'Projekt polana.xcf i gotowy obraz PNG.',
     'Ukryj napis w projekcie. Jeśli tło nadal widać, oba elementy są na osobnych warstwach.',
@@ -92,7 +91,7 @@ const notes = [
       ideas:[
         '<strong>Piksel</strong> to mały punkt obrazu. Powiększ widok do 400%, żeby zobaczyć piksele.',
         '<strong>Warstwy</strong> układają się jedna nad drugą. Nieprzezroczyste tło może zasłonić napis pod spodem.',
-        '<strong>XCF</strong> zachowuje warstwy GIMP-a. <strong>PNG</strong> to gotowy obraz. <strong>JPEG</strong> sprawdza się np. przy zdjęciach.'
+        '<strong>XCF</strong> zachowuje warstwy GIMP-a (GIMP otwiera też otwarty format warstwowy <strong>ORA</strong>). <strong>PNG</strong> to gotowy obraz. <strong>JPEG</strong> sprawdza się np. przy zdjęciach.'
       ],
       picture:{src:assets+'polana.png',alt:'Polana z drogą pośrodku, drzewami po bokach i słońcem nad górami.',caption:'Tu zacznij. Wybierz miejsce na drogowskaz przy ścieżce.'},
       practice:[
@@ -103,36 +102,11 @@ const notes = [
       ],
       check:'Kliknij oko przy warstwie tekstowej. Napis znika, a polana i drogowskaz zostają.',
       takeaway:'Najpierw zapisz projekt XCF. Potem wyeksportuj obraz do udostępnienia.',
-      links:'Chcesz poćwiczyć kolory, wyostrzanie albo warstwy ze statkiem? <a href="https://informatyk-pruszcz.github.io/informatyka/klasa7/gimp-obrazy.html">Otwórz kartę GIMP 3.1</a>.'
+      links:'Chcesz poćwiczyć kolory, wyostrzanie albo warstwy ze statkiem? <a href="./klasa7/gimp-obrazy.html">Otwórz kartę GIMP 3.1</a>.'
     }),[
       ['Jak schowasz napis bez usuwania go z projektu?','Kliknę oko obok warstwy z napisem.'],
       ['W którym pliku poprawisz położenie napisu?','W projekcie XCF, bo zachowuje osobne warstwy.'],
       ['Napis zniknął po przesunięciu pod tło. Jak go odzyskasz?','Przeniosę warstwę napisu nad tło.']
-    ]),
-  note('topic-7-3-2','Ożyw piłkę w trzech klatkach','II.4, III.2','GIMP',
-    'Projekt XCF oraz gotowa animacja GIF.',
-    'Odtwórz GIF. Sprawdź, czy piłka porusza się w zaplanowanym kierunku.',
-    graphicsLesson({
-      goal:'Zobaczysz, jak osobne obrazki tworzą ruch. Ustawisz też jego tempo.',
-      ideas:[
-        '<strong>Klatka</strong> to jeden obraz animacji. Ułóż kolejne pozycje piłki na osobnych warstwach.',
-        '<strong>Kolejność</strong> decyduje o kierunku ruchu. W GIMP-ie animacja zaczyna się od dolnej warstwy.',
-        '<strong>Opóźnienie</strong> mówi, jak długo widać jedną klatkę. Przy 500 ms trwa ona dwa razy dłużej niż przy 250 ms.'
-      ],
-      picture:{src:'https://informatyk-pruszcz.github.io/informatyka/klasa7/gimp-klatki.png',alt:'Cztery pozycje ludzika. W kolejnych klatkach jego ręka unosi się.',caption:'Spójrz na rękę ludzika. Zmienia położenie w każdej klatce. Tak samo możesz przesuwać piłkę.'},
-      practice:[
-        'Pobierz '+download('klatki.zip','trzy klatki piłki (ZIP)')+'. Kliknij plik prawym przyciskiem i wybierz <strong>Wyodrębnij wszystkie</strong>.',
-        'Otwórz <code>klatka-1.png</code>. Klatki 2 i 3 dodaj przez <strong>Plik → Otwórz jako warstwy</strong>.',
-        'Ustaw klatkę 1 na dole, 2 nad nią, a 3 na górze. Odtwórz podgląd w <strong>Filtry → Animacja → Odtwarzanie</strong>.',
-        'Zapisz <code>pilka.xcf</code>. Wyeksportuj <code>pilka.gif</code>, zaznacz <strong>Jako animacja</strong> i ustaw 250 ms.'
-      ],
-      check:'Wyeksportuj drugą wersję z opóźnieniem 500 ms. Porównaj tempo obu plików.',
-      takeaway:'Kolejność klatek ustala kierunek. Dłuższy czas klatki spowalnia ruch.',
-      links:'W karcie GIMP znajdziesz podgląd animacji sterowany przyciskami oraz ćwiczenie z filtrem Fale. <a href="https://informatyk-pruszcz.github.io/informatyka/klasa7/gimp-animacje.html">Otwórz kartę GIMP 3.2</a>.'
-    }),[
-      ['Gdzie umieścisz pierwszą klatkę w panelu warstw?','Na dole listy warstw.'],
-      ['Co się zmieni po przejściu z 250 ms na 500 ms?','Każda klatka będzie widoczna dłużej, więc ruch zwolni.'],
-      ['Gotowy GIF pokazuje tylko nieruchomy obraz. Co sprawdzisz przy eksporcie?','Upewnię się, że projekt ma kilka klatek i że wybrano „Jako animacja”.']
     ]),
   note('topic-7-3-3','Zbuduj podpórkę z dwóch brył','II.4','Szkolny edytor 3D i program do podglądu druku',
     'Edytowalny model, plik STL i zapisane wymiary.',

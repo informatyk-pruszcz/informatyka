@@ -27,8 +27,9 @@ function showDiscovery(id) {
       if (i !== correct) { feedback.textContent = 'Spróbuj jeszcze raz. Porównaj obie wersje kodu.'; panel.querySelector('pre').textContent = 'Przed:\n'+before+'\nPo:\n'+after; sample.hidden = true; return; }
       feedback.textContent = 'Tak! ' + explanation;
       sample.hidden = false;
-      // Tylko nasze stałe przykłady; link ma tu pokazać wygląd napisu.
-      sample.innerHTML = '<strong>Przed zmianą</strong><div>'+before+'</div><strong>Po zmianie</strong><div>'+after+'</div>';
+      // Tylko nasze stałe przykłady; link ma tu pokazać wygląd napisu, a brak.svg uniknąć 404 w sieci.
+      const safeAfter = after.replace('src="brak.svg"', 'src="data:image/invalid,"');
+      sample.innerHTML = '<strong>Przed zmianą</strong><div>'+before+'</div><strong>Po zmianie</strong><div>'+safeAfter+'</div>';
       for (const link of sample.querySelectorAll('a')) link.onclick = e => e.preventDefault();
     };
     panel.querySelector('.choices').append(button);

@@ -1734,6 +1734,13 @@
 
       let bankData = DEFAULT_BANK.map(x => ({ heading: x.heading, bullets: [...x.bullets], spec: x.spec }));
       let customEdits = {};
+      const bankPanelEl = document.getElementById('bank-panel');
+      try {
+        if (bankPanelEl && bankPanelEl.dataset.savedBank) {
+          const embedded = JSON.parse(bankPanelEl.dataset.savedBank);
+          if (Array.isArray(embedded) && embedded.length === DEFAULT_BANK.length) bankData = embedded;
+        }
+      } catch {}
       try {
         const rawEd = localStorage.getItem(EDIT_KEY);
         if (rawEd) {
@@ -1750,14 +1757,37 @@
       function saveState() {
         try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
+      function sanitizeEditableHtml(html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = String(html || '');
+        const allowed = new Set(['STRONG', 'B', 'EM', 'I', 'CODE', 'KBD', 'BR', 'SPAN']);
+        const walk = root => {
+          for (const child of [...root.childNodes]) {
+            if (child.nodeType === 3) continue;
+            if (child.nodeType !== 1 || !allowed.has(child.tagName)) {
+              child.replaceWith(document.createTextNode(child.textContent || ''));
+              continue;
+            }
+            for (const attr of [...child.attributes]) {
+              const keep = (child.tagName === 'SPAN' && attr.name === 'class' && /^(hl|muted)$/.test(attr.value))
+                || (child.tagName === 'CODE' && attr.name === 'data-filename-slot');
+              if (!keep) child.removeAttribute(attr.name);
+            }
+            walk(child);
+          }
+        };
+        walk(tpl.content);
+        return tpl.innerHTML;
+      }
       function saveEdits() {
         try { localStorage.setItem(EDIT_KEY, JSON.stringify({ bank: bankData, fields: customEdits })); } catch {}
+        try { if (bankPanelEl) bankPanelEl.dataset.savedBank = JSON.stringify(bankData); } catch {}
       }
 
       document.querySelectorAll('[data-editable]').forEach(node => {
         const key = node.dataset.editable;
         if (key === 'bank-heading' || key === 'bank-bullets') return;
-        if (customEdits[key]) node.textContent = customEdits[key];
+        if (customEdits[key]) node.innerHTML = sanitizeEditableHtml(customEdits[key]);
       });
 
       function el(tag, attrs = {}, ...children) {
@@ -2141,7 +2171,13 @@
       function setEditMode(enabled) {
         document.body.classList.toggle('edit-mode', enabled);
         btnEdit.setAttribute('aria-pressed', String(enabled));
-        editables.forEach(node => { node.contentEditable = enabled ? 'true' : 'false'; });
+        document.querySelectorAll('label[data-editable]').forEach(lbl => {
+        lbl.addEventListener('click', e => {
+          if (document.body.classList.contains('edit-mode')) e.preventDefault();
+        });
+      });
+
+      editables.forEach(node => { node.contentEditable = enabled ? 'true' : 'false'; });
       }
       btnEdit.addEventListener('click', () => {
         const next = !document.body.classList.contains('edit-mode');
@@ -2160,7 +2196,7 @@
             bankData[state.bankIdx].bullets = items.length ? items : [node.textContent.trim()].filter(Boolean);
             renderSimulator();
           } else {
-            customEdits[key] = node.textContent;
+            customEdits[key] = sanitizeEditableHtml(node.innerHTML);
           }
           saveEdits();
         });
@@ -2177,6 +2213,12 @@
         setEditMode(false);
         const docClone = document.documentElement.cloneNode(true);
         docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        docClone.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(n => n.removeAttribute('checked'));
+        docClone.querySelectorAll('input[type="text"], textarea').forEach(n => {
+          if (n.id !== 'student-class') n.removeAttribute('value');
+          if (n.tagName === 'TEXTAREA') n.textContent = '';
+        });
+        docClone.querySelectorAll('option[selected]').forEach(n => n.removeAttribute('selected'));
         const html = '<!doctype html>\n' + docClone.outerHTML;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);

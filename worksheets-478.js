@@ -1,10 +1,12 @@
+import {recordForMaterial} from './src/content/lessons.js';
+import {notePracticeLink} from './src/components/practice-link.js';
 import { bindWorksheetProjector } from './worksheet-projector.js';
 // Interaktywne karty pracy dla klas 4, 7 i 8.
 // Treść wszystkich zadań, kroków, tabel, wskazówek, kryteriów oceniania i notatki dla nauczyciela zachowana wiernie 1:1 z oryginałów.
 import { PRAWO_JAZDY_STATS } from './prawo-jazdy-xlsx-data.js';
 import './zakupy-vat-xlsx-data.js';
 
-import {extraWorksheets, isExtraWorksheet} from './worksheet-catalog.js?v=cyber5';
+import {extraWorksheets, isExtraWorksheet} from './worksheet-catalog.js';
 export {extraWorksheets, isExtraWorksheet};
 
 const STARTER_HTML_CODE = `<!DOCTYPE html>
@@ -38,9 +40,9 @@ const RENTOWNOSC_MAIN_TSV = `ID\tDział\tNazwa usługi\tWykonano\tCena netto\tWa
 
 const RENTOWNOSC_PARAMS_TSV = `PAR\tWskaźnik finansowy\tWartość w arkuszu\tWyjaśnienie / Formuła
 VAT\tStawka podatku VAT\t23%\tFormat Procentowy (0,23)
-KOSZT\tDzienny koszt stały warsztatu\t5500\tCzynsz, prąd, pensje mechaników
-BRUTTO\tŁączny przychód warsztatu brutto\t\tPrzychód netto F8 × (1 + VAT)
-WYNIK\tWynik finansowy netto/dzień\t\tPrzychód brutto (C13) − Koszt (C12)
+KOSZT\tDzienny koszt stały warsztatu (netto)\t4500\tCzynsz, prąd, pensje mechaników
+BRUTTO\tŁączny przychód warsztatu brutto\t\tPrzychód netto F8 × (1 + VAT) — podatek VAT rozliczasz z urzędem
+WYNIK\tWynik finansowy netto/dzień\t\tPrzychód netto (F8) − Koszt stały (C12)
 STATUS\tOcena rentowności (czy wynik >= 0)\t\tWyświetla "RENTOWNY" lub "STRATA"`;
 
 function renderToolbar(activeId, gradeGroup) {
@@ -56,7 +58,7 @@ function renderToolbar(activeId, gradeGroup) {
         { id: 'karta-7-2-1-pierwsza-strona', icon: '🌐', label: 'Moja pierwsza strona WWW', sub: 'Karta pracy + Notatka nauczyciela' }
       ]
     : [
-        { id: 'karta-4-1-urzadzenia-pliki', icon: '🖥️', label: 'Urządzenia, programy, pliki i foldery', sub: 'Karta pracy (Zadania 1–9 · 25 pkt)' }
+        { id: 'karta-4-1-urzadzenia-pliki', icon: '🖥️', label: 'Urządzenia, programy, pliki i foldery', sub: 'Karta pracy (Zadania 1–9 · 28 pkt)' }
       ];
 
   return `
@@ -111,11 +113,11 @@ function renderGrade4DevicesWorksheet() {
   <div class="ws-sheet ws-theme-blue" id="ws-sheet">
     <header class="ws-header">
       <div>
-        <h1>KARTA PRACY: INFORMATYKA</h1>
+        <h2 class="ws-sheet-title">KARTA PRACY: INFORMATYKA</h2>
         <p class="ws-subtitle">Rozdział 1: W świecie urządzeń cyfrowych • Klasa 4</p>
       </div>
       <div class="ws-badges">
-        <span class="ws-badge" id="g4-total-badge">Wynik: <strong id="g4-total-score">___</strong> / 25 pkt</span>
+        <span class="ws-badge" id="g4-total-badge">Wynik: <strong id="g4-total-score">___</strong> / 28 pkt</span>
         <button type="button" class="btn primary" id="g4-check-all">✓ Sprawdź pracę i policz punkty</button>
       </div>
     </header>
@@ -193,7 +195,7 @@ function renderGrade4DevicesWorksheet() {
           <tbody>
             ${z2Rows.map(([label, correct], idx) => `
               <tr data-g4-z2-row="${idx}" data-correct="${correct}">
-                <td><strong>${label.split(' (')[0]}</strong> (${label.split(' (')[1]}</td>
+                <td><strong>${label.split(' (')[0]}</strong>${label.includes(' (') ? ` (${label.split(' (')[1]}` : ''}</td>
                 <td class="ws-x-cell" data-col="in" role="button" tabindex="0" aria-label="${label} — Urządzenie wejścia"></td>
                 <td class="ws-x-cell" data-col="out" role="button" tabindex="0" aria-label="${label} — Urządzenie wyjścia"></td>
                 <td class="ws-x-cell" data-col="both" role="button" tabindex="0" aria-label="${label} — Wejścia i wyjścia"></td>
@@ -391,9 +393,9 @@ function renderGrade4DevicesWorksheet() {
         <span class="muted" style="font-size:12px">Podpis nauczyciela: .......................................</span>
       </div>
       <div class="ws-self-eval">
-        <label><input type="radio" name="g4-self" value="1" data-step-check="g4-eval"> <span>Poszło mi świetnie! (Wszystko rozumiem)</span></label>
-        <label><input type="radio" name="g4-self" value="2" data-step-check="g4-eval2"> <span>Dobrze, ale muszę jeszcze poćwiczyć</span></label>
-        <label><input type="radio" name="g4-self" value="3" data-step-check="g4-eval3"> <span>Potrzebuję pomocy z trudniejszymi pojęciami</span></label>
+        <label><input type="radio" name="g4-self" value="1"> <span>Poszło mi świetnie! (Wszystko rozumiem)</span></label>
+        <label><input type="radio" name="g4-self" value="2"> <span>Dobrze, ale muszę jeszcze poćwiczyć</span></label>
+        <label><input type="radio" name="g4-self" value="3"> <span>Potrzebuję pomocy z trudniejszymi pojęciami</span></label>
       </div>
       <div id="g4-feedback-box" role="status" aria-live="polite" style="margin-top:12px"></div>
     </section>
@@ -414,7 +416,7 @@ function renderGrade7FirstPageWorksheet() {
   <div class="ws-sheet ws-theme-green" id="ws-sheet">
     <header class="ws-header">
       <div>
-        <h1>MOJA PIERWSZA STRONA WWW</h1>
+        <h2 class="ws-sheet-title">MOJA PIERWSZA STRONA WWW</h2>
         <p class="ws-subtitle">Zostań twórcą internetu! • Karta pracy • 20 minut • HTML / KLASA VII</p>
       </div>
       <div class="ws-badges">
@@ -670,7 +672,7 @@ function renderGrade8BalWorksheet() {
   <div class="ws-sheet ws-theme-blue" id="ws-sheet">
     <header class="ws-header">
       <div>
-        <h1>KARTA PRACY: MS EXCEL</h1>
+        <h2 class="ws-sheet-title">KARTA PRACY: MS EXCEL</h2>
         <p class="ws-subtitle">Temat: Kosztorys Balu Ósmoklasisty – obliczenia i analiza danych</p>
       </div>
       <div class="ws-badges">
@@ -788,7 +790,7 @@ function renderGrade8BalWorksheet() {
           <label class="ws-done-toggle"><input type="checkbox" data-step-check="bal-step-2"> <span>Gotowe</span></label>
         </div>
         <ol class="ws-list">
-          <li>Zaznacz obszar <strong>A1:E6</strong> i dodaj <em>Wszystkie krawędzie</em>.</li>
+          <li>Zaznacz obszar <strong>A1:E7</strong> i dodaj <em>Wszystkie krawędzie</em>.</li>
           <li>Wyróżnij nagłówek (<strong>A1:E1</strong>) pogrubieniem i delikatnym tłem.</li>
           <li>Dla kolumn <strong>B</strong> oraz <strong>D</strong> ustaw format <strong>Walutowe (zł)</strong> z 2 miejscami po przecinku.</li>
         </ol>
@@ -843,7 +845,7 @@ function renderGrade8BalWorksheet() {
     <!-- Zadanie dodatkowe -->
     <div class="ws-mission ws-step" data-step="6">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <span>💡 <strong>Zadanie dodatkowe (na ocenę celującą):</strong> W komórce <strong>D8</strong> oblicz średni wydatek: <code data-copy-cell="=ŚREDNIA(D2:D6)">=ŚREDNIA(D2:D6)</code>, a w komórce <strong>D9</strong> wyznacz najdroższą pozycję: <code data-copy-cell="=MAX(D2:D6)">=MAX(D2:D6)</code>.</span>
+        <span>💡 <strong>Zadanie dodatkowe (na ocenę celującą):</strong> W komórce <strong>D8</strong> oblicz średni wydatek: <code data-copy-cell="=ŚREDNIA(D2:D6)">=ŚREDNIA(D2:D6)</code>, a w komórce <strong>D9</strong> wyznacz najdroższą pozycję: <code data-copy-cell="=MAKS(D2:D6)">=MAKS(D2:D6)</code>.</span>
         <label class="ws-done-toggle"><input type="checkbox" data-step-check="bal-step-6"> <span>Gotowe</span></label>
       </div>
     </div>
@@ -864,7 +866,7 @@ function renderGrade8BalWorksheet() {
             <tr><td><strong>Dst (3)</strong></td><td>Poprawne obliczenie kolumny <em>Razem</em> (<code>=B2*C2</code>) oraz sumy całkowitej (<code>=SUMA(D2:D6)</code>).</td></tr>
             <tr><td><strong>Db (4)</strong></td><td>Poprawny format walutowy (zł) oraz prawidłowe użycie funkcji logicznej <code>=JEŻELI(...)</code>.</td></tr>
             <tr><td><strong>Bdb (5)</strong></td><td>Bezbłędne wykonanie kroków 1–5, w tym poprawne formatowanie warunkowe (wyróżnienie „Do akceptacji”).</td></tr>
-            <tr><td><strong>Cel (6)</strong></td><td>Wykonanie całego zadania oraz bezbłędne rozwiązanie zadania dodatkowego (<code>=ŚREDNIA</code> i <code>=MAX</code>).</td></tr>
+            <tr><td><strong>Cel (6)</strong></td><td>Wykonanie całego zadania oraz bezbłędne rozwiązanie zadania dodatkowego (<code>=ŚREDNIA</code> i <code>=MAKS</code>).</td></tr>
           </tbody>
         </table>
       </div>
@@ -882,7 +884,7 @@ function renderGrade8BalWorksheet() {
           <button type="button" class="ws-sim-tab" data-bal-sim="3">Krok 3: Razem i SUMA</button>
           <button type="button" class="ws-sim-tab" data-bal-sim="4">Krok 4: Funkcja JEŻELI</button>
           <button type="button" class="ws-sim-tab" data-bal-sim="5">Krok 5: Formatowanie warunkowe</button>
-          <button type="button" class="ws-sim-tab" data-bal-sim="6">★ Na 6: ŚREDNIA i MAX</button>
+          <button type="button" class="ws-sim-tab" data-bal-sim="6">★ Na 6: ŚREDNIA i MAKS</button>
         </div>
       </div>
       <div class="ws-sim-ribbon" id="bal-sim-ribbon"></div>
@@ -905,7 +907,7 @@ function renderGrade8RentownoscWorksheet() {
   <div class="ws-sheet ws-theme-blue" id="ws-sheet">
     <header class="ws-header">
       <div>
-        <h1>KARTA PRACY: RENTOWNOŚĆ W MS EXCEL</h1>
+        <h2 class="ws-sheet-title">KARTA PRACY: RENTOWNOŚĆ W MS EXCEL</h2>
         <p class="ws-subtitle">Klasa VIII • Warsztat Samochodowy „Auto-Centrum” • Analiza finansowa i formuły</p>
       </div>
       <div class="ws-badges">
@@ -1029,9 +1031,9 @@ function renderGrade8RentownoscWorksheet() {
               <td><strong>PAR</strong></td><td><strong>Wskaźnik finansowy</strong></td><td><strong>Wartość w arkuszu</strong></td><td><strong>Wyjaśnienie / Formuła</strong></td>
             </tr>
             <tr><td class="ws-excel-rownum">11</td><td class="ws-center-cell">VAT</td><td>Stawka podatku VAT</td><td class="ws-num-cell"><strong>23%</strong></td><td>Format Procentowy (0,23)</td></tr>
-            <tr><td class="ws-excel-rownum">12</td><td class="ws-center-cell">KOSZT</td><td>Dzienny koszt stały warsztatu</td><td class="ws-num-cell"><strong>5 500,00 zł</strong></td><td>Czynsz, prąd, pensje mechaników</td></tr>
-            <tr><td class="ws-excel-rownum">13</td><td class="ws-center-cell">BRUTTO</td><td>Łączny przychód warsztatu brutto</td><td class="ws-formula-yellow">[Formuła z $]</td><td>Przychód netto F8 × (1 + VAT)</td></tr>
-            <tr><td class="ws-excel-rownum">14</td><td class="ws-center-cell">WYNIK</td><td>Wynik finansowy netto/dzień</td><td class="ws-formula-yellow">[Różnica]</td><td>Przychód brutto (C13) − Koszt (C12)</td></tr>
+            <tr><td class="ws-excel-rownum">12</td><td class="ws-center-cell">KOSZT</td><td>Dzienny koszt stały warsztatu (netto)</td><td class="ws-num-cell"><strong>4 500,00 zł</strong></td><td>Czynsz, prąd, pensje mechaników</td></tr>
+            <tr><td class="ws-excel-rownum">13</td><td class="ws-center-cell">BRUTTO</td><td>Łączny przychód warsztatu brutto</td><td class="ws-formula-yellow">[Formuła z $]</td><td>Przychód netto F8 × (1 + VAT) — podatek VAT rozliczasz z urzędem</td></tr>
+            <tr><td class="ws-excel-rownum">14</td><td class="ws-center-cell">WYNIK</td><td>Wynik finansowy netto/dzień</td><td class="ws-formula-yellow">[Różnica]</td><td>Przychód netto (F8) − Koszt stały (C12)</td></tr>
             <tr><td class="ws-excel-rownum">15</td><td class="ws-center-cell">STATUS</td><td>Ocena rentowności (czy wynik &gt;= 0)</td><td class="ws-formula-yellow"><strong>[Funkcja JEŻELI]</strong></td><td>Wyświetla "RENTOWNY" lub "STRATA"</td></tr>
           </tbody>
         </table>
@@ -1039,7 +1041,7 @@ function renderGrade8RentownoscWorksheet() {
 
       <div class="ws-subcard" style="margin-top:12px">
         <div class="ws-subcard-head"><strong>Krok A: Przychód brutto i adresowanie bezwzględne ($)</strong> <span class="ws-badge">Adresowanie $</span></div>
-        <p>W komórce <strong>C13</strong> oblicz przychód brutto: łączny obrót netto (<strong>F8</strong>) pomnóż przez <code>(1 + $C$11)</code>. Zastosuj znak <strong>$</strong>, aby zablokować komórkę stawki VAT. W <strong>C14</strong> odejmij koszt (<code>=C13-C12</code>).</p>
+        <p>W komórce <strong>C13</strong> oblicz przychód brutto dla klientów: łączny obrót netto (<strong>F8</strong>) pomnóż przez <code>(1 + $C$11)</code>. Zastosuj znak <strong>$</strong>, aby zablokować komórkę stawki VAT. W <strong>C14</strong> oblicz wynik finansowy netto firmy: od przychodu netto odejmij koszt stały (<code>=F8-C12</code>) — podatek VAT nie jest zyskiem warsztatu, lecz trafia do urzędu skarbowego.</p>
         <label class="ws-formula-input-row"><code>Formuła w C13: =</code>
           <input type="text" class="ws-formula-entry" data-rent-formula="C13" placeholder="np. F8*(1+$C$11)" autocomplete="off" spellcheck="false">
         </label>
@@ -1058,7 +1060,7 @@ function renderGrade8RentownoscWorksheet() {
         <p>W wolnych komórkach (np. <strong>C17:C19</strong>) wykonaj zaawansowane zestawienie:</p>
         <ol class="ws-list">
           <li>Średnia cena katalogowa usługi (komórki E2:E7): <code>ŚREDNIA</code>.</li>
-          <li>Liczba zrealizowanych zleceń z działu "Mechanika": funkcja <code>LICZ.JEŻELI</code> z zakresu B2:B7.</li>
+          <li>Liczba rodzajów usług (pozycji w tabeli) z działu "Mechanika": funkcja <code>LICZ.JEŻELI</code> z zakresu B2:B7.</li>
           <li>Łączny przychód netto wypracowany przez dział "Mechanika": funkcja <code>SUMA.JEŻELI</code>.</li>
         </ol>
         <div class="ws-grid-2" style="margin-top:10px;margin-bottom:0">
@@ -1134,7 +1136,7 @@ function renderGrade8PivotWorksheet() {
     <header class="ws-header" style="background:#14532d;color:#fff;padding:22px;border-radius:12px;border-bottom:4px solid #f59e0b">
       <div>
         <small style="color:#86efac;font-weight:700;letter-spacing:.08em">KARTA PRACY UCZNIA – ZADANIE PRAKTYCZNE • INFORMATYKA – KLASA 8</small>
-        <h1 style="color:#fff;margin:6px 0 8px">3 Misje Detektywistyczne – Tabele Przestawne w Excelu 2016</h1>
+        <h2 class="ws-sheet-title" style="color:#fff;margin:6px 0 8px">3 Misje Detektywistyczne – Tabele Przestawne w Excelu 2016</h2>
         <p class="ws-subtitle" style="color:#dcfce7">Plik: <code>prawo-jazdy.xlsx</code></p>
       </div>
       <div class="ws-badges">
@@ -1354,7 +1356,7 @@ function renderGrade8MisjaVatWorksheet() {
   return `
   ${renderToolbar('karta-8-1-misja-vat', 8)}
   <div class="ws-sheet ws-theme-green vat-sheet" id="ws-sheet" data-ws-id="karta-8-1-misja-vat">
-    <h1 class="vat-print-title">Misja VAT — karta pracy</h1>
+    <h2 class="vat-print-title">Misja VAT — karta pracy</h2>
     <div class="ws-student-bar">
         <label class="ws-student-field">
           <span>Imię i klasa:</span>
@@ -1410,7 +1412,7 @@ function renderGrade8MisjaVatWorksheet() {
           <strong style="color:#14532d">📋 Podgląd arkusza <code>BAZA_ZAKUPÓW</code> (tabela <code>Zakupy</code> — 2000 wierszy danych):</strong>
           <input type="search" id="vat-raw-search" placeholder="🔎 Szukaj osoby, produktu, kategorii (np. Pola, Słuchawki, Gry)..." style="max-width:360px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px">
         </div>
-        <div class="ws-table-wrap" style="max-height:320px;overflow-y:auto" id="vat-raw-table-wrap"></div>
+        <div class="ws-table-wrap" tabindex="0" role="region" aria-label="Podgląd arkusza BAZA_ZAKUPÓW" style="max-height:320px;overflow-y:auto" id="vat-raw-table-wrap"></div>
       </div>
 
       <div class="ws-table-wrap">
@@ -1460,7 +1462,7 @@ function renderGrade8MisjaVatWorksheet() {
               <h3>START | przygotuj warsztat</h3>
             </div>
             <p style="margin:6px 0 0">
-              Otwórz plik <code>Zakupy_nastolatkow_2000_rekordow.xlsx</code> i zapisz kopię jako <code>Misja_VAT_Imię.xlsx</code>. W arkuszu <code>BAZA_ZAKUPÓW</code> kliknij komórkę tabeli <code>Zakupy</code>. Wybierz <span class="ws-ui-path">Wstawianie → Tabela przestawna → Z tabeli/zakresu</span> (w niektórych wydaniach bezpośrednio <span class="ws-ui-path">Tabela przestawna</span>), potem <span class="ws-ui-path">Nowy arkusz → OK</span>. Nazwij nowy arkusz <code>ANALIZY</code>.
+              Otwórz plik <code>Zakupy_nastolatkow_2000_rekordow.xlsx</code> i zapisz kopię jako <code>Misja_VAT_Imię.xlsx</code>. W arkuszu <code>BAZA_ZAKUPÓW</code> kliknij komórkę tabeli <code>Zakupy</code>. Wybierz <span class="ws-ui-path">Wstawianie → Tabela przestawna</span> (w Excelu 365: <span class="ws-ui-path">Tabela przestawna → Z tabeli/zakresu</span>), potem <span class="ws-ui-path">Nowy arkusz → OK</span>. Nazwij nowy arkusz <code>ANALIZY</code>.
             </p>
           </div>
         </article>
@@ -1481,7 +1483,7 @@ function renderGrade8MisjaVatWorksheet() {
               <li><strong>Wartości:</strong> <code>Cena brutto (PLN)</code> oraz <code>Kwota VAT (PLN)</code>.</li>
             </ul>
             <p style="margin:6px 0 12px">
-              Przy każdym polu wartości wybierz <span class="ws-ui-path">Ustawienia pola wartości → Suma</span>, potem <span class="ws-ui-path">Format liczby → Walutowe, 2 miejsca dziesiętne</span>. Jeśli nie widzisz panelu, użyj <span class="ws-ui-path">Analiza tabeli przestawnej → Lista pól</span>.
+              Przy każdym polu wartości wybierz <span class="ws-ui-path">Ustawienia pola wartości → Suma</span>, potem <span class="ws-ui-path">Format liczby → Walutowe, 2 miejsca dziesiętne</span>. Jeśli nie widzisz panelu, użyj <span class="ws-ui-path">Narzędzia tabel przestawnych → Analiza → Lista pól</span> (w Excelu 365: <span class="ws-ui-path">Analiza tabeli przestawnej → Lista pól</span>).
             </p>
             <div class="ws-fill-box" style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1">
               <div class="ws-grid-2" style="gap:10px;margin-bottom:8px">
@@ -1565,7 +1567,7 @@ function renderGrade8MisjaVatWorksheet() {
               <h3>MISJA 3 | PODATKI NA WYKRESIE</h3>
             </div>
             <p style="margin:6px 0 0">
-              Skopiuj pierwszą tabelę do nowego arkusza <code>WYKRES</code>. Usuń z kopii cenę brutto, pozostawiając sumę VAT. Kliknij tę kopię: <span class="ws-ui-path">Analiza tabeli przestawnej → Wykres przestawny</span>. Wybierz <span class="ws-ui-path">Kolumnowy → Kolumnowy grupowany</span>. Nadaj tytuł <strong>„VAT w zakupach według kategorii”</strong>. Zadbaj o czytelne etykiety i kwoty w zł.
+              Skopiuj pierwszą tabelę do nowego arkusza <code>WYKRES</code>. Usuń z kopii cenę brutto, pozostawiając sumę VAT. Kliknij tę kopię: <span class="ws-ui-path">Narzędzia tabel przestawnych → Analiza → Wykres przestawny</span> (w Excelu 365: <span class="ws-ui-path">Analiza tabeli przestawnej → Wykres przestawny</span>). Wybierz <span class="ws-ui-path">Kolumnowy → Kolumnowy grupowany</span>. Nadaj tytuł <strong>„VAT w zakupach według kategorii”</strong>. Zadbaj o czytelne etykiety i kwoty w zł.
             </p>
           </div>
         </article>
@@ -1581,7 +1583,7 @@ function renderGrade8MisjaVatWorksheet() {
               <h3>MISJA 4 | FRAGMENTATORY W AKCJI</h3>
             </div>
             <p style="margin:6px 0 10px">
-              Kliknij pierwszą tabelę: <span class="ws-ui-path">Analiza tabeli przestawnej → Wstaw fragmentator</span>. Zaznacz <code>Kategoria zakupów</code> i <code>Imię kupującego (fikcyjne)</code>. Rozsuń przyciski, aby nie zasłaniały tabel. Zaznacz kolejno każdy fragmentator: <span class="ws-ui-path">Fragmentator → Połączenia raportu</span>; zaznacz obie tabele oraz kopię do wykresu, jeśli ją utworzyłeś. Muszą korzystać z tego samego źródła. Jeśli tabeli nie ma na liście, utwórz ją ponownie przez skopiowanie pierwszej.
+              Kliknij pierwszą tabelę: <span class="ws-ui-path">Narzędzia tabel przestawnych → Analiza → Wstaw fragmentator</span> (w Excelu 365: <span class="ws-ui-path">Analiza tabeli przestawnej → Wstaw fragmentator</span>). Zaznacz <code>Kategoria zakupów</code> i <code>Imię kupującego (fikcyjne)</code>. Rozsuń przyciski, aby nie zasłaniały tabel. Zaznacz kolejno każdy fragmentator: <span class="ws-ui-path">Narzędzia fragmentatorów → Opcje → Połączenia raportu</span> (w Excelu 365: <span class="ws-ui-path">Fragmentator → Połączenia raportu</span>); zaznacz obie tabele oraz kopię do wykresu, jeśli ją utworzyłeś. Muszą korzystać z tego samego źródła. Jeśli tabeli nie ma na liście, utwórz ją ponownie przez skopiowanie pierwszej.
             </p>
             <div class="ws-fill-box" style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:10px">
               <label class="ws-ans-line">
@@ -1843,7 +1845,7 @@ function renderGrade6TurniejWorksheet() {
 }
 
 export function renderExtraWorksheet(id) {
-  if (id === 'karta-7-3-2-animacje') return '<section class="cloud-box"><h2>Od zdjęcia do animacji</h2><p>Przygotuj zdjęcie morza i plik d3-t2-cw3.xcf z Dysku Google. Link do folderu znajdziesz w karcie pracy. Efektem będzie projekt XCF i animowany GIF.</p><a class="btn primary" href="./klasa7/gimp-animacje.html">Otwórz kartę pracy →</a></section>';
+  if (recordForMaterial(id)) { const r=recordForMaterial(id); const h=String(r.worksheet?.title||'Karta pracy').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); return '<section class="cloud-box"><h2>'+h+'</h2>'+notePracticeLink(r)+'</section>'; }
   if (id === 'karta-7-3-1-gimp') return '<section class="cloud-box"><h2>Pracownia GIMP</h2><p>Wybierz ćwiczenie na 25 minut. Możesz naprawić układ warstw albo wykonać kartę ze zdjęciem i statkiem.</p><a class="btn primary" href="./klasa7/gimp-obrazy.html">Otwórz kartę ze zdjęciem i statkiem</a> <a class="btn" href="./klasa7/pilot-warstwy/">Zaginiony tytuł · napraw plakat i mapę</a></section>';
   if (id === 'powtorzenie-4-3-grafika') return '<section class="cloud-box"><h2>Wielki finał grafiki komputerowej</h2><p>Przypomnij narzędzia i skróty, a następnie zaprojektuj ekran startowy swojej gry. Karta zawiera 14 pytań z podpowiedziami, projekt krok po kroku, checklistę sukcesu i samoocenę.</p><a class="btn primary" href="./klasa4/grafika-powtorzenie.html">Otwórz powtórzenie →</a><p class="muted">Zapis postępu po odświeżeniu, przycisk Nowy uczeń oraz wydruk A4.</p></section>';
   if (id === 'karta-4-3-3-warstwy') return '<section class="cloud-box"><h2>Obrazy z warstw</h2><p>Zbuduj planszę do gry i dodaj bohatera z pomocą AI. Wypróbuj kolejność warstw, ukrywanie oraz gumkę. Karta obejmuje dwie lekcje, 12 pytań i instrukcje do edytora grafiki.</p><a class="btn primary" href="./klasa4/obrazy-z-warstw.html">Otwórz kartę pracy →</a><p class="muted">Postęp zostaje po odświeżeniu. Dostępne: Nowy uczeń, jasny i ciemny motyw oraz wydruk A4.</p></section>';
@@ -1924,9 +1926,9 @@ export function bindExtraWorksheet(id, toast) {
     if (iframe && !window.__cyberDetectiveResizeBound) {
       window.__cyberDetectiveResizeBound = true;
       window.addEventListener('message', e => {
-        if (e.data && e.data.type === 'cyber-detektywi:resize' && Number.isFinite(e.data.height)) {
+        if (e.origin === location.origin && e.data && e.data.type === 'cyber-detektywi:resize' && Number.isFinite(e.data.height)) {
           const el = document.getElementById('cyber-detektywi-iframe');
-          if (el) el.style.height = Math.max(950, e.data.height + 24) + 'px';
+          if (el && e.source === el.contentWindow) el.style.height = Math.min(Math.max(950, e.data.height + 24), 12000) + 'px';
         }
       });
     }
@@ -2011,6 +2013,27 @@ export function bindExtraWorksheet(id, toast) {
   // Logic for Grade 4 Worksheet (Auto-grading 25 points)
   // ==========================================================================
   if (id === 'karta-4-1-urzadzenia-pliki') {
+    let lastZ1Select = null;
+    const z1Selects = [...sheet.querySelectorAll('[data-g4-z1]')];
+    z1Selects.forEach(sel => sel.addEventListener('focus', () => { lastZ1Select = sel; }));
+    sheet.querySelectorAll('[data-bank-word]').forEach(chip => {
+      chip.onclick = () => {
+        const word = chip.dataset.bankWord;
+        const target = (lastZ1Select && !lastZ1Select.value) ? lastZ1Select : (z1Selects.find(s => !s.value) || lastZ1Select || z1Selects[0]);
+        if (!target) return;
+        target.value = word;
+        target.classList.remove('ws-good-cell', 'ws-bad-cell');
+        lastZ1Select = z1Selects.find(s => !s.value) || target;
+        target.focus();
+      };
+    });
+    const g4SelfRadios = [...sheet.querySelectorAll('input[name="g4-self"]')];
+    g4SelfRadios.forEach(r => {
+      r.checked = state.g4Self === r.value;
+      r.addEventListener('change', () => {
+        if (r.checked) { state.g4Self = r.value; saveState(); }
+      });
+    });
     document.querySelectorAll('.ws-x-cell').forEach(cell => {
       const selectCell = () => {
         const row = cell.closest('tr');
@@ -2144,16 +2167,16 @@ export function bindExtraWorksheet(id, toast) {
         document.getElementById('g4-score-9').textContent = `${s9} / 1 pkt`;
         total += s9;
 
-        const maxPossible = 25;
-        const capped = Math.min(total, maxPossible);
+        const maxPossible = 28;
+        const capped = total;
         document.getElementById('g4-total-score').textContent = String(capped);
         if (progressFill) progressFill.style.width = `${Math.round((capped / maxPossible) * 100)}%`;
-        if (progressLabel) progressLabel.innerHTML = `Twój wynik na karcie pracy: <strong>${capped} / 25 pkt</strong>`;
+        if (progressLabel) progressLabel.innerHTML = `Twój wynik na karcie pracy: <strong>${capped} / 28 pkt</strong>`;
         const fb = document.getElementById('g4-feedback-box');
         if (fb) {
-          fb.innerHTML = `<div class="feedback ${capped >= 20 ? '' : 'error'}">Zdobyte punkty: <strong>${capped} / 25 pkt</strong> (suma ze wszystkich 9 zadań: ${total} pkt). ${capped >= 23 ? '🎉 Wspaniale! Jesteś mistrzem informatyki!' : 'Sprawdź pola podświetlone na czerwono i spróbuj poprawić odpowiedzi.'}</div>`;
+          fb.innerHTML = `<div class="feedback ${capped >= 22 ? '' : 'error'}">Zdobyte punkty: <strong>${capped} / 28 pkt</strong>. ${capped >= 25 ? '🎉 Wspaniale! Jesteś mistrzem informatyki!' : 'Sprawdź pola podświetlone na czerwono i spróbuj poprawić odpowiedzi.'}</div>`;
         }
-        toast(`Sprawdzono kartę pracy: ${capped} / 25 pkt!`);
+        toast(`Sprawdzono kartę pracy: ${capped} / 28 pkt!`);
       };
     }
   }
@@ -2251,7 +2274,7 @@ export function bindExtraWorksheet(id, toast) {
         3: '📍 <strong>Krok 3:</strong> W D2 wpisano <code>=B2*C2</code> i skopiowano do D6. W D7 wpisano <code>=SUMA(D2:D6)</code> → wynik: <strong>1 688,00 zł</strong>.',
         4: '📍 <strong>Krok 4:</strong> W E2 wpisano <code>=JEŻELI(D2&gt;200; "Do akceptacji"; "Zatwierdzone")</code>. Dla Fotobudki (750 zł) i Nagłośnienia (450 zł) pojawia się „Do akceptacji”.',
         5: '📍 <strong>Krok 5:</strong> Formatowanie warunkowe wyróżniło komórki z tekstem <strong>„Do akceptacji”</strong> jasnoczerwonym tłem i ciemnoczerwonym tekstem.',
-        6: '📍 <strong>★ Zadanie na 6:</strong> W D8 obliczona średnia <code>=ŚREDNIA(D2:D6)</code> → <strong>337,60 zł</strong>, a w D9 najdroższa pozycja <code>=MAX(D2:D6)</code> → <strong>750,00 zł</strong>.'
+        6: '📍 <strong>★ Zadanie na 6:</strong> W D8 obliczona średnia <code>=ŚREDNIA(D2:D6)</code> → <strong>337,60 zł</strong>, a w D9 najdroższa pozycja <code>=MAKS(D2:D6)</code> → <strong>750,00 zł</strong>.'
       };
       ribbon.innerHTML = ribbons[s];
       page.innerHTML = `
@@ -2295,7 +2318,7 @@ export function bindExtraWorksheet(id, toast) {
                 <tr class="ws-sim-new-row">
                   <td class="ws-excel-rownum">9</td>
                   <td colspan="3"><strong>Najdroższa pozycja (Zadanie na 6):</strong></td>
-                  <td class="ws-num-cell"><strong>750,00 zł</strong> <small>(=MAX(D2:D6))</small></td>
+                  <td class="ws-num-cell"><strong>750,00 zł</strong> <small>(=MAKS(D2:D6))</small></td>
                   <td></td>
                 </tr>
               ` : ''}
@@ -2338,7 +2361,7 @@ export function bindExtraWorksheet(id, toast) {
           if (ok) good++;
         });
         if (fb) {
-          fb.innerHTML = `<div class="feedback ${good === inputs.length ? '' : 'error'}">${good === inputs.length ? '✓ Brawo! Wszystkie 6 formuł zostało zapisanych bezbłędnie!' : `Poprawne formuły: <strong>${good} z ${inputs.length}</strong>. Pamiętaj o znaku <code>$</code> w <code>$C$11</code>, średnikach <code>;</code> oraz cudzysłowach wokół tekstów <code>"RENTOWNY"</code> i <code>"Mechanika"</code>.`}</div>`;
+          fb.innerHTML = `<div class="feedback ${good === inputs.length ? '' : 'error'}">${good === inputs.length ? `✓ Brawo! Wszystkie ${inputs.length} formuł zostało zapisanych bezbłędnie!` : `Poprawne formuły: <strong>${good} z ${inputs.length}</strong>. Pamiętaj o znaku <code>$</code> w <code>$C$11</code>, średnikach <code>;</code> oraz cudzysłowach wokół tekstów <code>"RENTOWNY"</code> i <code>"Mechanika"</code>.`}</div>`;
         }
       };
     }
@@ -2392,9 +2415,9 @@ export function bindExtraWorksheet(id, toast) {
               <tbody>
                 <tr class="ws-excel-row-head"><td class="ws-excel-rownum">10</td><td>PAR</td><td>Wskaźnik finansowy</td><td>Wartość w arkuszu</td><td>Zastosowana formuła</td></tr>
                 <tr><td class="ws-excel-rownum">11</td><td>VAT</td><td>Stawka podatku VAT</td><td class="ws-num-cell"><strong>23%</strong></td><td><code>0,23</code> (Format Procentowy)</td></tr>
-                <tr><td class="ws-excel-rownum">12</td><td>KOSZT</td><td>Dzienny koszt stały warsztatu</td><td class="ws-num-cell"><strong>5 500,00 zł</strong></td><td>Stała wartość</td></tr>
+                <tr><td class="ws-excel-rownum">12</td><td>KOSZT</td><td>Dzienny koszt stały warsztatu (netto)</td><td class="ws-num-cell"><strong>4 500,00 zł</strong></td><td>Stała wartość (netto)</td></tr>
                 <tr><td class="ws-excel-rownum">13</td><td>BRUTTO</td><td>Łączny przychód warsztatu brutto</td><td class="ws-num-cell"><strong>6 383,70 zł</strong></td><td><code>=F8*(1+$C$11)</code></td></tr>
-                <tr><td class="ws-excel-rownum">14</td><td>WYNIK</td><td>Wynik finansowy netto/dzień</td><td class="ws-num-cell"><strong>883,70 zł</strong></td><td><code>=C13-C12</code></td></tr>
+                <tr><td class="ws-excel-rownum">14</td><td>WYNIK</td><td>Wynik finansowy netto/dzień</td><td class="ws-num-cell"><strong>690,00 zł</strong></td><td><code>=F8-C12</code> (przychód netto − koszt stały, bez VAT)</td></tr>
                 <tr class="ws-sim-new-row"><td class="ws-excel-rownum">15</td><td>STATUS</td><td>Ocena rentowności (czy wynik &gt;= 0)</td><td class="ws-center-cell"><strong>RENTOWNY</strong></td><td><code>=JEŻELI(C14&gt;=0;"RENTOWNY";"STRATA")</code></td></tr>
               </tbody>
             </table>
@@ -2427,7 +2450,7 @@ export function bindExtraWorksheet(id, toast) {
       try {
         const res = await fetch('./prawo-jazdy.csv');
         const txt = await res.text();
-        cachedCsvRows = txt.trim().split(/\r?\n/).map(line => line.split(','));
+        cachedCsvRows = txt.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map(line => line.split(/[;,]/));
         return cachedCsvRows;
       } catch {
         return null;
@@ -2969,7 +2992,7 @@ export function bindExtraWorksheet(id, toast) {
             <div class="ws-grid-2" style="gap:16px;align-items:start">
               <!-- Tabela 1: Misja 1 -->
               <div>
-                <h4 style="margin:0 0 8px;color:#14532d">📋 Tabela przestawna 1 (Misja 1 — wg kategorii zakupów):</h4>
+                <h3 style="margin:0 0 8px;color:#14532d;font-size:15px">📋 Tabela przestawna 1 (Misja 1 — wg kategorii zakupów):</h3>
                 <table class="ws-excel-grid">
                   <thead>
                     <tr>
@@ -2997,8 +3020,8 @@ export function bindExtraWorksheet(id, toast) {
 
               <!-- Tabela 2: Misja 2 -->
               <div>
-                <h4 style="margin:0 0 8px;color:#14532d">🏆 Tabela przestawna 2 (Misja 2 — ranking kupujących wg VAT):</h4>
-                <div style="max-height:310px;overflow-y:auto">
+                <h3 style="margin:0 0 8px;color:#14532d;font-size:15px">🏆 Tabela przestawna 2 (Misja 2 — ranking kupujących wg VAT):</h3>
+                <div tabindex="0" role="region" aria-label="Tabela przestawna 2 — ranking kupujących wg VAT" style="max-height:310px;overflow-y:auto">
                   <table class="ws-excel-grid">
                     <thead>
                       <tr>
@@ -3029,7 +3052,7 @@ export function bindExtraWorksheet(id, toast) {
             <!-- Wykres przestawny (Misja 3) + Bonus -->
             <div class="ws-grid-2" style="gap:16px;margin-top:16px;align-items:start">
               <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px">
-                <h4 style="margin:0 0 10px;text-align:center;color:#0f172a">📊 Wykres przestawny (Misja 3): „VAT w zakupach według kategorii”</h4>
+                <h3 style="margin:0 0 10px;text-align:center;color:#0f172a;font-size:15px">📊 Wykres przestawny (Misja 3): „VAT w zakupach według kategorii”</h3>
                 ${catEntries.map(([c, st]) => {
                   const pct = Math.max(3, Math.round((st.vat / maxCatVat) * 100));
                   return `
@@ -3046,7 +3069,7 @@ export function bindExtraWorksheet(id, toast) {
               </div>
 
               <div>
-                <h4 style="margin:0 0 8px;color:#14532d">🕵️ Tabela BONUS (Detektyw Podatkowy — wg ${bonusMode === 'month' ? 'Miesiąca 01–12' : 'Stawki VAT'}):</h4>
+                <h3 style="margin:0 0 8px;color:#14532d;font-size:15px">🕵️ Tabela BONUS (Detektyw Podatkowy — wg ${bonusMode === 'month' ? 'Miesiąca 01–12' : 'Stawki VAT'}):</h3>
                 <table class="ws-excel-grid">
                   <thead>
                     <tr>
@@ -3244,12 +3267,42 @@ export function bindExtraWorksheet(id, toast) {
         delete state[c.dataset.stepCheck];
       });
       sheet.querySelectorAll('input[type="text"], textarea').forEach(inp => {
-        if (inp.id === 'ws-student-name' || inp.id === 'g7-live-editor') return;
+        if (inp.id === 'g7-live-editor' || inp.id === 'ws-student-class') return;
+        if (inp.id === 'ws-student-name') delete state.studentName;
         inp.value = '';
         inp.classList.remove('ws-good-cell', 'ws-bad-cell');
         if (inp.dataset.pivAns) delete state['piv_' + inp.dataset.pivAns];
-        if (inp.dataset.vatAns) delete state['vat_' + inp.dataset.vatAns];
+      if (inp.dataset.vatAns) delete state['vat_' + inp.dataset.vatAns];
       });
+      saveState();
+      updateProgress();
+      sheet.querySelectorAll('select').forEach(sel => {
+        sel.value = '';
+        sel.classList.remove('ws-good-cell', 'ws-bad-cell');
+      });
+      sheet.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+      delete state.g4Self;
+      sheet.querySelectorAll('.ws-x-cell').forEach(c => {
+        c.textContent = '';
+        c.classList.remove('ws-x-selected', 'ws-good-cell', 'ws-bad-cell');
+      });
+      sheet.querySelectorAll('.ws-pf-btn').forEach(b => b.classList.remove('active', 'ws-good-cell', 'ws-bad-cell'));
+      sheet.querySelectorAll('[data-g4-z4]').forEach(row => delete row.dataset.selected);
+      const g4Max = { 1: 3, 2: 6, 3: 3, 4: 5, 5: 2, 6: 2, 7: 4, 8: 2, 9: 1 };
+      Object.entries(g4Max).forEach(([n, max]) => {
+        const badge = document.getElementById('g4-score-' + n);
+        if (badge) badge.textContent = `___ / ${max} pkt`;
+      });
+      const g4Total = document.getElementById('g4-total-score');
+      if (g4Total) g4Total.textContent = '___';
+      ['g4-feedback-box', 'rent-formula-feedback', 'piv-check-feedback', 'vat-check-feedback'].forEach(fid => {
+        const box = document.getElementById(fid);
+        if (box) box.innerHTML = '';
+      });
+      if (!checks.length) {
+        if (progressFill) progressFill.style.width = '0%';
+        if (progressLabel) progressLabel.innerHTML = 'Twój postęp na karcie pracy: <strong>0%</strong>';
+      }
       saveState();
       updateProgress();
       toast('Wyczyszczono zaznaczenia i odpowiedzi na karcie pracy.');

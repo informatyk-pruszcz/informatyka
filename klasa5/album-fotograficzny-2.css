@@ -15,11 +15,12 @@ h1 em { color:#ffe2a8; font:italic 0.88em/1.12 Georgia,serif }
 .time { display:inline-block; padding:3px 13px; border:1px solid #739698; border-radius:20px }
 figure { background:#fffaf0; color:var(--ink); margin:8px; padding:12px; transform:rotate(2deg); box-shadow:-9px 8px 0 #c18c54,0 14px 30px #08282c66 }
 figure img { width:100%; height:clamp(155px,18vw,220px); object-fit:cover; display:block }
-figcaption { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font:italic 1.1em Georgia,serif }
+figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; font:italic 1.1em Georgia,serif }
 figcaption span { font:12px monospace }
 .workspace { display:grid; grid-template-columns:210px minmax(0,1fr); gap:20px; align-items:start; margin:22px 0 60px }
 .rail,.card { background:white; border:1px solid var(--line); border-radius:17px; padding:clamp(16px,2.4vw,32px); box-shadow:0 4px 18px #173f3c08 }
 .rail { position:sticky; top:12px; padding:20px }
+.rail strong { display:block; margin-bottom:6px }
 .rail a { display:block; color:var(--teal); text-decoration:none; padding:7px 0 }
 .rail a:hover { text-decoration:underline }
 .meter { margin-top:13px; padding-top:13px; border-top:1px solid var(--line) }
@@ -35,4 +36,21 @@ aside { background:#fff3d8; border-left:4px solid #b67b21; border-radius:6px; pa
 :focus-visible { outline:3px solid #b66017;outline-offset:3px }
 @media(max-width:760px){.workspace{display:block}.rail{position:static;margin-bottom:14px}.rail a{display:inline-block;margin-right:12px}.cover{grid-template-columns:1fr 0.85fr;gap:12px} }
 @media(max-width:540px){main,nav{width:calc(100% - 22px)}.cover{grid-template-columns:1fr}.cover figure{max-width:290px;margin:6px auto}.cover img{height:135px}nav{flex-wrap:wrap}nav button{font-size:14px}.rail{padding:14px}.meta label{max-width:100%}}
-@media print{@page{size:A4;margin:12mm}body{background:white;font-size:11pt}nav,.rail,figure,.time{display:none}main{width:100%}.cover,.workspace{display:block}.cover,.cover .overline,h1 em{color:black;background:white}.cover,.card{padding:8px;box-shadow:none}.card{border:none}.step,aside{break-inside:avoid}h2{break-after:avoid}h1{font-size:25pt}}
+.skip-link{position:absolute;left:-9999px;top:0;background:#143fd9;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none;z-index:99}
+.skip-link:focus{left:10px;top:10px}
+.step-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;margin:8px 0;background:#f4f7f4;border:1px solid #d9e4de;border-radius:10px}
+.step-row:has(input:checked){background:#e6f4ec;border-color:#8cbca6}
+.step-row label{display:flex;align-items:flex-start;gap:10px;flex:1 1 240px;cursor:pointer}
+.step-row input{accent-color:var(--teal);width:18px;height:18px;margin-top:3px;flex:none}
+.step-ext-link{display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--teal);color:var(--teal);font-weight:700;font-size:.9rem;text-decoration:none;min-height:40px}
+.step-ext-link:hover{background:#e6f4ec}
+body.dark{color-scheme:dark;background:#101625;color:#eff3ff;--ink:#eff3ff;--muted:#bcc9de;--teal:#a6bbff;--line:#465574}
+body.dark .rail,body.dark .card{background:#192339;border-color:#465574}
+body.dark .step,body.dark .step-row{background:#131d31;border-color:#465574;color:#eff3ff}
+body.dark .step:has(input:checked),body.dark .step-row:has(input:checked){background:#1a362f;border-color:#6ee7b7}
+body.dark aside{background:#2d2515;border-left-color:#f59e0b;color:#fef3c7}
+body.dark button,body.dark input,body.dark select{background:#192339;color:#eff3ff;border-color:#465574}
+body.dark figure{background:#192339;color:#eff3ff}
+body.dark figure a{color:#a6bbff}
+body.dark .step-ext-link:hover{background:#263654}
+@media print{@page{size:A4;margin:12mm}body{background:white;font-size:11pt}nav,.rail,figure,.time,.skip-link{display:none}main{width:100%}.cover,.workspace{display:block}.cover,.cover .overline,h1 em{color:black;background:white}.cover,.card{padding:8px;box-shadow:none}.card{border:none}.step,aside{break-inside:avoid}h2{break-after:avoid}h1{font-size:25pt}}

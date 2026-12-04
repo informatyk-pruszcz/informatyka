@@ -1,4 +1,4 @@
-import {curriculum} from '../curriculum.js?v=audit1';
+import {curriculum} from '../curriculum.js';
 import {lessonMetadata} from '../curriculum-metadata.js';
 
 const lessons = [
@@ -43,7 +43,7 @@ const lessons = [
       [5, 'Otwórz gotowe ogłoszenie', 'Zapisz i zamknij dokument. Otwórz swoją kopię. Odczytaj dzień, godzinę i salę. Jeżeli obraz zakrywa tekst, popraw układ i zapisz.']
     ],
     speDetails: [
-      'Opis kolizji bez szukania wzrokiem: w pliku startowym obraz robota ma ustawienie „Przed tekstem” i zasłania godzinę 14.00 w zdaniu „Otwarcie w piątek o 14.00 w sali 12”.',
+      'Opis kolizji bez szukania wzrokiem: w pliku startowym obraz robota ma ustawienie „Przed tekstem” i zasłania godzinę 14.00 przy akapitach „Otwarcie w piątek.” i „14.00 • sala 12”.',
       'Obsługa z klawiatury bez myszy: naciśnij Alt+F10 (Okienko zaznaczenia), wybierz obraz z listy, a następnie klawiszem Alt przejdź do karty Formatowanie → Zawijaj tekst → Kwadrat lub Położenie. Zapisaną kopię .docx możesz od razu sprawdzić lokalnie poniżej na tej karcie.'
     ],
     gradeCriteria: [

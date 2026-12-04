@@ -128,3 +128,8 @@ body.focus-mode .instructions p {font-size:15px}
   background:var(--soft);color:var(--ink)
 }
 .repair-steps li::marker {font-weight:750;color:var(--accent)}
+/* Audyt UI/UX: wyrównanie przycisku Aa/☾ oraz wyłączenie sticky na małych ekranach */
+#theme,#spe-font-toggle {min-width:36px;min-height:36px}
+@media(max-width:850px) {
+  .top {position:static}
+}

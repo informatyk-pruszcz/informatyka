@@ -4,8 +4,17 @@
   const fontKey = 'informatyka-spe-font';
   const button = document.getElementById('theme');
 
+  const supportsDark = Boolean(
+    button ||
+    document.body.classList.contains('portal-shell') ||
+    document.body.classList.contains('portal-editor') ||
+    document.body.dataset.lessonUi ||
+    document.body.hasAttribute('data-supports-dark') ||
+    document.querySelector('link[href*="lesson-theme.css"]')
+  );
+
   function applyTheme(value) {
-    const dark = value === 'dark';
+    const dark = supportsDark && value === 'dark';
     document.body.classList.toggle('dark', dark);
     if (!button) return;
     button.setAttribute('aria-pressed', String(dark));
@@ -31,7 +40,10 @@
         fontButton.id = 'spe-font-toggle';
         fontButton.type = 'button';
         fontButton.className = 'btn spe-font-toggle';
-        bar.appendChild(fontButton);
+        const host =
+          bar.querySelector('.topbar-stats, .top-actions, .portal-nav-right, .bar-spacer, .nav-actions, .topbar-inner, .top-nav-inner') ||
+          (bar.children.length === 1 && bar.firstElementChild.matches('div') ? bar.firstElementChild : bar);
+        host.appendChild(fontButton);
       }
     }
   }
@@ -84,9 +96,10 @@
     if (e.key === fontKey || e.key === null) applyFont(e.newValue);
   });
 
-  // Dostępność menu mobilnego portalu: wykluczenie ukrytego #sidebar z kolejności Tab (inert).
+  // Dostępność menu mobilnego portalu: wykluczenie ukrytego #sidebar z kolejności Tab (inert) oraz tło przyciemniające.
   const sidebar = document.getElementById('sidebar');
   const menuBtn = document.getElementById('menu');
+  const backdrop = document.getElementById('sidebar-backdrop');
   if (sidebar && menuBtn && document.body.classList.contains('portal-shell')) {
     menuBtn.setAttribute('aria-controls', 'sidebar');
     const mq = window.matchMedia('(max-width: 800px)');
@@ -95,6 +108,7 @@
       const hiddenOnMobile = mq.matches && !open;
       sidebar.inert = hiddenOnMobile;
       menuBtn.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+      if (backdrop) backdrop.hidden = !(mq.matches && open);
     };
     syncSidebar();
     mq.addEventListener('change', syncSidebar);

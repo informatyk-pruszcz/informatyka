@@ -3,27 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
     <title>Projekt: Karta Atlasu Odkrywcy • Klasa V • Word 2016</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="atlas-odkrywcy.css">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Segoe UI', system-ui, Arial, sans-serif; }
         html { scroll-behavior: smooth; }
         .wordart-text {
             background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
@@ -45,6 +30,7 @@
     </style>
 <link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
 <body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
     <!-- Toast / Notification banner -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm font-medium border border-slate-700">
@@ -54,45 +40,47 @@
 
     <!-- Top Navigation / Header -->
     <header data-portal-bar class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center space-x-3">
+                <a data-portal-return href="../#item/karta-5-atlas-odkrywcy">← Klasa V · Zadania</a>
                 <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                    <i class="fa-solid fa-compass text-white text-xl"></i>
+                    <i class="fa-solid fa-compass text-white text-xl" aria-hidden="true"></i>
                 </div>
                 <div>
                     <h1 class="font-bold text-base sm:text-lg tracking-tight leading-tight">Karta Atlasu Odkrywcy</h1>
-                    <p class="text-xs text-slate-400">Projekt podsumowujący Dział 1 • Klasa V • Word 2016</p>
+                    <p class="text-xs text-slate-300">Projekt podsumowujący Dział 1 • Klasa V • Word 2016</p>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-2 sm:space-x-3">
+            <div class="nav-actions flex flex-wrap items-center gap-2">
                 <button onclick="scrollToSection('starter-section')" class="hidden lg:flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-paste text-emerald-400"></i>
+                    <i class="fa-solid fa-paste text-emerald-400" aria-hidden="true"></i>
                     <span>Tekst startowy</span>
                 </button>
                 <button onclick="scrollToSection('symulator')" class="hidden md:flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-desktop text-blue-400"></i>
+                    <i class="fa-solid fa-desktop text-blue-400" aria-hidden="true"></i>
                     <span>Symulator Word</span>
                 </button>
                 <button onclick="scrollToSection('kroki')" class="hidden sm:flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-list-ol text-amber-400"></i>
+                    <i class="fa-solid fa-list-ol text-amber-400" aria-hidden="true"></i>
                     <span>Kroki (30 min)</span>
                 </button>
                 <button onclick="scrollToSection('wymagania')" class="hidden xl:flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">
-                    <i class="fa-solid fa-graduation-cap text-purple-400"></i>
+                    <i class="fa-solid fa-graduation-cap text-purple-400" aria-hidden="true"></i>
                     <span>Oceny</span>
                 </button>
                 <button onclick="copyStarterText()" class="flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-md shadow-blue-600/20 transition">
-                    <i class="fa-solid fa-copy"></i>
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
                     <span>Kopiuj bazę tekstu</span>
                 </button>
+                <button type="button" id="theme" aria-pressed="false">Ciemny motyw</button>
+                <button type="button" onclick="resetStudent()" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg border border-slate-700 transition" title="Wyczyść dane i odhaczenia dla nowego ucznia">🔄 Nowy uczeń</button>
             </div>
         </div>
     </header>
 
     <!-- Main Content Layout -->
-    <nav aria-label="Powrót do portalu" class="max-w-7xl w-full mx-auto px-4 pt-4"><a data-portal-return class="text-blue-700 underline" href="../#item/karta-5-atlas-odkrywcy">← Klasa V · Zadania praktyczne</a></nav>
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <main id="main-content" tabindex="-1" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
 
         <!-- Hero Card Info Banner -->
         <section class="bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 rounded-3xl text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
@@ -117,11 +105,11 @@
                 <!-- Quick Student Data Input -->
                 <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center bg-white/10 p-4 rounded-2xl backdrop-blur-md border border-white/10">
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Imię i nazwisko (lub para):</label>
+                        <label for="student-name" class="block text-xs font-medium text-slate-300 mb-1">Imię i nazwisko (lub para):</label>
                         <input type="text" id="student-name" placeholder="np. Jan Kowalski" class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Wybierz temat karty:</label>
+                        <label for="student-topic" class="block text-xs font-medium text-slate-300 mb-1">Wybierz temat karty:</label>
                         <select id="student-topic" onchange="changeTopicPreset()" class="w-full bg-slate-900/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
                             <option value="tatry">🏔️ Wyprawa w Tatry Wysokie</option>
                             <option value="wilk">🐺 Wilk szary w polskich lasach</option>
@@ -129,11 +117,11 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Klasa i stanowisko:</label>
+                        <label for="student-class" class="block text-xs font-medium text-slate-300 mb-1">Klasa i stanowisko:</label>
                         <input type="text" id="student-class" placeholder="np. V a • Stanowisko 7" class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1">Data projektu:</label>
+                        <label for="student-date" class="block text-xs font-medium text-slate-300 mb-1">Data projektu:</label>
                         <input type="date" id="student-date" class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
                     </div>
                 </div>
@@ -152,7 +140,7 @@
                         <p class="text-xs text-slate-500">Masz tylko 30 minut! Zamiast pisać wszystko ręcznie, skopiuj poniższy nieuporządkowany tekst do Worda i skup się na formatowaniu, stylach, listach i tabeli.</p>
                     </div>
                 </div>
-                <button onclick="copyStarterText()" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center space-x-2">
+                <button onclick="copyStarterText()" class="shrink-0 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center space-x-2">
                     <i class="fa-solid fa-copy"></i>
                     <span>Kopiuj surowy tekst do Worda</span>
                 </button>
@@ -211,7 +199,7 @@ Zanotuj wyniki obserwacji w tabeli.
                 <div id="virtual-page" class="bg-[#fefce8] border-4 border-double border-blue-900 w-[680px] min-h-[920px] p-8 sm:p-10 shadow-2xl relative rounded-sm text-slate-800 transition-all duration-300">
                     
                     <!-- Top Watermark Info -->
-                    <div class="text-[10px] text-slate-400 border-b border-slate-300/80 pb-1.5 mb-4 flex justify-between items-center font-mono">
+                    <div class="text-xs text-slate-600 border-b border-slate-300/80 pb-1.5 mb-4 flex justify-between items-center font-mono">
                         <span id="page-student-header">Autor: Niepodpisano</span>
                         <span>Plik: Atlas_Odkrywcy_Imie_Nazwisko.docx</span>
                     </div>
@@ -238,7 +226,7 @@ Zanotuj wyniki obserwacji w tabeli.
                             </div>
 
                             <!-- Paragraph with first-line indent, B/I/U, and Hard Spaces -->
-                            <p class="indent-6">
+                            <p id="sim-desc-p" class="indent-6">
                                 <span class="format-mark hidden">→</span><strong class="text-blue-950">Tatrzański Park Narodowy</strong> zajmuje powierzchnię ponad <strong>211<span class="format-mark hidden">°</span>km</strong> kwadratowych i<span class="format-mark hidden">°</span>chroni unikalną przyrodę wysokogórską. Najwyższym szczytem w<span class="format-mark hidden">°</span>Polsce są <span class="underline decoration-blue-600 font-semibold">Rysy</span> o<span class="format-mark hidden">°</span>wysokości <strong>2499<span class="format-mark hidden">°</span>m</strong> n.p.m., a<span class="format-mark hidden">°</span>na szlaku można spotkać <em>kozicę</em> oraz <em>świstaka</em>. Każda wyprawa wymaga dobrego przygotowania i<span class="format-mark hidden">°</span>trwa minimum <strong>180<span class="format-mark hidden">°</span>min</strong>.<span class="format-mark hidden">¶</span>
                             </p>
                         </div>
@@ -254,7 +242,7 @@ Zanotuj wyniki obserwacji w tabeli.
                             <!-- Left: Heading 2 + Multilevel List -->
                             <div class="bg-white/70 p-3 rounded-xl border border-slate-200/80">
                                 <h5 class="font-bold text-indigo-800 text-xs mb-1.5">Wyposażenie badacza (Nagłówek 2)<span class="format-mark hidden">¶</span></h5>
-                                <ul class="list-disc list-inside space-y-1 text-slate-700 font-medium">
+                                <ul id="sim-equip-list" class="list-disc list-inside space-y-1 text-slate-700 font-medium">
                                     <li>Sprzęt obserwacyjny<span class="format-mark hidden">¶</span>
                                         <ul class="list-[circle] list-inside pl-5 font-normal text-slate-600 space-y-0.5 mt-0.5">
                                             <li><span class="format-mark hidden">→</span>lornetka terenowa<span class="format-mark hidden">¶</span></li>
@@ -273,7 +261,7 @@ Zanotuj wyniki obserwacji w tabeli.
                             <!-- Right: Heading 2 + Numbered List with inserted step 2 -->
                             <div class="bg-white/70 p-3 rounded-xl border border-slate-200/80">
                                 <h5 class="font-bold text-indigo-800 text-xs mb-1.5">Kolejność działań na szlaku (Nagłówek 2)<span class="format-mark hidden">¶</span></h5>
-                                <ol class="list-decimal list-inside space-y-1 text-slate-700">
+                                <ol id="sim-steps-list" class="list-decimal list-inside space-y-1 text-slate-700">
                                     <li>Sprawdź prognozę pogody i<span class="format-mark hidden">°</span>mapę.<span class="format-mark hidden">¶</span></li>
                                     <li class="bg-emerald-50 text-emerald-900 font-medium px-1 rounded border border-emerald-200" title="Automatycznie dopisany punkt!">Poinformuj opiekuna o<span class="format-mark hidden">°</span>trasie wyjścia.<span class="format-mark hidden">¶</span></li>
                                     <li>Przygotuj sprzęt pomiarowy.<span class="format-mark hidden">¶</span></li>
@@ -304,7 +292,7 @@ Zanotuj wyniki obserwacji w tabeli.
                                     <th class="py-1.5 px-2 border border-slate-400 bg-indigo-100">+ Pogoda</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-slate-700">
+                            <tbody id="sim-table-body" class="text-slate-700">
                                 <tr>
                                     <td class="py-1.5 px-2 border border-slate-300 font-medium">Punkt widokowy</td>
                                     <td class="py-1.5 px-2 border border-slate-300 text-center">09:00</td>
@@ -337,7 +325,7 @@ Zanotuj wyniki obserwacji w tabeli.
                         </div>
                         <div class="inline-flex items-center space-x-2 bg-indigo-100 border-2 border-indigo-500 text-indigo-950 px-3.5 py-1.5 rounded-2xl rounded-bl-none shadow-sm text-xs font-medium">
                             <span>💬</span>
-                            <span><strong>Bonus Mistrza (Dymek):</strong> Czy wiesz, że świstak śpi aż 6<span class="format-mark hidden">°</span>miesięcy?</span>
+                            <span id="sim-bonus-text"><strong>Bonus Mistrza (Dymek):</strong> Czy wiesz, że świstak śpi aż 6<span class="format-mark hidden">°</span>miesięcy?</span>
                         </div>
                     </div>
 
@@ -356,7 +344,7 @@ Zanotuj wyniki obserwacji w tabeli.
                     <i class="fa-solid fa-eye text-blue-600"></i>
                     <span>Kliknij przycisk <strong>„¶ Pokaż wszystko”</strong> nad stroną, aby zobaczyć, gdzie nauczyciel sprawdzi twarde spacje (<code>°</code>), wcięcia (<code>→</code>) i miękki enter (<code>↵</code>)!</span>
                 </div>
-                <button onclick="triggerSimulateSave()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg transition shadow">
+                <button onclick="triggerSimulateSave()" class="bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-lg transition shadow">
                     <i class="fa-solid fa-floppy-disk mr-1.5"></i> Symuluj Zapis (Ctrl + S)
                 </button>
             </div>
@@ -404,7 +392,7 @@ Zanotuj wyniki obserwacji w tabeli.
                         <ul class="text-xs text-slate-600 space-y-2 leading-relaxed list-disc list-inside">
                             <li>Wklej tekst bazowy. Wierszowi <code>1. Charakterystyka i opis</code> nadaj styl <strong>Nagłówek 1</strong>.</li>
                             <li>W akapicie opisu ustaw <strong>wcięcie pierwszego wiersza</strong>, wyjustuj tekst (<kbd class="bg-slate-100 border px-1 rounded">Ctrl+J</kbd>) i użyj <strong>B</strong>, <em>I</em>, <u>U</u>.</li>
-                            <li>Wstaw <strong>twarde spacje</strong> (<kbd class="bg-amber-100 border border-amber-300 px-1 rounded font-mono">Ctrl+Shift+Spacja</kbd>) przy jednostkach (<code>211 km</code>, <code>2499 m</code>, <code>180 min</code>) i spójnikach (<code>w</code>, <code>i</code>, <code>o</code>).</li>
+                            <li>Wstaw <strong>twarde spacje</strong> (<kbd class="bg-amber-100 border border-amber-300 px-1 rounded font-mono">Ctrl+Shift+Spacja</kbd>) przy jednostkach (<code>211 km</code>, <code>2499 m</code>, <code>180 min</code>) oraz jednoliterowych spójnikach i przyimkach (<code>w</code>, <code>i</code>, <code>o</code>).</li>
                             <li>Wstaw zdjęcie (<strong>Wstawianie → Obrazy</strong>), zmniejsz narożnikiem z <kbd class="bg-slate-100 border px-1 rounded">Shift</kbd> i ustaw <strong>Zawijaj tekst → Kwadrat</strong>.</li>
                         </ul>
                     </div>
@@ -573,7 +561,7 @@ Zanotuj wyniki obserwacji w tabeli.
                         <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">KOŁO RATUNKOWE WORD 2016</span>
                         <h3 class="text-xl font-bold text-slate-900 mt-2">Miniściąga wszystkich narzędzi Działu 1</h3>
                     </div>
-                    <input type="text" id="cheat-search" oninput="filterCheatSheet()" placeholder="Szukaj (np. twarda spacja, scal)..." class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 w-full sm:w-72 focus:outline-none focus:border-blue-500">
+                    <input type="text" id="cheat-search" aria-label="Szukaj w miniściądze" oninput="filterCheatSheet()" placeholder="Szukaj (np. twarda spacja, scal)..." class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 w-full sm:w-72 focus:outline-none focus:border-blue-500">
                 </div>
 
                 <div class="overflow-x-auto">
@@ -686,24 +674,79 @@ Zanotuj wyniki obserwacji w tabeli.
 
     <!-- Application Script -->
     <script>
+        const ATLAS_KEY = 'inf-pruszcz-k5-atlas-odkrywcy-v1';
+        const mk = (sym) => `<span class="format-mark${simState.marks ? '' : ' hidden'}">${sym}</span>`;
         // Presets for the 3 selectable adventure topics
         const topicPresets = {
             tatry: {
                 wordart: "ATLAS ODKRYWCY: TATRZAŃSKI SZLAK",
                 imgText: "Tatry+Wysokie",
-                raw: `1. Charakterystyka i opis\nTatrzański Park Narodowy zajmuje powierzchnię ponad 211 km kwadratowych i chroni unikalną przyrodę wysokogórską. Najwyższym szczytem w Polsce są Rysy o wysokości 2499 m n.p.m., a na szlaku można spotkać kozicę oraz świstaka. Każda wyprawa wymaga dobrego przygotowania i trwa minimum 180 min.\n2. Niezbędnik i zasady terenowe\nWyposażenie badacza\nSprzęt obserwacyjny\nlornetka\naparat fotograficzny\nProwiant i bezpieczeństwo\nwoda w bidonie\napteczka i mapa\nKolejność działań na szlaku\nSprawdź prognozę pogody i mapę.\nPrzygotuj sprzęt pomiarowy.\nZanotuj wyniki obserwacji w tabeli.\n3. Karta obserwacji terenowej`
+                raw: `1. Charakterystyka i opis\nTatrzański Park Narodowy zajmuje powierzchnię ponad 211 km kwadratowych i chroni unikalną przyrodę wysokogórską. Najwyższym szczytem w Polsce są Rysy o wysokości 2499 m n.p.m., a na szlaku można spotkać kozicę oraz świstaka. Każda wyprawa wymaga dobrego przygotowania i trwa minimum 180 min.\n2. Niezbędnik i zasady terenowe\nWyposażenie badacza\nSprzęt obserwacyjny\nlornetka\naparat fotograficzny\nProwiant i bezpieczeństwo\nwoda w bidonie\napteczka i mapa\nKolejność działań na szlaku\nSprawdź prognozę pogody i mapę.\nPrzygotuj sprzęt pomiarowy.\nZanotuj wyniki obserwacji w tabeli.\n3. Karta obserwacji terenowej`,
+                descHtml: () => `${mk('→')}<strong class="text-blue-950">Tatrzański Park Narodowy</strong> zajmuje powierzchnię ponad <strong>211${mk('°')}km</strong> kwadratowych i${mk('°')}chroni unikalną przyrodę wysokogórską. Najwyższym szczytem w${mk('°')}Polsce są <span class="underline decoration-blue-600 font-semibold">Rysy</span> o${mk('°')}wysokości <strong>2499${mk('°')}m</strong> n.p.m., a${mk('°')}na szlaku można spotkać <em>kozicę</em> oraz <em>świstaka</em>. Każda wyprawa wymaga dobrego przygotowania i${mk('°')}trwa minimum <strong>180${mk('°')}min</strong>.${mk('¶')}`,
+                equip: [
+                    ['Sprzęt obserwacyjny', ['lornetka terenowa', 'aparat fotograficzny']],
+                    ['Prowiant i bezpieczeństwo', ['woda w°bidonie', 'apteczka i°mapa']]
+                ],
+                steps: ['Sprawdź prognozę pogody i°mapę.', 'Poinformuj opiekuna o°trasie wyjścia.', 'Przygotuj sprzęt pomiarowy.', 'Zanotuj wyniki obserwacji w°tabeli.'],
+                table: [
+                    ['Punkt widokowy', '09:00', 'Widoczność 15°km', 'Słonecznie'],
+                    ['Dolina leśna (Ulubione)', '11:30', 'Temperatura 14°st. C', 'Lekki wiatr'],
+                    ['+ Staw górski (Nowy wiersz)', '13:15', 'Głębokość 30°m', 'Chmury']
+                ],
+                bonus: () => `<strong>Bonus Mistrza (Dymek):</strong> Czy wiesz, że świstak śpi aż 6${mk('°')}miesięcy?`
             },
             wilk: {
                 wordart: "ATLAS ODKRYWCY: TROPEM WILKA",
                 imgText: "Wilk+Szary",
-                raw: `1. Charakterystyka i opis\nWilk szary to drapieżny ssak, który przemierza w polskich lasach dystans ponad 25 km w ciągu jednej doby. Dorosły osobnik waży około 45 kg i żyje w rodzinnej grupie zwanej watahą. Obserwacja tropów w lesie wymaga ciszy i trwa minimum 120 min.\n2. Niezbędnik i zasady terenowe\nWyposażenie badacza\nSprzęt obserwacyjny\nlornetka leśna\nmiarka do tropów\nProwiant i bezpieczeństwo\nciepła herbata w termosie\nkompas i latarka\nKolejność działań na szlaku\nSprawdź mapę leśnictwa i pogodę.\nZnajdź ślady łap na ścieżce.\nZanotuj wyniki pomiaru w tabeli.\n3. Karta obserwacji terenowej`
+                raw: `1. Charakterystyka i opis\nWilk szary to drapieżny ssak, który przemierza w polskich lasach dystans ponad 25 km w ciągu jednej doby. Dorosły osobnik waży około 45 kg i żyje w rodzinnej grupie zwanej watahą. Obserwacja tropów w lesie wymaga ciszy i trwa minimum 120 min.\n2. Niezbędnik i zasady terenowe\nWyposażenie badacza\nSprzęt obserwacyjny\nlornetka leśna\nmiarka do tropów\nProwiant i bezpieczeństwo\nciepła herbata w termosie\nkompas i latarka\nKolejność działań na szlaku\nSprawdź mapę leśnictwa i pogodę.\nZnajdź ślady łap na ścieżce.\nZanotuj wyniki pomiaru w tabeli.\n3. Karta obserwacji terenowej`,
+                descHtml: () => `${mk('→')}<strong class="text-blue-950">Wilk szary</strong> to drapieżny ssak, który przemierza w${mk('°')}polskich lasach dystans ponad <strong>25${mk('°')}km</strong> w${mk('°')}ciągu jednej doby. Dorosły osobnik waży około <strong>45${mk('°')}kg</strong> i${mk('°')}żyje w${mk('°')}rodzinnej grupie zwanej <span class="underline decoration-blue-600 font-semibold">watahą</span>. Obserwacja tropów w${mk('°')}lesie wymaga <em>ciszy</em> i${mk('°')}trwa minimum <strong>120${mk('°')}min</strong>.${mk('¶')}`,
+                equip: [
+                    ['Sprzęt obserwacyjny', ['lornetka leśna', 'miarka do tropów']],
+                    ['Prowiant i bezpieczeństwo', ['ciepła herbata w°termosie', 'kompas i°latarka']]
+                ],
+                steps: ['Sprawdź mapę leśnictwa i°pogodę.', 'Zachowaj ciszę i°nie zbaczaj ze szlaku.', 'Znajdź ślady łap na ścieżce.', 'Zanotuj wyniki pomiaru w°tabeli.'],
+                table: [
+                    ['Polana północna', '08:30', 'Ślad łapy 10°cm', 'Mgła'],
+                    ['Leśny dukt (Ulubione)', '10:15', 'Długość kroku 80°cm', 'Bez wiatru'],
+                    ['+ Strumień (Nowy wiersz)', '12:00', '3°tropy przy brzegu', 'Przejaśnienia']
+                ],
+                bonus: () => `<strong>Bonus Mistrza (Dymek):</strong> Czy wiesz, że wycie wilka słychać aż z${mk('°')}10${mk('°')}km?`
             },
             baltyk: {
                 wordart: "ATLAS ODKRYWCY: TAJEMNICE BAŁTYKU",
                 imgText: "Morze+Baltyckie",
-                raw: `1. Charakterystyka i opis\nMorze Bałtyckie ma polską linię brzegową o długości aż 500 km i kryje niezwykłe skarby przyrody. Średnia głębokość tego morza wynosi 52 m, a na piaszczystych plażach można zaobserwować fokę szarą oraz znaleźć bursztyn. Pieszy patrol wybrzeża trwa minimum 90 min.\n2. Niezbędnik i zasady terenowe\nWyposażenie badacza\nSprzęt obserwacyjny\nlornetka morska\nsiatka i lupa do bursztynu\nProwiant i bezpieczeństwo\nwoda w bidonie\nkurtka przeciwwiatrowa\nKolejność działań na szlaku\nSprawdź siłę wiatru i mapę wybrzeża.\nPrzygotuj dziennik obserwacji.\nZanotuj wyniki pomiarów w tabeli.\n3. Karta obserwacji terenowej`
+                raw: `1. Charakterystyka i opis\nMorze Bałtyckie ma polską linię brzegową o długości aż 500 km i kryje niezwykłe skarby przyrody. Średnia głębokość tego morza wynosi 52 m, a na piaszczystych plażach można zaobserwować fokę szarą oraz znaleźć bursztyn. Pieszy patrol wybrzeża trwa minimum 90 min.\n2. Niezbędnik i zasady terenowe\nWyposażenie badacza\nSprzęt obserwacyjny\nlornetka morska\nsiatka i lupa do bursztynu\nProwiant i bezpieczeństwo\nwoda w bidonie\nkurtka przeciwwiatrowa\nKolejność działań na szlaku\nSprawdź siłę wiatru i mapę wybrzeża.\nPrzygotuj dziennik obserwacji.\nZanotuj wyniki pomiarów w tabeli.\n3. Karta obserwacji terenowej`,
+                descHtml: () => `${mk('→')}<strong class="text-blue-950">Morze Bałtyckie</strong> ma polską linię brzegową o${mk('°')}długości aż <strong>500${mk('°')}km</strong> i${mk('°')}kryje niezwykłe skarby przyrody. Średnia głębokość tego morza wynosi <strong>52${mk('°')}m</strong>, a${mk('°')}na piaszczystych plażach można zaobserwować <em>fokę szarą</em> oraz znaleźć <span class="underline decoration-blue-600 font-semibold">bursztyn</span>. Pieszy patrol wybrzeża trwa minimum <strong>90${mk('°')}min</strong>.${mk('¶')}`,
+                equip: [
+                    ['Sprzęt obserwacyjny', ['lornetka morska', 'siatka i°lupa do bursztynu']],
+                    ['Prowiant i bezpieczeństwo', ['woda w°bidonie', 'kurtka przeciwwiatrowa']]
+                ],
+                steps: ['Sprawdź siłę wiatru i°mapę wybrzeża.', 'Zachowaj bezpieczny dystans od fok.', 'Przygotuj dziennik obserwacji.', 'Zanotuj wyniki pomiarów w°tabeli.'],
+                table: [
+                    ['Wydma wschodnia', '09:30', 'Wiatr 25°km/h', 'Słonecznie'],
+                    ['Brzeg klifowy (Ulubione)', '11:00', 'Temperatura wody 16°st. C', 'Lekka fala'],
+                    ['+ Ujście rzeki (Nowy wiersz)', '12:45', 'Zasolenie 7°promili', 'Chmury']
+                ],
+                bonus: () => `<strong>Bonus Mistrza (Dymek):</strong> Czy wiesz, że bałtycki bursztyn ma ok. 40${mk('°')}mln lat?`
             }
         };
+
+        function fmtNbsp(txt) {
+            return String(txt).replace(/°/g, mk('°'));
+        }
+
+        function saveAtlasState() {
+            try {
+                const payload = {
+                    name: document.getElementById('student-name').value,
+                    topic: document.getElementById('student-topic').value,
+                    cls: document.getElementById('student-class').value,
+                    date: document.getElementById('student-date').value,
+                    checks: [...document.querySelectorAll('.checklist-item')].map(c => c.checked)
+                };
+                localStorage.setItem(ATLAS_KEY, JSON.stringify(payload));
+            } catch {}
+        }
 
         function showToast(message, isSuccess = true) {
             const toast = document.getElementById('toast');
@@ -726,17 +769,79 @@ Zanotuj wyniki obserwacji w tabeli.
             const val = e.target.value.trim();
             document.getElementById('page-student-header').textContent = val ? `Autor: ${val}` : 'Autor: Niepodpisano';
             document.getElementById('sim-footer-author').textContent = val ? `${val}, Klasa V` : 'Jan Kowalski, Klasa V';
+            saveAtlasState();
         });
+        document.getElementById('student-class').addEventListener('input', saveAtlasState);
+        document.getElementById('student-date').addEventListener('input', saveAtlasState);
 
-        // Switch topic preset
-        function changeTopicPreset() {
+        // Simulator interactive feature toggles
+        const simState = { page: true, marks: false, wrap: true, table: true, shape: true };
+
+        // Switch topic preset (updates full virtual page preview!)
+        function changeTopicPreset(silent = false) {
             const topic = document.getElementById('student-topic').value;
-            const preset = topicPresets[topic];
+            const preset = topicPresets[topic] || topicPresets.tatry;
             document.getElementById('raw-starter-box').textContent = preset.raw;
             document.getElementById('sim-wordart').textContent = preset.wordart;
             const imgLabel = decodeURIComponent(String(preset.imgText || '').replace(/\+/g, ' '));
             document.getElementById('sim-img').src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="100%" height="100%" fill="#1e40af"/><text x="50%" y="52%" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">${imgLabel.replace(/[<>&]/g, '')}</text></svg>`)}`;
-            showToast(`Zmieniono temat projektu: ${preset.wordart}`);
+            document.getElementById('sim-desc-p').innerHTML = preset.descHtml();
+            document.getElementById('sim-equip-list').innerHTML = preset.equip.map(([grp, items]) =>
+                `<li>${grp}${mk('¶')}<ul class="list-[circle] list-inside pl-5 font-normal text-slate-600 space-y-0.5 mt-0.5">${items.map(it => `<li>${mk('→')}${fmtNbsp(it)}${mk('¶')}</li>`).join('')}</ul></li>`
+            ).join('');
+            document.getElementById('sim-steps-list').innerHTML = preset.steps.map((st, idx) =>
+                idx === 1
+                    ? `<li class="bg-emerald-50 text-emerald-900 font-medium px-1 rounded border border-emerald-200" title="Automatycznie dopisany punkt!">${fmtNbsp(st)}${mk('¶')}</li>`
+                    : `<li>${fmtNbsp(st)}${mk('¶')}</li>`
+            ).join('');
+            document.getElementById('sim-table-body').innerHTML = preset.table.map((row, idx) => {
+                const trCls = idx === 1 ? `id="sim-shaded-row" class="${simState.table ? 'bg-amber-100/90 ' : ''}font-semibold text-amber-950"` : '';
+                const c0Cls = idx === 2 ? 'py-1.5 px-2 border border-slate-300 text-emerald-800 font-medium' : 'py-1.5 px-2 border border-slate-300 font-medium';
+                return `<tr ${trCls}><td class="${c0Cls}">${fmtNbsp(row[0])}</td><td class="py-1.5 px-2 border border-slate-300 text-center">${row[1]}</td><td class="py-1.5 px-2 border border-slate-300">${fmtNbsp(row[2])}</td><td class="py-1.5 px-2 border border-slate-300 text-center">${row[3]}</td></tr>`;
+            }).join('');
+            document.getElementById('sim-bonus-text').innerHTML = preset.bonus();
+            if (!silent) {
+                saveAtlasState();
+                showToast(`Zmieniono temat projektu: ${preset.wordart}`);
+            }
+        }
+
+        function resetStudent() {
+            if (!window.confirm('Wyczyścić metryczkę, wybór tematu i checklistę dla nowego ucznia?')) return;
+            try { localStorage.removeItem(ATLAS_KEY); } catch {}
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-class').value = '';
+            document.getElementById('student-date').value = '';
+            document.getElementById('student-topic').value = 'tatry';
+            document.getElementById('page-student-header').textContent = 'Autor: Niepodpisano';
+            document.getElementById('sim-footer-author').textContent = 'Jan Kowalski, Klasa V';
+            document.querySelectorAll('.checklist-item').forEach(c => { c.checked = false; });
+            changeTopicPreset(true);
+            updateChecklist(true);
+            showToast('Stanowisko gotowe dla nowego ucznia.');
+        }
+
+        function loadAtlasState() {
+            try {
+                const raw = localStorage.getItem(ATLAS_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (typeof d.name === 'string') {
+                    document.getElementById('student-name').value = d.name;
+                    document.getElementById('page-student-header').textContent = d.name.trim() ? `Autor: ${d.name.trim()}` : 'Autor: Niepodpisano';
+                    document.getElementById('sim-footer-author').textContent = d.name.trim() ? `${d.name.trim()}, Klasa V` : 'Jan Kowalski, Klasa V';
+                }
+                if (typeof d.cls === 'string') document.getElementById('student-class').value = d.cls;
+                if (typeof d.date === 'string') document.getElementById('student-date').value = d.date;
+                if (d.topic && topicPresets[d.topic]) {
+                    document.getElementById('student-topic').value = d.topic;
+                    changeTopicPreset(true);
+                }
+                if (Array.isArray(d.checks)) {
+                    document.querySelectorAll('.checklist-item').forEach((c, i) => { c.checked = d.checks[i] === true; });
+                    updateChecklist(true);
+                }
+            } catch {}
         }
 
         // Copy raw starter text to clipboard
@@ -754,9 +859,6 @@ Zanotuj wyniki obserwacji w tabeli.
             }
             document.body.removeChild(textarea);
         }
-
-        // Simulator interactive feature toggles
-        const simState = { page: true, marks: false, wrap: true, table: true, shape: true };
 
         function toggleSimFeature(feature) {
             simState[feature] = !simState[feature];
@@ -820,7 +922,7 @@ Zanotuj wyniki obserwacji w tabeli.
             showToast(`Symulacja zapisu. W Wordzie zapisz plik jako Atlas_Odkrywcy_${name.replace(/\s+/g, '_')}.docx (Ctrl + S)`);
         }
 
-        function updateChecklist() {
+        function updateChecklist(silent = false) {
             const items = document.querySelectorAll('.checklist-item');
             let checked = 0;
             items.forEach(i => { if (i.checked) checked++; });
@@ -830,11 +932,14 @@ Zanotuj wyniki obserwacji w tabeli.
             const banner = document.getElementById('mission-success-banner');
             if (checked === items.length) {
                 banner.classList.remove('hidden');
-                showToast("Gratulacje! Wszystkie 5 etapów Karty Atlasu ukończone!");
+                if (!silent) showToast("Gratulacje! Wszystkie 5 etapów Karty Atlasu ukończone!");
             } else {
                 banner.classList.add('hidden');
             }
+            if (!silent) saveAtlasState();
         }
+
+        window.addEventListener('DOMContentLoaded', loadAtlasState);
 
         function filterCheatSheet() {
             const q = document.getElementById('cheat-search').value.toLowerCase();

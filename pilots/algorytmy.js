@@ -20,10 +20,10 @@ function algorithmTrace(i,values,target,fix=true) {
     }
     if(a===1)add('Liczba 1 ma pusty rozkład','Brak czynników pierwszych',1);
   }
-  if(i===2){let x=a,y=b;while(y){const r=x%y;add('Zastąp parę ('+x+', '+y+')','nowe a = '+y+', nowe b = '+x+' % '+y,r);[x,y]=[y,r];}if(!states.length)add('Pętla kończy się od razu','b = 0, NWD = '+x,0);states.at(-1).data+=' · NWD = '+x;}
+  if(i===2){let x=a,y=b;while(y){const r=x%y;add('Zastąp parę ('+x+', '+y+')','nowe a = '+y+', nowe b = '+x+' % '+y,r);[x,y]=[y,r];}if(!states.length)add('Pętla kończy się od razu','b = 0',0);states.at(-1).data+=' · NWD = '+x;}
   if(i===3){
     let index=-1;
-    for(let j=0;j<values.length;j++){const yes=values[j]===target;add('Sprawdź indeks '+j,values[j]+(yes?' = ':' ≠ ')+target,j);if(yes){index=j;break}}
+    for(let j=0;j<values.length;j++){const yes=values[j]===target;add('Sprawdź kolejny element ('+values[j]+')',values[j]+(yes?' = ':' ≠ ')+target,j);if(yes){index=j;break}}
     if(!states.length)add('Lista jest pusta','Brak sprawdzanego indeksu',-1);
     states.at(-1).data+=' · wynik = '+index;
   }
@@ -52,10 +52,10 @@ function parseAlgInput(i,text,target) {
 pilots.algorytmy={
   name:'Laboratorium algorytmów',tasks:algorithmTasks,
   render(i,task) {
-    const s=state();s.values??=task.example;s.target??='4';s.step??=0;s.fixed??='short';
+    const s=state();s.values??=task.example;s.target??='2';s.step??=0;s.fixed??='short';
     s.seed??=0;
     $('#activity').innerHTML=field('values','Dane wejściowe (liczby oddziel przecinkami)',task.example)
-      +(i===3?field('target','Szukana liczba','4'):'')
+      +(i===3?field('target','Szukana liczba','2'):'')
       +(i===4?'<label>Granica przeszukiwania <select id="bound">'+options([['short','n − 1 (pomiń ostatni element)'],['full','n (uwzględnij ostatni element)']],s.fixed)+'</select></label>':'')
       +'<button id="variant">Zmień przykład</button> <button id="start">Uruchom od początku</button>'
       +'<p>Numer wariantu: '+s.seed+'</p><pre>'+escapeText(task.code)+'</pre><div id="trace"></div>';
