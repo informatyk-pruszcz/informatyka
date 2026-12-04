@@ -12,11 +12,11 @@
     background:var(--night); color:var(--light-ink);
   }
   body.dark figure svg text:not([fill]) {fill:currentColor;}
-  body.dark #theme,body.dark #theme:hover,body.dark #spe-font-toggle,body.dark #spe-font-toggle:hover {
+  body.dark #theme,body.dark #theme:hover,body.dark #spe-font-toggle,body.dark #spe-font-toggle:hover,body.dark #spe-comfort-toggle,body.dark #spe-comfort-toggle:hover {
     color:var(--light-ink);background:var(--panel);border:1px solid var(--night-line);
   }
-  body.dark #theme[aria-pressed=true],body.dark #spe-font-toggle[aria-pressed=true]{box-shadow:inset 0 -3px var(--link);}
-  body.dark #theme:focus-visible,body.dark #spe-font-toggle:focus-visible {outline:3px solid var(--link);outline-offset:2px;}
+  body.dark #theme[aria-pressed=true],body.dark #spe-font-toggle[aria-pressed=true],body.dark #spe-comfort-toggle[aria-expanded=true],body.dark #spe-comfort-toggle.has-active{box-shadow:inset 0 -3px var(--link);}
+  body.dark #theme:focus-visible,body.dark #spe-font-toggle:focus-visible,body.dark #spe-comfort-toggle:focus-visible {outline:3px solid var(--link);outline-offset:2px;}
 
   body.dark[data-lesson-ui="channels"] :is(section,dialog,button:not(.primary),summary,kbd,input),
   body.dark[data-lesson-ui="pilots"] :is(article,fieldset,input,select,textarea,button:not(.primary)),
@@ -30,7 +30,7 @@
   body.dark[data-lesson-ui="keyboard"] .hint {color:#173b31;}
   body.dark[data-lesson-ui="keyboard"] .level.current {outline:2px solid var(--link);outline-offset:-2px;}
   body.dark[data-lesson-ui="keyboard"] .stars {color:#ffe093;}
-  body.dark[data-lesson-ui="keyboard"] button[aria-pressed="true"]:not(#theme):not(#spe-font-toggle) {background:#134e4a;color:#ccfbf1;border-color:#2dd4bf;}
+  body.dark[data-lesson-ui="keyboard"] button[aria-pressed="true"]:not(#theme):not(#spe-font-toggle):not(#spe-comfort-toggle):not(.spe-scale-btn) {background:#134e4a;color:#ccfbf1;border-color:#2dd4bf;}
   body.dark[data-lesson-ui="keyboard"] .entry {caret-color:#67e8f9;}
   body.dark[data-lesson-ui="keyboard"] .entry:focus {background:#142830;border-color:var(--link);}
   body.dark[data-lesson-ui="keyboard"] .char.done {background:#134e4a;color:#99f6e4;}

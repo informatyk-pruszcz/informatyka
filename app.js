@@ -5,6 +5,7 @@ import {aiWriting} from './ai-writing.js';
 import {grade5Worksheets,extraWorksheets,isWorksheet,isExtraWorksheet} from './worksheet-catalog.js';
 let lessonRenderId = 0;
 import {mountWorksheet as loadWorksheet} from './src/features/worksheet-host.js';
+import {openProgressModal} from './src/features/student-progress.js';
 import {modularNotes} from './src/content/lessons.js';
 import {notePracticeLink} from './src/components/practice-link.js';
 function mountWorksheet(id,host,renderId){return loadWorksheet(id,host,{isCurrent:()=>renderId===lessonRenderId,toast});}
@@ -260,6 +261,7 @@ modal(id?'Edytuj materiał':'Nowy materiał',`<form id="edit-form"><div class="f
 $('#classes').innerHTML=[4,5,6,7,8].map(g=>`<a href="#class/${g}"><span class="grade-dot" style="${color(g)}">${g}</span>Klasa ${classNumerals[g]}</a>`).join('');
 $('#search-form').onsubmit=e=>{e.preventDefault();query=$('#search').value.trim();grade=type=tag=section='';fromSearch=true;nav('library');};
 $('#menu').onclick=()=>setMenuOpen(!document.body.classList.contains('menu-open'));
+if($('#student-progress-btn'))$('#student-progress-btn').onclick=()=>{setMenuOpen(false);openProgressModal($('#dialog'),$('#dialog-content'),toast);};
 if($('#close-sidebar'))$('#close-sidebar').onclick=()=>{setMenuOpen(false);$('#menu').focus();};
 if($('#sidebar-backdrop'))$('#sidebar-backdrop').onclick=()=>setMenuOpen(false);
 document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('#sidebar,#menu'))setMenuOpen(false);});

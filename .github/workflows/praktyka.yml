@@ -25,6 +25,7 @@ jobs:
           fi
       - name: Sprawdź scenariusze ucznia i dostępność
         run: |
+          node scripts/check-site-size.mjs
           node scripts/validate-content.mjs
           node scripts/validate-agent-setup.mjs
           node scripts/test-local.mjs
