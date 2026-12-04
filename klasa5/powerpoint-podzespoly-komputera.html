@@ -413,16 +413,18 @@
       transition: transform 0.85s cubic-bezier(0.25, 0.85, 0.35, 1);
     }
     .sim-slide {
+      flex: 0 0 calc(100% / 6);
       width: calc(100% / 6);
       height: 100%;
+      min-height: 0;
       position: relative;
-      padding: 5% 6% 12%;
+      box-sizing: border-box;
+      padding: clamp(34px, 3.8vw, 44px) clamp(24px, 4.4vw, 56px) clamp(52px, 6.8vw, 74px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       color: #f8fafc;
       overflow: hidden;
-      flex-shrink: 0;
     }
     .sim-stage-wrap[data-theme-bg="light"] { background: #f1f5f9; }
     .sim-stage-wrap[data-theme-bg="light"] .sim-slide { color: #0f172a; }
@@ -442,15 +444,15 @@
     .sim-circle-right,
     .sim-circle-left {
       position: absolute;
-      width: 16%;
+      width: 14%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       background: var(--stage-bar);
       bottom: 3%;
       z-index: 3;
     }
-    .sim-circle-right { right: -8%; }
-    .sim-circle-left { left: -8%; }
+    .sim-circle-right { right: -7%; }
+    .sim-circle-left { left: -7%; }
     .sim-seam-line {
       position: absolute;
       top: 0;
@@ -518,15 +520,18 @@
     }
     .sim-two-col {
       display: grid;
-      grid-template-columns: 0.95fr 1.25fr;
-      gap: 5%;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: clamp(14px, 3.2vw, 40px);
       align-items: center;
-      height: 100%;
+      width: 100%;
+      min-height: 0;
+      max-height: 100%;
       position: relative;
       z-index: 4;
     }
     .sim-photo {
       position: relative;
+      width: 100%;
       aspect-ratio: 3 / 2;
       border-radius: 12px;
       border: 2px solid rgba(250, 204, 21, 0.55);
@@ -551,16 +556,20 @@
       position: absolute;
       left: 8px;
       bottom: 8px;
-      background: rgba(11, 19, 43, 0.82);
+      background: rgba(11, 19, 43, 0.84);
       color: #fde68a;
       border: 1px solid rgba(250, 204, 21, 0.42);
       border-radius: 999px;
       padding: 2px 9px;
       font-size: clamp(0.54rem, 0.92vw, 0.72rem);
       font-weight: 750;
+      max-width: calc(100% - 16px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .sim-photo.big {
-      transform: scale(1.06);
+      transform: scale(1.04);
       border-color: #facc15;
     }
     .sim-stage-wrap[data-theme-bg="light"] .sim-photo { border-color: #143fd9; }
@@ -570,9 +579,9 @@
       margin: 6px 0 0;
       padding: 0;
       display: grid;
-      gap: 5px;
+      gap: 6px;
       font-size: clamp(0.7rem, 1.3vw, 0.98rem);
-      line-height: 1.3;
+      line-height: 1.32;
     }
     .sim-bullets li::before {
       content: "▸ ";
@@ -583,9 +592,9 @@
 
     .sim-star-badge {
       position: absolute;
-      top: -18%;
-      right: -12%;
-      width: 40%;
+      top: -15%;
+      right: -9%;
+      width: 32%;
       z-index: 6;
       transform: scale(0.2) rotate(-25deg);
       opacity: 0;
@@ -615,7 +624,7 @@
     .sim-finale-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2.5%;
+      gap: clamp(8px, 1.8vw, 18px);
       margin-top: 10px;
       position: relative;
       z-index: 4;
@@ -649,7 +658,8 @@
     }
     .sim-stage-wrap[data-theme-bg="light"] .sim-mini figcaption { color: #0f172a; }
     .sim-finale-credits {
-      margin: 8px 0 0;
+      margin: 10px auto 0;
+      max-width: 100%;
       font-size: clamp(0.52rem, 0.9vw, 0.72rem);
       opacity: 0.9;
     }
@@ -1062,9 +1072,15 @@
       padding: 1px 5px;
       border-radius: 4px;
       background: var(--soft);
+      color: var(--ink);
       font-family: ui-monospace, Consolas, monospace;
       font-size: 0.9em;
       overflow-wrap: anywhere;
+    }
+    .hero-card code, .hero-goals code {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
 
     /* Toast status */
@@ -1096,9 +1112,14 @@
       .student-grid { grid-template-columns: 1fr; }
       header[data-portal-bar] { padding: 8px 12px; }
       .sim-stage-wrap { aspect-ratio: 4 / 3; }
-      .sim-slide { padding: 4% 5% 13%; }
-      .sim-two-col { grid-template-columns: 0.85fr 1.15fr; gap: 4%; }
-      .sim-bullets { font-size: 0.68rem; gap: 2px; }
+      .sim-slide { padding: 28px 14px 32px; }
+      .sim-credit { top: 6px; right: 8px; font-size: 0.52rem; padding: 1px 6px; }
+      .sim-two-col { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 12px; }
+      .sim-bullets { font-size: 0.66rem; gap: 2px; }
+      .sim-photo-cap { font-size: 0.48rem; left: 4px; bottom: 4px; padding: 1px 6px; }
+      .sim-finale-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+      .sim-mini figcaption { font-size: 0.46rem; padding: 2px 2px; }
+      .sim-finale-credits { font-size: 0.48rem; margin-top: 6px; }
       .match-row { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1446,43 +1467,43 @@
               <td><strong>1</strong></td>
               <td data-editable="plan-t0"><strong>Wielkie Otwarcie (Okładka)</strong></td>
               <td data-editable="plan-c0"><strong>WordArt</strong>: <em>Podzespoły jednostki centralnej komputera</em>, podtytuł: <em>Co kryje wnętrze obudowy? – [imię, nazwisko, klasa]</em>, cienki pasek u dołu oraz koło wysunięte w połowie za <strong>prawą</strong> krawędź.</td>
-              <td>Przejście: <em>Zanikanie</em> (<code>00,50</code>). WordArt: <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Z poprzednią</strong>).</td>
-              <td class="quote" data-editable="plan-n0">„Dzień dobry! Każdy z nas codziennie naciska przycisk Power, ale rzadko zaglądamy do środka obudowy. Dziś zabiorę Was w krótką podróż po jednostce centralnej komputera. Zobaczcie, jaka drużyna podzespołów pracuje tam w ułamku sekundy, żebyście mogli uruchomić grę lub przeglądarkę!”</td>
+              <td>Przejście: <em>Zanikanie</em> (<code>00,50</code>). WordArt: <em>Zanikanie</em> (<code>00,50</code>, <strong>Z poprzednią</strong>).</td>
+              <td class="quote" data-editable="plan-n0">„Dzień dobry! Dziś zajrzymy do wnętrza obudowy i poznamy podzespoły jednostki centralnej komputera, które jak zgrana drużyna uruchamiają gry i przeglądarkę.”</td>
             </tr>
             <tr data-jump-slide="1" tabindex="0">
               <td><strong>2</strong></td>
               <td data-editable="plan-t1"><strong>Płyta główna i Zasilacz – Baza i Energia</strong></td>
               <td data-editable="plan-c1">Pasek + druga połowa koła wchodząca od <strong>lewej</strong> krawędzi (ta sama wysokość!). Zdjęcie nr 1 płyty głównej po lewej; po prawej nagłówek <em>Płyta główna i Zasilacz</em> i hasła: <em>Płyta główna łączy wszystkie podzespoły.</em> · <em>Przesyła dane między częściami komputera.</em> · <em>Zasilacz dostarcza bezpieczny prąd.</em></td>
-              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Pole tekstowe: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
-              <td class="quote" data-editable="plan-n1">„Naszą wyprawę zaczynamy od fundamentów. Płyta główna działa jak sieć autostrad w mieście – łączy wszystkie części, żeby mogły ze sobą rozmawiać. Nic by jednak nie ruszyło bez zasilacza, który zamienia prąd z gniazdka na odpowiednie napięcie dla delikatnej elektroniki.”</td>
+              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Pole tekstowe: <em>Przylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
+              <td class="quote" data-editable="plan-n1">„Płyta główna działa jak sieć autostrad w mieście, łącząc wszystkie podzespoły komputera. Zasilacz zamienia prąd z gniazdka na bezpieczne napięcie, bez którego elektronika nie ruszy.”</td>
             </tr>
             <tr data-jump-slide="2" tabindex="0">
               <td><strong>3</strong></td>
               <td data-editable="plan-t2"><strong>Procesor (CPU) – Mózg komputera</strong></td>
               <td data-editable="plan-c2">Pasek; zdjęcie nr 2 procesora po lewej; nagłówek <em>Procesor (CPU) – mózg</em>; hasła: <em>Wykonuje miliardy obliczeń na sekundę.</em> · <em>Kieruje pracą pozostałych podzespołów.</em> · <em>Wymaga chłodzenia (wentylator lub radiator).</em></td>
-              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Zdjęcie: <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekst: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
-              <td class="quote" data-editable="plan-n2">„Przed Wami prawdziwy szef całej operacji – procesor, czyli CPU. Działa jak błyskawiczny mózg komputera: wykonuje obliczenia i wydaje rozkazy reszcie zespołu. Pracuje tak intensywnie, że błyskawicznie się nagrzewa – dlatego zawsze ma nad sobą układ chłodzenia!”</td>
+              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Zdjęcie: <em>Zanikanie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekst: <em>Przylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
+              <td class="quote" data-editable="plan-n2">„Procesor, czyli CPU, to błyskawiczny mózg komputera wykonujący obliczenia i wydający rozkazy pozostałym częściom. Ponieważ intensywna praca mocno go nagrzewa, zawsze potrzebuje wydajnego chłodzenia.”</td>
             </tr>
             <tr data-jump-slide="3" tabindex="0">
               <td><strong>4</strong></td>
               <td data-editable="plan-t3"><strong>Pamięć RAM i Dysk (SSD/HDD) – Biurko i Szafa</strong></td>
               <td data-editable="plan-c3">Pasek; zdjęcie nr 3 (pamięć RAM DDR4) po lewej; nagłówek <em>Pamięć RAM i Dysk</em>; hasła: <em>RAM – szybka pamięć tymczasowa (znika po wyłączeniu).</em> · <em>Dysk (SSD/HDD) – trwały magazyn plików i gier.</em> · <em>Więcej RAM = więcej aplikacji naraz.</em></td>
-              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Zdjęcie: <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekst: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
-              <td class="quote" data-editable="plan-n3">„Wiele osób myli te dwie części, więc zapamiętajcie proste porównanie: dysk SSD lub HDD to pojemna szafa, w której na stałe trzymacie zdjęcia, system i gry. Natomiast pamięć RAM to Wasze biurko – im większe biurko, tym więcej programów otworzycie jednocześnie. Po wyłączeniu komputera biurko RAM zawsze się jednak czyści!”</td>
+              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Zdjęcie: <em>Zanikanie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekst: <em>Przylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
+              <td class="quote" data-editable="plan-n3">„Dysk SSD lub HDD przypomina pojemną szafę, w której na stałe trzymasz system, zdjęcia i gry. Pamięć RAM działa jak biurko dla otwartych programów i po wyłączeniu komputera zawsze się czyści.”</td>
             </tr>
             <tr data-jump-slide="4" tabindex="0">
               <td><strong>5</strong></td>
               <td data-editable="plan-t4"><strong>Karta graficzna (GPU) – Gwiazda Ekranu</strong></td>
               <td data-editable="plan-c4">Pasek; <strong>powiększone</strong> zdjęcie nr 4 karty graficznej; złota <strong>Gwiazda 5-ramienna</strong> z napisem <em>Mistrz 3D!</em>; nagłówek <em>Karta graficzna (GPU)</em>; hasła: <em>Tworzy obraz wyświetlany na monitorze.</em> · <em>Odpowiada za płynność gier i grafiki 3D.</em> · <em>Ma własny procesor i pamięć.</em></td>
               <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,25</code>) + <strong>Dźwięk</strong> (<em>Aplauz</em> lub <em>Dzwonek</em>). Gwiazda: <em>Powiększenie</em> (<code>00,75</code>, <strong>Po poprzedniej</strong>).</td>
-              <td class="quote" data-editable="plan-n4">„A teraz gwiazda, którą najbardziej lubią gracze i twórcy filmów – karta graficzna, czyli GPU! To komputerowy artysta, który w mgnieniu oka rysuje miliony pikseli, cienie i efekty 3D, a potem wysyła gotowy obraz na monitor. Bez niej nowoczesne gry przypominałyby pokaz slajdów!”</td>
+              <td class="quote" data-editable="plan-n4">„Karta graficzna (GPU) to komputerowy artysta rysujący w ułamku sekundy miliony pikseli, cienie i efekty 3D na monitorze. Bez niej współczesne gry przypominałyby pokaz slajdów.”</td>
             </tr>
             <tr data-jump-slide="5" tabindex="0">
               <td><strong>6</strong></td>
               <td data-editable="plan-t5"><strong>Finał – Drużyna Jednostki Centralnej</strong></td>
               <td data-editable="plan-c5">Pasek; u góry <strong>WordArt</strong> <em>Dziękuję za uwagę!</em>; miniatury 4 zdjęć sprzętu w jednej linii; dyskretna stopka źródeł CC BY (Openverse/Wikimedia).</td>
               <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>), <strong>[Bez dźwięku]</strong>.</td>
-              <td class="quote" data-editable="plan-n5">„Jak widzicie, żaden podzespół nie działa w pojedynkę – dopiero razem tworzą zgraną drużynę w jednostce centralnej. Dziękuję za uwagę! Czy macie jakieś pytania o wnętrze komputera?”</td>
+              <td class="quote" data-editable="plan-n5">„Żaden podzespół nie działa w pojedynkę, bo dopiero razem tworzą zgraną drużynę w jednostce centralnej. Dziękuję za uwagę — czy macie pytania o wnętrze komputera?”</td>
             </tr>
           </tbody>
         </table>
@@ -1609,9 +1630,9 @@
         <ol class="step-list">
           <li class="step-item"><input type="checkbox" id="s4-1" data-check="s4-1"><label for="s4-1" data-editable="step-15"><strong>1.</strong> Karta <strong>Animacje</strong> – ustaw animacje według scenariusza:
             <ul class="sub-bullets">
-              <li><strong>Slajd 1:</strong> WordArt → <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Z poprzednią</strong>);</li>
-              <li><strong>Slajd 2:</strong> pole tekstowe → <em>Wylot</em>, <strong>Opcje efektu → Z dołu</strong> (<code>00,50</code>, <strong>Po poprzedniej</strong>);</li>
-              <li><strong>Slajdy 3–4:</strong> zdjęcie → <em>Rozjaśnienie</em>, potem tekst → <em>Wylot</em> Z dołu (oba <code>00,50</code>, <strong>Po poprzedniej</strong>);</li>
+              <li><strong>Slajd 1:</strong> WordArt → <em>Zanikanie</em> (<code>00,50</code>, <strong>Z poprzednią</strong>);</li>
+              <li><strong>Slajd 2:</strong> pole tekstowe → <em>Przylot</em>, <strong>Opcje efektu → Z dołu</strong> (<code>00,50</code>, <strong>Po poprzedniej</strong>);</li>
+              <li><strong>Slajdy 3–4:</strong> zdjęcie → <em>Zanikanie</em>, potem tekst → <em>Przylot</em> Z dołu (oba <code>00,50</code>, <strong>Po poprzedniej</strong>);</li>
               <li><strong>Slajd 5:</strong> złota gwiazda → <em>Powiększenie</em> (<code>00,75</code>, <strong>Po poprzedniej</strong>).</li>
             </ul>
           </label></li>
@@ -1849,45 +1870,45 @@
       const DEFAULT_SLIDES = [
         {
           name: 'Wielkie Otwarcie',
-          spec: 'Slajd 1 · Przejście: Zanikanie (00,50) · WordArt: Rozjaśnienie (00,50, Z poprzednią) · Koło wystaje w połowie za prawą krawędź.',
+          spec: 'Slajd 1 · Przejście: Zanikanie (00,50) · WordArt: Zanikanie (00,50, Z poprzednią) · Koło wystaje w połowie za prawą krawędź.',
           head: 'Podzespoły jednostki centralnej komputera',
           bullets: ['Co kryje wnętrze obudowy?'],
-          note: 'Dzień dobry! Każdy z nas codziennie naciska przycisk Power, ale rzadko zaglądamy do środka obudowy. Dziś zabiorę Was w krótką podróż po jednostce centralnej komputera. Zobaczcie, jaka drużyna podzespołów pracuje tam w ułamku sekundy, żebyście mogli uruchomić grę lub przeglądarkę!'
+          note: 'Dzień dobry! Dziś zajrzymy do wnętrza obudowy i poznamy podzespoły jednostki centralnej komputera, które jak zgrana drużyna uruchamiają gry i przeglądarkę.'
         },
         {
           name: 'Płyta główna i Zasilacz',
-          spec: 'Slajd 2 · Przejście: Wypchnięcie (Z prawej, 01,00) · Druga połowa koła wchodzi od lewej krawędzi · Pole tekstowe: Wylot (Z dołu, 00,50, Po poprzedniej).',
+          spec: 'Slajd 2 · Przejście: Wypchnięcie (Z prawej, 01,00) · Druga połowa koła wchodzi od lewej krawędzi · Pole tekstowe: Przylot (Z dołu, 00,50, Po poprzedniej).',
           head: 'Płyta główna i Zasilacz',
           bullets: ['Płyta główna łączy wszystkie podzespoły.', 'Przesyła dane między częściami komputera.', 'Zasilacz dostarcza bezpieczny prąd.'],
-          note: 'Naszą wyprawę zaczynamy od fundamentów. Płyta główna działa jak sieć autostrad w mieście – łączy wszystkie części, żeby mogły ze sobą rozmawiać. Nic by jednak nie ruszyło bez zasilacza, który zamienia prąd z gniazdka na odpowiednie napięcie dla delikatnej elektroniki.'
+          note: 'Płyta główna działa jak sieć autostrad w mieście, łącząc wszystkie podzespoły komputera. Zasilacz zamienia prąd z gniazdka na bezpieczne napięcie, bez którego elektronika nie ruszy.'
         },
         {
           name: 'Procesor (CPU)',
-          spec: 'Slajd 3 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Rozjaśnienie (00,50, Po poprzedniej) · Tekst: Wylot (Z dołu, 00,50, Po poprzedniej).',
+          spec: 'Slajd 3 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Zanikanie (00,50, Po poprzedniej) · Tekst: Przylot (Z dołu, 00,50, Po poprzedniej).',
           head: 'Procesor (CPU) – mózg',
           bullets: ['Wykonuje miliardy obliczeń na sekundę.', 'Kieruje pracą pozostałych podzespołów.', 'Wymaga chłodzenia (wentylator lub radiator).'],
-          note: 'Przed Wami prawdziwy szef całej operacji – procesor, czyli CPU. Działa jak błyskawiczny mózg komputera: wykonuje obliczenia i wydaje rozkazy reszcie zespołu. Pracuje tak intensywnie, że błyskawicznie się nagrzewa – dlatego zawsze ma nad sobą układ chłodzenia!'
+          note: 'Procesor, czyli CPU, to błyskawiczny mózg komputera wykonujący obliczenia i wydający rozkazy pozostałym częściom. Ponieważ intensywna praca mocno go nagrzewa, zawsze potrzebuje wydajnego chłodzenia.'
         },
         {
           name: 'Pamięć RAM i Dysk',
-          spec: 'Slajd 4 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Rozjaśnienie (00,50, Po poprzedniej) · Tekst: Wylot (Z dołu, 00,50, Po poprzedniej).',
+          spec: 'Slajd 4 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Zanikanie (00,50, Po poprzedniej) · Tekst: Przylot (Z dołu, 00,50, Po poprzedniej).',
           head: 'Pamięć RAM i Dysk',
           bullets: ['RAM – szybka pamięć tymczasowa (znika po wyłączeniu).', 'Dysk (SSD/HDD) – trwały magazyn plików i gier.', 'Więcej RAM = więcej aplikacji naraz.'],
-          note: 'Wiele osób myli te dwie części, więc zapamiętajcie proste porównanie: dysk SSD lub HDD to pojemna szafa, w której na stałe trzymacie zdjęcia, system i gry. Natomiast pamięć RAM to Wasze biurko – im większe biurko, tym więcej programów otworzycie jednocześnie. Po wyłączeniu komputera biurko RAM zawsze się jednak czyści!'
+          note: 'Dysk SSD lub HDD przypomina pojemną szafę, w której na stałe trzymasz system, zdjęcia i gry. Pamięć RAM działa jak biurko dla otwartych programów i po wyłączeniu komputera zawsze się czyści.'
         },
         {
           name: 'Karta graficzna (GPU)',
           spec: 'Slajd 5 · Przejście: Wypchnięcie (Z prawej, 01,25) + Dźwięk (Aplauz lub Dzwonek) · Złota gwiazda „Mistrz 3D!”: Powiększenie (00,75, Po poprzedniej).',
           head: 'Karta graficzna (GPU)',
           bullets: ['Tworzy obraz wyświetlany na monitorze.', 'Odpowiada za płynność gier i grafiki 3D.', 'Ma własny procesor i pamięć.'],
-          note: 'A teraz gwiazda, którą najbardziej lubią gracze i twórcy filmów – karta graficzna, czyli GPU! To komputerowy artysta, który w mgnieniu oka rysuje miliony pikseli, cienie i efekty 3D, a potem wysyła gotowy obraz na monitor. Bez niej nowoczesne gry przypominałyby pokaz slajdów!'
+          note: 'Karta graficzna (GPU) to komputerowy artysta rysujący w ułamku sekundy miliony pikseli, cienie i efekty 3D na monitorze. Bez niej współczesne gry przypominałyby pokaz slajdów.'
         },
         {
           name: 'Finał – Drużyna Jednostki Centralnej',
           spec: 'Slajd 6 · Przejście: Wypchnięcie (Z prawej, 01,00), [Bez dźwięku] · WordArt „Dziękuję za uwagę!”, 4 miniatury sprzętu w linii, dyskretne źródła CC BY.',
           head: 'Dziękuję za uwagę!',
           bullets: [CREDIT_FOOTER],
-          note: 'Jak widzicie, żaden podzespół nie działa w pojedynkę – dopiero razem tworzą zgraną drużynę w jednostce centralnej. Dziękuję za uwagę! Czy macie jakieś pytania o wnętrze komputera?'
+          note: 'Żaden podzespół nie działa w pojedynkę, bo dopiero razem tworzą zgraną drużynę w jednostce centralnej. Dziękuję za uwagę — czy macie pytania o wnętrze komputera?'
         }
       ];
 
@@ -2004,6 +2025,28 @@
       function save() {
         try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
+      function sanitizeEditableHtml(html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = String(html || '');
+        const allowed = new Set(['STRONG', 'B', 'EM', 'I', 'CODE', 'KBD', 'BR', 'SPAN']);
+        const walk = root => {
+          for (const child of [...root.childNodes]) {
+            if (child.nodeType === 3) continue;
+            if (child.nodeType !== 1 || !allowed.has(child.tagName)) {
+              child.replaceWith(document.createTextNode(child.textContent || ''));
+              continue;
+            }
+            for (const attr of [...child.attributes]) {
+              const keep = (child.tagName === 'SPAN' && attr.name === 'class' && /^(hl|muted)$/.test(attr.value))
+                || (child.tagName === 'CODE' && attr.name === 'data-filename-slot');
+              if (!keep) child.removeAttribute(attr.name);
+            }
+            walk(child);
+          }
+        };
+        walk(tpl.content);
+        return tpl.innerHTML;
+      }
       function saveEdits() {
         const bankSnap = SLIDES.map(s => ({ head: s.head, bullets: s.bullets }));
         try { localStorage.setItem(EDIT_KEY, JSON.stringify({ bank: bankSnap, fields: customEdits })); } catch {}
@@ -2025,10 +2068,10 @@
         const key = node.dataset.editable;
         if (key === 'bank-heading' || key === 'bank-bullets') return;
         if (customEdits[key]) {
-          node.textContent = customEdits[key];
+          node.innerHTML = sanitizeEditableHtml(customEdits[key]);
           if (/^plan-n[0-5]$/.test(key)) {
             const idx = Number(key.slice(6));
-            SLIDES[idx].note = customEdits[key].replace(/^[„"']+|[”"']+$/g, '').trim() || SLIDES[idx].note;
+            SLIDES[idx].note = node.textContent.replace(/^[„"']+|[”"']+$/g, '').trim() || SLIDES[idx].note;
           }
         }
       });
@@ -2535,7 +2578,7 @@
         state.notes[state.trainerSlide] = trainerText.value;
         save();
         trainerResult.className = 'result-box';
-        trainerResult.textContent = 'Wstawiono pełny komentarz konferansjera ze scenariusza – porównaj go ze swoim pomysłem. W PowerPoincie wystarczy krótsza wersja: 1–2 zdania.';
+        trainerResult.textContent = 'Wstawiono przykładową notatkę mówcy (2 zdania) – możesz ją od razu sprawdzić przyciskiem „Sprawdź notatkę” i przeredagować własnymi słowami.';
         trainerText.focus();
       });
 
@@ -2575,7 +2618,7 @@
             syncSimulatorText();
             renderTrainerPreview();
           } else {
-            customEdits[key] = node.textContent;
+            customEdits[key] = sanitizeEditableHtml(node.innerHTML);
             if (/^plan-n[0-5]$/.test(key)) {
               const idx = Number(key.slice(6));
               SLIDES[idx].note = node.textContent.replace(/^[„"']+|[”"']+$/g, '').trim() || DEFAULT_SLIDES[idx].note;
@@ -2597,6 +2640,12 @@
         setEditMode(false);
         const docClone = document.documentElement.cloneNode(true);
         docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        docClone.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(n => n.removeAttribute('checked'));
+        docClone.querySelectorAll('input[type="text"], textarea').forEach(n => {
+          if (n.id !== 'student-class') n.removeAttribute('value');
+          if (n.tagName === 'TEXTAREA') n.textContent = '';
+        });
+        docClone.querySelectorAll('option[selected]').forEach(n => n.removeAttribute('selected'));
         const html = '<!doctype html>\n' + docClone.outerHTML;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);

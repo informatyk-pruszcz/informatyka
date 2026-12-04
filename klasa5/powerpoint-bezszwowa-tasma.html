@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="Interaktywna, edytowalna karta pracy dla klasy V: Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy. 5-slajdowy pokaz Moje TOP 3 z przejściem Wypchnięcie, paczką zdjęć CC BY/PD i szablonem .pptx.">
+  <meta name="description" content="Interaktywna, edytowalna karta pracy dla klasy V: Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy. 5-slajdowy pokaz Moje TOP 3 z przejściem Wypchnięcie, przewodnikiem darmowych zdjęć (Pixabay/Pexels/Unsplash/Wikimedia/Openverse) i opcjonalnym szablonem .pptx.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
   <title>Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy | Klasa V</title>
@@ -388,16 +388,18 @@
       transition: transform 0.85s cubic-bezier(0.25, 0.85, 0.35, 1);
     }
     .sim-slide {
+      flex: 0 0 20%;
       width: 20%;
       height: 100%;
+      min-height: 0;
       position: relative;
-      padding: 5% 6% 12%;
+      box-sizing: border-box;
+      padding: clamp(34px, 3.8vw, 44px) clamp(24px, 4.4vw, 56px) clamp(52px, 6.8vw, 74px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       color: #f8fafc;
       overflow: hidden;
-      flex-shrink: 0;
     }
     .sim-stage-wrap[data-theme-bg="light"] { background: #f1f5f9; }
     .sim-stage-wrap[data-theme-bg="light"] .sim-slide { color: #0f172a; }
@@ -417,15 +419,15 @@
     .sim-circle-right,
     .sim-circle-left {
       position: absolute;
-      width: 16%;
+      width: 14%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       background: var(--stage-bar);
       bottom: 3.5%;
       z-index: 3;
     }
-    .sim-circle-right { right: -8%; }
-    .sim-circle-left { left: -8%; }
+    .sim-circle-right { right: -7%; }
+    .sim-circle-left { left: -7%; }
 
     .sim-seam-line {
       position: absolute;
@@ -495,15 +497,18 @@
     }
     .sim-two-col {
       display: grid;
-      grid-template-columns: 0.95fr 1.2fr;
-      gap: 5%;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+      gap: clamp(14px, 3.2vw, 40px);
       align-items: center;
-      height: 100%;
+      width: 100%;
+      min-height: 0;
+      max-height: 100%;
       position: relative;
       z-index: 4;
     }
     .sim-photo {
       position: relative;
+      width: 100%;
       aspect-ratio: 3 / 2;
       border-radius: 12px;
       border: 2px solid rgba(250, 204, 21, 0.55);
@@ -513,7 +518,7 @@
       min-width: 0;
     }
     .sim-photo.winner {
-      transform: scale(1.06);
+      transform: scale(1.04);
       border-color: #facc15;
       box-shadow: 0 14px 30px rgba(250, 204, 21, 0.25), 0 12px 24px rgba(0, 0, 0, 0.5);
     }
@@ -527,13 +532,17 @@
       position: absolute;
       left: 8px;
       bottom: 8px;
-      background: rgba(11, 19, 43, 0.8);
+      background: rgba(11, 19, 43, 0.84);
       color: #fde68a;
       border: 1px solid rgba(250, 204, 21, 0.4);
       border-radius: 999px;
       padding: 2px 9px;
       font-size: clamp(0.55rem, 0.95vw, 0.72rem);
       font-weight: 750;
+      max-width: calc(100% - 16px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .sim-stage-wrap[data-theme-bg="light"] .sim-photo {
       border-color: #143fd9;
@@ -584,7 +593,7 @@
     .sim-finale-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3.5%;
+      gap: clamp(10px, 2vw, 22px);
       width: min(92%, 640px);
       margin: 10px auto 0;
       position: relative;
@@ -618,7 +627,8 @@
     }
     .sim-stage-wrap[data-theme-bg="light"] .sim-mini figcaption { color: #0f172a; }
     .sim-finale-credits {
-      margin: 8px 0 0;
+      margin: 10px auto 0;
+      max-width: 100%;
       font-size: clamp(0.54rem, 0.92vw, 0.74rem);
       opacity: 0.9;
     }
@@ -641,71 +651,85 @@
     }
 
     /* ============================================================
-       PACZKA ZDJĘĆ (CC BY / PD) I SZABLON .PPTX
+       PRZEWODNIK DARMOWYCH ZDJĘĆ (CC BY / PD) I SZABLON .PPTX
        ============================================================ */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .source-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .source-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--soft);
+      color: var(--accent);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+    .source-card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+    .source-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .source-lic {
+      margin: 0;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .source-card .btn {
+      margin-top: auto;
+      width: 100%;
+      min-height: 38px;
+      font-size: 0.86rem;
+    }
+    .kw-helper {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .kw-helper code {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
     .pack-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 12px 0 16px;
+      margin: 14px 0 0;
       padding: 14px;
       border-radius: 12px;
       background: var(--soft);
       border: 1px solid var(--line);
       align-items: center;
     }
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: 14px;
-    }
-    .photo-card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-    }
-    .photo-card-media {
-      position: relative;
-      aspect-ratio: 3 / 2;
-      background: #0f172a;
-      overflow: hidden;
-    }
-    .photo-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fde68a;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .photo-card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .photo-card-body strong { font-size: 0.95rem; line-height: 1.3; }
-    .photo-credit {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 0;
-    }
-    .photo-credit a { color: var(--accent); text-decoration: underline; }
-    .photo-card-body .btn { margin-top: auto; width: 100%; min-height: 38px; font-size: 0.85rem; }
 
     .credit-copy-bar {
       margin-top: 14px;
@@ -761,7 +785,7 @@
       font-size: 0.9rem;
       min-width: 0;
     }
-    .rule-tile strong { display: block; margin-bottom: 4px; }
+    .rule-tile > strong:first-child { display: block; margin-bottom: 4px; }
 
     /* Bank haseł SPE */
     .bank-box {
@@ -954,9 +978,15 @@
       padding: 1px 5px;
       border-radius: 4px;
       background: var(--soft);
+      color: var(--ink);
       font-family: ui-monospace, Consolas, monospace;
       font-size: 0.9em;
       overflow-wrap: anywhere;
+    }
+    .hero-card code, .hero-goals code {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
 
     /* Toast status */
@@ -987,9 +1017,14 @@
       .student-grid { grid-template-columns: 1fr; }
       header[data-portal-bar] { padding: 8px 12px; }
       .sim-stage-wrap { aspect-ratio: 4 / 3; }
-      .sim-slide { padding: 4% 5% 13%; }
-      .sim-two-col { grid-template-columns: 0.85fr 1.15fr; gap: 4%; }
-      .sim-bullets { font-size: 0.68rem; gap: 3px; }
+      .sim-slide { padding: 28px 14px 32px; }
+      .sim-credit { top: 6px; right: 8px; font-size: 0.52rem; padding: 1px 6px; }
+      .sim-two-col { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 12px; }
+      .sim-bullets { font-size: 0.66rem; gap: 2px; }
+      .sim-photo-cap { font-size: 0.48rem; left: 4px; bottom: 4px; padding: 1px 6px; }
+      .sim-finale-row { gap: 6px; margin-top: 6px; }
+      .sim-mini figcaption { font-size: 0.5rem; padding: 2px 3px; }
+      .sim-finale-credits { font-size: 0.48rem; margin-top: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .sim-track, .sim-anim-up, .sim-anim-fade, .sim-star, .progress-fill {
@@ -1000,7 +1035,7 @@
       .sim-star { transform: scale(1); opacity: 1; }
     }
     @media print {
-      header[data-portal-bar], .edit-banner, .sim-section, .pack-actions, .photo-card-body .btn, .credit-copy-bar button, .stage-toolbar, .bank-tabs, .bank-panel, #btn-copy-filename, .progress-wrap, .toast {
+      header[data-portal-bar], .edit-banner, .sim-section, .pack-actions, .source-card .btn, .credit-copy-bar button, .stage-toolbar, .bank-tabs, .bank-panel, #btn-copy-filename, .progress-wrap, .toast {
         display: none !important;
       }
       body { background: #fff; color: #000; font-size: 10pt; }
@@ -1050,7 +1085,7 @@
           <ul>
             <li data-editable="goal-1">Zbuduję spójne tło, ciągły pasek u dołu i przecięte koło łączące <strong>Slajd 1 i Slajd 2</strong>.</li>
             <li data-editable="goal-2">Ustawię płynne przejście <strong>Wypchnięcie (Z prawej)</strong> oraz automatyczne animacje (<strong>Po poprzedniej</strong>).</li>
-            <li data-editable="goal-3">Dodam prawdziwe zdjęcia na otwartych licencjach (<strong>CC BY / PD</strong>), dźwięk na Slajdzie 4 i zapiszę plik <code>TOP3_Imie_Nazwisko.pptx</code>.</li>
+            <li data-editable="goal-3">Wyszukam i dodam <strong>3 legalne zdjęcia</strong> z darmowych banków (np. Pixabay, Pexels, Unsplash, Wikimedia), dźwięk na Slajdzie 4 oraz zapiszę plik <code>TOP3_Imie_Nazwisko.pptx</code>.</li>
           </ul>
         </div>
       </div>
@@ -1091,7 +1126,7 @@
     <!-- 1. SYMULATOR 16:9 BEZSZWOWEJ TAŚMY -->
     <section class="card sim-section" aria-labelledby="sim-title">
       <h2 id="sim-title">🎞️ Podgląd na żywo 16:9: jak działa Efekt Bezszwowej Taśmy?</h2>
-      <p class="muted" style="margin-top:0">Wybierz temat pokazu „Moje TOP 3…” oraz kolor tła, a potem przełączaj slajdy na prawdziwych zdjęciach. Zwróć uwagę na <strong>dolną taśmę</strong> oraz <strong>przecięte koło</strong> między Slajdem 1 a Slajdem 2!</p>
+      <p class="muted" style="margin-top:0">Wybierz przykładowy temat pokazu „Moje TOP 3…” oraz kolor tła, a potem przełączaj slajdy. Zwróć uwagę na <strong>dolną taśmę</strong> oraz <strong>przecięte koło</strong> między Slajdem 1 a Slajdem 2! W swojej prezentacji użyjesz <strong>własnych 3 zdjęć</strong> znalezionych w darmowych bankach poniżej.</p>
 
       <div class="sim-controls" role="group" aria-label="Wybierz temat i ustawienia symulatora">
         <button type="button" class="btn" data-topic="odkrycia" aria-pressed="true">🌟 Odkrycia (szablon)</button>
@@ -1193,70 +1228,90 @@
       <div class="sim-spec" id="sim-spec" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- 2. PACZKA PRAWDZIWYCH ZDJĘĆ (CC BY / PD) I SZABLON .PPTX -->
+    <!-- 2. PRZEWODNIK: GDZIE SZUKAĆ DARMOWYCH, LEGALNYCH ZDJĘĆ I OPCJONALNY SZABLON .PPTX -->
     <section class="card" id="paczka-zasobow" aria-labelledby="pack-title">
-      <h2 id="pack-title">📸 Paczka zdjęć (CC BY / Domena publiczna) i szablon PowerPoint 2016</h2>
-      <p class="muted" style="margin-top:0">Pobierz gotowe zdjęcia wysokiej jakości bez znaków wodnych (do kategorii Gry, Zwierzęta, Planety i Sport) lub otwórz edytowalny szablon <code>.pptx</code>, który ma już przygotowane tło, Bezszwową Taśmę i przejścia.</p>
+      <h2 id="pack-title">🔍 Gdzie szukać darmowych, legalnych zdjęć do swojego „Moje TOP 3…”?</h2>
+      <p class="muted" style="margin-top:0">Temat <strong>„Moje TOP 3…”</strong> może dotyczyć wszystkiego (gier, zwierząt, sportu, planet, aut, książek, muzyki czy potraw), dlatego sam wybierasz i pobierasz <strong>3 własne zdjęcia</strong>! Skorzystaj ze sprawdzonych, darmowych banków bez znaków wodnych, a źródła wpisz na Slajdzie 5.</p>
 
-      <div class="pack-actions">
-        <a class="btn primary" id="btn-download-zip" href="./assets/pp-2-3-tasma/TOP3_Bezszwowa_Tasma_Zdjecia_PP2016.zip" download="TOP3_Bezszwowa_Tasma_Zdjecia_PP2016.zip">📦 Pobierz wszystkie 4 zdjęcia + źródła (.zip)</a>
-        <a class="btn gold" id="btn-download-pptx" href="./assets/pp-2-3-tasma/TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx" download="TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx">🎞️ Pobierz edytowalny szablon PowerPoint 2016 (.pptx)</a>
-        <span class="muted" style="font-size:0.84rem">Szablon <code>.pptx</code> zawiera już tło, dolną taśmę, połówki koła na krawędziach Slajdu 1–2 oraz przejścia <em>Wypchnięcie (Z prawej)</em> — wystarczy dodać animacje i dopasować własne TOP 3.</span>
+      <div class="source-grid">
+        <article class="source-card">
+          <span class="source-badge">Najprostsze na start · po polsku</span>
+          <h3>Pixabay</h3>
+          <p class="source-desc">Wpisuj hasła po polsku (np. <em>pies</em>, <em>kosmos</em>, <em>piłka nożna</em>, <em>góry</em>). Tysiące darmowych zdjęć i ilustracji bez znaku wodnego i bez logowania.</p>
+          <p class="source-lic"><strong>Licencja:</strong> Pixabay (darmowe) · na Slajdzie 5 wpisz np. <code>Pixabay</code>.</p>
+          <a class="btn primary" href="https://pixabay.com/pl/" target="_blank" rel="noopener noreferrer">🌐 Otwórz Pixabay.com/pl ↗</a>
+        </article>
+
+        <article class="source-card">
+          <span class="source-badge">Kinowe kadry · po polsku</span>
+          <h3>Pexels</h3>
+          <p class="source-desc">Nowoczesne, wyraźne fotografie w stylu prezentacji konferencyjnych. Świetne do sportu, przyrody, miast, muzyki, samochodów i technologii.</p>
+          <p class="source-lic"><strong>Licencja:</strong> Pexels (darmowe) · na Slajdzie 5 wpisz <code>Pexels / [autor]</code>.</p>
+          <a class="btn primary" href="https://www.pexels.com/pl-pl/" target="_blank" rel="noopener noreferrer">🌐 Otwórz Pexels.com/pl-pl ↗</a>
+        </article>
+
+        <article class="source-card">
+          <span class="source-badge">Styl PRO · krótkie słowa EN</span>
+          <h3>Unsplash</h3>
+          <p class="source-desc">Efektowne zdjęcia jak z plakatów i nowoczesnych pokazów. Wpisuj proste hasła po angielsku (zobacz mały słowniczek pod kartami poniżej).</p>
+          <p class="source-lic"><strong>Licencja:</strong> Unsplash (darmowe) · na Slajdzie 5 wpisz <code>Unsplash / [autor]</code>.</p>
+          <a class="btn primary" href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">🌐 Otwórz Unsplash.com ↗</a>
+        </article>
+
+        <article class="source-card">
+          <span class="source-badge">Nauka, planety, sport · CC BY / PD</span>
+          <h3>Wikimedia Commons</h3>
+          <p class="source-desc">Prawdziwe zdjęcia planet NASA, wynalazków, historii i znanych sportowców. Sprawdź opis pod wybranym zdjęciem — zanotuj autora i licencję.</p>
+          <p class="source-lic"><strong>Licencja:</strong> CC BY / CC0 / Domena publiczna (PD) · <strong>podaj autora!</strong></p>
+          <a class="btn" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">🌐 Otwórz Wikimedia Commons ↗</a>
+        </article>
+
+        <article class="source-card">
+          <span class="source-badge">Gotowy podpis autora · CC</span>
+          <h3>Openverse</h3>
+          <p class="source-desc">Wyszukiwarka legalnych zdjęć na licencjach Creative Commons z wielu serwisów naraz. Pod każdym zdjęciem ma przycisk kopiowania gotowego podpisu autora.</p>
+          <p class="source-lic"><strong>Licencja:</strong> CC BY / CC0 · skopiuj gotowy podpis na Slajd 5!</p>
+          <a class="btn" href="https://openverse.org/" target="_blank" rel="noopener noreferrer">🌐 Otwórz Openverse.org ↗</a>
+        </article>
       </div>
 
-      <div class="photo-grid">
-        <article class="photo-card">
-          <div class="photo-card-media">
-            <img src="./assets/pp-2-3-tasma/01-top3-gry.jpg" alt="Zbliżenie makro na kontroler do gier wideo" loading="lazy">
-            <span class="photo-badge">Kategoria: Gry</span>
-          </div>
-          <div class="photo-card-body">
-            <strong>Gry (kontroler makro)</strong>
-            <p class="photo-credit">Fot. <strong>qubodup</strong> · <a href="https://www.flickr.com/photos/21051491@N02/15270260579" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
-            <a class="btn" href="./assets/pp-2-3-tasma/01-top3-gry.jpg" download="01-top3-gry.jpg">⬇ Pobierz zdjęcie 1 (.jpg)</a>
-          </div>
-        </article>
+      <div class="rules-grid">
+        <div class="rule-tile">
+          <strong>📐 1. Wybieraj kadry poziome (16:9)</strong>
+          W filtrach strony ustaw orientację <strong>Pozioma / Landscape</strong> — takie zdjęcie pięknie wypełni lewą połowę slajdu bez przycinania głowy czy obiektu.
+        </div>
+        <div class="rule-tile">
+          <strong>🚫 2. Unikaj znaków wodnych</strong>
+          Jeśli na obrazku widać półprzezroczyste logo lub napis „Stock” (np. w sponsorowanym pasku reklam na górze) — pomiń go i pobierz darmowe zdjęcie niżej.
+        </div>
+        <div class="rule-tile">
+          <strong>⬇️ 3. Pobieraj przyciskiem „Pobierz”</strong>
+          Kliknij zdjęcie, aby je otworzyć w dużej rozdzielczości, i użyj przycisku <strong>Pobierz / Free Download</strong> (nie zapisuj malutkiej miniaturki, bo na rzutniku będzie rozmyta).
+        </div>
+        <div class="rule-tile">
+          <strong>✍️ 4. Zanotuj źródło od razu</strong>
+          Gdy pobierzesz 3 zdjęcia do folderu <code>Pobrane</code>, od razu dopisz nazwę serwisu (i autora przy zdjęciach <strong>CC BY</strong>) na Slajdzie 5.
+        </div>
+      </div>
 
-        <article class="photo-card">
-          <div class="photo-card-media">
-            <img src="./assets/pp-2-3-tasma/02-top3-zwierzeta.jpg" alt="Rudy lis na tle natury" loading="lazy">
-            <span class="photo-badge">Kategoria: Zwierzęta</span>
-          </div>
-          <div class="photo-card-body">
-            <strong>Zwierzęta (rudy lis)</strong>
-            <p class="photo-credit">Fot. <strong>AcrylicArtist</strong> · <a href="https://www.flickr.com/photos/50898682@N07/8155961497" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
-            <a class="btn" href="./assets/pp-2-3-tasma/02-top3-zwierzeta.jpg" download="02-top3-zwierzeta.jpg">⬇ Pobierz zdjęcie 2 (.jpg)</a>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <div class="photo-card-media">
-            <img src="./assets/pp-2-3-tasma/03-top3-kosmos-saturn.jpg" alt="Planeta Saturn z pierścieniami sfotografowana przez sondę Cassini" loading="lazy">
-            <span class="photo-badge">Kategoria: Planety</span>
-          </div>
-          <div class="photo-card-body">
-            <strong>Planety (Saturn, sonda Cassini)</strong>
-            <p class="photo-credit">Fot. <strong>NASA/JPL/Space Science Institute</strong> · <a href="https://commons.wikimedia.org/wiki/File:Saturn_from_Cassini_Orbiter_(2004-10-06).jpg" target="_blank" rel="noopener noreferrer">Public Domain (Wikimedia)</a></p>
-            <a class="btn" href="./assets/pp-2-3-tasma/03-top3-kosmos-saturn.jpg" download="03-top3-kosmos-saturn.jpg">⬇ Pobierz zdjęcie 3 (.jpg)</a>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <div class="photo-card-media">
-            <img src="./assets/pp-2-3-tasma/04-top3-sport-stadion.jpg" alt="Oświetlony stadion sportowy nocą" loading="lazy">
-            <span class="photo-badge">Kategoria: Sport</span>
-          </div>
-          <div class="photo-card-body">
-            <strong>Sport (stadion nocą)</strong>
-            <p class="photo-credit">Fot. <strong>Håkan Dahlström</strong> · <a href="https://www.flickr.com/photos/93755244@N00/7751335978" target="_blank" rel="noopener noreferrer">CC BY 2.0 (Openverse/Flickr)</a></p>
-            <a class="btn" href="./assets/pp-2-3-tasma/04-top3-sport-stadion.jpg" download="04-top3-sport-stadion.jpg">⬇ Pobierz zdjęcie 4 (.jpg)</a>
-          </div>
-        </article>
+      <div class="kw-helper">
+        <strong>💡 Ściągawka angielskich słówek (do Unsplash / Openverse / Wikimedia):</strong>
+        zwierzęta → <code>wildlife</code>, <code>dog</code>, <code>cat</code>, <code>horse</code>, <code>fox</code> ·
+        gry → <code>gaming</code>, <code>controller</code>, <code>esports</code> ·
+        kosmos → <code>space</code>, <code>planet</code>, <code>galaxy</code>, <code>rocket</code> ·
+        sport → <code>football</code>, <code>basketball</code>, <code>tennis</code>, <code>volleyball</code> ·
+        auta → <code>sports car</code>, <code>racing</code> ·
+        muzyka → <code>guitar</code>, <code>headphones</code>, <code>concert</code>
       </div>
 
       <div class="credit-copy-bar">
-        <div><strong>Dyskretna stopka na Slajd 5 (otwarte licencje):</strong> <code id="credits-text">Fot. (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia</code></div>
-        <button type="button" class="btn" id="btn-copy-credits">📋 Kopiuj źródła</button>
+        <div><strong>Wzór dyskretnej stopki na Slajd 5 (uzupełnij po wklejeniu):</strong> <code id="credits-text">Źródła grafik (darmowe banki): [np. Pixabay, Pexels, Unsplash] · zdjęcia CC BY: [wpisz autora i licencję]</code></div>
+        <button type="button" class="btn" id="btn-copy-credits">📋 Kopiuj wzór stopki</button>
+      </div>
+
+      <div class="pack-actions">
+        <a class="btn gold" id="btn-download-pptx" href="./assets/pp-2-3-tasma/TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx" download="TOP3_Bezszwowa_Tasma_Szablon_PP2016.pptx">🎞️ Opcjonalny szablon układu Bezszwowej Taśmy (.pptx)</a>
+        <span class="muted" style="font-size:0.84rem">Ułatwienie (wsparcie SPE): plik <code>.pptx</code> ma już gotowe tło, dolną taśmę i połówki koła na krawędziach Slajdu 1–2 — przejścia <em>Wypchnięcie</em> oraz animacje dodasz krok po kroku poniżej, a przykładowe obrazki podmień na własne 3 znalezione zdjęcia!</span>
       </div>
     </section>
 
@@ -1279,19 +1334,19 @@
               <td><strong>1</strong></td>
               <td data-editable="plan-t0"><strong>Wielkie Otwarcie</strong></td>
               <td data-editable="plan-c0">Tytuł w obiekcie <strong>WordArt</strong> (np. <em>Moje TOP 3 Odkrycia</em>), podtytuł (Imię, klasa), dolny pasek sceniczny oraz koło wysunięte w połowie za <strong>prawą</strong> krawędź slajdu.</td>
-              <td>Przejście: <em>Zanikanie</em> (<code>00,50</code>). Animacja tytułu: <em>Rozjaśnienie</em> (<code>00,50</code>, <em>Z poprzednią</em>).</td>
+              <td>Przejście: <em>Zanikanie</em> (<code>00,50</code>). Animacja tytułu: <em>Zanikanie</em> (<code>00,50</code>, <em>Z poprzednią</em>).</td>
             </tr>
             <tr data-jump-slide="1" tabindex="0">
               <td><strong>2</strong></td>
               <td data-editable="plan-t1"><strong>Miejsce 3</strong></td>
               <td data-editable="plan-c1">Druga połowa koła wchodzi od <strong>lewej</strong> krawędzi (na tej samej wysokości!). Zdjęcie nr 1 po lewej, tytuł i maks. 3 krótkie hasła po prawej.</td>
-              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Animacja tekstu: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
+              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Animacja tekstu: <em>Przylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
             </tr>
             <tr data-jump-slide="2" tabindex="0">
               <td><strong>3</strong></td>
               <td data-editable="plan-t2"><strong>Miejsce 2</strong></td>
               <td data-editable="plan-c2">Ciągły pasek na dole, zdjęcie nr 2 po lewej, krótki opis (maks. 3 hasła) po prawej.</td>
-              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Animacja zdjęcia: <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekstu: <em>Wylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
+              <td>Przejście: <strong>Wypchnięcie</strong> (<em>Z prawej</em>, <code>01,00</code>). Animacja zdjęcia: <em>Zanikanie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>); tekstu: <em>Przylot</em> (<em>Z dołu</em>, <code>00,50</code>, <strong>Po poprzedniej</strong>).</td>
             </tr>
             <tr data-jump-slide="3" tabindex="0">
               <td><strong>4</strong></td>
@@ -1331,8 +1386,8 @@
           Na slajdach 2–4 wszystkie animacje ustaw w grupie <strong>Chronometraż</strong> na start <strong>Po poprzedniej</strong> – po zmianie slajdu cały układ animuje się sam.
         </div>
         <div class="rule-tile">
-          <strong>🖼️ Legalne zdjęcia (CC BY / PD)</strong>
-          Skorzystaj z gotowej paczki zdjęć powyżej (bez znaków wodnych) i skopiuj dyskretną stopkę autorów na Slajd 5.
+          <strong>🖼️ Legalne zdjęcia (darmowe banki)</strong>
+          Pobierz 3 własne, poziome zdjęcia (bez znaków wodnych) z darmowych banków powyżej (Pixabay, Pexels, Unsplash, Wikimedia lub Openverse) i wpisz źródła na Slajdzie 5.
         </div>
       </div>
     </section>
@@ -1398,7 +1453,7 @@
           <li class="step-item"><input type="checkbox" id="s2-1" data-check="s2-1"><label for="s2-1" data-editable="step-7"><strong>1.</strong> Kliknij prawym przyciskiem myszy miniaturę Slajdu 1 na lewym pasku i wybierz <strong>Duplikuj slajd</strong> (lub naciśnij <kbd>Ctrl</kbd> + <kbd>D</kbd>). Dzięki temu dolny pasek znajdzie się na dokładnie tej samej wysokości!</label></li>
           <li class="step-item"><input type="checkbox" id="s2-2" data-check="s2-2"><label for="s2-2" data-editable="step-8"><strong>2.</strong> Na <strong>Slajdzie 2</strong> usuń napis WordArt i pole tekstowe z okładki. <strong>Nie usuwaj paska ani koła.</strong></label></li>
           <li class="step-item"><input type="checkbox" id="s2-3" data-check="s2-3"><label for="s2-3" data-editable="step-9"><strong>3.</strong> Chwyć koło myszą, <strong>przytrzymaj klawisz <kbd>Shift</kbd></strong> (żeby nie przesunęło się w górę ani w dół) i przeciągnij je w lewo tak, aby jego <strong>prawa połowa wchodziła na ekran od lewej krawędzi slajdu</strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s2-4" data-check="s2-4"><label for="s2-4" data-editable="step-10"><strong>4.</strong> Wstaw zdjęcie dla Miejsca 3: kliknij <strong>Wstawianie → Obrazy</strong>, wybierz plik z pobranej paczki (np. <code>01-top3-gry.jpg</code>) i ustaw zdjęcie po lewej stronie slajdu. W karcie <strong>Narzędzia obrazów → Formatowanie</strong> dobierz styl obrazu (np. cień lub zaokrąglone rogi).</label></li>
+          <li class="step-item"><input type="checkbox" id="s2-4" data-check="s2-4"><label for="s2-4" data-editable="step-10"><strong>4.</strong> Wstaw własne zdjęcie dla Miejsca 3: pobierz wybrane zdjęcie z jednego z darmowych banków powyżej (np. Pixabay, Pexels, Unsplash, Wikimedia), kliknij <strong>Wstawianie → Obrazy</strong>, wybierz plik z folderu <code>Pobrane</code> i ustaw go po lewej stronie slajdu. W karcie <strong>Narzędzia obrazów → Formatowanie</strong> dobierz styl obrazu (np. cień lub zaokrąglone rogi).</label></li>
           <li class="step-item"><input type="checkbox" id="s2-5" data-check="s2-5"><label for="s2-5" data-editable="step-11"><strong>5.</strong> Po prawej stronie wstaw <strong>Pole tekstowe</strong> z nagłówkiem <em>Miejsce 3</em> i maksymalnie 3 krótkimi hasłami (możesz je skopiować z Banku haseł powyżej).</label></li>
           <li class="step-item"><input type="checkbox" id="s2-6" data-check="s2-6"><label for="s2-6" data-editable="step-12"><strong>6.</strong> Włącz przejście kinowe: mając zaznaczony <strong>Slajd 2</strong>, wejdź w kartę <strong>Przejścia</strong> → kliknij <strong>Wypchnięcie</strong> → kliknij <strong>Opcje efektu → Z prawej</strong> → ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
           <li class="step-item"><input type="checkbox" id="s2-7" data-check="s2-7"><label for="s2-7" data-editable="step-13"><strong>7.</strong> Kliknij <strong>Podgląd</strong> (lewy górny róg karty <em>Przejścia</em>). Pasek na dole połączy oba slajdy w jedną taśmę, a przecięte koło płynnie przejedzie przez ekran!</label></li>
@@ -1411,15 +1466,15 @@
           <span class="time-badge">⏱️ 6 min</span>
         </div>
         <ol class="step-list">
-          <li class="step-item"><input type="checkbox" id="s3-1" data-check="s3-1"><label for="s3-1" data-editable="step-14"><strong>1.</strong> Zduplikuj Slajd 2 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 3 (Miejsce 2)</strong>. Usuń połówkę koła z lewej krawędzi (zostaw dolny pasek!), podmień zdjęcie na nr 2 (np. <code>02-top3-zwierzeta.jpg</code>) i zmień treść opisu. Sprawdź w karcie <strong>Przejścia</strong>, czy nadal jest ustawione <strong>Wypchnięcie (Z prawej, <code>01,00</code>)</strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s3-1" data-check="s3-1"><label for="s3-1" data-editable="step-14"><strong>1.</strong> Zduplikuj Slajd 2 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 3 (Miejsce 2)</strong>. Usuń połówkę koła z lewej krawędzi (zostaw dolny pasek!), podmień obraz na swoje <strong>zdjęcie nr 2</strong> (pobrane z darmowego banku) i zmień treść opisu. Sprawdź w karcie <strong>Przejścia</strong>, czy nadal jest ustawione <strong>Wypchnięcie (Z prawej, <code>01,00</code>)</strong>.</label></li>
           <li class="step-item"><input type="checkbox" id="s3-2" data-check="s3-2"><label for="s3-2" data-editable="step-15"><strong>2.</strong> Zduplikuj Slajd 3 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 4 (Miejsce 1 – Wielki Zwycięzca)</strong>:
             <ul class="sub-bullets">
-              <li>Wstaw zwycięskie zdjęcie nr 3 (np. <code>03-top3-kosmos-saturn.jpg</code> lub <code>04-top3-sport-stadion.jpg</code>) nieco większe niż poprzednie.</li>
+              <li>Wstaw zwycięskie <strong>zdjęcie nr 3</strong> (pobrane dla swojego faworyta) nieco większe niż poprzednie.</li>
               <li>Wstaw wyróżnienie: <strong>Wstawianie → Kształty → Gwiazda 5-ramienna</strong>. W karcie <strong>Formatowanie</strong> zmień jej kolor na złoty/żółty i usuń kontur.</li>
               <li>W karcie <strong>Przejścia</strong> ustaw <strong>Czas trwania: <code>01,25</code></strong> oraz w polu <strong>Dźwięk</strong> wybierz <em>Aplauz</em> lub <em>Dzwonek</em>.</li>
             </ul>
           </label></li>
-          <li class="step-item"><input type="checkbox" id="s3-3" data-check="s3-3"><label for="s3-3" data-editable="step-16"><strong>3.</strong> Zduplikuj Slajd 4 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 5 (Finał)</strong>. Usuń opis i gwiazdę. Wstaw wszystkie 3 zdjęcia jako mniejsze miniatury w jednym równym rzędzie nad dolnym paskiem. Nad nimi dodaj napis <strong>WordArt</strong>: <em>Dziękuję za uwagę!</em> oraz małe pole tekstowe ze stopką źródeł (skopiuj 1 kliknięciem z sekcji zdjęć powyżej). W karcie <strong>Przejścia</strong> wyłącz dźwięk (<strong>Dźwięk → [Bez dźwięku]</strong>) i ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s3-3" data-check="s3-3"><label for="s3-3" data-editable="step-16"><strong>3.</strong> Zduplikuj Slajd 4 (<kbd>Ctrl</kbd> + <kbd>D</kbd>), aby utworzyć <strong>Slajd 5 (Finał)</strong>. Usuń opis i gwiazdę. Wstaw wszystkie swoje 3 zdjęcia jako mniejsze miniatury w jednym równym rzędzie nad dolnym paskiem. Nad nimi dodaj napis <strong>WordArt</strong>: <em>Dziękuję za uwagę!</em> oraz małe pole tekstowe ze stopką źródeł (skopiuj wzór stopki z sekcji wyszukiwania zdjęć powyżej i wpisz użyte strony/autorów). W karcie <strong>Przejścia</strong> wyłącz dźwięk (<strong>Dźwięk → [Bez dźwięku]</strong>) i ustaw <strong>Czas trwania: <code>01,00</code></strong>.</label></li>
         </ol>
       </article>
 
@@ -1429,9 +1484,9 @@
           <span class="time-badge">⏱️ 3 min</span>
         </div>
         <ol class="step-list">
-          <li class="step-item"><input type="checkbox" id="s4-1" data-check="s4-1"><label for="s4-1" data-editable="step-17"><strong>1.</strong> Przejdź na <strong>Slajd 1</strong>, zaznacz tytuł WordArt → karta <strong>Animacje → Rozjaśnienie</strong> → grupa <em>Chronometraż</em>: <strong>Początek: Z poprzednią</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s4-2" data-check="s4-2"><label for="s4-2" data-editable="step-18"><strong>2.</strong> Przejdź na <strong>Slajd 2</strong>, zaznacz pole tekstowe z opisem → karta <strong>Animacje → Wylot</strong> → <strong>Opcje efektu → Z dołu</strong> → <strong>Początek: Po poprzedniej</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
-          <li class="step-item"><input type="checkbox" id="s4-3" data-check="s4-3"><label for="s4-3" data-editable="step-19"><strong>3.</strong> Na <strong>Slajdzie 3</strong> dodaj animację <em>Rozjaśnienie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do zdjęcia, a potem <em>Wylot z dołu</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do pola tekstowego.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-1" data-check="s4-1"><label for="s4-1" data-editable="step-17"><strong>1.</strong> Przejdź na <strong>Slajd 1</strong>, zaznacz tytuł WordArt → karta <strong>Animacje → Zanikanie</strong> → grupa <em>Chronometraż</em>: <strong>Początek: Z poprzednią</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-2" data-check="s4-2"><label for="s4-2" data-editable="step-18"><strong>2.</strong> Przejdź na <strong>Slajd 2</strong>, zaznacz pole tekstowe z opisem → karta <strong>Animacje → Przylot</strong> → <strong>Opcje efektu → Z dołu</strong> → <strong>Początek: Po poprzedniej</strong>, <strong>Czas trwania: <code>00,50</code></strong>.</label></li>
+          <li class="step-item"><input type="checkbox" id="s4-3" data-check="s4-3"><label for="s4-3" data-editable="step-19"><strong>3.</strong> Na <strong>Slajdzie 3</strong> dodaj animację <em>Zanikanie</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do zdjęcia, a potem <em>Przylot z dołu</em> (<code>00,50</code>, <strong>Po poprzedniej</strong>) do pola tekstowego.</label></li>
           <li class="step-item"><input type="checkbox" id="s4-4" data-check="s4-4"><label for="s4-4" data-editable="step-20"><strong>4.</strong> Na <strong>Slajdzie 4</strong> dodaj animację <strong>Powiększenie</strong> (<code>00,75</code>, <strong>Po poprzedniej</strong>) do złotej gwiazdy.</label></li>
           <li class="step-item"><input type="checkbox" id="s4-5" data-check="s4-5"><label for="s4-5" data-editable="step-21"><strong>5.</strong> Kliknij przycisk <strong>Okienko animacji</strong> na karcie <strong>Animacje</strong>, aby podejrzeć kolejność efektów na liście po prawej stronie i sprawdzić, czy brak ikon myszki.</label></li>
         </ol>
@@ -1498,7 +1553,7 @@
         <li class="step-item"><input type="checkbox" id="c-2" data-check="c-2"><label for="c-2">Wszystkie 5 slajdów ma spójne, jednolite tło, czytelne czcionki i maks. 3 krótkie punkty na slajd.</label></li>
         <li class="step-item"><input type="checkbox" id="c-3" data-check="c-3"><label for="c-3">Na slajdach 2–5 działa przejście <strong>Wypchnięcie (Z prawej)</strong> z równym paskiem scenicznym na dole oraz przeciętym kołem między Slajdem 1 i 2.</label></li>
         <li class="step-item"><input type="checkbox" id="c-4" data-check="c-4"><label for="c-4">Na Slajdzie 4 dodałem/am dźwięk przejścia i złotą gwiazdę, a wszystkie animacje tekstu uruchamiają się automatycznie (<strong>Po poprzedniej</strong>).</label></li>
-        <li class="step-item"><input type="checkbox" id="c-5" data-check="c-5"><label for="c-5">Przetestowałem/am pokaz klawiszem <kbd>F5</kbd> i umieściłem/am dyskretne źródła grafik (CC BY / PD) na Slajdzie 5.</label></li>
+        <li class="step-item"><input type="checkbox" id="c-5" data-check="c-5"><label for="c-5">Przetestowałem/am pokaz klawiszem <kbd>F5</kbd> i umieściłem/am dyskretne źródła swoich zdjęć (np. Pixabay / Pexels / autorzy CC BY) na Slajdzie 5.</label></li>
       </ul>
 
       <h3>Jak oceniasz swoją dzisiejszą pracę?</h3>
@@ -1562,7 +1617,8 @@
     (() => {
       const STORAGE_KEY = 'informatyka-kl5-tasma-v1';
       const EDIT_KEY = 'ppt-bezszwowa-tasma-edits-v1';
-      const CREDIT_FOOTER = 'Fot. (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia';
+      const SIM_DEMO_CREDITS = 'Fot. w podglądzie (otwarte licencje): qubodup (CC BY 2.0), AcrylicArtist (CC BY 2.0), NASA/JPL (PD), Håkan Dahlström (CC BY 2.0) · Openverse/Wikimedia';
+      const CREDIT_FOOTER = 'Źródła grafik (darmowe banki): [np. Pixabay, Pexels, Unsplash] · zdjęcia CC BY: [wpisz autora i licencję]';
 
       const PHOTOS = {
         gry: {
@@ -1645,9 +1701,9 @@
       };
 
       const SLIDE_SPECS = [
-        { name: 'Wielkie Otwarcie', text: 'Slajd 1 · Przejście: Zanikanie (00,50) · Animacja tytułu WordArt: Rozjaśnienie (00,50, Z poprzednią) · Koło wystaje w połowie za prawą krawędź.' },
-        { name: 'Miejsce 3', text: 'Slajd 2 · Przejście: Wypchnięcie (Z prawej, 01,00) · Druga połowa koła wchodzi z lewej krawędzi · Tekst: Wylot z dołu (00,50, Po poprzedniej).' },
-        { name: 'Miejsce 2', text: 'Slajd 3 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Rozjaśnienie (00,50, Po poprzedniej) · Tekst: Wylot z dołu (00,50, Po poprzedniej).' },
+        { name: 'Wielkie Otwarcie', text: 'Slajd 1 · Przejście: Zanikanie (00,50) · Animacja tytułu WordArt: Zanikanie (00,50, Z poprzednią) · Koło wystaje w połowie za prawą krawędź.' },
+        { name: 'Miejsce 3', text: 'Slajd 2 · Przejście: Wypchnięcie (Z prawej, 01,00) · Druga połowa koła wchodzi z lewej krawędzi · Tekst: Przylot z dołu (00,50, Po poprzedniej).' },
+        { name: 'Miejsce 2', text: 'Slajd 3 · Przejście: Wypchnięcie (Z prawej, 01,00) · Zdjęcie: Zanikanie (00,50, Po poprzedniej) · Tekst: Przylot z dołu (00,50, Po poprzedniej).' },
         { name: 'Miejsce 1 – Zwycięzca', text: 'Slajd 4 · Przejście: Wypchnięcie (Z prawej, 01,25) + dźwięk (Aplauz / Dzwonek) · Złota gwiazda: Powiększenie (00,75, Po poprzedniej).' },
         { name: 'Kurtyna i Finał', text: 'Slajd 5 · Przejście: Wypchnięcie (Z prawej, 01,00), [Bez dźwięku] · 3 miniatury w linii, WordArt „Dziękuję za uwagę!” oraz dyskretne źródła grafik.' }
       ];
@@ -1717,6 +1773,28 @@
       function save() {
         try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
+      function sanitizeEditableHtml(html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = String(html || '');
+        const allowed = new Set(['STRONG', 'B', 'EM', 'I', 'CODE', 'KBD', 'BR', 'SPAN']);
+        const walk = root => {
+          for (const child of [...root.childNodes]) {
+            if (child.nodeType === 3) continue;
+            if (child.nodeType !== 1 || !allowed.has(child.tagName)) {
+              child.replaceWith(document.createTextNode(child.textContent || ''));
+              continue;
+            }
+            for (const attr of [...child.attributes]) {
+              const keep = (child.tagName === 'SPAN' && attr.name === 'class' && /^(hl|muted)$/.test(attr.value))
+                || (child.tagName === 'CODE' && attr.name === 'data-filename-slot');
+              if (!keep) child.removeAttribute(attr.name);
+            }
+            walk(child);
+          }
+        };
+        walk(tpl.content);
+        return tpl.innerHTML;
+      }
       function saveEdits() {
         try { localStorage.setItem(EDIT_KEY, JSON.stringify({ topics: topicsData, fields: customEdits })); } catch {}
         try { bankPanelEl.dataset.savedBank = JSON.stringify(topicsData); } catch {}
@@ -1736,7 +1814,7 @@
       document.querySelectorAll('[data-editable]').forEach(node => {
         const key = node.dataset.editable;
         if (key === 'bank-heading' || key === 'bank-bullets') return;
-        if (customEdits[key]) node.textContent = customEdits[key];
+        if (customEdits[key]) node.innerHTML = sanitizeEditableHtml(customEdits[key]);
       });
 
       // Toast i schowek
@@ -1827,7 +1905,7 @@
         setTimeout(() => { status.textContent = ''; }, 3000);
       });
       document.getElementById('btn-copy-credits').addEventListener('click', () => {
-        copyToClipboard(document.getElementById('credits-text').textContent, 'Skopiowano dyskretną stopkę ze źródłami (CC BY / PD)!');
+        copyToClipboard(document.getElementById('credits-text').textContent, 'Skopiowano wzór stopki źródeł! Wklej na Slajd 5 i wpisz użyte strony/autorów.');
       });
 
       // ===== Symulator 16:9 Bezszwowej Taśmy =====
@@ -1861,7 +1939,7 @@
         });
 
         document.getElementById('sim-s5-title').textContent = sArr[4].heading;
-        document.getElementById('sim-s5-credits').textContent = (sArr[4].bullets && sArr[4].bullets[0]) || CREDIT_FOOTER;
+        document.getElementById('sim-s5-credits').textContent = SIM_DEMO_CREDITS;
 
         const minis = document.getElementById('sim-s5-minis');
         minis.textContent = '';
@@ -2107,7 +2185,7 @@
             activeSlides()[state.bankIdx].bullets = items.length ? items : [node.textContent.trim()].filter(Boolean);
             renderTopic();
           } else {
-            customEdits[key] = node.textContent;
+            customEdits[key] = sanitizeEditableHtml(node.innerHTML);
           }
           saveEdits();
         });
@@ -2124,6 +2202,12 @@
         setEditMode(false);
         const docClone = document.documentElement.cloneNode(true);
         docClone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+        docClone.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(n => n.removeAttribute('checked'));
+        docClone.querySelectorAll('input[type="text"], textarea').forEach(n => {
+          if (n.id !== 'student-class') n.removeAttribute('value');
+          if (n.tagName === 'TEXTAREA') n.textContent = '';
+        });
+        docClone.querySelectorAll('option[selected]').forEach(n => n.removeAttribute('selected'));
         const html = '<!doctype html>\n' + docClone.outerHTML;
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);

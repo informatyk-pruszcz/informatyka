@@ -20,7 +20,7 @@ export const grade5Worksheets = [
     title: '2.3. Wielka Premiera w PowerPoint 2016 – Efekt Bezszwowej Taśmy',
     section: '2. Prawie jak w kinie. Ruch i muzyka w programie do tworzenia prezentacji',
     tags: ['PowerPoint', 'Przejścia', 'Animacje', 'KartaPracy'],
-    summary: 'Stwórz 5-slajdową prezentację „Moje TOP 3…” z efektem Bezszwowej Taśmy, przejściem Wypchnięcie i automatycznymi animacjami. Symulator 16:9 na prawdziwych zdjęciach CC BY/PD, paczka zdjęć (.zip), szablon (.pptx), bank haseł, tryb edycji i wsparcie SPE.',
+    summary: 'Stwórz 5-slajdową prezentację „Moje TOP 3…” z efektem Bezszwowej Taśmy, przejściem Wypchnięcie i automatycznymi animacjami. Symulator 16:9, przewodnik wyszukiwania darmowych zdjęć (Pixabay/Pexels/Unsplash/Wikimedia/Openverse), opcjonalny szablon (.pptx), bank haseł, tryb edycji i wsparcie SPE.',
     body: '', source: 'Karta pracy nauczyciela · Klasa V · Temat 2.3 (oraz 2.1, 2.5) · „Lubię to!” (Nowa Era)'
   },
   {
