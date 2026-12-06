@@ -19,5 +19,5 @@
   add(['topic-8-1-4','karta-8-1-misja-vat','karta-8-1-tabele-przestawne'],'dane',4,'Zbadaj VAT po dwóch filtrach');
   add(['topic-6-2-4','topic-8-1-3'],'dane',5,'Porównaj wyniki na wykresie');
   add(['karta-4-1-urzadzenia-pliki','topic-4-1-2'],'pliki',1,'Poćwicz na wirtualnych folderach');
-  window.pilotLinks = id => (links[id]||[]).map(({lab,step,label})=>'<p><a class="btn" href="pilots/index.html?z='+encodeURIComponent(id)+'#'+lab+'/'+step+'">'+label+' →</a></p>').join('');
+  window.pilotLinks = id => (links[id]||[]).map(({lab,step,label})=>'<p><a class="btn" href="./pilots/?z='+encodeURIComponent(id)+'#'+lab+'/'+step+'">'+label+' →</a></p>').join('');
 })();

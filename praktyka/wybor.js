@@ -6,7 +6,7 @@ const otherSkills = {
   5: [['Tworzę czytelny slajd','#item/karta-5-2-1-prezentacja','PowerPoint']],
   6: [['Porównuję dane na wykresie','#item/karta-6-2-4-wykresy','Excel']],
   7: [['Buduję pierwszą stronę WWW','#item/karta-7-2-1-pierwsza-strona','HTML'],['Pracuję na warstwach obrazu','#item/karta-7-3-1-gimp','GIMP']],
-  8: [['Kopiuję formuły ze stałym adresem','#item/karta-8-1-rentownosc-excel','Excel'],['Naprawiam błędy w Pythonie','./python-lab/index.html#naprawa','Napraw kod']]
+  8: [['Kopiuję formuły ze stałym adresem','#item/karta-8-1-rentownosc-excel','Excel'],['Naprawiam błędy w Pythonie','./python-lab/#naprawa','Napraw kod']]
 };
 export function skillChooser(grade) {
   const entries = practicalCards.filter(c => c.grades.includes(Number(grade))).map(c => [c.skill, '#item/' + c.id, c.minutes + ' min']);

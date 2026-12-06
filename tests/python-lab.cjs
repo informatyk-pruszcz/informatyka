@@ -24,8 +24,8 @@ const normalize=s=>s.replace(/\r/g,'').split('\n').map(l=>l.trimEnd()).join('\n'
   await loading;await page.locator('.lesson-link').first().waitFor();assert.equal(await page.locator('#run').isEnabled(),true);
   await page.unroute('**/python-lab/lessons.js');
   for(const hash of ['code','class/7','class/8']){
-    await page.goto(base+'/#'+hash);await page.locator('a.material-card[href="./python-lab/index.html"]').waitFor();
-    if(hash!=='code'){await page.locator('[data-type="task"]').click();assert.equal(await page.locator('a.material-card[href="./python-lab/index.html"]').count(),1);}
+    await page.goto(base+'/#'+hash);await page.locator('a.material-card[href="./python-lab/"]').waitFor();
+    if(hash!=='code'){await page.locator('[data-type="task"]').click();assert.equal(await page.locator('a.material-card[href="./python-lab/"]').count(),1);}
   }
   await page.goto(base+'/python-lab/index.html#pierwszy-program');
   await page.locator('.lesson-link').first().waitFor();assert.equal(await page.locator('.lesson-link').count(),24);

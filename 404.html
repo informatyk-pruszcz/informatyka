@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#143fd9">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143fd9'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-family='monospace' font-weight='bold'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <title>Nie znaleziono strony (404) · Informatyka w akcji</title>
+  <link rel="stylesheet" href="./lesson-theme.css">
+  <link rel="stylesheet" href="./portal-design.css">
+  <script defer src="./theme.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #143fd9;
+    }
+    body.dark {
+      --bg: #0b1222;
+      --surface: #131f36;
+      --ink: #f1f5ff;
+      --muted: #b7c5df;
+      --line: #334668;
+      --accent: #9bb4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--portal-font, "Segoe UI", Arial, sans-serif);
+      line-height: 1.6;
+    }
+    header[data-portal-bar] {
+      background: var(--surface);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 16px 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.2;
+    }
+    .muted { color: var(--muted); margin: 0 0 20px; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    body.dark .btn.primary {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body data-supports-dark>
+  <a class="portal-skip" href="#main">Przejdź do treści</a>
+  <header data-portal-bar>
+    <a data-portal-return href="./">← Strona główna</a>
+    <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="card" aria-labelledby="err-title">
+      <span class="kicker">Błąd 404 · Informatyka w akcji</span>
+      <h1 id="err-title">Nie znaleziono tej strony</h1>
+      <p class="muted">Adres mógł się zmienić albo zawiera literówkę. Wybierz poniżej pracownię lub wróć na stronę główną serwisu.</p>
+      <nav class="links" aria-label="Szybkie przejścia">
+        <a class="btn primary" href="./">Strona główna pracowni →</a>
+        <a class="btn" href="./html-lab/">Pracownia HTML (kl. 7)</a>
+        <a class="btn" href="./python-lab/">Pracownia Python (kl. 7–8)</a>
+        <a class="btn" href="./klawiatura.html">Trening klawiatury (kl. 4–5)</a>
+        <a class="btn" href="./konkursy/kuratoryjny-trener.html">Trener konkursowy (kl. 6–8)</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

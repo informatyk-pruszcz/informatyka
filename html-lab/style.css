@@ -90,3 +90,7 @@ body.sidebar-collapsed .app-layout {grid-template-columns:minmax(0,1fr)}
 @media(max-width:850px){
   .top{position:static}
 }
+.lab-curriculum{margin:14px 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:0.9rem}
+.lab-curriculum summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.lab-curriculum p{margin:8px 0 0;color:var(--muted);line-height:1.55}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 14px}

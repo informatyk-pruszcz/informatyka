@@ -46,15 +46,15 @@ const KEY='informatyka-db-v1',META='informatyka-sync-v1';
 let data=structuredClone(seed),grade='',type='',tag='',section='',query='',fromSearch=false,admin=false,cloud=null,remote=null,revision=0,dirty=false,toastTimer;
 try{const saved=localStorage.getItem(KEY);if(saved)data=validateDatabase(JSON.parse(saved));const m=JSON.parse(localStorage.getItem(META)||'{}');revision=m.revision||0;dirty=!!m.dirty;}catch{setTimeout(()=>toast('Nie udało się odczytać lokalnej bazy. Wczytano materiały startowe.'),200);}
 // This built-in tool is shipped with the site, independently of the editable Firebase library.
-const HTML_LAB={id:'builtin-html-lab',type:'code',grades:[7],title:'Pracownia HTML — od pierwszego znacznika do własnej strony',section:'2. Strony WWW',tags:['HTML','CSS','od podstaw'],summary:'15 ćwiczeń i 3 projekty. Wpisuj kod, oglądaj efekt na żywo i korzystaj z podpowiedzi.',body:'<p>Interaktywna pracownia HTML z podglądem na żywo, sprawdzaniem kodu i zapisem postępu.</p><p><a class="btn primary" href="./html-lab/index.html">Otwórz Pracownię HTML →</a></p>'};
-const PYTHON_LAB={id:'builtin-python-lab',type:'code',grades:[7,8],title:'Pracownia Python — od pierwszego programu do własnej gry',section:'Programowanie w języku Python',tags:['Python','od podstaw','programowanie'],summary:'24 ćwiczenia: kod, działająca konsola, podpowiedzi błędów i 3 projekty. Zapis oraz wczytywanie kodu i postępu.',body:'<p>Interaktywna pracownia Python w przeglądarce: 24 ćwiczenia, 12 zadań „Napraw kod” oraz 3 projekty.</p><p><a class="btn primary" href="./python-lab/index.html">Otwórz Pracownię Python →</a></p>'};
+const HTML_LAB={id:'builtin-html-lab',type:'code',grades:[7],title:'Pracownia HTML — od pierwszego znacznika do własnej strony',section:'2. Strony WWW',tags:['HTML','CSS','od podstaw'],summary:'15 ćwiczeń i 3 projekty. Wpisuj kod, oglądaj efekt na żywo i korzystaj z podpowiedzi.',body:'<p>Interaktywna pracownia HTML z podglądem na żywo, sprawdzaniem kodu i zapisem postępu.</p><p><a class="btn primary" href="./html-lab/">Otwórz Pracownię HTML →</a></p>'};
+const PYTHON_LAB={id:'builtin-python-lab',type:'code',grades:[7,8],title:'Pracownia Python — od pierwszego programu do własnej gry',section:'Programowanie w języku Python',tags:['Python','od podstaw','programowanie'],summary:'24 ćwiczenia: kod, działająca konsola, podpowiedzi błędów i 3 projekty. Zapis oraz wczytywanie kodu i postępu.',body:'<p>Interaktywna pracownia Python w przeglądarce: 24 ćwiczenia, 12 zadań „Napraw kod” oraz 3 projekty.</p><p><a class="btn primary" href="./python-lab/">Otwórz Pracownię Python →</a></p>'};
 const KURATORYJNY_TRENER = {
   id: 'konkurs-kuratoryjny-trener', type: 'contest', grades: [6, 7, 8],
   title: 'Trener i Generator Zadań — Kuratoryjny Konkurs Informatyczny (Klasy 6–8)', section: 'Konkursy',
   tags: ['konkurs kuratoryjny', 'generator zadań', 'algorytmy', 'Excel', 'Python', 'systemy liczbowe'],
   summary: '214 ćwiczeń na podstawie 13 arkuszy, w tym 152 nowe z lat 2024–2026. Wskazówki, rozwiązania, źródłowe PDF-y, 8 generatorów i trening na czas z brudnopisem.',
-  body: '<p>Interaktywne centrum przygotowawcze do Kuratoryjnego Konkursu Informatycznego dla klas 6–8: 214 ćwiczeń na podstawie 13 arkuszy. Nowe zestawy z lat 2024–2026 zawierają wskazówki, rozwiązania krok po kroku i odsyłacze do oryginalnych PDF-ów. Dostępne są też 8 generatorów, trening na czas (20 lub 60 minut) i brudnopis. Punkty w trenerze służą nauce i nie zastępują oficjalnego klucza.</p><p><a class="btn primary" href="./konkursy/kuratoryjny-trener.html?v=20261204">Uruchom Trener i Generator Zadań Konkursowych →</a></p>',
-  prep: './konkursy/kuratoryjny-trener.html?v=20261204',
+  body: '<p>Interaktywne centrum przygotowawcze do Kuratoryjnego Konkursu Informatycznego dla klas 6–8: 214 ćwiczeń na podstawie 13 arkuszy. Nowe zestawy z lat 2024–2026 zawierają wskazówki, rozwiązania krok po kroku i odsyłacze do oryginalnych PDF-ów. Dostępne są też 8 generatorów, trening na czas (20 lub 60 minut) i brudnopis. Punkty w trenerze służą nauce i nie zastępują oficjalnego klucza.</p><p><a class="btn primary" href="./konkursy/kuratoryjny-trener.html">Uruchom Trener i Generator Zadań Konkursowych →</a></p>',
+  prep: './konkursy/kuratoryjny-trener.html',
   start: '2026-09-01',
   end: '2027-06-30'
 };
@@ -122,7 +122,7 @@ function syncMeta(){try{localStorage.setItem(META,JSON.stringify({revision,dirty
 function route(){return (location.hash||'#home').slice(1);}
 function nav(to){if(location.hash==='#'+to)navigate();else location.hash=to;}
 function intro(title,desc,kicker='TWOJA PRACOWNIA'){return `<div class="page-intro"><span class="eyebrow">${esc(kicker)}</span><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>`;}
-function card(i){const gl=gradeText(i.grades);return `<a class="material-card" href="${i===KURATORYJNY_TRENER?'./konkursy/kuratoryjny-trener.html?v=20261204':i===INTERNETOWE_PRAWO_JAZDY?'./konkursy/internetowe-prawo-jazdy.html':i===HTML_LAB?'./html-lab/index.html':i===PYTHON_LAB?'./python-lab/index.html':i===TYPING_LAB?'./klawiatura.html':'#item/'+esc(i.id)}" style="${color(i.grades[0])}"><div class="card-top"><span class="material-icon">${esc(icons[i.type])}</span><span class="pill">${gl}</span></div><div class="body"><span class="tag">${esc(i.tags.map(t=>'#'+t).join(' '))}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p>${i.type==='contest'?`<div><span class="status">${contestStatus(i)}</span> ${i.demo?'<span class="pill">Przykład</span>':''}</div>`:''}<div class="card-foot"><span>${esc(i.type==='contest'?'Termin: '+i.end:TYPES[i.type])}</span><b aria-hidden="true">↗</b></div></div></a>`;}
+function card(i){const gl=gradeText(i.grades);return `<a class="material-card" href="${i===KURATORYJNY_TRENER?'./konkursy/kuratoryjny-trener.html':i===INTERNETOWE_PRAWO_JAZDY?'./konkursy/internetowe-prawo-jazdy.html':i===HTML_LAB?'./html-lab/':i===PYTHON_LAB?'./python-lab/':i===TYPING_LAB?'./klawiatura.html':'#item/'+esc(i.id)}" style="${color(i.grades[0])}"><div class="card-top"><span class="material-icon">${esc(icons[i.type])}</span><span class="pill">${gl}</span></div><div class="body"><span class="tag">${esc(i.tags.map(t=>'#'+t).join(' '))}</span><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p>${i.type==='contest'?`<div><span class="status">${contestStatus(i)}</span> ${i.demo?'<span class="pill">Przykład</span>':''}</div>`:''}<div class="card-foot"><span>${esc(i.type==='contest'?'Termin: '+i.end:TYPES[i.type])}</span><b aria-hidden="true">↗</b></div></div></a>`;}
 
 const homeProjects = [
   {id: 'karta-4-3-1-grafika', title: 'Zaprojektuj własną odznakę', summary: 'Ułóż rysunek z pikseli na planszy 16 × 16 i pobierz go jako obraz PNG.'},
@@ -139,13 +139,13 @@ function home() {
   });
   return `<section class="class-start">
     <div><h1>Zacznij od swojej klasy.</h1><p>Wybierz klasę i otwórz zadanie na dzisiejszą lekcję.</p></div>
-    <img src="./pracownia.jpg" width="1024" height="512" alt="Uczniowie przy komputerach w szkolnej pracowni.">
+    <img src="./pracownia.jpg" width="1024" height="512" fetchpriority="high" alt="Uczniowie przy komputerach w szkolnej pracowni.">
   </section>
   <h2 class="class-band" id="choose-grade">Wybierz klasę</h2>
   <section class="grade-grid class-choices" aria-labelledby="choose-grade">${gradeLinks}</section>
   <nav class="workshop-links" aria-label="Pracownie">
-    <a href="./html-lab/index.html">Pracownia HTML →</a>
-    <a href="./python-lab/index.html">Pracownia Python →</a>
+    <a href="./html-lab/">Pracownia HTML →</a>
+    <a href="./python-lab/">Pracownia Python →</a>
     <a href="./klawiatura.html">Trening klawiatury →</a>
   </nav>
   <section aria-labelledby="home-projects"><div class="section-heading"><h2 id="home-projects">Na dobry początek</h2><a class="text-link" href="#library">Wszystkie materiały →</a></div>
