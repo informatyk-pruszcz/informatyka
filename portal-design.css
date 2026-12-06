@@ -677,6 +677,16 @@
   .student-cert-print {
     display: none;
   }
+  .portal-shell footer {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+  }
+  @media (max-width: 560px) {
+    .portal-shell footer a {
+      margin-left: 0;
+    }
+  }
 
   @media (max-width: 620px) {
     .class-start { grid-template-columns: 1fr; gap: 10px; }

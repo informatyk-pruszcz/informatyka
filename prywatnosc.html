@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143fd9">
+  <meta name="description" content="Polityka prywatności (RODO) oraz Deklaracja dostępności cyfrowej (WCAG 2.1 AA i W3C COGA) pracowni edukacyjnej Informatyka w akcji dla klas IV–VIII.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/prywatnosc.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143fd9'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-family='monospace' font-weight='bold'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <title>Polityka prywatności i Deklaracja dostępności · Informatyka w akcji</title>
+  <link rel="stylesheet" href="./lesson-theme.css">
+  <link rel="stylesheet" href="./portal-design.css">
+  <script defer src="./theme.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --soft: #eef2ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #143fd9;
+      --ok-bg: #dcfce7;
+      --ok-line: #15803d;
+    }
+    body.dark {
+      --bg: #0b1222;
+      --surface: #131f36;
+      --soft: #1d2d4d;
+      --ink: #f1f5ff;
+      --muted: #b7c5df;
+      --line: #334668;
+      --accent: #9bb4ff;
+      --ok-bg: #113022;
+      --ok-line: #86efac;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--portal-font, "Segoe UI", Arial, sans-serif);
+      line-height: 1.65;
+    }
+    header[data-portal-bar] {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    .bar-spacer {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      line-height: 1.3;
+      color: var(--accent);
+    }
+    .card h3 {
+      margin: 18px 0 6px;
+      font-size: 1.03rem;
+    }
+    .card p { margin: 0 0 10px; }
+    .card ul { margin: 0 0 10px; padding-left: 22px; }
+    .card li { margin: 5px 0; }
+    .card a { color: var(--accent); text-decoration: underline; }
+    .summary-box {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0 14px;
+      font-weight: 600;
+    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    code {
+      background: var(--soft);
+      color: var(--ink);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    @media print {
+      header[data-portal-bar], .quick-nav, .portal-skip { display: none !important; }
+      body { background: #fff; color: #000; }
+      .hero, .card { border-color: #666; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-supports-dark>
+  <a class="portal-skip" href="#main">Przejdź do treści</a>
+
+  <header data-portal-bar>
+    <a data-portal-return href="./#home">← Menu główne</a>
+    <div class="bar-spacer">
+      <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <span class="kicker">Informatyka w akcji · Informacje dla uczniów, rodziców i nauczycieli</span>
+      <h1 id="page-title">Polityka prywatności i Deklaracja dostępności</h1>
+      <p class="muted">Niekomercyjna pracownia edukacyjna z informatyki dla uczniów klas IV–VIII szkoły podstawowej. Poniżej znajdziesz jasne zasady dotyczące ochrony danych (RODO) oraz wdrożonych udogodnień dostępności cyfrowej (WCAG 2.1 AA i W3C COGA).</p>
+      <nav class="quick-nav" aria-label="Spis treści strony">
+        <a class="btn" href="#prywatnosc">Polityka prywatności (RODO)</a>
+        <a class="btn" href="#dostepnosc">Deklaracja dostępności (SPE / WCAG)</a>
+        <a class="btn" href="#zasady">Zasady korzystania i licencje</a>
+      </nav>
+    </section>
+
+    <section class="card" id="prywatnosc" aria-labelledby="h-privacy">
+      <h2 id="h-privacy">1. Polityka prywatności (RODO · art. 13)</h2>
+      <div class="summary-box">
+        W skrócie: uczniowie nie zakładają kont, nie podają adresu e-mail ani danych osobowych. Postępy w ćwiczeniach zapisują się wyłącznie lokalnie w przeglądarce na urządzeniu ucznia — bez trackerów i bez ciasteczek reklamowych.
+      </div>
+
+      <h3>Charakter serwisu i brak gromadzenia danych uczniów</h3>
+      <p>Serwis <strong>Informatyka w akcji · Twoja pracownia</strong> (<code>informatyk-pruszcz.github.io/informatyka/</code>) jest niekomercyjną pomocą dydaktyczną przygotowaną na potrzeby lekcji informatyki w klasach IV–VIII. Serwis nie prowadzi sprzedaży, nie wyświetla reklam i nie wymaga rejestracji uczniów.</p>
+
+      <h3>Zapis lokalny na urządzeniu (localStorage / sessionStorage)</h3>
+      <ul>
+        <li>Postępy w pracowniach (HTML, Python, Trening klawiatury), odhaczone kroki kart pracy oraz preferencje wyglądu (motyw ciemny, Panel Komfortu SPE) przechowywane są wyłącznie w pamięci lokalnej przeglądarki (<code>localStorage</code> / <code>sessionStorage</code>) i nie są przesyłane na żaden serwer.</li>
+        <li>Uczeń może w dowolnym momencie pobrać kopię swoich postępów jako plik <code>.json</code> (aby przenieść ją na inne stanowisko w pracowni) lub całkowicie wyczyścić postępy jednym kliknięciem w oknie <strong>Mój postęp (JSON / PDF)</strong> albo przyciskiem <strong>Nowy uczeń</strong>.</li>
+        <li>Opcjonalny podpis wpisywany na jednorazowej Karcie Osiągnięć do druku (A4/PDF) nie jest nigdzie zapisywany ani przesyłany.</li>
+      </ul>
+
+      <h3>Pliki cookies i brak śledzenia</h3>
+      <p>Strona uczniowska nie ustawia plików cookies śledzących ani marketingowych, nie korzysta z zewnętrznych skryptów analitycznych (takich jak Google Analytics czy piksele społecznościowe) i ładuje czcionkę SPE (Atkinson Hyperlegible) lokalnie bez zewnętrznych CDN.</p>
+
+      <h3>Odbiorcy techniczni i przekazywanie danych poza EOG</h3>
+      <ul>
+        <li><strong>GitHub Pages (GitHub, Inc. / Microsoft):</strong> dostawca hostingu statycznego witryny. W ramach standardowej obsługi połączeń HTTPS serwer hostingowy może rejestrować techniczne logi połączeń (m.in. adres IP, nagłówek przeglądarki, czas żądania) w celach bezpieczeństwa i utrzymania usługi zgodnie z polityką prywatności GitHub.</li>
+        <li><strong>Google Firebase (Cloud Firestore i Authentication):</strong> wykorzystywane wyłącznie do udostępniania bieżących materiałów edukacyjnych opublikowanych przez nauczyciela oraz uwierzytelniania konta nauczyciela w Panelu nauczyciela (dostęp zabezpieczony regułami serwera po identyfikatorze UID). Uczniowie nie logują się do Firebase i nie zapisują tam swoich danych.</li>
+        <li>Dostawcy infrastruktury (GitHub / Google) stosują mechanizmy ochrony transferów poza EOG przewidziane w RODO (m.in. EU–US Data Privacy Framework oraz standardowe klauzule umowne).</li>
+      </ul>
+
+      <h3>Zautomatyzowane podejmowanie decyzji</h3>
+      <p>Serwis nie prowadzi profilowania ani zautomatyzowanego podejmowania decyzji wywołujących skutki prawne w rozumieniu art. 22 RODO. Automatyczne sprawdzanie ćwiczeń (quizy, HTML, Python, Excel, DOCX, SB3) odbywa się wyłącznie lokalnie w przeglądarce ucznia i służy wyłącznie natychmiastowej informacji zwrotnej w nauce.</p>
+
+      <h3>Kontakt i prawa osoby (skarga do Prezesa UODO)</h3>
+      <p>W sprawach związanych z działaniem pracowni i ochroną prywatności rodzice oraz uczniowie mogą kontaktować się bezpośrednio z nauczycielem prowadzącym zajęcia informatyki (na lekcji lub poprzez szkolny dziennik elektroniczny). Przysługuje również prawo wniesienia skargi do organu nadzorczego: <strong>Prezesa Urzędu Ochrony Danych Osobowych (UODO)</strong>, ul. Stawki 2, 00-193 Warszawa (<a href="https://uodo.gov.pl/" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>).</p>
+    </section>
+
+    <section class="card" id="dostepnosc" aria-labelledby="h-a11y">
+      <h2 id="h-a11y">2. Deklaracja dostępności cyfrowej (WCAG 2.1 AA · W3C COGA)</h2>
+      <p>Pracownia jest rozwijana z myślą o wszystkich uczniach klas IV–VIII, w tym o uczniach ze specjalnymi potrzebami edukacyjnymi (SPE: dysleksja, ADHD, trudności z pamięcią roboczą, nadwrażliwość wzrokowa).</p>
+
+      <h3>Wdrożone rozwiązania dostępności</h3>
+      <ul>
+        <li><strong>Standard WCAG 2.1 AA:</strong> kontrast tekstu i przycisków, etykiety ARIA, hierarchia nagłówków, opisy alternatywne grafik oraz brak poziomego przewijania na monitorach szkolnych (<code>1366 px</code>) i telefonach (<code>390 px</code>) są regularnie testowane automatycznie narzędziem <code>axe-core</code> w trybie jasnym i ciemnym.</li>
+        <li><strong>Panel Komfortu Nauki (przycisk <code>SPE</code> w górnym pasku):</strong>
+          <ul>
+            <li>czytelny krój bezszeryfowy <strong>Atkinson Hyperlegible</strong> (ładowany lokalnie offline, wyraźne rozróżnienie liter <code>I/l/1</code>, <code>b/d</code>, <code>0/O</code>),</li>
+            <li>płynna zmiana rozmiaru tekstu (<code>100%</code> / <code>115%</code> / <code>130%</code>),</li>
+            <li>sparowane zwiększenie odstępów między literami, wyrazami i wierszami wraz z wyłączeniem długiej kursywy w instrukcjach,</li>
+            <li>globalny <strong>Tryb skupienia</strong> (wytyczna W3C COGA #5 — ukrywa menu boczne, ozdobniki i zatrzymuje animacje),</li>
+            <li>lokalny <strong>Lektor głosowy (PL)</strong> oparty o wbudowany syntezator mowy przeglądarki (<code>Web Speech API</code>) do odsłuchiwania zaznaczonych poleceń lub całej lekcji.</li>
+          </ul>
+        </li>
+        <li><strong>Klawiatura i czytniki ekranu:</strong> link <em>Przejdź do treści</em> na początku każdej strony, wyraźny fokus klawiatury (<code>:focus-visible</code>), obsługa klawisza <code>Escape</code>, skrót wyszukiwania <code>/</code> oraz poszanowanie systemowego ustawienia ograniczenia ruchu (<code>prefers-reduced-motion</code>).</li>
+        <li><strong>Druk A4:</strong> karty pracy mają dedykowany widok wydruku ukrywający zbędne paski nawigacji.</li>
+      </ul>
+
+      <h3>Zgłaszanie barier dostępności</h3>
+      <p>Jeśli zauważysz element trudny do odczytania, nieobsługiwany klawiaturą lub sprawiający kłopot uczniowi ze SPE, zgłoś to nauczycielowi informatyki (na zajęciach lub przez dziennik elektroniczny szkoły) — poprawki wdrażamy na bieżąco.</p>
+      <p class="muted">Ostatnia aktualizacja deklaracji: grudzień 2026 r.</p>
+    </section>
+
+    <section class="card" id="zasady" aria-labelledby="h-rules">
+      <h2 id="h-rules">3. Zasady korzystania i licencje materiałów</h2>
+      <ul>
+        <li>Materiały w serwisie służą niekomercyjnej nauce informatyki na lekcjach i podczas samodzielnych ćwiczeń.</li>
+        <li>Zdjęcia i zasoby graficzne używane na kartach pracy pochodzą z otwartych licencji (m.in. Creative Commons CC BY, CC0, domena publiczna) z podaniem autorstwa na właściwych kartach oraz w paczkach startowych.</li>
+        <li>Czcionka <em>Atkinson Hyperlegible</em> udostępniana jest na otwartej licencji (Braille Institute).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
