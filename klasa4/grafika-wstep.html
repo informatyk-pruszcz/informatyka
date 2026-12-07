@@ -11,391 +11,1658 @@
   <title>Wstęp do grafiki komputerowej — Klasa 4, dział III, temat 1</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-light: #dbeafe;
+      --bg: #f1f5fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-line: #93c5fd;
+
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-line: #a5b4fc;
+
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-line: #5eead4;
+
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-line: #fcd34d;
+
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --violet-line: #c4b5fd;
+
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-line: #fda4af;
+
       --success: #15803d;
       --success-bg: #dcfce7;
+      --success-line: #86efac;
+
       --error: #b91c1c;
       --error-bg: #fee2e2;
-      --text: #1e293b;
-      --border: #cbd5e1;
+      --error-line: #fca5a5;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px -8px rgba(15, 23, 42, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: Calibri, Arial, Verdana, sans-serif;
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--text);
-      background-color: var(--bg);
       margin: 0;
-      padding: 20px;
+      padding: 0 0 56px;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.58;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(59, 130, 246, 0.09), transparent 36%),
+        radial-gradient(circle at 92% 12%, rgba(16, 185, 129, 0.08), transparent 34%),
+        var(--bg);
     }
 
-    .worksheet-container {
-      max-width: 850px;
+    /* GÓRNY PASEK PORTALU */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 3px solid var(--blue);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      background: var(--card);
-      padding: 32px;
-      border-radius: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-
-    h1 {
-      font-size: 26px;
-      color: var(--primary);
-      margin-top: 0;
-      border-bottom: 3px solid var(--primary);
-      padding-bottom: 12px;
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-
-    h2 {
-      font-size: 21px;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 10px 16px;
+    .topbar button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 7px 12px;
       border-radius: 8px;
-      margin-top: 28px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .topbar button:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
     }
 
-    .student-info {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-      padding: 14px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
+    .page-wrap {
+      max-width: 1080px;
+      margin: 18px auto 0;
+      padding: 0 18px;
     }
 
-    .student-info label {
-      font-weight: bold;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .student-info input {
-      width: 100%;
-      font-size: 17px;
-      padding: 8px;
-      border: 2px solid var(--border);
-      border-radius: 6px;
-    }
-
-    .goals-box {
-      background: #f8fafc;
-      border-left: 6px solid var(--primary);
-      padding: 14px 20px;
-      border-radius: 6px;
-      margin-bottom: 24px;
-    }
-
-    .progress-bar-wrap {
-      background: #e2e8f0;
-      border-radius: 10px;
-      height: 22px;
-      margin: 16px 0 24px 0;
-      overflow: hidden;
+    /* BANER STARTOWY (HERO) */
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0f766e 100%);
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
       position: relative;
+      overflow: hidden;
     }
-
-    .progress-bar-fill {
-      background: var(--success);
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(190px, 0.8fr);
+      gap: 20px;
+      align-items: center;
     }
-
-    .instruction {
-      background: #fffbeb;
-      border: 2px solid #fde68a;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-    }
-
-    th, td {
-      border: 2px solid var(--border);
-      padding: 12px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #f1f5f9;
-    }
-
-    select, input[type="text"].blank-input {
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: bold;
-      padding: 8px 12px;
-      border: 2px solid var(--primary);
-      border-radius: 6px;
-      background: #ffffff;
-    }
-
-    .word-bank {
-      background: var(--primary-light);
-      border: 2px dashed var(--primary);
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      font-size: 19px;
-      text-align: center;
-    }
-
-    .word-bank span {
-      display: inline-block;
-      background: #ffffff;
-      padding: 4px 12px;
-      margin: 4px;
-      border-radius: 6px;
-      font-weight: bold;
-      border: 1px solid var(--primary);
-    }
-
-    .task-list li {
-      margin-bottom: 14px;
-    }
-
-    .checklist {
-      list-style: none;
-      padding: 0;
-    }
-
-    .checklist li {
-      background: #f8fafc;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 16px;
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 10px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e0f2fe;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+    }
+    .hero-pill.accent {
+      background: rgba(250, 204, 21, 0.2);
+      color: #fef08a;
+      border-color: rgba(253, 224, 71, 0.45);
+    }
+    .hero-card h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.65rem, 3.1vw, 2.3rem);
+      line-height: 1.15;
+      color: #ffffff;
+    }
+    .hero-lead {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: #dbeafe;
+      font-weight: 600;
+    }
+    .hero-mission {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .hero-prep {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .hero-prep strong { color: #fef08a; }
+
+    .hero-art {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+    }
+    .hero-art svg {
+      width: 100%;
+      max-width: 215px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.35));
     }
 
-    .checklist input[type="checkbox"],
-    .done-box input[type="checkbox"] {
-      width: 24px;
-      height: 24px;
+    .student-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(76px, 0.6fr) minmax(120px, 0.9fr);
+      gap: 10px;
+    }
+    .student-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .student-field input {
+      width: 100%;
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(199, 210, 254, 0.35);
+      background: rgba(15, 23, 42, 0.58);
+      color: #ffffff;
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    .student-field input::placeholder { color: #94a3b8; font-weight: 400; }
+
+    /* KOMPAKTOWY STICKY HUD */
+    .mission-hud {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hud-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    .hud-progress-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .hud-rank {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-line);
+      white-space: nowrap;
+    }
+    .hud-rank.master {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-line);
+    }
+    progress#progress {
+      flex: 1 1 85px;
+      min-width: 68px;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      accent-color: #16a34a;
+      border: 1px solid var(--line);
+      background: var(--line-soft);
+    }
+    .hud-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .hud-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .hud-jump:hover, .hud-jump.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -8px 4px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .status-strip p { margin: 0; }
+
+    /* SEKCJE KARTY */
+    .stage-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line-soft);
+      border-top: 4px solid var(--stage-accent, var(--blue));
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+    .stage-card.theme-indigo { --stage-accent: var(--indigo); --stage-soft: var(--indigo-soft); --stage-line: var(--indigo-line); }
+    .stage-card.theme-blue   { --stage-accent: var(--blue);   --stage-soft: var(--blue-soft);   --stage-line: var(--blue-line); }
+    .stage-card.theme-teal   { --stage-accent: var(--teal);   --stage-soft: var(--teal-soft);   --stage-line: var(--teal-line); }
+    .stage-card.theme-amber  { --stage-accent: var(--amber);  --stage-soft: var(--amber-soft);  --stage-line: var(--amber-line); }
+    .stage-card.theme-violet { --stage-accent: var(--violet); --stage-soft: var(--violet-soft); --stage-line: var(--violet-line); }
+    .stage-card.theme-finish { --stage-accent: var(--success);--stage-soft: var(--success-bg);  --stage-line: var(--success-line); }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stage-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--stage-accent, var(--blue));
+      margin-bottom: 2px;
+    }
+    .stage-head h2 {
+      margin: 0;
+      font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .stage-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--stage-soft, var(--blue-soft));
+      color: var(--stage-accent, var(--blue));
+      border: 1.5px solid var(--stage-line, var(--blue-line));
+      white-space: nowrap;
+    }
+    .stage-counter.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-line);
+    }
+    .stage-lead {
+      margin: 0 0 14px;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    /* SŁOWNICZEK */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .concept-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line-soft);
+      background: var(--surface-soft);
+      min-width: 0;
+    }
+    .concept-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--c-bg, var(--blue-soft));
+      color: var(--c-ink, var(--blue));
+      border: 1.5px solid var(--c-line, var(--blue-line));
+      font-size: 20px;
+    }
+    .concept-card h3 { margin: 0 0 3px; font-size: 1rem; color: var(--ink); }
+    .concept-card p  { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.48; }
+
+    .figure-box {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      text-align: center;
+    }
+    .figure-box svg {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      max-height: 220px;
+      margin: 0 auto;
+      color: var(--ink);
+    }
+    .figure-box figcaption {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* QUIZ */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .question {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 15px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--stage-accent, var(--blue));
+      background: var(--surface-soft);
+      min-width: 0;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .question.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-line);
+      border-left-color: var(--success);
+    }
+    .question.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-line);
+      border-left-color: var(--error);
+    }
+    .question label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: var(--ink);
+      line-height: 1.42;
+      margin: 0;
+    }
+    .question select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .question select:hover { border-color: var(--blue); }
+    .question select.correct-field { background: #ffffff; border-color: var(--success); color: #14532d; }
+    .question select.wrong-field   { background: #ffffff; border-color: var(--error);   color: #7f1d1d; }
+    .field-feedback { display: block; font-size: 14px; line-height: 1.42; font-weight: 700; color: var(--ink-soft); }
+    .question.is-correct .field-feedback { color: #14532d; }
+    .question.is-wrong .field-feedback   { color: #991b1b; }
+    .field-feedback:empty { display: none; }
+    .print-answer { display: none; }
+
+    .quiz-score-banner {
+      margin: 14px 0 0;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-line);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quiz-score-banner.perfect {
+      background: var(--success-bg);
+      border-color: var(--success-line);
+      color: var(--success);
+    }
+
+    /* NUMEROWANE CHECKLISTY */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      counter-reset: step-num;
+    }
+    .checklist li {
+      counter-increment: step-num;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--line);
+      border-radius: 12px;
+      transition: background 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .checklist li:hover {
+      border-color: var(--stage-accent, var(--blue));
+      background: var(--surface);
+    }
+    .checklist li.is-next {
+      background: var(--surface);
+      border-color: var(--stage-accent, var(--blue));
+      border-left-width: 6px;
+      box-shadow: 0 4px 14px -4px rgba(15, 118, 110, 0.18);
+    }
+    .checklist li.is-done {
+      background: var(--success-bg);
+      border-color: var(--success-line);
+      border-left-color: var(--success);
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      width: 100%;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: var(--stage-soft, var(--blue-soft));
+      color: var(--stage-accent, var(--blue));
+      border: 1.5px solid var(--stage-line, var(--blue-line));
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-badge::before { content: counter(step-num); }
+    .checklist li.is-done .step-badge {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+    .checklist li.is-done .step-badge::before { content: "✓"; }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 4px 0 0;
+      accent-color: var(--success);
       cursor: pointer;
       flex-shrink: 0;
     }
+    .step-copy {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.97rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .checklist li.is-done .step-copy { color: #14532d; }
+    .next-pill {
+      display: none;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--stage-accent, var(--teal));
+      color: #ffffff;
+      vertical-align: middle;
+    }
+    .checklist li.is-next .next-pill { display: inline-block; }
 
+    /* WSKAZÓWKA */
+    .tip-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-line);
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+    .tip-box strong { color: var(--amber); }
+
+    /* STUDIO PIXEL ART 16x16 */
+    .pixel-studio {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      display: grid;
+      grid-template-columns: minmax(250px, 370px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .pixel-board-wrap {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #475569;
+    }
+    .pixel-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    #pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      width: 100%;
+      max-width: 344px;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border: 2px solid #64748b;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .pixel {
+      border: 1px solid #cbd5e1;
+      border-radius: 0;
+      padding: 0;
+      min-height: 0;
+      width: 100%;
+      aspect-ratio: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .pixel:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: -3px;
+      position: relative;
+      z-index: 2;
+    }
+    .pixel-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pixel-controls h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+    #pixel-help {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .swatch:hover { transform: scale(1.1); border-color: #ffffff; }
+    .swatch.active { outline: 3px solid #38bdf8; outline-offset: 2px; border-color: #ffffff; }
+
+    .pixel-tools {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pixel-tools label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .pixel-tools input[type="color"] {
+      width: 50px;
+      height: 40px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 2px solid #64748b;
+      background: #1e293b;
+      cursor: pointer;
+    }
+    .pixel-tools button {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .pixel-tools button:hover {
+      background: #334155;
+      border-color: #93c5fd;
+    }
+    #pixel-download {
+      background: #0f766e;
+      border-color: #5eead4;
+      color: #ffffff;
+    }
+    #pixel-download:hover { background: #115e59; }
+    #pixel-status {
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .pixel-reminder {
+      margin: 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    /* KARTA BONUSOWA */
     .done-box {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       background: var(--success-bg);
-      color: var(--success);
-      font-weight: bold;
-      padding: 8px 16px;
-      border-radius: 8px;
-      margin-top: 8px;
+      color: #14532d;
+      border: 1.5px solid var(--success-line);
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      min-height: 46px;
     }
-
-    .self-eval {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .eval-card {
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
+    .done-box input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--success);
       cursor: pointer;
     }
 
-    .eval-card input {
-      transform: scale(1.4);
-      margin-right: 8px;
+    /* SAMOOCENA I REFLEKSJA */
+    fieldset.eval-group {
+      border: 0;
+      padding: 0;
+      margin: 0 0 16px;
     }
+    fieldset.eval-group legend {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .self-eval {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .eval-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: var(--surface-soft);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .eval-card:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .eval-card:has(input:checked) {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+    .eval-card input { width: 18px; height: 18px; accent-color: var(--success); }
+
+    .reflection-label {
+      display: block;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    textarea#reflection {
+      width: 100%;
+      min-height: 98px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    textarea#reflection:focus { border-color: var(--blue); }
+    .print-reflection { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 
     .actions-bar {
       display: flex;
-      gap: 16px;
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 2px solid var(--border);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
     }
-
-    button {
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: bold;
-      padding: 12px 24px;
-      border: none;
-      border-radius: 8px;
+    #print {
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--blue);
+      color: #ffffff;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
     }
-
-    .btn-check {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-print {
-      background: #475569;
-      color: white;
-    }
-
-    .feedback {
-      margin-top: 16px;
-      padding: 14px;
+    #print:hover { background: #1e40af; }
+    .back-footer-link {
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-weight: bold;
-      display: none;
+    }
+    .back-footer-link:hover { text-decoration: underline; }
+
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+    /* TRYB CIEMNY */
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131d33;
+      --surface-soft: #1a2742;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --line: #3b4f73;
+      --line-soft: #263554;
+
+      --blue: #93c5fd;
+      --blue-soft: #172a4a;
+      --blue-line: #3b6db0;
+
+      --indigo: #a5b4fc;
+      --indigo-soft: #1e234a;
+      --indigo-line: #545da8;
+
+      --teal: #5eead4;
+      --teal-soft: #113135;
+      --teal-line: #227a73;
+
+      --amber: #fcd34d;
+      --amber-soft: #312511;
+      --amber-line: #9a6b1f;
+
+      --violet: #d8b4fe;
+      --violet-soft: #261b42;
+      --violet-line: #6d4aa3;
+
+      --success: #86efac;
+      --success-bg: #123524;
+      --success-line: #2f7d52;
+
+      --error: #fecaca;
+      --error-bg: #451c24;
+      --error-line: #a63d4f;
+      color-scheme: dark;
+    }
+    body.dark .topbar { background: #111a2e; border-bottom-color: #60a5fa; }
+    body.dark .mission-hud { background: rgba(19, 29, 51, 0.94); }
+    body.dark .hud-jump:hover, body.dark .hud-jump.active { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
+    body.dark .checklist li.is-done .step-copy { color: #dcfce7; }
+    body.dark .checklist li.is-done .step-badge { background: #16a34a; color: #ffffff; }
+    body.dark .checklist li.is-next .next-pill { background: #2563eb; color: #ffffff; }
+    body.dark .question select.correct-field { background: #0f291c; color: #dcfce7; border-color: #4ade80; }
+    body.dark .question select.wrong-field   { background: #33131b; color: #fee2e2; border-color: #f87171; }
+    body.dark .question.is-correct .field-feedback { color: #bbf7d0; }
+    body.dark .question.is-wrong .field-feedback   { color: #fecaca; }
+    body.dark .done-box { color: #dcfce7; }
+    body.dark .eval-card:has(input:checked) { color: #dcfce7; }
+    body.dark #print { background: #2563eb; color: #ffffff; }
+
+    body.spe-focus .hero-art { display: none; }
+    body.spe-focus .hero-grid { grid-template-columns: 1fr; }
+
+    /* TRYB DZIELENIA EKRANU (683×768) */
+    @media (max-width: 960px) {
+      .pixel-studio { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .topbar-inner { padding: 8px 12px; }
+      .page-wrap { margin-top: 12px; padding: 0 10px; }
+      .hero-card { padding: 18px 16px 16px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 12px; }
+      .hero-art { display: none; }
+      .stage-card { padding: 16px 14px; border-radius: 14px; scroll-margin-top: 64px; }
+      .quiz-grid { grid-template-columns: 1fr; }
+      .mission-hud { padding: 7px 10px; border-radius: 12px; gap: 8px; }
+      .hud-rank { display: none; }
     }
 
-    .correct-field {
-      background-color: var(--success-bg) !important;
-      border-color: var(--success) !important;
+    @media (max-width: 560px) {
+      body { font-size: 16px; padding-bottom: 36px; }
+      .mission-hud { position: static; }
+      .student-strip, .concept-grid, .self-eval { grid-template-columns: 1fr; }
+      .checklist label { padding: 11px 12px; gap: 10px; }
+      #print { width: 100%; }
+      .topbar button { font-size: 13.5px; padding: 6px 10px; }
     }
 
-    .wrong-field {
-      background-color: var(--error-bg) !important;
-      border-color: var(--error) !important;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
+    /* WYDRUK A4 / PDF */
+    @page { size: A4; margin: 12mm; }
     @media print {
-      body {
-        background: white;
+      body, body.dark {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 11pt;
         padding: 0;
-        font-size: 13pt;
+        color-scheme: light;
       }
-      .worksheet-container {
-        box-shadow: none;
-        padding: 0;
-        max-width: 100%;
-      }
-      .actions-bar, .progress-bar-wrap, #feedbackBox {
+      .topbar, .mission-hud, #save-status, .status-strip, .field-feedback,
+      .pixel-tools, .palette-row, #pixel-help, #pixel-status, .actions-bar,
+      .hero-art, .next-pill, .portal-skip {
         display: none !important;
       }
-      h2 {
-        page-break-after: avoid;
+      .page-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .hero-card {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 2px solid #1d4ed8 !important;
+        box-shadow: none;
+        padding: 12pt;
       }
-      table, .checklist, .self-eval {
-        page-break-inside: avoid;
+      .hero-card h1, .hero-lead, .hero-mission, .hero-prep, .hero-prep strong,
+      .student-field label, .hero-pill {
+        color: #111111 !important;
+        background: transparent !important;
+        border-color: #94a3b8 !important;
       }
+      .student-field input {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #64748b !important;
+        min-height: 0;
+        padding: 4pt 6pt;
+      }
+      .stage-card, .concept-card, .question, .checklist li, .figure-box,
+      .tip-box, .pixel-studio, .pixel-board-wrap, .eval-card, .done-box {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #64748b !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .stage-card { padding: 10pt; margin-bottom: 10pt; }
+      .pixel-studio { grid-template-columns: 1fr; }
+      .pixel-board-head, .pixel-controls h3, .pixel-reminder { color: #111111 !important; }
+      #pixel-grid { max-width: 170px; }
+      .pixel { border: 0.4px solid #94a3b8 !important; print-color-adjust: exact; }
+      .question select, textarea#reflection { display: none !important; }
+      .print-answer { display: inline !important; font-weight: 700; border-bottom: 1px dotted #334155; padding: 0 4pt; }
+      .print-reflection { display: block !important; min-height: 46pt; border: 1px dashed #64748b; padding: 6pt; margin-top: 4pt; }
+      .checklist input[type="checkbox"] { width: 16px !important; height: 16px !important; }
     }
-
-    /* Uzupełnienia portalu: czytelność, klawiatura i małe ekrany. */
-    .topbar {max-width:850px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-    .topbar a {color:var(--primary);font-weight:700}
-    .topbar button {font-size:15px;padding:10px 14px;background:var(--primary-light);color:var(--primary);min-height:44px}
-    .actions-bar {flex-wrap:wrap}
-    .table-scroll {overflow-x:auto;margin-bottom:16px}
-    .table-scroll table {margin:0;min-width:590px}
-    select,input,button {min-height:44px;max-width:100%}
-    input,select {color:var(--text)}
-    :focus-visible {outline:3px solid var(--primary);outline-offset:3px}
-    .checklist label {display:flex;align-items:center;gap:14px;width:100%;cursor:pointer}
-    .field-feedback {display:block;font-size:15px;line-height:1.4;margin-top:6px;font-weight:600}
-    .field-feedback:empty {display:none}
-    .print-answer {display:none}
-    #save-status {font-size:15px}
-    .progress-bar-wrap {margin-bottom:8px}
-    .dark {--bg:#0f172a;--card:#172238;--text:#f1f5f9;--primary:#93c5fd;--primary-light:#253957;--border:#61738c;--success:#86efac;--success-bg:#16432b;--error:#fecaca;--error-bg:#542d36;color-scheme:dark}
-    .dark .goals-box,.dark th,.dark .checklist li {background:#202e45}
-    .dark .instruction {background:#3a321c;border-color:#ad8c3c}
-    .dark input,.dark select,.dark .word-bank span {background:#0f172a;color:var(--text)}
-    .dark .btn-check {background:#2563eb;color:#fff}
-    .dark .feedback {background:#253957!important;color:#f1f5f9!important}
-    .dark .progress-bar-wrap {background:#334155}
-    @media(max-width:600px){body{padding:10px;font-size:17px}.worksheet-container{padding:16px}.student-info,.self-eval{grid-template-columns:1fr}.actions-bar button{width:100%;padding:12px}.topbar{font-size:16px}h1{font-size:23px}h2{font-size:20px}.task-list{padding-left:22px}}
-    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-    @page {size:A4;margin:12mm}
-    @media print {
-      body,.dark {--text:#111;--primary:#153e72;--card:#fff;--border:#777;--primary-light:#eee;color:#111!important;background:#fff!important;color-scheme:light;font-size:11pt}
-      .topbar,#save-status,.field-feedback,.progress-bar-wrap,.actions-bar,#feedbackBox {display:none!important}
-      .progress-bar-wrap {height:0}.table-scroll{overflow:visible}.table-scroll table{min-width:0}
-      select{display:none}.print-answer{display:inline;font-weight:700;border-bottom:1px dotted #555;min-width:55px}
-      .dark input,.dark select,.dark .word-bank span,.dark .goals-box,.dark th,.dark .checklist li,.dark .instruction {color:#111!important;background:#fff!important}
-      .checklist,.self-eval{break-inside:auto}tr,.checklist li,.eval-card,.student-info,.instruction{break-inside:avoid}
-      th,td{padding:7px}h2{break-after:avoid;margin-top:18px}.instruction{break-after:avoid}.done-box{break-before:avoid}.worksheet-container{border-radius:0}
-      input{min-height:0}a{color:#111}input[type=checkbox]{width:18px!important;height:18px!important}
-      .word-bank{text-align:left}.done-box{background:#fff;color:#111}
-    }
-
-  
- .eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--primary)}
- .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mini-card,.question{padding:16px;border:1px solid var(--border);border-radius:12px;margin:12px 0;background:var(--card)}
- .question label{display:block;font-weight:600;margin-bottom:8px}.question select{width:100%}.question .field-feedback{margin-top:10px}
- .visual{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--bg);margin:16px 0}.visual svg{display:block;width:100%;max-height:220px;color:var(--text)}
- .pixel-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}.pixel-tools input{width:55px;height:44px;padding:2px}
- #pixel-grid{display:grid;grid-template-columns:repeat(16,1fr);width:min(100%,384px);aspect-ratio:1;margin:auto;border:2px solid var(--border)}
- .pixel{border:1px solid #8794a5;border-radius:0;padding:0;min-height:0;width:100%;aspect-ratio:1;touch-action:manipulation}.pixel:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px;position:relative;z-index:1}
- .mini-title{font-weight:700;margin:0 0 8px}.checklist{margin-top:12px}.checklist label{font-weight:400}button{color:var(--text)}.secondary{background:var(--primary-light);color:var(--primary)}
- textarea{width:100%;min-height:110px;padding:12px;box-sizing:border-box;font:inherit;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:8px}
- .progress-area{margin-top:20px}progress{width:100%;height:22px;accent-color:var(--success)}.print-reflection{display:none;white-space:pre-wrap;overflow-wrap:anywhere}
- @media(max-width:600px){.cards{grid-template-columns:1fr}.pixel-tools button{font-size:15px;padding:10px}.mini-card{margin:0}}
- @media print{.pixel-tools,#pixel-help,#pixel-status,.screen-only,.question .field-feedback{display:none!important}.question select{display:none}.print-answer{display:inline}.print-reflection{display:block;min-height:50px}textarea{display:none}.progress-area{display:none}.mini-card,.question,.visual{break-inside:avoid}.cards{grid-template-columns:1fr 1fr}.pixel{border:.4px solid #999!important;print-color-adjust:exact}#pixel-grid{width:160px}.visual svg{max-height:140px}.question{padding:8px;margin:8px 0}.checklist li{padding:8px}body{font-size:11pt}.dark .mini-card,.dark .question,.dark .visual{background:#fff;color:#111} }
-
-</style>
-<link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
+  </style>
+  <link rel="stylesheet" href="../portal-design.css">
+  <script defer src="../theme.js"></script>
+</head>
 <body>
-<a class="portal-skip" href="#main">Przejdź do treści</a>
-<nav data-portal-bar class="topbar" aria-label="Nawigacja"><a data-portal-return href="../#class/4">← Klasa 4 — menu główne</a><div><button id="theme" type="button" aria-pressed="false">Ciemny motyw</button> <button id="new-student" type="button">Nowy uczeń</button></div></nav>
-<main id="main" tabindex="-1" class="worksheet-container">
-<header><p class="eyebrow">KLASA 4 · DZIAŁ III · TEMAT 1</p><h1>Wstęp do grafiki komputerowej</h1><p>Od małego piksela do własnej koszulki drużyny.</p>
-<div class="student-info"><div><label for="stName">Imię:</label><input id="stName" maxlength="60" autocomplete="off"></div><div><label for="stClass">Klasa:</label><input id="stClass" value="4" maxlength="12"></div><div><label for="stDate">Data:</label><input id="stDate" maxlength="20"></div></div></header>
-<div class="goals-box"><strong>🎯 Twoja misja</strong><p>Klasa szykuje się na dzień sportu. Zaprojektuj odznakę i nadruk, po których każdy rozpozna Twoją drużynę.</p><p>Poznasz piksele, ustawisz rozmiar obrazu i wypróbujesz narzędzia rysowania. Zapiszesz pracę na komputerze oraz w szkolnej chmurze.</p><p><strong>Przygotuj:</strong> edytor grafiki, swój folder i dostęp do szkolnej chmury.</p></div>
-<div class="progress-area"><label for="progress"><strong>Postęp: <span id="progress-text">0 / 16</span></strong></label><progress id="progress" value="0" max="16"></progress><p class="muted">4 poprawne odpowiedzi + 12 kroków, które odhaczysz samodzielnie.</p></div><p id="save-status" role="status">Postęp zapisuje się w tej karcie przeglądarki.</p>
-<section aria-labelledby="dictionary"><h2 id="dictionary">🔍 Mały słowniczek grafika</h2><div class="cards">
-<div class="mini-card"><strong>Piksel</strong><p>Mały kolorowy element, z którego składa się nasz obraz.</p></div><div class="mini-card"><strong>Rozmiar obrazu</strong><p>Liczba pikseli wszerz i wzwyż. Zapis <strong>200 × 100 px</strong> oznacza szerokość 200 i wysokość 100 pikseli.</p></div>
-<div class="mini-card"><strong>Zapisz</strong><p>Zachowuje zmiany w tym samym pliku.</p></div><div class="mini-card"><strong>Zapisz jako</strong><p>Pozwala wybrać inną nazwę, folder lub format pliku.</p></div></div>
-<p>Przy pierwszym zapisie także „Zapisz” może poprosić o nazwę pliku.</p>
-<figure class="visual"><svg viewBox="0 0 430 190" role="img" aria-labelledby="size-title"><title id="size-title">Prostokąt 200 na 100 pikseli: szerokość jest dwukrotnie większa od wysokości</title><rect x="70" y="42" width="240" height="120" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M70 22H310M70 16V28M310 16V28M330 42V162M324 42H336M324 162H336" fill="none" stroke="currentColor" stroke-width="2"/><text x="190" y="15" text-anchor="middle" fill="currentColor" font-size="15">szerokość: 200 px</text><text x="345" y="95" fill="currentColor" font-size="15">100 px</text><text x="345" y="116" fill="currentColor" font-size="13">wysokość</text><text x="190" y="110" text-anchor="middle" fill="#17324d" font-size="20">200 × 100</text></svg><figcaption>Powiększenie widoku lupą nie zmienia liczby pikseli w pliku.</figcaption></figure></section>
-<section aria-labelledby="task1"><h2 id="task1">1. Rozgrzewka — piksele pod lupą</h2><p>Wybierz odpowiedzi. Po każdej zobaczysz krótką wskazówkę.</p><div class="question"><label for="q0">1. Co zobaczysz przy dużym powiększeniu naszego obrazka?</label><select id="q0" data-answer="piksele" data-hint="Pomyśl o kolorowych punktach tworzących rysunek." data-ok="Piksele to małe elementy obrazu." aria-describedby="fb0"><option value="">Wybierz odpowiedź…</option><option>piksele</option><option>foldery</option></select><span class="print-answer" id="print-q0">........................</span><span class="field-feedback" id="fb0" aria-live="polite"></span></div><div class="question"><label for="q1">2. Obraz ma 200 pikseli szerokości i 100 wysokości. Który bok jest dłuższy?</label><select id="q1" data-answer="szerokość" data-hint="Porównaj liczby 200 i 100." data-ok="200 jest większe niż 100. Obraz jest szerszy niż wyższy." aria-describedby="fb1"><option value="">Wybierz odpowiedź…</option><option>szerokość</option><option>wysokość</option></select><span class="print-answer" id="print-q1">........................</span><span class="field-feedback" id="fb1" aria-live="polite"></span></div><div class="question"><label for="q2">3. Chcesz wybrać nazwę i folder dla nowego rysunku. Które polecenie wybierzesz?</label><select id="q2" data-answer="Zapisz jako" data-hint="Szukasz polecenia, które pozwala wybrać nową nazwę i miejsce." data-ok="„Zapisz jako” pozwala wybrać nazwę, folder i format." aria-describedby="fb2"><option value="">Wybierz odpowiedź…</option><option>Zapisz</option><option>Zapisz jako</option></select><span class="print-answer" id="print-q2">........................</span><span class="field-feedback" id="fb2" aria-live="polite"></span></div><div class="question"><label for="q3">4. Dorysowujesz detal w zapisanym pliku. Chcesz zaktualizować ten sam plik. Co wybierzesz?</label><select id="q3" data-answer="Zapisz" data-hint="Nazwa i miejsce pliku mają pozostać bez zmian." data-ok="„Zapisz” zachowuje zmiany w tym samym pliku." aria-describedby="fb3"><option value="">Wybierz odpowiedź…</option><option>Zapisz</option><option>Zapisz jako</option></select><span class="print-answer" id="print-q3">........................</span><span class="field-feedback" id="fb3" aria-live="polite"></span></div><div id="quiz-score" role="status">Poprawne odpowiedzi: 0 / 4</div></section>
-<section aria-labelledby="task2"><h2 id="task2">2. Pixel art — odznaka z pikseli</h2><p>Stwórz mały symbol w edytorze grafiki. Odhaczaj wykonane kroki.</p><ol class="checklist"><li><label><input type="checkbox" id="p0" class="step"><span><strong>Uruchom</strong> edytor grafiki wskazany przez nauczyciela.</span></label></li><li><label><input type="checkbox" id="p1" class="step"><span><strong>Ustaw rozmiar:</strong> szerokość <strong>16 px</strong>, wysokość <strong>16 px</strong>.</span></label></li><li><label><input type="checkbox" id="p2" class="step"><span><strong>Powiększ widok</strong> lupą lub suwakiem. Zobacz pojedyncze piksele.</span></label></li><li><label><input type="checkbox" id="p3" class="step"><span><strong>Wybierz Ołówek</strong> i kreskę o grubości jednego piksela.</span></label></li><li><label><input type="checkbox" id="p4" class="step"><span><strong>Narysuj symbol:</strong> buźkę, serce lub pierwszą literę imienia.</span></label></li><li><label><input type="checkbox" id="p5" class="step"><span><strong>Zapisz</strong> obraz w swoim folderze jako <strong>piksel_imie.png</strong>. Zamiast „imie” wpisz własne imię.</span></label></li></ol>
-<aside class="instruction"><strong>Podpowiedź:</strong> na białym tle poprawisz pomyłkę białym Ołówkiem. Możesz też cofnąć ostatni ruch. Zapis PNG zachowa ostre krawędzie pikseli.</aside>
-<div class="visual"><p class="mini-title">Próbna plansza 16 × 16</p><p id="pixel-help">Możesz najpierw poćwiczyć tutaj. Wybierz kolor i klikaj kwadraciki. Klawiatura: strzałki zmieniają pole, spacja je koloruje.</p><div class="pixel-tools"><label for="pixel-color">Kolor:</label><input id="pixel-color" type="color" value="#2563eb"><button type="button" class="secondary" id="pixel-erase">Biała gumka</button><button type="button" class="secondary" id="pixel-download">Pobierz próbę PNG</button><button type="button" class="secondary" id="pixel-clear">Wyczyść planszę</button></div><div id="pixel-grid" role="group" aria-label="Plansza 16 na 16 pikseli"></div><p id="pixel-status" role="status">Pokoloruj pierwszy piksel.</p><p><strong>Plansza jest treningiem.</strong> Zadanie wykonaj również w edytorze wskazanym przez nauczyciela.</p></div></section>
-<section aria-labelledby="task3"><h2 id="task3">3. Nadruk na klasową koszulkę</h2><p>Połącz kształty i ślady pędzla w jeden czytelny projekt.</p><figure class="visual"><svg viewBox="0 0 600 320" role="img" aria-labelledby="shirt-title"><title id="shirt-title">Przykładowy kontur koszulki z prostokątnym miejscem na nadruk</title><path d="M225 35 170 50 100 120 160 170 195 140 195 285 405 285 405 140 440 170 500 120 430 50 375 35Q300 100 225 35Z" fill="#dbeafe" stroke="#2563eb" stroke-width="5"/><rect x="245" y="123" width="110" height="105" rx="4" fill="white" stroke="#137b64" stroke-width="3" stroke-dasharray="7 5"/><path d="m310 130-37 55h27l-10 37 42-57h-28Z" fill="#f59e0b"/><text x="300" y="310" text-anchor="middle" font-size="16" fill="currentColor">Płótno w edytorze: 600 × 500 px</text></svg><figcaption>To przykład. Wybierz własny wzór i kolory.</figcaption></figure><ol class="checklist"><li><label><input type="checkbox" id="t0" class="step"><span><strong>Utwórz nowy obraz:</strong> szerokość <strong>600 px</strong>, wysokość <strong>500 px</strong>.</span></label></li><li><label><input type="checkbox" id="t1" class="step"><span><strong>Użyj Prostokąta i Linii.</strong> Narysuj kontur koszulki lub ramkę nadruku.</span></label></li><li><label><input type="checkbox" id="t2" class="step"><span><strong>Wybierz Pędzel.</strong> Wypróbuj <strong>2 rodzaje pędzli</strong> i <strong>2 grubości</strong>. Namaluj wzór: piłkę, błyskawicę, słońce albo gwiazdę.</span></label></li><li><label><input type="checkbox" id="t3" class="step"><span><strong>Zaznacz wzór i zmień jego rozmiar.</strong> Dopasuj go do miejsca na koszulce.</span></label></li></ol><aside class="instruction"><strong>Najpierw duże elementy</strong> grubym pędzlem. Drobne ozdoby dodaj na końcu cienkim pędzlem lub Ołówkiem.</aside></section>
-<section aria-labelledby="task4"><h2 id="task4">4. Zapis na komputerze i w chmurze</h2><p>Dwie kopie pomagają odzyskać pracę i otworzyć ją na innym komputerze.</p><ol class="checklist"><li><label><input type="checkbox" id="s0" class="step"><span><strong>Wybierz Zapisz jako.</strong> Zapisz projekt w swoim folderze jako <strong>koszulka_imie.png</strong>.</span></label></li><li><label><input type="checkbox" id="s1" class="step"><span><strong>Prześlij ten plik</strong> do szkolnego folderu w chmurze wskazanego przez nauczyciela. Sprawdź, czy plik się tam pojawił.</span></label></li></ol></section>
-<section aria-labelledby="bonus"><h2 id="bonus">⭐ Dla chętnych — mistrz detali</h2><p>Dorysuj kieszonkę Prostokątem, ozdobny szew Linią lub numer zawodnika dwoma pędzlami. Uważaj na kontur koszulki. Na końcu wybierz <strong>Zapisz</strong>.</p><label class="done-box"><input type="checkbox" id="bonus-done"> Dodałem dodatkowy detal.</label></section>
-<section aria-labelledby="success"><h2 id="success">Sprawdź, co już potrafisz</h2><p>To Twoja samoocena — nie zmienia wyniku rozgrzewki.</p><ol class="checklist"><li><label><input type="checkbox" id="c0" class="criterion"><span>Wyjaśniam, czym są <strong>piksel i rozmiar obrazu</strong>.</span></label></li><li><label><input type="checkbox" id="c1" class="criterion"><span>Ustawiam <strong>szerokość i wysokość</strong> obrazu.</span></label></li><li><label><input type="checkbox" id="c2" class="criterion"><span>Rysuję <strong>Ołówkiem i Pędzlem</strong>, także pojedyncze piksele.</span></label></li><li><label><input type="checkbox" id="c3" class="criterion"><span>Korzystam z kształtów <strong>Linia i Prostokąt</strong>.</span></label></li><li><label><input type="checkbox" id="c4" class="criterion"><span>Zaznaczam fragment obrazu i <strong>zmieniam jego rozmiar</strong>.</span></label></li><li><label><input type="checkbox" id="c5" class="criterion"><span>Dobieram <strong>rodzaje i grubości pędzla</strong>.</span></label></li><li><label><input type="checkbox" id="c6" class="criterion"><span>Rozróżniam <strong>Zapisz i Zapisz jako</strong>. Zapisuję plik na komputerze i w chmurze.</span></label></li></ol></section>
-<section aria-labelledby="reflection-title"><h2 id="reflection-title">Podsumowanie</h2><fieldset><legend>Jak poszła Ci praca?</legend><div class="self-eval"><label class="eval-card"><input type="radio" name="selfEval" value="0"> Samodzielnie</label><label class="eval-card"><input type="radio" name="selfEval" value="1"> Z małą wskazówką</label><label class="eval-card"><input type="radio" name="selfEval" value="2"> Jeszcze poćwiczę</label></div></fieldset><p><label for="reflection">Które narzędzie pomogło Ci najbardziej: Ołówek, Pędzel, Linia czy Prostokąt? Dlaczego?</label></p><textarea id="reflection" maxlength="1000"></textarea><div class="print-reflection"></div></section>
-<div class="actions-bar"><button type="button" class="btn-print" id="print">Drukuj kartę / zapisz PDF</button><a href="../#class/4" class="text-link">← Wróć do klasy 4</a></div>
-</main>
-<script>
-// Zapis dotyczy tej karty przeglądarki; nie wysyła prac ani danych ucznia.
-const key='inf-pruszcz-k4-grafika-3-1-v1',q=[...document.querySelectorAll('select')],steps=[...document.querySelectorAll('.step')];
-const fields=[...document.querySelectorAll('input:not([type=color]),select,textarea')];
-let pixels=Array(256).fill('#ffffff'),active=0;
-document.getElementById('stDate').value=new Date().toLocaleDateString('pl-PL');
-function update(){
- let score=0;q.forEach((s,i)=>{const good=s.value===s.dataset.answer;if(good)score++;s.classList.toggle('correct-field',good);s.classList.toggle('wrong-field',!!s.value&&!good);s.setAttribute('aria-invalid',String(!!s.value&&!good));document.getElementById('fb'+i).textContent=!s.value?'':good?'✓ Dobrze! '+s.dataset.ok:'↻ Spróbuj ponownie. '+s.dataset.hint;document.getElementById('print-q'+i).textContent=s.value||'........................';});
- document.getElementById('quiz-score').textContent='Poprawne odpowiedzi: '+score+' / 4';
- const done=score+steps.filter(c=>c.checked).length;document.getElementById('progress').value=done;document.getElementById('progress-text').textContent=done+' / 16';
- document.querySelector('.print-reflection').textContent=document.getElementById('reflection').value||'................................................................................';
-}
-function save(){try{sessionStorage.setItem(key,JSON.stringify({fields:fields.map(f=>['checkbox','radio'].includes(f.type)?f.checked:f.value),pixels,color:document.getElementById('pixel-color').value}));document.getElementById('save-status').textContent='Zapisano postęp w tej karcie przeglądarki.';}catch{document.getElementById('save-status').textContent='Zapis jest zablokowany. Pozostaw kartę otwartą lub wydrukuj pracę.';}}
-try{const s=JSON.parse(sessionStorage.getItem(key)||'null');if(s){if(Array.isArray(s.fields))fields.forEach((f,i)=>{if(['checkbox','radio'].includes(f.type))f.checked=s.fields[i]===true;else if(typeof s.fields[i]==='string')f.value=s.fields[i].slice(0,f.maxLength>0?f.maxLength:1000);});if(Array.isArray(s.pixels)&&s.pixels.length===256&&s.pixels.every(c=>/^#[a-f0-9]{6}$/i.test(c)))pixels=s.pixels;if(/^#[a-f0-9]{6}$/i.test(s.color))document.getElementById('pixel-color').value=s.color;}}catch{}
-fields.forEach(f=>f.addEventListener('input',()=>{update();save();}));
-const grid=document.getElementById('pixel-grid');
-function draw(){grid.querySelectorAll('button').forEach((b,i)=>{b.style.backgroundColor=pixels[i];b.setAttribute('aria-label','Wiersz '+(Math.floor(i/16)+1)+', kolumna '+(i%16+1)+', kolor '+pixels[i]);b.tabIndex=i===active?0:-1;});}
-for(let i=0;i<256;i++){const b=document.createElement('button');b.type='button';b.className='pixel';b.onclick=()=>{active=i;pixels[i]=document.getElementById('pixel-color').value;draw();document.getElementById('pixel-status').textContent='Pokolorowano pole: wiersz '+(Math.floor(i/16)+1)+', kolumna '+(i%16+1)+'.';save();};b.onkeydown=e=>{let next=i;if(e.key==='ArrowLeft')next=Math.max(0,i-1);else if(e.key==='ArrowRight')next=Math.min(255,i+1);else if(e.key==='ArrowUp')next=Math.max(0,i-16);else if(e.key==='ArrowDown')next=Math.min(255,i+16);else return;e.preventDefault();active=next;draw();grid.children[next].focus();};grid.append(b);}
-draw();update();
-document.getElementById('pixel-color').oninput=save;
-document.getElementById('pixel-erase').onclick=()=>{document.getElementById('pixel-color').value='#ffffff';document.getElementById('pixel-status').textContent='Wybrano biały kolor. Kliknij pole do poprawienia.';save();};
-document.getElementById('pixel-clear').onclick=()=>{if(confirm('Wyczyścić tylko próbną planszę?')){pixels.fill('#ffffff');draw();save();document.getElementById('pixel-status').textContent='Plansza wyczyszczona.';}};
-document.getElementById('pixel-download').onclick=()=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=16;const ctx=canvas.getContext('2d');pixels.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i%16,Math.floor(i/16),1,1);});canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='piksel-trening.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);document.getElementById('pixel-status').textContent='Pobrano próbny obraz 16 × 16 pikseli.';},'image/png');};
-document.getElementById('new-student').onclick=()=>{if(!confirm('Usunąć odpowiedzi i próbną planszę dla nowego ucznia?'))return;fields.forEach(f=>{if(['checkbox','radio'].includes(f.type))f.checked=false;else f.value='';});document.getElementById('stClass').value='4';document.getElementById('stDate').value=new Date().toLocaleDateString('pl-PL');pixels.fill('#ffffff');document.getElementById('pixel-color').value='#2563eb';active=0;draw();update();save();document.getElementById('pixel-status').textContent='Pokoloruj pierwszy piksel.';document.getElementById('stName').focus();};
-document.getElementById('print').onclick=()=>window.print();window.addEventListener('beforeprint',update);
-// Obsługa motywu i czcionki SPE przeniesiona do wspólnego ../theme.js
-</script></body></html>
+  <a class="portal-skip" href="#main">Przejdź do treści</a>
+
+  <nav data-portal-bar class="topbar" aria-label="Nawigacja">
+    <div class="topbar-inner">
+      <a data-portal-return href="../#class/4">← Klasa IV</a>
+      <div class="topbar-actions">
+        <button id="theme" type="button" aria-pressed="false">Ciemny motyw</button>
+        <button id="new-student" type="button">Nowy uczeń</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1" class="page-wrap">
+    <!-- BANER STARTOWY -->
+    <header class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="hero-pill">KLASA IV · DZIAŁ III · TEMAT 1</span>
+            <span class="hero-pill accent">PIXEL ART 16 × 16 + PROJEKT KOSZULKI</span>
+          </div>
+          <h1>Wstęp do grafiki komputerowej</h1>
+          <p class="hero-lead">Od małego piksela do własnej koszulki drużyny!</p>
+          <p class="hero-mission"><strong>🎯 Twoja misja:</strong> Klasa szykuje się na dzień sportu. Zaprojektuj odznakę z pikseli i nadruk, po których każdy rozpozna Twoją drużynę. Zapiszesz pracę na komputerze oraz w szkolnej chmurze.</p>
+          <p class="hero-prep"><strong>Przygotuj:</strong> edytor grafiki, swój folder i dostęp do szkolnej chmury.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 180 180" role="presentation">
+            <rect x="10" y="10" width="160" height="160" rx="18" fill="#0f172a" fill-opacity="0.7" stroke="#93c5fd" stroke-width="2.5"/>
+            <g transform="translate(26,26)">
+              <rect x="16" y="16" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="32" y="16" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="80" y="16" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="96" y="16" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="0" y="32" width="16" height="16" rx="2" fill="#fb7185"/><rect x="16" y="32" width="16" height="16" rx="2" fill="#fda4af"/>
+              <rect x="32" y="32" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="48" y="32" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="64" y="32" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="80" y="32" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="96" y="32" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="112" y="32" width="16" height="16" rx="2" fill="#e11d48"/>
+              <rect x="0" y="48" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="16" y="48" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="32" y="48" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="48" y="48" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="64" y="48" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="80" y="48" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="96" y="48" width="16" height="16" rx="2" fill="#e11d48"/><rect x="112" y="48" width="16" height="16" rx="2" fill="#e11d48"/>
+              <rect x="16" y="64" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="32" y="64" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="48" y="64" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="64" y="64" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="80" y="64" width="16" height="16" rx="2" fill="#e11d48"/><rect x="96" y="64" width="16" height="16" rx="2" fill="#e11d48"/>
+              <rect x="32" y="80" width="16" height="16" rx="2" fill="#f43f5e"/><rect x="48" y="80" width="16" height="16" rx="2" fill="#f43f5e"/>
+              <rect x="64" y="80" width="16" height="16" rx="2" fill="#e11d48"/><rect x="80" y="80" width="16" height="16" rx="2" fill="#e11d48"/>
+              <rect x="48" y="96" width="16" height="16" rx="2" fill="#e11d48"/><rect x="64" y="96" width="16" height="16" rx="2" fill="#be123c"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="student-strip">
+        <div class="student-field">
+          <label for="stName">Imię ucznia</label>
+          <input id="stName" maxlength="60" autocomplete="off" placeholder="Wpisz swoje imię…">
+        </div>
+        <div class="student-field">
+          <label for="stClass">Klasa</label>
+          <input id="stClass" value="4" maxlength="12">
+        </div>
+        <div class="student-field">
+          <label for="stDate">Data</label>
+          <input id="stDate" maxlength="20">
+        </div>
+      </div>
+    </header>
+
+    <!-- KOMPAKTOWY STICKY HUD -->
+    <nav class="mission-hud" aria-label="Postęp i skoki do zadań">
+      <div class="hud-progress">
+        <label class="hud-progress-label" for="progress">Postęp: <span id="progress-text">0 / 16</span></label>
+        <progress id="progress" value="0" max="16"></progress>
+        <span class="hud-rank" id="hud-rank">Start</span>
+      </div>
+      <div class="hud-nav">
+        <a class="hud-jump" href="#sekcja-quiz">1. Quiz</a>
+        <a class="hud-jump" href="#sekcja-pixel">2. Pixel art</a>
+        <a class="hud-jump" href="#sekcja-koszulka">3. Koszulka</a>
+        <a class="hud-jump" href="#sekcja-zapis">4. Zapis</a>
+      </div>
+    </nav>
+
+    <div class="status-strip">
+      <p>4 poprawne odpowiedzi + 12 kroków, które odhaczysz samodzielnie.</p>
+      <p id="save-status" role="status">Postęp zapisuje się w tej karcie przeglądarki.</p>
+    </div>
+
+    <!-- SŁOWNICZEK GRAFIKA -->
+    <section class="stage-card theme-indigo" aria-labelledby="dictionary">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Wprowadzenie · Słowniczek</span>
+          <h2 id="dictionary">🔍 Mały słowniczek grafika</h2>
+        </div>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card" style="--c-bg: var(--indigo-soft); --c-ink: var(--indigo); --c-line: var(--indigo-line);">
+          <div class="concept-icon" aria-hidden="true">🟦</div>
+          <div>
+            <h3>Piksel</h3>
+            <p>Mały kolorowy element, z którego składa się nasz obraz komputerowy.</p>
+          </div>
+        </article>
+        <article class="concept-card" style="--c-bg: var(--blue-soft); --c-ink: var(--blue); --c-line: var(--blue-line);">
+          <div class="concept-icon" aria-hidden="true">📐</div>
+          <div>
+            <h3>Rozmiar obrazu</h3>
+            <p>Liczba pikseli wszerz i wzwyż. Zapis <strong>200 × 100 px</strong> oznacza szerokość 200 i wysokość 100 pikseli.</p>
+          </div>
+        </article>
+        <article class="concept-card" style="--c-bg: var(--teal-soft); --c-ink: var(--teal); --c-line: var(--teal-line);">
+          <div class="concept-icon" aria-hidden="true">💾</div>
+          <div>
+            <h3>Zapisz</h3>
+            <p>Zachowuje zmiany w tym samym pliku (przy pierwszym zapisie może poprosić o nazwę).</p>
+          </div>
+        </article>
+        <article class="concept-card" style="--c-bg: var(--violet-soft); --c-ink: var(--violet); --c-line: var(--violet-line);">
+          <div class="concept-icon" aria-hidden="true">🗂️</div>
+          <div>
+            <h3>Zapisz jako</h3>
+            <p>Pozwala wybrać inną nazwę, inny folder lub inny format pliku (np. PNG).</p>
+          </div>
+        </article>
+      </div>
+
+      <figure class="figure-box">
+        <svg viewBox="0 0 430 190" role="img" aria-labelledby="size-title">
+          <title id="size-title">Prostokąt 200 na 100 pikseli: szerokość jest dwukrotnie większa od wysokości</title>
+          <rect x="70" y="42" width="240" height="120" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <path d="M70 22H310M70 16V28M310 16V28M330 42V162M324 42H336M324 162H336" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="190" y="15" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">szerokość: 200 px</text>
+          <text x="345" y="95" fill="currentColor" font-size="15" font-weight="700">100 px</text>
+          <text x="345" y="116" fill="currentColor" font-size="13">wysokość</text>
+          <text x="190" y="110" text-anchor="middle" fill="#17324d" font-size="22" font-weight="800">200 × 100 px</text>
+        </svg>
+        <figcaption>💡 Powiększenie widoku lupą nie zmienia liczby pikseli w pliku.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ZADANIE 1: ROZGRZEWKA -->
+    <section class="stage-card theme-blue" id="sekcja-quiz" aria-labelledby="task1">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Zadanie 1 · Szybki sprawdzian</span>
+          <h2 id="task1">🔎 Rozgrzewka — piksele pod lupą</h2>
+        </div>
+        <span class="stage-counter" id="cnt-quiz">0 / 4 pkt</span>
+      </div>
+      <p class="stage-lead">Wybierz odpowiedzi. Po każdej zobaczysz natychmiastową podpowiedź.</p>
+
+      <div class="quiz-grid">
+        <div class="question">
+          <label for="q0">1. Co zobaczysz przy dużym powiększeniu naszego obrazka?</label>
+          <select id="q0" data-answer="piksele" data-hint="Pomyśl o kolorowych punktach tworzących rysunek." data-ok="Piksele to małe elementy obrazu." aria-describedby="fb0">
+            <option value="">Wybierz odpowiedź…</option>
+            <option value="piksele">piksele</option>
+            <option value="foldery">foldery</option>
+          </select>
+          <span class="print-answer" id="print-q0">........................</span>
+          <span class="field-feedback" id="fb0" aria-live="polite"></span>
+        </div>
+
+        <div class="question">
+          <label for="q1">2. Obraz ma 200 pikseli szerokości i 100 wysokości. Który bok jest dłuższy?</label>
+          <select id="q1" data-answer="szerokość" data-hint="Porównaj liczby 200 i 100." data-ok="200 jest większe niż 100. Obraz jest szerszy niż wyższy." aria-describedby="fb1">
+            <option value="">Wybierz odpowiedź…</option>
+            <option value="szerokość">szerokość</option>
+            <option value="wysokość">wysokość</option>
+          </select>
+          <span class="print-answer" id="print-q1">........................</span>
+          <span class="field-feedback" id="fb1" aria-live="polite"></span>
+        </div>
+
+        <div class="question">
+          <label for="q2">3. Chcesz wybrać nazwę i folder dla nowego rysunku. Które polecenie wybierzesz?</label>
+          <select id="q2" data-answer="Zapisz jako" data-hint="Szukasz polecenia, które pozwala wybrać nową nazwę i miejsce." data-ok="„Zapisz jako” pozwala wybrać nazwę, folder i format." aria-describedby="fb2">
+            <option value="">Wybierz odpowiedź…</option>
+            <option value="Zapisz">Zapisz</option>
+            <option value="Zapisz jako">Zapisz jako</option>
+          </select>
+          <span class="print-answer" id="print-q2">........................</span>
+          <span class="field-feedback" id="fb2" aria-live="polite"></span>
+        </div>
+
+        <div class="question">
+          <label for="q3">4. Dorysowujesz detal w zapisanym pliku. Chcesz zaktualizować ten sam plik. Co wybierzesz?</label>
+          <select id="q3" data-answer="Zapisz" data-hint="Nazwa i miejsce pliku mają pozostać bez zmian." data-ok="„Zapisz” zachowuje zmiany w tym samym pliku." aria-describedby="fb3">
+            <option value="">Wybierz odpowiedź…</option>
+            <option value="Zapisz">Zapisz</option>
+            <option value="Zapisz jako">Zapisz jako</option>
+          </select>
+          <span class="print-answer" id="print-q3">........................</span>
+          <span class="field-feedback" id="fb3" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="quiz-score-banner" id="quiz-score-wrap">
+        <span id="quiz-score" role="status">Poprawne odpowiedzi: 0 / 4</span>
+        <span id="quiz-badge">Sprawdź wszystkie 4 pytania!</span>
+      </div>
+    </section>
+
+    <!-- ZADANIE 2: PIXEL ART + STUDIO 16x16 -->
+    <section class="stage-card theme-teal" id="sekcja-pixel" aria-labelledby="task2">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Zadanie 2 · Praktyka w edytorze + trening na żywo</span>
+          <h2 id="task2">🧩 Pixel art — odznaka z pikseli</h2>
+        </div>
+        <span class="stage-counter" id="cnt-p">0 / 6 kroków</span>
+      </div>
+      <p class="stage-lead">Stwórz mały symbol w edytorze grafiki i odhaczaj wykonane kroki. Niżej możesz najpierw poćwiczyć na próbnej planszy 16 × 16!</p>
+
+      <ol class="checklist" data-group="pixel">
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="p0" class="step"><span class="step-copy"><strong>Uruchom</strong> edytor grafiki wskazany przez nauczyciela.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="p1" class="step"><span class="step-copy"><strong>Ustaw rozmiar:</strong> szerokość <strong>16 px</strong>, wysokość <strong>16 px</strong>.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="p2" class="step"><span class="step-copy"><strong>Powiększ widok</strong> lupą lub suwakiem, aby zobaczyć pojedyncze piksele.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="p3" class="step"><span class="step-copy"><strong>Wybierz Ołówek</strong> i kreskę o grubości jednego piksela.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="p4" class="step"><span class="step-copy"><strong>Narysuj symbol:</strong> buźkę, serce lub pierwszą literę imienia.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="p5" class="step"><span class="step-copy"><strong>Zapisz</strong> obraz w swoim folderze jako <strong>piksel_imie.png</strong>. Zamiast „imie” wpisz własne imię.<span class="next-pill">Teraz ten krok</span></span></label></li>
+      </ol>
+
+      <aside class="tip-box">
+        <strong>💡 Podpowiedź:</strong> na białym tle poprawisz pomyłkę białym Ołówkiem albo cofnięciem ostatniego ruchu. Zapis <strong>PNG</strong> zachowa ostre krawędzie pikseli.
+      </aside>
+
+      <div class="pixel-studio">
+        <div class="pixel-board-wrap">
+          <div class="pixel-board-head">
+            <span>PLANSZA 16 × 16 PX</span>
+            <span id="pixel-count">Pokolorowano: 0 / 256</span>
+          </div>
+          <div id="pixel-grid" role="group" aria-label="Plansza 16 na 16 pikseli"></div>
+        </div>
+
+        <div class="pixel-controls">
+          <h3>🎨 Próbna plansza 16 × 16</h3>
+          <p id="pixel-help">Wybierz kolor i klikaj kwadraciki. Klawiatura: strzałki zmieniają pole, spacja je koloruje.</p>
+
+          <div class="palette-row" role="group" aria-label="Szybka paleta kolorów">
+            <button type="button" class="swatch active" data-swatch="#2563eb" style="background:#2563eb" aria-label="Kolor niebieski"></button>
+            <button type="button" class="swatch" data-swatch="#ef4444" style="background:#ef4444" aria-label="Kolor czerwony"></button>
+            <button type="button" class="swatch" data-swatch="#facc15" style="background:#facc15" aria-label="Kolor żółty"></button>
+            <button type="button" class="swatch" data-swatch="#22c55e" style="background:#22c55e" aria-label="Kolor zielony"></button>
+            <button type="button" class="swatch" data-swatch="#f97316" style="background:#f97316" aria-label="Kolor pomarańczowy"></button>
+            <button type="button" class="swatch" data-swatch="#8b5cf6" style="background:#8b5cf6" aria-label="Kolor fioletowy"></button>
+            <button type="button" class="swatch" data-swatch="#0f172a" style="background:#0f172a" aria-label="Kolor czarny"></button>
+            <button type="button" class="swatch" data-swatch="#ffffff" style="background:#ffffff" aria-label="Kolor biały"></button>
+          </div>
+
+          <div class="pixel-tools">
+            <label for="pixel-color">Własny kolor:</label>
+            <input id="pixel-color" type="color" value="#2563eb">
+            <button type="button" id="pixel-erase">🧽 Biała gumka</button>
+            <button type="button" id="pixel-download">📥 Pobierz próbę PNG</button>
+            <button type="button" id="pixel-clear">🗑️ Wyczyść planszę</button>
+          </div>
+
+          <p id="pixel-status" role="status">Pokoloruj pierwszy piksel.</p>
+          <p class="pixel-reminder"><strong>Plansza jest treningiem.</strong> Zadanie wykonaj również w edytorze wskazanym przez nauczyciela.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZADANIE 3: KOSZULKA -->
+    <section class="stage-card theme-amber" id="sekcja-koszulka" aria-labelledby="task3">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Zadanie 3 · Kształty i pędzle</span>
+          <h2 id="task3">👕 Nadruk na klasową koszulkę</h2>
+        </div>
+        <span class="stage-counter" id="cnt-t">0 / 4 kroki</span>
+      </div>
+      <p class="stage-lead">Połącz kształty i ślady pędzla w jeden czytelny projekt drużynowy.</p>
+
+      <figure class="figure-box" style="margin-top:0; margin-bottom:14px;">
+        <svg viewBox="0 0 600 320" role="img" aria-labelledby="shirt-title">
+          <title id="shirt-title">Przykładowy kontur koszulki z prostokątnym miejscem na nadruk</title>
+          <path d="M225 35 170 50 100 120 160 170 195 140 195 285 405 285 405 140 440 170 500 120 430 50 375 35Q300 100 225 35Z" fill="#dbeafe" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="245" y="123" width="110" height="105" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="3" stroke-dasharray="7 5"/>
+          <path d="m310 130-37 55h27l-10 37 42-57h-28Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <text x="300" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Płótno w edytorze: 600 × 500 px</text>
+        </svg>
+        <figcaption>To przykład. Wybierz własny wzór i kolory drużyny!</figcaption>
+      </figure>
+
+      <ol class="checklist" data-group="shirt">
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="t0" class="step"><span class="step-copy"><strong>Utwórz nowy obraz:</strong> szerokość <strong>600 px</strong>, wysokość <strong>500 px</strong>.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="t1" class="step"><span class="step-copy"><strong>Użyj Prostokąta i Linii.</strong> Narysuj kontur koszulki lub ramkę nadruku.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="t2" class="step"><span class="step-copy"><strong>Wybierz Pędzel.</strong> Wypróbuj <strong>2 rodzaje pędzli</strong> i <strong>2 grubości</strong>. Namaluj wzór: piłkę, błyskawicę, słońce albo gwiazdę.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="t3" class="step"><span class="step-copy"><strong>Zaznacz wzór i zmień jego rozmiar.</strong> Dopasuj go do miejsca na koszulce.<span class="next-pill">Teraz ten krok</span></span></label></li>
+      </ol>
+
+      <aside class="tip-box">
+        <strong>🖌️ Zasada grafika:</strong> najpierw maluj <strong>duże elementy</strong> grubym pędzlem, a drobne ozdoby dodaj na końcu cienkim pędzlem lub Ołówkiem.
+      </aside>
+    </section>
+
+    <!-- ZADANIE 4: ZAPIS -->
+    <section class="stage-card theme-violet" id="sekcja-zapis" aria-labelledby="task4">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Zadanie 4 · Bezpieczne pliki</span>
+          <h2 id="task4">☁️ Zapis na komputerze i w chmurze</h2>
+        </div>
+        <span class="stage-counter" id="cnt-s">0 / 2 kroki</span>
+      </div>
+      <p class="stage-lead">Dwie kopie pomagają odzyskać pracę i otworzyć ją na innym komputerze.</p>
+
+      <ol class="checklist" data-group="save">
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="s0" class="step"><span class="step-copy"><strong>Wybierz Zapisz jako.</strong> Zapisz projekt w swoim folderze jako <strong>koszulka_imie.png</strong>.<span class="next-pill">Teraz ten krok</span></span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="s1" class="step"><span class="step-copy"><strong>Prześlij ten plik</strong> do szkolnego folderu w chmurze wskazanego przez nauczyciela. Sprawdź, czy plik się tam pojawił.<span class="next-pill">Teraz ten krok</span></span></label></li>
+      </ol>
+    </section>
+
+    <!-- BONUS -->
+    <section class="stage-card theme-amber" aria-labelledby="bonus">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Wyzwanie dodatkowe</span>
+          <h2 id="bonus">⭐ Dla chętnych — mistrz detali</h2>
+        </div>
+      </div>
+      <p class="stage-lead">Dorysuj kieszonkę Prostokątem, ozdobny szew Linią lub numer zawodnika dwoma pędzlami. Uważaj na kontur koszulki. Na końcu wybierz <strong>Zapisz</strong>.</p>
+      <label class="done-box"><input type="checkbox" id="bonus-done"> ✓ Dodałem / dodałam dodatkowy detal!</label>
+    </section>
+
+    <!-- SAMOOCENA I PODSUMOWANIE -->
+    <section class="stage-card theme-finish" aria-labelledby="success">
+      <div class="stage-head">
+        <div>
+          <span class="stage-kicker">Kryteria sukcesu</span>
+          <h2 id="success">🏁 Sprawdź, co już potrafisz</h2>
+        </div>
+        <span class="stage-counter" id="finish-badge">W trakcie</span>
+      </div>
+      <p class="stage-lead">To Twoja samoocena — nie zmienia wyniku rozgrzewki.</p>
+
+      <ol class="checklist" data-group="criteria" style="margin-bottom: 18px;">
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c0" class="criterion"><span class="step-copy">Wyjaśniam, czym są <strong>piksel i rozmiar obrazu</strong>.</span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c1" class="criterion"><span class="step-copy">Ustawiam <strong>szerokość i wysokość</strong> obrazu.</span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c2" class="criterion"><span class="step-copy">Rysuję <strong>Ołówkiem i Pędzlem</strong>, także pojedyncze piksele.</span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c3" class="criterion"><span class="step-copy">Korzystam z kształtów <strong>Linia i Prostokąt</strong>.</span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c4" class="criterion"><span class="step-copy">Zaznaczam fragment obrazu i <strong>zmieniam jego rozmiar</strong>.</span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c5" class="criterion"><span class="step-copy">Dobieram <strong>rodzaje i grubości pędzla</strong>.</span></label></li>
+        <li><label><span class="step-badge" aria-hidden="true"></span><input type="checkbox" id="c6" class="criterion"><span class="step-copy">Rozróżniam <strong>Zapisz i Zapisz jako</strong>. Zapisuję plik na komputerze i w chmurze.</span></label></li>
+      </ol>
+
+      <fieldset class="eval-group">
+        <legend>Jak poszła Ci praca?</legend>
+        <div class="self-eval">
+          <label class="eval-card"><input type="radio" name="selfEval" value="0"> 🌟 Samodzielnie</label>
+          <label class="eval-card"><input type="radio" name="selfEval" value="1"> 💡 Z małą wskazówką</label>
+          <label class="eval-card"><input type="radio" name="selfEval" value="2"> 🔁 Jeszcze poćwiczę</label>
+        </div>
+      </fieldset>
+
+      <label class="reflection-label" for="reflection">Które narzędzie pomogło Ci najbardziej: Ołówek, Pędzel, Linia czy Prostokąt? Dlaczego?</label>
+      <textarea id="reflection" maxlength="1000" placeholder="Napisz 1–2 zdania…"></textarea>
+      <div class="print-reflection"></div>
+
+      <div class="actions-bar">
+        <button type="button" id="print">🖨️ Drukuj kartę / zapisz PDF</button>
+        <a href="../#class/4" class="back-footer-link">← Wróć do klasy IV</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Zapis dotyczy tej karty przeglądarki; nie wysyła prac ani danych ucznia.
+    const $ = id => document.getElementById(id);
+    const key = 'inf-pruszcz-k4-grafika-3-1-v1';
+    const q = [...document.querySelectorAll('select[data-answer]')];
+    const steps = [...document.querySelectorAll('.step')];
+    const fields = [...document.querySelectorAll('input:not([type=color]), select, textarea')];
+    let pixels = Array(256).fill('#ffffff');
+    let active = 0;
+
+    $('stDate').value = new Date().toLocaleDateString('pl-PL');
+
+    try {
+      const s = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (s) {
+        if (Array.isArray(s.fields)) {
+          fields.forEach((f, i) => {
+            if (['checkbox', 'radio'].includes(f.type)) f.checked = s.fields[i] === true;
+            else if (typeof s.fields[i] === 'string') f.value = s.fields[i].slice(0, f.maxLength > 0 ? f.maxLength : 1000);
+          });
+        }
+        if (Array.isArray(s.pixels) && s.pixels.length === 256 && s.pixels.every(c => /^#[a-f0-9]{6}$/i.test(c))) {
+          pixels = s.pixels;
+        }
+        if (/^#[a-f0-9]{6}$/i.test(s.color)) $('pixel-color').value = s.color;
+      }
+    } catch {}
+
+    function updateChecklists() {
+      const groups = [
+        { sel: '[data-group="pixel"]', counter: 'cnt-p', suffix: 'kroków', highlight: true },
+        { sel: '[data-group="shirt"]', counter: 'cnt-t', suffix: 'kroki', highlight: true },
+        { sel: '[data-group="save"]', counter: 'cnt-s', suffix: 'kroki', highlight: true },
+        { sel: '[data-group="criteria"]', counter: null, suffix: '', highlight: false }
+      ];
+      groups.forEach(g => {
+        const list = document.querySelector(g.sel);
+        if (!list) return;
+        const items = [...list.querySelectorAll('li')];
+        let doneCount = 0;
+        let foundNext = false;
+        items.forEach(li => {
+          const cb = li.querySelector('input[type="checkbox"]');
+          const checked = !!(cb && cb.checked);
+          if (checked) doneCount++;
+          li.classList.toggle('is-done', checked);
+          const isNext = g.highlight && !checked && !foundNext;
+          if (isNext) foundNext = true;
+          li.classList.toggle('is-next', isNext);
+        });
+        if (g.counter) {
+          const el = $(g.counter);
+          el.textContent = (doneCount === items.length ? '✓ ' : '') + `${doneCount} / ${items.length} ${g.suffix}`;
+          el.classList.toggle('done', doneCount === items.length);
+        }
+      });
+    }
+
+    function update() {
+      let score = 0;
+      q.forEach((s, i) => {
+        const good = s.value === s.dataset.answer;
+        const wrong = !!s.value && !good;
+        if (good) score++;
+        s.classList.toggle('correct-field', good);
+        s.classList.toggle('wrong-field', wrong);
+        s.setAttribute('aria-invalid', String(wrong));
+        const card = s.closest('.question');
+        if (card) {
+          card.classList.toggle('is-correct', good);
+          card.classList.toggle('is-wrong', wrong);
+        }
+        $('fb' + i).textContent = !s.value
+          ? ''
+          : good
+          ? '✓ Dobrze! ' + s.dataset.ok
+          : '↻ Spróbuj ponownie. ' + s.dataset.hint;
+        $('print-q' + i).textContent = s.value || '........................';
+      });
+
+      const qChip = $('cnt-quiz');
+      qChip.textContent = (score === 4 ? '✓ ' : '') + `${score} / 4 pkt`;
+      qChip.classList.toggle('done', score === 4);
+
+      $('quiz-score').textContent = `Poprawne odpowiedzi: ${score} / 4`;
+      $('quiz-badge').textContent = score === 4 ? '🏆 Komplet punktów!' : `Pozostało: ${4 - score}`;
+      $('quiz-score-wrap').classList.toggle('perfect', score === 4);
+
+      updateChecklists();
+
+      const done = score + steps.filter(c => c.checked).length;
+      $('progress').value = done;
+      $('progress-text').textContent = `${done} / 16`;
+
+      const rank = $('hud-rank');
+      const finish = $('finish-badge');
+      if (done === 16) {
+        rank.textContent = 'Mistrz Pikseli 🏆';
+        rank.classList.add('master');
+        finish.textContent = '✓ Gotowe! 16 / 16';
+        finish.classList.add('done');
+      } else if (done >= 10) {
+        rank.textContent = 'Grafik';
+        rank.classList.remove('master');
+        finish.textContent = `Prawie finisz (${done}/16)`;
+        finish.classList.remove('done');
+      } else if (done >= 4) {
+        rank.textContent = 'Pikselowiec';
+        rank.classList.remove('master');
+        finish.textContent = `W trakcie (${done}/16)`;
+        finish.classList.remove('done');
+      } else {
+        rank.textContent = 'Start';
+        rank.classList.remove('master');
+        finish.textContent = `W trakcie (${done}/16)`;
+        finish.classList.remove('done');
+      }
+
+      document.querySelector('.print-reflection').textContent =
+        $('reflection').value || '................................................................................';
+    }
+
+    function save() {
+      try {
+        sessionStorage.setItem(
+          key,
+          JSON.stringify({
+            fields: fields.map(f => (['checkbox', 'radio'].includes(f.type) ? f.checked : f.value)),
+            pixels,
+            color: $('pixel-color').value
+          })
+        );
+        $('save-status').textContent = '✓ Zapisano postęp w tej karcie przeglądarki.';
+      } catch {
+        $('save-status').textContent = 'Zapis jest zablokowany. Pozostaw kartę otwartą lub wydrukuj pracę.';
+      }
+    }
+
+    function syncSwatches() {
+      const cur = $('pixel-color').value.toLowerCase();
+      document.querySelectorAll('.swatch').forEach(sw => {
+        sw.classList.toggle('active', sw.dataset.swatch.toLowerCase() === cur);
+      });
+    }
+
+    const grid = $('pixel-grid');
+    function draw() {
+      let painted = 0;
+      grid.querySelectorAll('button').forEach((b, i) => {
+        b.style.backgroundColor = pixels[i];
+        if (pixels[i].toLowerCase() !== '#ffffff') painted++;
+        b.setAttribute('aria-label', `Wiersz ${Math.floor(i / 16) + 1}, kolumna ${(i % 16) + 1}, kolor ${pixels[i]}`);
+        b.tabIndex = i === active ? 0 : -1;
+      });
+      $('pixel-count').textContent = `Pokolorowano: ${painted} / 256`;
+    }
+
+    for (let i = 0; i < 256; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pixel';
+      b.onclick = () => {
+        active = i;
+        pixels[i] = $('pixel-color').value;
+        draw();
+        $('pixel-status').textContent = `Pokolorowano pole: wiersz ${Math.floor(i / 16) + 1}, kolumna ${(i % 16) + 1}.`;
+        save();
+      };
+      b.onkeydown = e => {
+        let next = i;
+        if (e.key === 'ArrowLeft') next = Math.max(0, i - 1);
+        else if (e.key === 'ArrowRight') next = Math.min(255, i + 1);
+        else if (e.key === 'ArrowUp') next = Math.max(0, i - 16);
+        else if (e.key === 'ArrowDown') next = Math.min(255, i + 16);
+        else return;
+        e.preventDefault();
+        active = next;
+        draw();
+        grid.children[next].focus();
+      };
+      grid.append(b);
+    }
+
+    document.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        $('pixel-color').value = sw.dataset.swatch;
+        syncSwatches();
+        save();
+      });
+    });
+
+    $('pixel-color').oninput = () => { syncSwatches(); save(); };
+    $('pixel-erase').onclick = () => {
+      $('pixel-color').value = '#ffffff';
+      syncSwatches();
+      $('pixel-status').textContent = 'Wybrano biały kolor (gumka). Kliknij pole do poprawienia.';
+      save();
+    };
+    $('pixel-clear').onclick = () => {
+      if (confirm('Wyczyścić tylko próbną planszę?')) {
+        pixels.fill('#ffffff');
+        draw();
+        save();
+        $('pixel-status').textContent = 'Plansza wyczyszczona.';
+      }
+    };
+    $('pixel-download').onclick = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 16;
+      const ctx = canvas.getContext('2d');
+      pixels.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(i % 16, Math.floor(i / 16), 1, 1);
+      });
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'piksel-trening.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        $('pixel-status').textContent = '✓ Pobrano próbny obraz 16 × 16 pikseli (piksel-trening.png).';
+      }, 'image/png');
+    };
+
+    fields.forEach(f => {
+      f.addEventListener('input', () => { update(); save(); });
+      f.addEventListener('change', () => { update(); save(); });
+    });
+
+    $('new-student').onclick = () => {
+      if (!confirm('Usunąć odpowiedzi i próbną planszę dla nowego ucznia?')) return;
+      fields.forEach(f => {
+        if (['checkbox', 'radio'].includes(f.type)) f.checked = false;
+        else f.value = '';
+      });
+      $('stClass').value = '4';
+      $('stDate').value = new Date().toLocaleDateString('pl-PL');
+      pixels.fill('#ffffff');
+      $('pixel-color').value = '#2563eb';
+      active = 0;
+      syncSwatches();
+      draw();
+      update();
+      save();
+      $('pixel-status').textContent = 'Pokoloruj pierwszy piksel.';
+      $('stName').focus();
+    };
+
+    $('print').onclick = () => window.print();
+    window.addEventListener('beforeprint', update);
+
+    syncSwatches();
+    draw();
+    update();
+  </script>
+</body>
+</html>
