@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projekt Python: Zrzutka Ekipy (VS Code) · Klasa VIII</title>
+  <meta name="description" content="Pierwszy projekt w Pythonie i VS Code dla klasy 8: aplikacja Zrzutka Ekipy w 4 warstwach (rachunek, menu while, rozliczenie BLIK, wersja PRO), symulator terminala i podpowiedzi.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa8/python-zrzutka-ekipy.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143fd9'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-family='monospace' font-weight='bold'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Projekt Python: Zrzutka Ekipy (VS Code) · Klasa VIII">
+  <meta property="og:description" content="Zbuduj w VS Code i Pythonie aplikację do dzielenia rachunku i rozliczeń BLIK w 4 warstwach. Zawiera żywy symulator terminala, ruchomy znacznik kroku i pliki startowe.">
+  <meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/klasa8/python-zrzutka-ekipy.html">
+  <meta property="og:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
+  <meta property="og:image:alt" content="Uczniowie przy komputerach w szkolnej pracowni informatyki">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projekt Python: Zrzutka Ekipy (VS Code) · Klasa VIII">
+  <meta name="twitter:description" content="Pierwszy projekt w Pythonie i VS Code dla klasy 8: 4 warstwy, symulator terminala i rozliczeń BLIK, 2-poziomowe podpowiedzi.">
+  <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Projekt: Zrzutka Ekipy (VS Code + Python) – Klasa VIII","url":"https://informatyk-pruszcz.github.io/informatyka/klasa8/python-zrzutka-ekipy.html","inLanguage":"pl","isAccessibleForFree":true,"educationalLevel":"Klasa 8 szkoły podstawowej","learningResourceType":["Project","Interactive simulation","Worksheet"],"interactivityType":"active","teaches":["Listy w Pythonie i metoda append","Pętla while True i menu if/elif/else","Walidacja danych i ochrona przed dzieleniem przez zero","Funkcje def z return i listy równoległe (rozliczenie BLIK)"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Informatyka w akcji","item":"https://informatyk-pruszcz.github.io/informatyka/"},{"@type":"ListItem","position":2,"name":"Klasa VIII – Zadania","item":"https://informatyk-pruszcz.github.io/informatyka/#class/8/task"},{"@type":"ListItem","position":3,"name":"Projekt: Zrzutka Ekipy","item":"https://informatyk-pruszcz.github.io/informatyka/klasa8/python-zrzutka-ekipy.html"}]}]}</script>
+  <link rel="stylesheet" href="../portal-design.css">
+  <script defer src="../theme.js"></script>
+  <style>
+    :root {
+      --pz-bg: var(--portal-paper, #fcfbf7);
+      --pz-surface: var(--portal-surface, #ffffff);
+      --pz-ink: var(--portal-ink, #101d39);
+      --pz-muted: var(--portal-muted, #495a71);
+      --pz-line: var(--portal-line, #c6cddd);
+      --pz-tint: var(--portal-tint, #ebefff);
+      --pz-blue: var(--portal-blue, #143fd9);
+      --pz-green: #146c43;
+      --pz-green-soft: #e7f6ee;
+      --pz-blue-soft: #e8efff;
+      --pz-orange: #a84b00;
+      --pz-orange-soft: #fff2e5;
+      --pz-purple: #6b21a8;
+      --pz-purple-soft: #f3e8ff;
+      --pz-red: #b42318;
+      --pz-red-soft: #fef2f2;
+      --pz-term-bg: #111827;
+      --pz-term-bar: #1f2937;
+      --pz-term-ink: #e5eefb;
+      --pz-term-green: #6ee7b7;
+      --pz-term-amber: #fcd34d;
+      --pz-term-red: #fca5a5;
+      --pz-term-muted: #94a3b8;
+      --pz-radius: 16px;
+      --pz-shadow: 0 10px 30px rgba(16, 29, 57, 0.08);
+    }
+
+    body.dark {
+      --pz-bg: #101625;
+      --pz-surface: #192339;
+      --pz-ink: #eff3ff;
+      --pz-muted: #bcc9de;
+      --pz-line: #465574;
+      --pz-tint: #263654;
+      --pz-blue: #a6bbff;
+      --pz-green: #6ee7b7;
+      --pz-green-soft: #133529;
+      --pz-blue-soft: #1c2c4f;
+      --pz-orange: #fdba74;
+      --pz-orange-soft: #3a2312;
+      --pz-purple: #d8b4fe;
+      --pz-purple-soft: #2e1d44;
+      --pz-red: #fca5a5;
+      --pz-red-soft: #3b1921;
+      --pz-term-bg: #0b101d;
+      --pz-term-bar: #162033;
+      --pz-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--pz-bg); color: var(--pz-ink); font-family: var(--portal-font, "Segoe UI", Arial, sans-serif); line-height: 1.6; }
+    code, pre, kbd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+
+    .pz-wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+
+    /* Hero */
+    .pz-hero {
+      background: linear-gradient(135deg, var(--pz-surface) 0%, var(--pz-tint) 100%);
+      border: 1.5px solid var(--pz-line);
+      border-radius: 20px;
+      padding: 26px 26px 22px;
+      box-shadow: var(--pz-shadow);
+      margin-bottom: 22px;
+    }
+    .pz-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--pz-blue); background: var(--pz-surface); border: 1px solid var(--pz-line);
+      padding: 4px 12px; border-radius: 999px; margin: 0 0 12px;
+    }
+    .pz-hero h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.2; color: var(--pz-ink); }
+    .pz-lead { margin: 0 0 18px; color: var(--pz-muted); font-size: 1.04rem; max-width: 68ch; }
+
+    .pz-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .pz-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--pz-line);
+      background: var(--pz-surface); color: var(--pz-ink); font-weight: 700; font-size: 0.94rem;
+      cursor: pointer; text-decoration: none; min-height: 44px; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .pz-btn:hover { border-color: var(--pz-blue); transform: translateY(-1px); }
+    .pz-btn.primary { background: var(--pz-blue); color: #ffffff; border-color: var(--pz-blue); }
+    body.dark .pz-btn { background: var(--pz-surface); color: var(--pz-ink); border-color: var(--pz-line); }
+    body.dark .pz-btn.primary { background: var(--pz-blue); color: #0b1224; border-color: var(--pz-blue); }
+    [data-portal-bar] a:not([data-portal-return]) { color: var(--pz-ink); }
+    body.dark [data-portal-bar] a:not([data-portal-return]) { color: var(--pz-ink); }
+    .pz-btn[aria-pressed="true"] { background: var(--pz-orange-soft); border-color: var(--pz-orange); color: var(--pz-orange); }
+    .pz-btn.small { padding: 7px 12px; min-height: 38px; font-size: 0.86rem; border-radius: 10px; }
+    .pz-btn.danger { color: var(--pz-red); border-color: var(--pz-red); }
+
+    /* Progress HUD */
+    .pz-hud {
+      background: var(--pz-surface); border: 1px solid var(--pz-line); border-radius: 14px;
+      padding: 14px 16px; display: grid; gap: 12px;
+    }
+    .pz-hud-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .pz-rank {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-weight: 700; font-size: 0.88rem; background: var(--pz-tint); color: var(--pz-blue);
+    }
+    .pz-bar-track { height: 12px; background: var(--pz-tint); border-radius: 999px; overflow: hidden; }
+    .pz-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #2563eb, #ea580c, #9333ea); transition: width 0.25s ease; }
+    .pz-layer-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .pz-pill {
+      display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px;
+      border: 1.5px solid var(--pz-line); background: var(--pz-bg); color: var(--pz-ink);
+      text-decoration: none; font-size: 0.85rem; transition: border-color 0.15s ease;
+    }
+    .pz-pill:hover { border-color: var(--pz-blue); }
+    .pz-pill strong { font-size: 0.88rem; }
+    .pz-pill span { color: var(--pz-muted); font-size: 0.8rem; }
+    .pz-pill.done { border-color: var(--pz-green); background: var(--pz-green-soft); }
+
+    /* Generic Section Card */
+    .pz-card {
+      background: var(--pz-surface); border: 1.5px solid var(--pz-line); border-radius: var(--pz-radius);
+      padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--pz-shadow);
+    }
+    .pz-card h2 { margin: 0 0 8px; font-size: 1.32rem; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .pz-card-sub { margin: 0 0 16px; color: var(--pz-muted); font-size: 0.96rem; }
+
+    /* Split-screen setup */
+    .pz-setup-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+    .pz-rules { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+    .pz-rules li { color: var(--pz-ink); }
+    .pz-rules code, .pz-step-body code, .pz-cheat code {
+      background: var(--pz-tint); color: var(--pz-ink); padding: 1px 6px; border-radius: 6px; font-size: 0.9em;
+    }
+    .pz-split-demo {
+      border: 1.5px dashed var(--pz-line); border-radius: 14px; padding: 12px; background: var(--pz-bg);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .pz-pane {
+      border: 1px solid var(--pz-line); border-radius: 10px; padding: 10px; background: var(--pz-surface);
+      display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem;
+    }
+    .pz-pane-head { font-weight: 700; font-size: 0.82rem; color: var(--pz-blue); display: flex; justify-content: space-between; gap: 6px; }
+    .pz-pane.code-pane { background: var(--pz-term-bg); color: var(--pz-term-ink); border-color: #334155; }
+    .pz-pane.code-pane .pz-pane-head { color: var(--pz-term-green); }
+    .pz-pane pre { margin: 0; font-size: 0.78rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+
+    /* Simulator */
+    .pz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pz-tab {
+      padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--pz-line);
+      background: var(--pz-bg); color: var(--pz-ink); font-weight: 700; cursor: pointer; min-height: 44px;
+    }
+    .pz-tab[aria-selected="true"] { background: var(--pz-blue); color: #ffffff; border-color: var(--pz-blue); }
+    body.dark .pz-tab[aria-selected="true"] { color: #0b1224; }
+
+    .pz-sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+    .pz-sim-controls { display: grid; gap: 12px; }
+    .pz-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pz-form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+    .pz-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 120px; min-width: 0; }
+    .pz-field label { font-size: 0.84rem; font-weight: 700; color: var(--pz-muted); }
+    .pz-field input, .pz-textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--pz-line);
+      background: var(--pz-bg); color: var(--pz-ink); font: inherit; min-height: 44px;
+    }
+    .pz-textarea { min-height: 82px; resize: vertical; }
+
+    .pz-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pz-stat {
+      background: var(--pz-bg); border: 1px solid var(--pz-line); border-radius: 12px; padding: 10px 12px;
+    }
+    .pz-stat small { display: block; color: var(--pz-muted); font-size: 0.8rem; }
+    .pz-stat strong { font-size: 1.28rem; color: var(--pz-blue); }
+
+    .pz-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .pz-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: var(--pz-tint); color: var(--pz-ink); font-size: 0.86rem; font-weight: 600;
+    }
+
+    .pz-terminal {
+      background: var(--pz-term-bg); color: var(--pz-term-ink); border-radius: 14px;
+      border: 1px solid #334155; overflow: hidden;
+    }
+    .pz-term-bar {
+      background: var(--pz-term-bar); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; color: var(--pz-term-muted); border-bottom: 1px solid #334155;
+    }
+    .pz-term-dots { display: inline-flex; gap: 6px; }
+    .pz-term-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .pz-term-body {
+      padding: 14px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.86rem; line-height: 1.55; min-height: 220px; max-height: 310px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .t-cmd { color: var(--pz-term-green); font-weight: 700; }
+    .t-warn { color: var(--pz-term-red); font-weight: 700; }
+    .t-ok { color: var(--pz-term-amber); font-weight: 700; }
+    .t-muted { color: var(--pz-term-muted); }
+
+    .pz-blik-results { display: grid; gap: 8px; margin-top: 8px; }
+    .pz-blik-row {
+      padding: 10px 12px; border-radius: 10px; font-weight: 700; border: 1.5px solid var(--pz-line);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pz-blik-row.plus { background: var(--pz-green-soft); border-color: var(--pz-green); color: var(--pz-green); }
+    .pz-blik-row.minus { background: var(--pz-red-soft); border-color: var(--pz-red); color: var(--pz-red); }
+    .pz-blik-row.zero { background: var(--pz-bg); color: var(--pz-muted); }
+
+    /* Layers & Steps */
+    .pz-layer {
+      border-radius: var(--pz-radius); border: 1.5px solid var(--pz-line); background: var(--pz-surface);
+      padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--pz-shadow); border-top: 6px solid var(--layer-accent, var(--pz-blue));
+    }
+    .pz-layer.l1 { --layer-accent: #16a34a; --layer-soft: var(--pz-green-soft); }
+    .pz-layer.l2 { --layer-accent: #2563eb; --layer-soft: var(--pz-blue-soft); }
+    .pz-layer.l3 { --layer-accent: #ea580c; --layer-soft: var(--pz-orange-soft); }
+    .pz-layer.l4 { --layer-accent: #9333ea; --layer-soft: var(--pz-purple-soft); }
+
+    .pz-layer-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .pz-layer-head h2 { margin: 0 0 4px; font-size: 1.28rem; }
+    .pz-layer-goal { margin: 0; color: var(--pz-muted); font-style: italic; font-size: 0.95rem; }
+    .pz-grade-tag {
+      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: var(--layer-soft); color: var(--pz-ink); border: 1px solid var(--layer-accent); white-space: nowrap;
+    }
+
+    .pz-steps { display: grid; gap: 12px; }
+    .pz-step {
+      border: 1.5px solid var(--pz-line); border-radius: 14px; padding: 14px 16px; background: var(--pz-bg);
+      transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pz-step.is-active {
+      border-color: var(--pz-blue); background: var(--pz-surface);
+      box-shadow: 0 0 0 3px rgba(20, 63, 217, 0.16);
+    }
+    body.dark .pz-step.is-active { box-shadow: 0 0 0 3px rgba(166, 187, 255, 0.22); }
+    .pz-step.is-done { border-color: var(--pz-green); }
+
+    /* Focus mode: visually recede non-active steps while keeping full WCAG AA contrast */
+    body.pz-focus-step .pz-step:not(.is-active) {
+      border-style: dashed;
+      background: var(--pz-bg);
+    }
+    body.pz-focus-step .pz-step:not(.is-active) .pz-hints,
+    body.pz-focus-step .pz-step:not(.is-active) .pz-step-body {
+      display: none;
+    }
+    body.pz-focus-step .pz-step.is-active {
+      border-width: 2.5px;
+      border-color: var(--pz-blue);
+    }
+
+    .pz-step-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pz-step-check { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; flex: 1 1 260px; }
+    .pz-step-check input[type="checkbox"] {
+      width: 22px; height: 22px; margin-top: 2px; accent-color: var(--pz-blue); flex-shrink: 0; cursor: pointer;
+    }
+    .pz-step-title { font-weight: 700; font-size: 1rem; color: var(--pz-ink); }
+    .pz-step.is-done .pz-step-title { text-decoration: line-through; color: var(--pz-muted); }
+    .pz-now-badge {
+      display: none; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      background: var(--pz-orange-soft); color: var(--pz-orange); border: 1.5px solid var(--pz-orange);
+      font-size: 0.8rem; font-weight: 800; white-space: nowrap;
+    }
+    .pz-step.is-active .pz-now-badge { display: inline-flex; }
+    .pz-step.is-active .pz-set-now { display: none; }
+
+    .pz-step-body { margin: 8px 0 0 34px; color: var(--pz-ink); font-size: 0.96rem; }
+    .pz-step-body ol { margin: 6px 0 8px; padding-left: 20px; display: grid; gap: 4px; }
+    .pz-step-body ul { margin: 4px 0 6px; padding-left: 20px; }
+
+    /* 2-level hints */
+    .pz-hints { margin: 10px 0 0 34px; display: grid; gap: 8px; }
+    .pz-hint {
+      border: 1px solid var(--pz-line); border-radius: 10px; background: var(--pz-surface); overflow: hidden;
+    }
+    .pz-hint summary {
+      padding: 8px 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--pz-blue);
+      list-style: none; display: flex; align-items: center; gap: 6px;
+    }
+    .pz-hint summary::-webkit-details-marker { display: none; }
+    .pz-hint[open] summary { border-bottom: 1px solid var(--pz-line); background: var(--pz-tint); }
+    .pz-hint-content { padding: 10px 12px; font-size: 0.9rem; }
+    .pz-hint-content pre {
+      margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--pz-term-bg);
+      color: var(--pz-term-ink); font-size: 0.84rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+    }
+    .pz-trap {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--pz-orange-soft);
+      border-left: 4px solid var(--pz-orange); font-size: 0.88rem;
+    }
+
+    /* Test box */
+    .pz-test-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: var(--pz-tint); border-left: 5px solid var(--pz-blue); font-size: 0.94rem;
+    }
+
+    /* PRO ideas grid */
+    .pz-pro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .pz-pro-card {
+      border: 1.5px solid var(--pz-line); border-radius: 12px; padding: 12px 14px; background: var(--pz-bg);
+      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+    }
+    .pz-pro-card:has(input:checked) { border-color: var(--pz-purple); background: var(--pz-purple-soft); }
+    .pz-pro-card input { width: 20px; height: 20px; margin-top: 2px; accent-color: #9333ea; flex-shrink: 0; }
+    .pz-pro-card strong { display: block; margin-bottom: 3px; }
+    .pz-pro-card span { font-size: 0.9rem; color: var(--pz-muted); }
+    .pz-pro-custom {
+      border: 1.5px solid var(--pz-line); border-radius: 12px; padding: 14px; background: var(--pz-bg);
+    }
+
+    /* Cheat sheet & Rubric */
+    .pz-cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .pz-cheat-item { border: 1px solid var(--pz-line); border-radius: 10px; padding: 10px 12px; background: var(--pz-bg); font-size: 0.9rem; }
+    .pz-cheat-item strong { display: block; margin-bottom: 4px; color: var(--pz-blue); }
+
+    .pz-table-wrap { overflow-x: auto; }
+    .pz-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    .pz-table th, .pz-table td { border: 1px solid var(--pz-line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .pz-table th { background: var(--pz-tint); font-weight: 700; }
+
+    .pz-status { font-size: 0.88rem; color: var(--pz-muted); margin-top: 8px; min-height: 1.4em; }
+
+    @media (max-width: 820px) {
+      .pz-setup-grid, .pz-sim-grid, .pz-pro-grid, .pz-cheat-grid { grid-template-columns: 1fr; }
+      .pz-layer-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pz-split-demo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .pz-wrap { padding: 12px 12px 48px; }
+      .pz-hero, .pz-card, .pz-layer { padding: 16px 14px; }
+      .pz-step-body, .pz-hints { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      [data-portal-bar], .pz-hero-actions, .pz-sim-section, .pz-set-now, .pz-hints, .pz-btn { display: none !important; }
+      .pz-wrap { max-width: 100%; padding: 0; }
+      .pz-hero, .pz-card, .pz-layer { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="portal-skip" href="#main">Przejdź do treści projektu</a>
+  <nav data-portal-bar aria-label="Nawigacja karty projektu">
+    <a data-portal-return href="../#class/8/task">← Zadania klasy VIII</a>
+    <a href="../python-lab/">Pracownia Python</a>
+    <button type="button" id="theme">Ciemny motyw</button>
+    <button type="button" id="btn-print">Drukuj A4</button>
+    <button type="button" id="btn-reset">Nowy uczeń</button>
+  </nav>
+
+  <main id="main" class="pz-wrap" tabindex="-1">
+    <header class="pz-hero">
+      <p class="pz-eyebrow">KLASA VIII · DZIAŁ 2: PYTHON · VS CODE · PIERWSZY PROJEKT</p>
+      <h1>🍕 Projekt: Zrzutka Ekipy (VS Code + Python)</h1>
+      <p class="pz-lead">Zbuduj własną aplikację konsolową w Pythonie, która dzieli rachunek za pizzę i liczy rozliczenia BLIK („Kto komu ile wisi?”). Pracujesz w <strong>4 warstwach</strong> — działającą bazę masz już po 20 minutach, a potem rozwijasz apkę aż do Wersji PRO.</p>
+
+      <div class="pz-hero-actions">
+        <button type="button" class="pz-btn primary" id="btn-dl-md">⬇ Pobierz zrzutka-instrukcja.md (do VS Code)</button>
+        <button type="button" class="pz-btn" id="btn-dl-py">⬇ Pobierz szablon zrzutka.py</button>
+        <button type="button" class="pz-btn" id="btn-focus-step" aria-pressed="false">🎯 Skupienie: tylko aktywny krok</button>
+        <a class="pz-btn" href="#symulator">▶ Przetestuj symulator apki</a>
+      </div>
+
+      <div class="pz-hud" aria-live="polite">
+        <div class="pz-hud-top">
+          <div><strong id="hud-count">Postęp projektu: 0 / 12 kroków (0%)</strong></div>
+          <span class="pz-rank" id="hud-rank">Poziom: Start (otwórz VS Code)</span>
+        </div>
+        <div class="pz-bar-track" role="progressbar" aria-label="Postęp projektu Zrzutka Ekipy" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="hud-progressbar">
+          <div class="pz-bar-fill" id="hud-fill"></div>
+        </div>
+        <div class="pz-layer-pills">
+          <a class="pz-pill" href="#warstwa-1" id="pill-l1"><strong>🟢 Warstwa 1</strong><span id="pill-l1-txt">0 / 4 · dop/dst</span></a>
+          <a class="pz-pill" href="#warstwa-2" id="pill-l2"><strong>🔵 Warstwa 2</strong><span id="pill-l2-txt">0 / 4 · dobry</span></a>
+          <a class="pz-pill" href="#warstwa-3" id="pill-l3"><strong>🟠 Warstwa 3</strong><span id="pill-l3-txt">0 / 3 · bdb</span></a>
+          <a class="pz-pill" href="#warstwa-4" id="pill-l4"><strong>🟣 Warstwa 4</strong><span id="pill-l4-txt">0 / 1 · celujący</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Krok 0: Split-Screen i zasady -->
+    <section class="pz-card" aria-labelledby="zasady-h">
+      <h2 id="zasady-h">🖥️ Jak pracujemy w VS Code (układ 2 okien)</h2>
+      <p class="pz-card-sub">Podziel ekran na pół (<kbd>Win</kbd> + <kbd>←</kbd> i <kbd>Win</kbd> + <kbd>→</kbd>) albo otwórz pobrany plik <code>zrzutka-instrukcja.md</code> w prawym panelu VS Code.</p>
+      <div class="pz-setup-grid">
+        <ol class="pz-rules">
+          <li><strong>Ustaw instrukcję po prawej</strong>, a swój plik <code>zrzutka.py</code> po lewej stronie ekranu.</li>
+          <li><strong>Kodujesz TYLKO krok z etykietą <code>👉 [TERAZ TEN KROK]</code>.</strong> Nie przeskakuj do przodu!</li>
+          <li><strong>Zanim przejdziesz dalej:</strong> zapisz kod (<kbd>Ctrl</kbd>+<kbd>S</kbd>), uruchom go w terminalu VS Code i sprawdź wynik.</li>
+          <li><strong>Działający krok odhacz <code>[x]</code></strong> — znacznik <code>👉 [TERAZ TEN KROK]</code> sam przeskoczy niżej (a w pliku <code>.md</code> przesuwasz go przez <kbd>Ctrl</kbd>+<kbd>X</kbd> → <kbd>Ctrl</kbd>+<kbd>V</kbd>).</li>
+        </ol>
+        <div class="pz-split-demo" aria-label="Podgląd podziału ekranu VS Code">
+          <div class="pz-pane code-pane">
+            <div class="pz-pane-head"><span>📄 zrzutka.py (lewa)</span><span>Python</span></div>
+            <pre>wydatki = [45.0, 15.0]
+# Kodujesz tylko 1 krok
+# Zapisz: Ctrl+S
+# Uruchom: ▶ Run</pre>
+          </div>
+          <div class="pz-pane">
+            <div class="pz-pane-head"><span>📋 Instrukcja (prawa)</span><span>Split</span></div>
+            <div>☑ Krok 1.1: Lista startowa</div>
+            <div><strong>👉 Krok 1.2: Nowa kwota</strong></div>
+            <div>☐ Krok 1.3: Suma wydatków</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Żywy Symulator Apki -->
+    <section class="pz-card pz-sim-section" id="symulator" aria-labelledby="sim-h">
+      <h2 id="sim-h">🎮 Symulator gotowej apki „Zrzutka Ekipy”</h2>
+      <p class="pz-card-sub">Zanim napiszesz pierwszą linijkę kodu, poklikaj gotową aplikację. Zobaczysz, jak ma się zachowywać Twój terminal dla poprawnych i błędnych danych.</p>
+
+      <div class="pz-tabs" role="tablist" aria-label="Tryby symulatora">
+        <button type="button" class="pz-tab" role="tab" id="tab-bill" aria-selected="true" aria-controls="panel-bill">1. Rachunek i Menu (Warstwy 1–2)</button>
+        <button type="button" class="pz-tab" role="tab" id="tab-blik" aria-selected="false" aria-controls="panel-blik">2. Rozliczenie BLIK (Warstwa 3)</button>
+      </div>
+
+      <div id="panel-bill" role="tabpanel" aria-labelledby="tab-bill">
+        <div class="pz-sim-grid">
+          <div class="pz-sim-controls">
+            <div class="pz-presets">
+              <button type="button" class="pz-btn small" id="sim-preset-l1">🧪 Test Warstwy 1 (+30 zł / 3 os.)</button>
+              <button type="button" class="pz-btn small" id="sim-preset-neg">🛡️ Test: kwota -20 zł</button>
+              <button type="button" class="pz-btn small" id="sim-preset-zero">🛡️ Test: 0 osób</button>
+              <button type="button" class="pz-btn small" id="sim-preset-reset">↺ Reset</button>
+            </div>
+
+            <div class="pz-form-row">
+              <div class="pz-field">
+                <label for="sim-amount">Nowy wydatek (zł)</label>
+                <input id="sim-amount" type="text" inputmode="decimal" value="30.0" placeholder="np. 30.0">
+              </div>
+              <div class="pz-field">
+                <label for="sim-people">Liczba osób</label>
+                <input id="sim-people" type="number" min="0" max="50" value="3">
+              </div>
+            </div>
+
+            <div class="pz-presets">
+              <button type="button" class="pz-btn small primary" id="sim-add">1 - Dodaj wydatek</button>
+              <button type="button" class="pz-btn small" id="sim-summary">2 - Podsumowanie i podział</button>
+              <button type="button" class="pz-btn small" id="sim-pop">3 - Usuń ostatni</button>
+            </div>
+
+            <div>
+              <small style="color:var(--pz-muted);font-weight:700;display:block;margin-bottom:6px">Aktualna lista <code>wydatki</code>:</small>
+              <ul class="pz-chip-list" id="sim-list" aria-live="polite"></ul>
+            </div>
+
+            <div class="pz-stats">
+              <div class="pz-stat"><small>Łączna suma</small><strong id="sim-sum">60.00 zł</strong></div>
+              <div class="pz-stat"><small>Koszt na 1 osobę</small><strong id="sim-per">20.00 zł</strong></div>
+            </div>
+          </div>
+
+          <div class="pz-terminal" aria-label="Symulacja terminala VS Code">
+            <div class="pz-term-bar">
+              <span class="pz-term-dots" aria-hidden="true"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></span>
+              <span>TERMINAL · python zrzutka.py</span>
+            </div>
+            <div class="pz-term-body" id="sim-term" tabindex="0" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-blik" role="tabpanel" aria-labelledby="tab-blik" hidden>
+        <div class="pz-sim-grid">
+          <div class="pz-sim-controls">
+            <div class="pz-presets">
+              <button type="button" class="pz-btn small primary" id="blik-preset">🧪 Test Warstwy 3 (Kacper 60 · Zosia 30 · Antek 0)</button>
+              <button type="button" class="pz-btn small" id="blik-clear">↺ Wyczyść ekipę</button>
+            </div>
+            <div class="pz-form-row">
+              <div class="pz-field">
+                <label for="blik-name">Imię osoby</label>
+                <input id="blik-name" type="text" placeholder="np. Maja" maxlength="24">
+              </div>
+              <div class="pz-field">
+                <label for="blik-paid">Ile wpłaciła? (zł)</label>
+                <input id="blik-paid" type="text" inputmode="decimal" placeholder="np. 45.0">
+              </div>
+              <button type="button" class="pz-btn small" id="blik-add">+ Dodaj osobę</button>
+            </div>
+            <div class="pz-stats">
+              <div class="pz-stat"><small>Suma wpłat ekipy</small><strong id="blik-total">90.00 zł</strong></div>
+              <div class="pz-stat"><small>Średnia na osobę</small><strong id="blik-avg">30.00 zł</strong></div>
+            </div>
+            <div class="pz-blik-results" id="blik-results" aria-live="polite"></div>
+          </div>
+
+          <div class="pz-terminal" aria-label="Symulacja wyniku funkcji rozlicz_ekipe">
+            <div class="pz-term-bar">
+              <span class="pz-term-dots" aria-hidden="true"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></span>
+              <span>TERMINAL · rozlicz_ekipe()</span>
+            </div>
+            <div class="pz-term-body" id="blik-term" tabindex="0" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WARSTWA 1 -->
+    <section class="pz-layer l1" id="warstwa-1" aria-labelledby="l1-h">
+      <div class="pz-layer-head">
+        <div>
+          <h2 id="l1-h">🟢 WARSTWA 1: RACHUNEK (Baza – musi działać po 20 min)</h2>
+          <p class="pz-layer-goal">Cel: Program zbiera wydatki i dzieli rachunek równo na całą ekipę.</p>
+        </div>
+        <span class="pz-grade-tag">Ocena: dop / dst</span>
+      </div>
+
+      <div class="pz-steps">
+        <article class="pz-step" data-step="1.1">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="1.1">
+              <span class="pz-step-title">Krok 1.1: Lista startowa <code>wydatki</code></span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="1.1">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Utwórz listę <code>wydatki</code> (możesz wpisać na start <code>[45.0, 15.0]</code>, żeby szybciej testować).</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Listę w Pythonie tworzymy w nawiasach kwadratowych <code>[ ... ]</code>, a liczby z ułamkiem zapisujemy z <strong>kropką</strong> (nie przecinkiem).</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>wydatki = [____, ____]
+print("Startowe wydatki:", ____)</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="1.2">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="1.2">
+              <span class="pz-step-title">Krok 1.2: Pobranie nowej kwoty i <code>.append()</code></span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="1.2">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Pobierz od użytkownika jedną nową kwotę (<code>float(input(...))</code>) i dodaj ją do listy metodą <code>.append()</code>.</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka + częsta pułapka</summary>
+              <div class="pz-hint-content">
+                Funkcja <code>input()</code> zawsze zwraca tekst, więc zamień go na liczbę zmiennoprzecinkową funkcją <code>float()</code>, a potem użyj <code>wydatki.append(...)</code>.
+                <div class="pz-trap"><strong>Uwaga na przecinek!</strong> W terminalu wpisuj <code>30.5</code> z kropką (nie <code>30,5</code>), inaczej Python zgłosi <code>ValueError</code>. Sprytny trik PRO: <code>float(input("Kwota: ").replace(",", "."))</code> przyjmie oba zapisy!</div>
+              </div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>nowy_wydatek = float(input("Podaj kwotę wydatku: "))
+wydatki.____(____)</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="1.3">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="1.3">
+              <span class="pz-step-title">Krok 1.3: Łączna suma wydatków</span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="1.3">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Oblicz łączną sumę wydatków (<code>sum(wydatki)</code> lub pętlą <code>for</code>).</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Najkrótsza droga to wbudowana funkcja <code>sum(wydatki)</code> zapisana do zmiennej np. <code>suma</code>. Jeśli wolisz pętlę <code>for</code>, zacznij od <code>suma = 0</code> i dodawaj każdą kwotę.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>suma = ____(wydatki)
+print("Suma wydatków:", ____, "zł")</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="1.4">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="1.4">
+              <span class="pz-step-title">Krok 1.4: Podział na liczbę osób i <code>round()</code></span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="1.4">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Zapytaj użytkownika, ile osób idzie na wyjście (<code>int(input(...))</code>), podziel sumę przez liczbę osób i wyświetl wynik zaokrąglony do groszy (<code>round(na_osobe, 2)</code>).</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Liczba osób jest całkowita — użyj <code>int()</code> zamiast <code>float()</code>. Do dzielenia służy znak <code>/</code>, a <code>round(na_osobe, 2)</code> zaokrągla wynik do 2 miejsc po przecinku.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>ile_osob = int(input("Ile osób idzie? "))
+na_osobe = ____ / ____
+print("Na osobę:", round(____, 2), "zł")</pre></div>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <div class="pz-test-box">
+        <strong>✅ Test Warstwy 1:</strong> Dla wydatków <code>[45.0, 15.0]</code> + nowy wydatek <code>30.0</code> i <code>3</code> osób program musi wypisać: <strong>suma <code>90.0 zł</code>, na osobę <code>30.0 zł</code></strong>.
+      </div>
+    </section>
+
+    <!-- WARSTWA 2 -->
+    <section class="pz-layer l2" id="warstwa-2" aria-labelledby="l2-h">
+      <div class="pz-layer-head">
+        <div>
+          <h2 id="l2-h">🔵 WARSTWA 2: APLIKACJA (Menu w pętli <code>while</code>)</h2>
+          <p class="pz-layer-goal">Cel: Program działa jak prawdziwa apka – nie zamyka się po jednym wpisie.</p>
+        </div>
+        <span class="pz-grade-tag">Ocena: dobry</span>
+      </div>
+
+      <div class="pz-steps">
+        <article class="pz-step" data-step="2.1">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="2.1">
+              <span class="pz-step-title">Krok 2.1: Pętla <code>while True:</code> i menu</span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="2.1">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Zbuduj pętlę <code>while True:</code>, która wyświetla menu:<br><code>1 - Dodaj wydatek | 2 - Podsumowanie i podział | 3 - Usuń ostatni wydatek | 0 - Wyjście</code></div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Listę <code>wydatki = [45.0, 15.0]</code> zostaw <strong>przed</strong> pętlą <code>while True:</code> — inaczej przy każdym okrążeniu lista kasowałaby dodane wydatki! Pamiętaj o wcięciu (4 spacje / Tab).</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>wydatki = [45.0, 15.0]
+while ____:
+    print("\n1 - Dodaj | 2 - Podsumowanie | 3 - Usuń ostatni | 0 - Wyjście")
+    wybor = input("Wybierz opcję: ")</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="2.2">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="2.2">
+              <span class="pz-step-title">Krok 2.2: Obsługa menu (<code>if / elif / else</code> i <code>break</code>)</span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="2.2">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Obsłuż wybór użytkownika przez <code>if / elif / else</code>. Wybór <code>0</code> kończy program (<code>break</code>). W opcji <code>3</code> usuń ostatni wpis (np. <code>wydatki.pop()</code>, jeśli lista nie jest pusta).</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Ponieważ <code>input()</code> zwraca tekst, porównuj ze znakami w cudzysłowie: <code>wybor == "1"</code>, <code>wybor == "0"</code>. Przed <code>wydatki.pop()</code> sprawdź <code>if len(wydatki) &gt; 0:</code>.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>    if wybor == "1":
+        # dodaj wydatek
+    elif wybor == "2":
+        # podsumowanie i podział
+    elif wybor == "3":
+        if len(wydatki) > 0:
+            wydatki.____()
+    elif wybor == "0":
+        ____
+    else:
+        print("Nieznana opcja!")</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="2.3">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="2.3">
+              <span class="pz-step-title">Krok 2.3 (Ochrona przed błędami): kwota większa od <code>0</code></span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="2.3">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Przy dodawaniu wydatku sprawdź warunkiem <code>if</code>, czy kwota jest większa od <code>0</code>. Jeśli nie – odrzuć wpis i wyświetl komunikat.</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Najpierw pobierz kwotę do zmiennej, a dopiero wewnątrz <code>if kwota &gt; 0:</code> dopisz ją przez <code>wydatki.append(kwota)</code>. W bloku <code>else:</code> wypisz komunikat o błędzie.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>        kwota = float(input("Podaj kwotę: "))
+        if kwota ____ 0:
+            wydatki.append(____)
+        else:
+            print("Błąd: kwota musi być większa od 0!")</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="2.4">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="2.4">
+              <span class="pz-step-title">Krok 2.4 (Ochrona przed zerem): pusta lista i <code>0</code> osób</span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="2.4">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Przy opcji <code>2</code> sprawdź, czy lista nie jest pusta oraz czy liczba osób jest większa od <code>0</code>, zanim wykonasz dzielenie.</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Sprawdź <code>if len(wydatki) == 0:</code> przed pytaniem o liczbę osób, a potem <code>if ile_osob &gt; 0:</code> przed dzieleniem. Dzięki temu nigdy nie zobaczysz czerwonego błędu <code>ZeroDivisionError</code>!</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>        if len(wydatki) == 0:
+            print("Lista wydatków jest pusta!")
+        else:
+            ile_osob = int(input("Ile osób? "))
+            if ile_osob ____ 0:
+                print("Błąd: liczba osób musi być większa od 0!")
+            else:
+                # policz i wypisz wynik</pre></div>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <div class="pz-test-box">
+        <strong>✅ Test Warstwy 2:</strong> Spróbuj dodać <code>-20</code> (program ma odrzucić wpis) oraz podzielić rachunek przez <code>0</code> osób (program nie może się wysypać).
+      </div>
+    </section>
+
+    <!-- WARSTWA 3 -->
+    <section class="pz-layer l3" id="warstwa-3" aria-labelledby="l3-h">
+      <div class="pz-layer-head">
+        <div>
+          <h2 id="l3-h">🟠 WARSTWA 3: ROZLICZENIE BLIK (Funkcje i „Kto komu ile wisi?”)</h2>
+          <p class="pz-layer-goal">Cel: Porządkujesz kod w funkcje i dodajesz funkcję jak ze Splitwise.</p>
+        </div>
+        <span class="pz-grade-tag">Ocena: bardzo dobry</span>
+      </div>
+
+      <div class="pz-steps">
+        <article class="pz-step" data-step="3.1">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="3.1">
+              <span class="pz-step-title">Krok 3.1: Funkcja <code>koszt_na_osobe()</code> z <code>return</code></span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="3.1">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Przenieś obliczanie kosztu na jedną osobę do funkcji <code>def koszt_na_osobe(lista_wydatkow, ile_osob):</code>, która <strong>zwraca</strong> wynik przez <code>return</code>. Użyj jej w menu.</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Definicję funkcji (<code>def ...</code>) umieść na samej górze pliku, przed pętlą <code>while</code>. Funkcja nie powinna robić <code>print</code>, tylko oddawać wynik przez <code>return round(wynik, 2)</code>.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>def koszt_na_osobe(lista_wydatkow, ile_osob):
+    wynik = sum(____) / ____
+    return round(____, 2)
+
+# w menu (opcja 2):
+na_osobe = koszt_na_osobe(wydatki, ile_osob)</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="3.2">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="3.2">
+              <span class="pz-step-title">Krok 3.2: Nowa opcja w menu <code>4 - Rozliczenie ekipy</code></span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="3.2">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Dodaj do menu opcję <code>4 - Rozliczenie ekipy (Kto ile dopłaca?)</code> i podepnij wywołanie funkcji <code>rozlicz_ekipe()</code> w bloku <code>elif wybor == "4":</code>.</div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka</summary>
+              <div class="pz-hint-content">Zaktualizuj tekst menu w <code>print(...)</code> i dopisz gałąź <code>elif wybor == "4":</code>, która uruchomi <code>rozlicz_ekipe()</code>.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>    elif wybor == "4":
+        ____()</pre></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="pz-step" data-step="3.3">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="3.3">
+              <span class="pz-step-title">Krok 3.3: Funkcja <code>def rozlicz_ekipe():</code> (2 listy + różnica BLIK)</span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="3.3">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">
+            Napisz funkcję <code>def rozlicz_ekipe():</code>, która:
+            <ol>
+              <li>Pyta, ile osób bierze udział w zrzutce (pamiętaj o warunku <code>&gt; 0</code>!).</li>
+              <li>Tworzy dwie puste listy: <code>imiona = []</code> oraz <code>wplaty = []</code>.</li>
+              <li>W pętli <code>for</code> pyta o imię każdej osoby i kwotę, jaką już wyłożyła (np. <code>0</code>, jeśli nic nie płaciła), i dopisuje te dane do obu list.</li>
+              <li>Oblicza średnią składkę na osobę: <code>srednia = sum(wplaty) / len(wplaty)</code>.</li>
+              <li>W drugiej pętli <code>for i in range(len(imiona)):</code> liczy różnicę <code>roznica = round(wplaty[i] - srednia, 2)</code> i wyświetla konkretny komunikat:
+                <ul>
+                  <li>jeśli <code>roznica &gt; 0</code> → <em>„[Imię] dostaje zwrot: [roznica] zł”</em></li>
+                  <li>jeśli <code>roznica &lt; 0</code> → <em>„[Imię] musi dopłacić: [abs(roznica)] zł”</em></li>
+                  <li>jeśli <code>roznica == 0</code> → <em>„[Imię] jest na zero!”</em></li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+          <div class="pz-hints">
+            <details class="pz-hint">
+              <summary>💡 Poziom 1: Wskazówka (jak działają 2 listy równoległe?)</summary>
+              <div class="pz-hint-content">Pod tym samym indeksem <code>i</code> stoją dane tej samej osoby: <code>imiona[0]</code> to <code>"Kacper"</code>, a <code>wplaty[0]</code> to <code>60.0</code>. Funkcja <code>abs(-30.0)</code> zamienia liczbę ujemną na dodatnią <code>30.0</code>, żeby komunikat wyglądał naturalnie.</div>
+            </details>
+            <details class="pz-hint">
+              <summary>🧩 Poziom 2: Szkielet z lukami</summary>
+              <div class="pz-hint-content"><pre>def rozlicz_ekipe():
+    n = int(input("Ile osób bierze udział w zrzutce? "))
+    if n &lt;= 0:
+        print("Liczba osób musi być większa od 0!")
+        return
+    imiona = []
+    wplaty = []
+    for i in range(n):
+        imie = input(f"Imię osoby {i + 1}: ")
+        kwota = float(input(f"Ile wpłacił(a) {imie}? "))
+        imiona.append(____)
+        wplaty.append(____)
+
+    srednia = sum(____) / len(____)
+    print(f"Średnia na osobę: {round(srednia, 2)} zł")
+
+    for i in range(len(imiona)):
+        roznica = round(wplaty[i] - ____, 2)
+        if roznica ____ 0:
+            print(f"{imiona[i]} dostaje zwrot: {roznica} zł")
+        elif roznica ____ 0:
+            print(f"{imiona[i]} musi dopłacić: {abs(____)} zł")
+        else:
+            print(f"{imiona[i]} jest na zero!")</pre></div>
+            </details>
+          </div>
+        </article>
+      </div>
+
+      <div class="pz-test-box">
+        <strong>✅ Test Warstwy 3:</strong> Kacper wpłacił <code>60</code>, Zosia <code>30</code>, Antek <code>0</code> (średnia <code>30</code>). Program musi wypisać: <strong>Kacper dostaje zwrot: <code>30.0 zł</code>, Zosia jest na zero!, Antek musi dopłacić: <code>30.0 zł</code></strong>.
+      </div>
+    </section>
+
+    <!-- WARSTWA 4 -->
+    <section class="pz-layer l4" id="warstwa-4" aria-labelledby="l4-h">
+      <div class="pz-layer-head">
+        <div>
+          <h2 id="l4-h">🟣 WARSTWA 4: TWOJA WERSJA PRO (Przestrzeń na własne pomysły)</h2>
+          <p class="pz-layer-goal">Cel: Rozbuduj aplikację według własnego pomysłu. Wybierz MINIMUM JEDNĄ opcję albo wymyśl własną.</p>
+        </div>
+        <span class="pz-grade-tag">Ocena: celujący</span>
+      </div>
+
+      <div class="pz-pro-grid">
+        <label class="pz-pro-card">
+          <input type="checkbox" data-pro="A">
+          <div>
+            <strong>Pomysł A — Napiwek i dostawa</strong>
+            <span>Dodaj opcję doliczenia kosztu dostawy (np. <code>12 zł</code>) lub procentowego napiwku (np. <code>10%</code>) przed podziałem rachunku.</span>
+          </div>
+        </label>
+        <label class="pz-pro-card">
+          <input type="checkbox" data-pro="B">
+          <div>
+            <strong>Pomysł B — Strażnik budżetu</strong>
+            <span>Na starcie programu użytkownik ustawia limit wydatków ekipy (np. <code>150 zł</code>). Po każdym dodaniu wydatku program pokazuje, ile jeszcze zostało albo o ile przekroczono budżet.</span>
+          </div>
+        </label>
+        <label class="pz-pro-card">
+          <input type="checkbox" data-pro="C">
+          <div>
+            <strong>Pomysł C — Zapis paragonu do <code>paragon.txt</code></strong>
+            <span>Dodaj opcję menu zapisującą podsumowanie na dysku: <code>with open("paragon.txt", "w", encoding="utf-8") as plik:</code>.</span>
+          </div>
+        </label>
+        <label class="pz-pro-card">
+          <input type="checkbox" data-pro="D">
+          <div>
+            <strong>Pomysł D — Nazwy wydatków (prawdziwy paragon)</strong>
+            <span>Zamiast samych kwot zapisuj też nazwy (druga lista <code>nazwy = []</code>), żeby rachunek wyglądał tak: <code>1. Pizza - 45.0 zł</code>.</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="pz-pro-custom">
+        <label class="pz-step-check" style="margin-bottom:10px">
+          <input type="checkbox" data-pro="E">
+          <span class="pz-step-title">Pomysł E — Twój własny pomysł (np. przelicznik walut na wycieczkę, najdroższy wydatek <code>max()</code>, albo <code>try/except</code> dla błędnego tekstu)</span>
+        </label>
+        <label for="pro-idea" style="display:block;font-weight:700;font-size:0.9rem;margin-bottom:6px">Mój pomysł na rozbudowę (zapisuje się lokalnie w przeglądarce):</label>
+        <textarea id="pro-idea" class="pz-textarea" maxlength="600" placeholder="Opisz krótko, co dodajesz do swojej aplikacji Zrzutka Ekipy..."></textarea>
+      </div>
+
+      <div class="pz-steps" style="margin-top:14px">
+        <article class="pz-step" data-step="4.1">
+          <div class="pz-step-top">
+            <label class="pz-step-check">
+              <input type="checkbox" data-check="4.1">
+              <span class="pz-step-title">Krok 4.1: Zakodowałem/am i przetestowałem/am min. 1 wybraną funkcję PRO w VS Code</span>
+            </label>
+            <span class="pz-now-badge">👉 [TERAZ TEN KROK]</span>
+            <button type="button" class="pz-btn small pz-set-now" data-focus="4.1">Ustaw tutaj</button>
+          </div>
+          <div class="pz-step-body">Zaznacz powyżej wybrany Pomysł A–E, wdróż go w <code>zrzutka.py</code>, przetestuj w terminalu i bądź gotów/gotowa pokazać nauczycielowi, jak działa.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mini-ściąga składni i błędów -->
+    <section class="pz-card pz-cheat" aria-labelledby="cheat-h">
+      <h2 id="cheat-h">📚 Ściąga składni Pythona i najczęstsze błędy</h2>
+      <p class="pz-card-sub">Rozwiń, jeśli zapomnisz nazwy funkcji albo terminal pokaże czerwony komunikat.</p>
+      <details class="pz-hint">
+        <summary>🧰 Najważniejsze klocki Pythona w tym projekcie</summary>
+        <div class="pz-hint-content">
+          <div class="pz-cheat-grid">
+            <div class="pz-cheat-item"><strong>Liczby z klawiatury</strong><code>float(input("Kwota: "))</code> (ułamek)<br><code>int(input("Osoby: "))</code> (całkowita)</div>
+            <div class="pz-cheat-item"><strong>Operacje na liście</strong><code>wydatki.append(30.0)</code> — dodaj<br><code>wydatki.pop()</code> — usuń ostatni</div>
+            <div class="pz-cheat-item"><strong>Matematyka i zaokrąglenie</strong><code>sum(wydatki)</code>, <code>len(wydatki)</code><br><code>round(x, 2)</code>, <code>abs(x)</code></div>
+            <div class="pz-cheat-item"><strong>Pętle i przerywanie</strong><code>while True:</code> + <code>break</code><br><code>for i in range(len(imiona)):</code></div>
+          </div>
+        </div>
+      </details>
+      <details class="pz-hint" style="margin-top:8px">
+        <summary>🚑 Co oznacza czerwony błąd w terminalu?</summary>
+        <div class="pz-hint-content">
+          <div class="pz-cheat-grid">
+            <div class="pz-cheat-item"><strong>ValueError: could not convert string to float</strong>Wpisałeś przecinek <code>45,50</code> zamiast kropki <code>45.50</code> albo litery zamiast liczby.</div>
+            <div class="pz-cheat-item"><strong>ZeroDivisionError: division by zero</strong>Dzielisz przez <code>0</code> osób albo przez pustą listę. Dodaj warunek <code>if ile_osob &gt; 0:</code>.</div>
+            <div class="pz-cheat-item"><strong>IndentationError</strong>Nierówne wcięcia (spacje/Tab) pod <code>while</code>, <code>if</code>, <code>for</code> lub <code>def</code>.</div>
+            <div class="pz-cheat-item"><strong>IndexError: list index out of range</strong>Jedna z list (<code>imiona</code> / <code>wplaty</code>) ma mniej elementów niż druga — sprawdź oba <code>.append()</code>.</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Kryteria oceniania i odbiór -->
+    <section class="pz-card" id="ocena" aria-labelledby="ocena-h">
+      <h2 id="ocena-h">🏆 Mapa ocen (Warstwa → Ocena) i odbiór pracy</h2>
+      <p class="pz-card-sub">Każda kolejna warstwa buduje na poprzedniej. Liczy się działający program w terminalu i to, że rozumiesz swój kod.</p>
+      <div class="pz-table-wrap" tabindex="0" role="region" aria-label="Mapa ocen Warstwa do Ocena">
+        <table class="pz-table">
+          <thead>
+            <tr>
+              <th>Warstwa</th>
+              <th>Ocena</th>
+              <th>Co musi działać w <code>zrzutka.py</code>?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🟢 Warstwa 1</strong><br>Rachunek</td>
+              <td><strong>dopuszczający / dostateczny</strong></td>
+              <td>Lista <code>wydatki</code>, pobranie nowej kwoty (<code>.append()</code>), suma i podział na liczbę osób z <code>round(..., 2)</code>. Zalicza test <code>90.0 zł / 3 = 30.0 zł</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>🔵 Warstwa 2</strong><br>Aplikacja</td>
+              <td><strong>dobry</strong></td>
+              <td>Pętla <code>while True:</code> z menu <code>1/2/3/0</code>, obsługa <code>if/elif/else</code> i <code>break</code>, odrzucenie kwoty <code>&lt;= 0</code> oraz zabezpieczenie przed pustą listą i <code>0</code> osobami.</td>
+            </tr>
+            <tr>
+              <td><strong>🟠 Warstwa 3</strong><br>Rozliczenie BLIK</td>
+              <td><strong>bardzo dobry</strong></td>
+              <td>Funkcja <code>koszt_na_osobe(...)</code> z <code>return</code> użyta w menu + opcja <code>4</code> i funkcja <code>rozlicz_ekipe()</code> zaliczająca test Kacper/Zosia/Antek.</td>
+            </tr>
+            <tr>
+              <td><strong>🟣 Warstwa 4</strong><br>Twoja Wersja PRO</td>
+              <td><strong>celujący</strong></td>
+              <td>Wszystko powyżej + co najmniej jedna działająca funkcja PRO (Pomysł A–E) oraz umiejętność krótkiego wyjaśnienia, jak ją zakodowałeś/aś.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="pz-hint" style="margin-top:14px">
+        <summary>👩‍🏫 Dla nauczyciela: szybki odbiór projektu w 60 sekund</summary>
+        <div class="pz-hint-content">
+          <ol style="margin:0;padding-left:20px;display:grid;gap:4px">
+            <li><strong>Test Warstwy 1:</strong> uruchom <code>zrzutka.py</code>, dodaj <code>30</code> do <code>[45.0, 15.0]</code>, podziel na <code>3</code> osoby → <code>90.0 zł</code> i <code>30.0 zł</code>.</li>
+            <li><strong>Test Warstwy 2:</strong> wpisz wydatek <code>-20</code> (odrzucenie) oraz <code>0</code> osób w podsumowaniu (brak crasha), zakończ opcją <code>0</code>.</li>
+            <li><strong>Test Warstwy 3:</strong> opcja <code>4</code> → Kacper <code>60</code>, Zosia <code>30</code>, Antek <code>0</code> → zwrot <code>30.0</code>, na zero, dopłata <code>30.0</code>; rzut oka na <code>return</code> w <code>koszt_na_osobe</code>.</li>
+            <li><strong>Test Warstwy 4:</strong> poproś ucznia o demonstrację wybranego Pomysłu A–E i 1 zdanie wyjaśnienia, co zmienił w kodzie.</li>
+          </ol>
+        </div>
+      </details>
+
+      <p class="pz-status" id="save-status" role="status" aria-live="polite">Zapis automatyczny postępu na tym urządzeniu.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'inf_pruszcz_k8_zrzutka_v1';
+      const STEP_ORDER = ['1.1','1.2','1.3','1.4','2.1','2.2','2.3','2.4','3.1','3.2','3.3','4.1'];
+
+      const state = {
+        checks: {},
+        activeStep: '1.1',
+        focusMode: false,
+        pro: {},
+        proIdea: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.checks && typeof parsed.checks === 'object') state.checks = parsed.checks;
+            if (typeof parsed.activeStep === 'string' && STEP_ORDER.includes(parsed.activeStep)) state.activeStep = parsed.activeStep;
+            state.focusMode = Boolean(parsed.focusMode);
+            if (parsed.pro && typeof parsed.pro === 'object') state.pro = parsed.pro;
+            if (typeof parsed.proIdea === 'string') state.proIdea = parsed.proIdea;
+          }
+        } catch (e) {}
+      }
+
+      function saveState(msg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const el = document.getElementById('save-status');
+          if (el && msg) el.textContent = msg;
+        } catch (e) {}
+      }
+
+      function nextUndoneStep(afterStep) {
+        const startIdx = afterStep ? STEP_ORDER.indexOf(afterStep) + 1 : 0;
+        for (let i = Math.max(0, startIdx); i < STEP_ORDER.length; i++) {
+          if (!state.checks[STEP_ORDER[i]]) return STEP_ORDER[i];
+        }
+        for (let i = 0; i < STEP_ORDER.length; i++) {
+          if (!state.checks[STEP_ORDER[i]]) return STEP_ORDER[i];
+        }
+        return STEP_ORDER[STEP_ORDER.length - 1];
+      }
+
+      function renderProgress() {
+        let doneCount = 0;
+        const layerDone = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        const layerTotal = { 1: 4, 2: 4, 3: 3, 4: 1 };
+
+        STEP_ORDER.forEach(function (id) {
+          const isDone = Boolean(state.checks[id]);
+          const layer = Number(id.split('.')[0]);
+          if (isDone) { doneCount++; layerDone[layer]++; }
+          const card = document.querySelector('.pz-step[data-step="' + id + '"]');
+          const cb = document.querySelector('input[data-check="' + id + '"]');
+          if (cb) cb.checked = isDone;
+          if (card) {
+            card.classList.toggle('is-done', isDone);
+            card.classList.toggle('is-active', state.activeStep === id);
+          }
+        });
+
+        document.querySelectorAll('input[data-pro]').forEach(function (cb) {
+          cb.checked = Boolean(state.pro[cb.dataset.pro]);
+        });
+        const ideaEl = document.getElementById('pro-idea');
+        if (ideaEl && ideaEl.value !== state.proIdea) ideaEl.value = state.proIdea;
+
+        const pct = Math.round((doneCount / STEP_ORDER.length) * 100);
+        document.getElementById('hud-count').textContent = 'Postęp projektu: ' + doneCount + ' / ' + STEP_ORDER.length + ' kroków (' + pct + '%)';
+        document.getElementById('hud-fill').style.width = pct + '%';
+        document.getElementById('hud-progressbar').setAttribute('aria-valuenow', String(doneCount));
+
+        const labels = {
+          1: ['dop/dst', 'pill-l1', 'pill-l1-txt'],
+          2: ['dobry', 'pill-l2', 'pill-l2-txt'],
+          3: ['bdb', 'pill-l3', 'pill-l3-txt'],
+          4: ['celujący', 'pill-l4', 'pill-l4-txt']
+        };
+        [1, 2, 3, 4].forEach(function (n) {
+          const info = labels[n];
+          const pill = document.getElementById(info[1]);
+          const txt = document.getElementById(info[2]);
+          const complete = layerDone[n] === layerTotal[n];
+          if (pill) pill.classList.toggle('done', complete);
+          if (txt) txt.textContent = layerDone[n] + ' / ' + layerTotal[n] + ' · ' + info[0];
+        });
+
+        let rank = 'Poziom: Start (otwórz VS Code)';
+        if (layerDone[1] === 4 && layerDone[2] === 4 && layerDone[3] === 3 && layerDone[4] === 1) {
+          rank = '🏆 Poziom: Wersja PRO (celujący!)';
+        } else if (layerDone[1] === 4 && layerDone[2] === 4 && layerDone[3] === 3) {
+          rank = '🟠 Poziom: Mistrz BLIK (bardzo dobry)';
+        } else if (layerDone[1] === 4 && layerDone[2] === 4) {
+          rank = '🔵 Poziom: Aplikacja z menu (dobry)';
+        } else if (layerDone[1] === 4) {
+          rank = '🟢 Poziom: Baza działa (dop / dst)';
+        } else if (doneCount > 0) {
+          rank = '🚧 W trakcie Warstwy 1 (' + doneCount + ' zrobione)';
+        }
+        document.getElementById('hud-rank').textContent = rank;
+
+        document.body.classList.toggle('pz-focus-step', state.focusMode);
+        const focusBtn = document.getElementById('btn-focus-step');
+        if (focusBtn) focusBtn.setAttribute('aria-pressed', String(state.focusMode));
+      }
+
+      function bindChecklist() {
+        document.querySelectorAll('input[data-check]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            const id = cb.dataset.check;
+            state.checks[id] = cb.checked;
+            if (cb.checked && state.activeStep === id) {
+              state.activeStep = nextUndoneStep(id);
+            }
+            renderProgress();
+            saveState('Zapisano krok ' + id + ' (postęp zachowany lokalnie).');
+          });
+        });
+
+        document.querySelectorAll('.pz-set-now').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeStep = btn.dataset.focus;
+            renderProgress();
+            saveState('Ustawiono aktywny krok: ' + state.activeStep + '.');
+          });
+        });
+
+        document.querySelectorAll('input[data-pro]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            state.pro[cb.dataset.pro] = cb.checked;
+            saveState('Zapisano wybór pomysłu PRO.');
+          });
+        });
+
+        const ideaEl = document.getElementById('pro-idea');
+        if (ideaEl) {
+          ideaEl.addEventListener('input', function () {
+            state.proIdea = ideaEl.value;
+            saveState('Zapisano własny pomysł E.');
+          });
+        }
+
+        const focusBtn = document.getElementById('btn-focus-step');
+        if (focusBtn) {
+          focusBtn.addEventListener('click', function () {
+            state.focusMode = !state.focusMode;
+            renderProgress();
+            saveState(state.focusMode ? 'Włączono tryb skupienia na aktywnym kroku.' : 'Wyłączono tryb skupienia.');
+          });
+        }
+
+        document.getElementById('btn-print').addEventListener('click', function () {
+          window.print();
+        });
+
+        document.getElementById('btn-reset').addEventListener('click', function () {
+          if (!window.confirm('Wyczyścić wszystkie zaznaczone kroki i własny pomysł dla kolejnego ucznia?')) return;
+          state.checks = {};
+          state.activeStep = '1.1';
+          state.focusMode = false;
+          state.pro = {};
+          state.proIdea = '';
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          renderProgress();
+          document.getElementById('save-status').textContent = 'Wyczyszczono sesję — gotowe dla nowego ucznia.';
+        });
+      }
+
+      /* Download helpers for VS Code */
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function mark(id) {
+        return state.checks[id] ? 'x' : ' ';
+      }
+      function tag(id) {
+        return state.activeStep === id ? ' 👉 [TERAZ TEN KROK]' : '';
+      }
+
+      function buildMarkdown() {
+        return [
+          '# 🍕 PROJEKT: ZRZUTKA EKIPY (VS Code + Python)',
+          '',
+          '**Zasady pracy:**',
+          '1. Ustaw ten plik po prawej stronie ekranu, a `zrzutka.py` po lewej.',
+          '2. Kodujesz TYLKO krok z etykietą `👉 [TERAZ TEN KROK]`.',
+          '3. Zanim przeniesiesz etykietę niżej (`Ctrl+X` -> `Ctrl+V`), zapisz kod (`Ctrl+S`), uruchom go i przetestuj w terminalu.',
+          '4. Działający krok oznacz jako `[x]`.',
+          '',
+          '---',
+          '',
+          '## 🟢 WARSTWA 1: RACHUNEK (Baza – musi działać po 20 min)',
+          '*Cel: Program zbiera wydatki i dzieli rachunek równo na całą ekipę.*',
+          '',
+          '- [' + mark('1.1') + '] **Krok 1.1:** Utwórz listę `wydatki` (możesz wpisać na start `[45.0, 15.0]`, żeby szybciej testować).' + tag('1.1'),
+          '- [' + mark('1.2') + '] **Krok 1.2:** Pobierz od użytkownika jedną nową kwotę (`float(input(...))`) i dodaj ją do listy metodą `.append()`.' + tag('1.2'),
+          '- [' + mark('1.3') + '] **Krok 1.3:** Oblicz łączną sumę wydatków (`sum(wydatki)` lub pętlą `for`).' + tag('1.3'),
+          '- [' + mark('1.4') + '] **Krok 1.4:** Zapytaj użytkownika, ile osób idzie na wyjście (`int(input(...))`), podziel sumę przez liczbę osób i wyświetl wynik zaokrąglony do groszy (`round(na_osobe, 2)`).' + tag('1.4'),
+          '  > **Test:** Dla wydatków `[45.0, 15.0]` + nowy wydatek `30.0` i `3` osób program musi wypisać: suma `90.0 zł`, na osobę `30.0 zł`.',
+          '',
+          '---',
+          '',
+          '## 🔵 WARSTWA 2: APLIKACJA (Menu w pętli `while`)',
+          '*Cel: Program działa jak prawdziwa apka – nie zamyka się po jednym wpisie.*',
+          '',
+          '- [' + mark('2.1') + '] **Krok 2.1:** Zbuduj pętlę `while True:`, która wyświetla menu: `1 - Dodaj wydatek | 2 - Podsumowanie i podział | 3 - Usuń ostatni wydatek | 0 - Wyjście`' + tag('2.1'),
+          '- [' + mark('2.2') + '] **Krok 2.2:** Obsłuż wybór użytkownika przez `if / elif / else`. Wybór `0` kończy program (`break`).' + tag('2.2'),
+          '- [' + mark('2.3') + '] **Krok 2.3 (Ochrona przed błędami):** Przy dodawaniu wydatku sprawdź warunkiem `if`, czy kwota jest większa od `0`. Jeśli nie – odrzuć wpis i wyświetl komunikat.' + tag('2.3'),
+          '- [' + mark('2.4') + '] **Krok 2.4 (Ochrona przed zerem):** Przy opcji `2` sprawdź, czy lista nie jest pusta oraz czy liczba osób jest większa od `0`, zanim wykonasz dzielenie.' + tag('2.4'),
+          '  > **Test:** Spróbuj dodać `-20` (ma odrzucić) oraz podzielić rachunek przez `0` osób (program nie może się wysypać).',
+          '',
+          '---',
+          '',
+          '## 🟠 WARSTWA 3: ROZLICZENIE BLIK (Funkcje i „Kto komu ile wisi?”)',
+          '*Cel: Porządkujesz kod w funkcje i dodajesz funkcję jak ze Splitwise.*',
+          '',
+          '- [' + mark('3.1') + '] **Krok 3.1:** Przenieś obliczanie kosztu na jedną osobę do funkcji `def koszt_na_osobe(lista_wydatkow, ile_osob):`, która **zwraca** wynik przez `return`. Użyj jej w menu.' + tag('3.1'),
+          '- [' + mark('3.2') + '] **Krok 3.2:** Dodaj do menu opcję `4 - Rozliczenie ekipy (Kto ile dopłaca?)`.' + tag('3.2'),
+          '- [' + mark('3.3') + '] **Krok 3.3:** Napisz funkcję `def rozlicz_ekipe():` (dwie listy `imiona = []` i `wplaty = []`, średnia, pętla `for i in range(len(imiona)):`, `roznica = round(wplaty[i] - srednia, 2)` i komunikaty zwrot / dopłata z `abs()` / na zero).' + tag('3.3'),
+          '  > **Test:** Kacper wpłacił `60`, Zosia `30`, Antek `0` (średnia `30`). Program musi wypisać: Kacper dostaje `30.0 zł`, Zosia na zero, Antek dopłaca `30.0 zł`.',
+          '',
+          '---',
+          '',
+          '## 🟣 WARSTWA 4: TWOJA WERSJA PRO',
+          '- [' + (state.pro.A ? 'x' : ' ') + '] Pomysł A (Napiwek i dostawa)',
+          '- [' + (state.pro.B ? 'x' : ' ') + '] Pomysł B (Strażnik budżetu)',
+          '- [' + (state.pro.C ? 'x' : ' ') + '] Pomysł C (Zapis paragonu do pliku `paragon.txt`)',
+          '- [' + (state.pro.D ? 'x' : ' ') + '] Pomysł D (Nazwy wydatków — lista `nazwy = []`)',
+          '- [' + (state.pro.E ? 'x' : ' ') + '] Pomysł E (Twój własny pomysł): ' + (state.proIdea || '.......................................................'),
+          ''
+        ].join('\n');
+      }
+
+      const STARTER_PY = [
+        '# 🍕 PROJEKT: ZRZUTKA EKIPY (Klasa VIII · Python + VS Code)',
+        '# Zapisz plik (Ctrl+S) przed każdym uruchomieniem w terminalu!',
+        '',
+        '# === FUNKCJE (uzupełnisz w Warstwie 3) ===',
+        '# def koszt_na_osobe(lista_wydatkow, ile_osob):',
+        '# def rozlicz_ekipe():',
+        '',
+        '# === WARSTWA 1: RACHUNEK (Kroki 1.1 – 1.4) ===',
+        'wydatki = [45.0, 15.0]',
+        '',
+        '# Tutaj dopisz swój kod dla aktywnego kroku 👉 [TERAZ TEN KROK]',
+        ''
+      ].join('\n');
+
+      document.getElementById('btn-dl-md').addEventListener('click', function () {
+        downloadFile('zrzutka-instrukcja.md', buildMarkdown(), 'text/markdown;charset=utf-8');
+        saveState('Pobrano zrzutka-instrukcja.md — otwórz go po prawej stronie w VS Code.');
+      });
+      document.getElementById('btn-dl-py').addEventListener('click', function () {
+        downloadFile('zrzutka.py', STARTER_PY, 'text/x-python;charset=utf-8');
+        saveState('Pobrano szablon zrzutka.py — otwórz go po lewej stronie w VS Code.');
+      });
+
+      /* Simulator Tabs */
+      const tabBill = document.getElementById('tab-bill');
+      const tabBlik = document.getElementById('tab-blik');
+      const panelBill = document.getElementById('panel-bill');
+      const panelBlik = document.getElementById('panel-blik');
+
+      function selectTab(which) {
+        const isBill = which === 'bill';
+        tabBill.setAttribute('aria-selected', String(isBill));
+        tabBlik.setAttribute('aria-selected', String(!isBill));
+        panelBill.hidden = !isBill;
+        panelBlik.hidden = isBill;
+      }
+      tabBill.addEventListener('click', function () { selectTab('bill'); });
+      tabBlik.addEventListener('click', function () { selectTab('blik'); });
+
+      /* Simulator 1: Bill & Menu */
+      let expenses = [45.0, 15.0];
+      const termEl = document.getElementById('sim-term');
+
+      function esc(str) {
+        return String(str).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+
+      function appendTerm(html) {
+        termEl.insertAdjacentHTML('beforeend', html + '\n');
+        termEl.scrollTop = termEl.scrollHeight;
+      }
+
+      function renderBillUI() {
+        const listEl = document.getElementById('sim-list');
+        listEl.innerHTML = expenses.length
+          ? expenses.map(function (v, idx) {
+              return '<li class="pz-chip">' + (idx + 1) + '. ' + v.toFixed(2) + ' zł</li>';
+            }).join('')
+          : '<li class="pz-chip">Lista pusta []</li>';
+
+        const sum = expenses.reduce(function (a, b) { return a + b; }, 0);
+        const people = Number(document.getElementById('sim-people').value);
+        document.getElementById('sim-sum').textContent = sum.toFixed(2) + ' zł';
+        document.getElementById('sim-per').textContent = (people > 0 && expenses.length > 0)
+          ? (sum / people).toFixed(2) + ' zł'
+          : '—';
+      }
+
+      function initTerm() {
+        termEl.innerHTML = '';
+        appendTerm('<span class="t-cmd">$ python zrzutka.py</span>');
+        appendTerm('<span class="t-muted">1 - Dodaj wydatek | 2 - Podsumowanie i podział | 3 - Usuń ostatni | 0 - Wyjście</span>');
+      }
+
+      function simAddExpense(rawVal) {
+        const clean = String(rawVal).trim().replace(',', '.');
+        const val = Number(clean);
+        appendTerm('<span class="t-cmd">&gt; Wybierz opcję:</span> 1');
+        appendTerm('Podaj kwotę wydatku: ' + esc(rawVal));
+        if (!Number.isFinite(val) || clean === '') {
+          appendTerm('<span class="t-warn">Błąd: wpisz poprawną liczbę (np. 30.0)!</span>');
+        } else if (val <= 0) {
+          appendTerm('<span class="t-warn">Odrzucono: kwota musi być większa od 0! (Ochrona z Kroku 2.3)</span>');
+        } else {
+          expenses.push(Math.round(val * 100) / 100);
+          appendTerm('<span class="t-ok">Dodano wydatek: ' + val.toFixed(2) + ' zł. Lista: [' + expenses.join(', ') + ']</span>');
+        }
+        renderBillUI();
+      }
+
+      function simRunSummary(peopleVal) {
+        appendTerm('<span class="t-cmd">&gt; Wybierz opcję:</span> 2');
+        if (expenses.length === 0) {
+          appendTerm('<span class="t-warn">Lista wydatków jest pusta — dodaj najpierw wydatek! (Krok 2.4)</span>');
+          renderBillUI();
+          return;
+        }
+        const people = Number(peopleVal);
+        appendTerm('Ile osób idzie na wyjście? ' + esc(peopleVal));
+        if (!Number.isInteger(people) || people <= 0) {
+          appendTerm('<span class="t-warn">Błąd: liczba osób musi być większa od 0! Brak dzielenia przez zero (Krok 2.4).</span>');
+        } else {
+          const sum = expenses.reduce(function (a, b) { return a + b; }, 0);
+          const per = Math.round((sum / people) * 100) / 100;
+          appendTerm('<span class="t-ok">Łączna suma: ' + sum.toFixed(1) + ' zł | Na osobę: ' + per.toFixed(1) + ' zł</span>');
+        }
+        renderBillUI();
+      }
+
+      document.getElementById('sim-add').addEventListener('click', function () {
+        simAddExpense(document.getElementById('sim-amount').value);
+      });
+      document.getElementById('sim-summary').addEventListener('click', function () {
+        simRunSummary(document.getElementById('sim-people').value);
+      });
+      document.getElementById('sim-pop').addEventListener('click', function () {
+        appendTerm('<span class="t-cmd">&gt; Wybierz opcję:</span> 3');
+        if (expenses.length === 0) {
+          appendTerm('<span class="t-warn">Lista jest już pusta!</span>');
+        } else {
+          const removed = expenses.pop();
+          appendTerm('<span class="t-ok">Usunięto ostatni wydatek: ' + removed.toFixed(2) + ' zł</span>');
+        }
+        renderBillUI();
+      });
+      document.getElementById('sim-preset-l1').addEventListener('click', function () {
+        expenses = [45.0, 15.0];
+        document.getElementById('sim-amount').value = '30.0';
+        document.getElementById('sim-people').value = '3';
+        initTerm();
+        simAddExpense('30.0');
+        simRunSummary('3');
+      });
+      document.getElementById('sim-preset-neg').addEventListener('click', function () {
+        document.getElementById('sim-amount').value = '-20';
+        simAddExpense('-20');
+      });
+      document.getElementById('sim-preset-zero').addEventListener('click', function () {
+        document.getElementById('sim-people').value = '0';
+        simRunSummary('0');
+      });
+      document.getElementById('sim-preset-reset').addEventListener('click', function () {
+        expenses = [45.0, 15.0];
+        document.getElementById('sim-amount').value = '30.0';
+        document.getElementById('sim-people').value = '3';
+        initTerm();
+        renderBillUI();
+      });
+
+      /* Simulator 2: BLIK Split */
+      let squad = [
+        { name: 'Kacper', paid: 60 },
+        { name: 'Zosia', paid: 30 },
+        { name: 'Antek', paid: 0 }
+      ];
+
+      function renderBlik() {
+        const resEl = document.getElementById('blik-results');
+        const blikTerm = document.getElementById('blik-term');
+        if (!squad.length) {
+          document.getElementById('blik-total').textContent = '0.00 zł';
+          document.getElementById('blik-avg').textContent = '0.00 zł';
+          resEl.innerHTML = '<div class="pz-blik-row zero">Dodaj co najmniej 1 osobę powyżej.</div>';
+          blikTerm.innerHTML = '<span class="t-cmd">$ rozlicz_ekipe()</span>\n<span class="t-muted">Brak osób w zrzutce.</span>';
+          return;
+        }
+        const total = squad.reduce(function (a, p) { return a + p.paid; }, 0);
+        const avg = total / squad.length;
+        document.getElementById('blik-total').textContent = total.toFixed(2) + ' zł';
+        document.getElementById('blik-avg').textContent = avg.toFixed(2) + ' zł';
+
+        const lines = [
+          '<span class="t-cmd">&gt; Wybierz opcję:</span> 4',
+          'Ile osób bierze udział w zrzutce? ' + squad.length,
+          '<span class="t-muted">Średnia składka: ' + avg.toFixed(2) + ' zł</span>',
+          '--- ROZLICZENIE BLIK ---'
+        ];
+
+        resEl.innerHTML = squad.map(function (p) {
+          const diff = Math.round((p.paid - avg) * 100) / 100;
+          if (diff > 0) {
+            lines.push('<span class="t-cmd">' + esc(p.name) + ' dostaje zwrot: ' + diff.toFixed(1) + ' zł</span>');
+            return '<div class="pz-blik-row plus"><span>🟢 ' + esc(p.name) + ' (wpłacił/a ' + p.paid.toFixed(2) + ' zł)</span><span>dostaje zwrot: +' + diff.toFixed(2) + ' zł</span></div>';
+          }
+          if (diff < 0) {
+            const absDiff = Math.abs(diff);
+            lines.push('<span class="t-warn">' + esc(p.name) + ' musi dopłacić: ' + absDiff.toFixed(1) + ' zł</span>');
+            return '<div class="pz-blik-row minus"><span>🔴 ' + esc(p.name) + ' (wpłacił/a ' + p.paid.toFixed(2) + ' zł)</span><span>musi dopłacić: ' + absDiff.toFixed(2) + ' zł</span></div>';
+          }
+          lines.push('<span class="t-ok">' + esc(p.name) + ' jest na zero!</span>');
+          return '<div class="pz-blik-row zero"><span>⚪ ' + esc(p.name) + ' (wpłacił/a ' + p.paid.toFixed(2) + ' zł)</span><span>jest na zero!</span></div>';
+        }).join('');
+
+        blikTerm.innerHTML = lines.join('\n');
+      }
+
+      document.getElementById('blik-preset').addEventListener('click', function () {
+        squad = [
+          { name: 'Kacper', paid: 60 },
+          { name: 'Zosia', paid: 30 },
+          { name: 'Antek', paid: 0 }
+        ];
+        renderBlik();
+      });
+      document.getElementById('blik-clear').addEventListener('click', function () {
+        squad = [];
+        renderBlik();
+      });
+      document.getElementById('blik-add').addEventListener('click', function () {
+        const nameEl = document.getElementById('blik-name');
+        const paidEl = document.getElementById('blik-paid');
+        const name = nameEl.value.trim();
+        const paid = Number(paidEl.value.trim().replace(',', '.'));
+        if (!name || !Number.isFinite(paid) || paid < 0) return;
+        squad.push({ name: name, paid: Math.round(paid * 100) / 100 });
+        nameEl.value = '';
+        paidEl.value = '';
+        renderBlik();
+      });
+
+      /* Init */
+      loadState();
+      bindChecklist();
+      renderProgress();
+      initTerm();
+      renderBillUI();
+      renderBlik();
+    })();
+  </script>
+</body>
+</html>

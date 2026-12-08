@@ -18,7 +18,7 @@ export class PythonRuntime {
       this.pending={reject};
       this.timer=setTimeout(()=>this.fail('LOAD'),120000);
       try {
-        const response=await fetch('./worker.js');
+        const response=await fetch('./worker.js?v=python-input-echo-20261208');
         if (!response.ok) throw new Error('LOAD');
         const source=await response.text();
         if (!this.pending || generation!==this.generation) return;

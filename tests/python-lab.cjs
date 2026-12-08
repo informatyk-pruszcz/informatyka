@@ -30,6 +30,37 @@ const normalize=s=>s.replace(/\r/g,'').split('\n').map(l=>l.trimEnd()).join('\n'
   await page.goto(base+'/python-lab/index.html#pierwszy-program');
   await page.locator('.lesson-link').first().waitFor();assert.equal(await page.locator('.lesson-link').count(),24);
   console.log('Catalog + 24 lesson links OK');
+  await page.locator('#course-repair').click();
+  await page.locator('.lesson-link[href="#naprawa-zakres"]').click();
+  assert.match(await page.locator('#task').innerText(),/Dla 3 powinien wypisać 1, 2 i 3/);
+  assert.match(await page.locator('#intro').innerText(),/range\(1, 3\).*1 i 2.*range\(1, 4\).*1, 2 i 3/);
+  assert.equal(await page.locator('#example').textContent(),'for i in range(1, 4):\n    print(i)  # wypisze: 1, 2, 3');
+  await page.locator('#run').click();
+  await page.waitForFunction(()=>!document.querySelector('#run').disabled);
+  assert.equal(await page.locator('#input-echo').isVisible(),true);
+  assert.match(await page.locator('#input-echo-text').innerText(),/Do ilu policzyć\? 3/);
+  assert.equal(normalize(await page.locator('#output').innerText()),'1\n2');
+  await page.locator('#code').fill('koniec = int(input("Do ilu policzyć? "))\nfor i in range(1, koniec + 1):\n    print(i)');
+  await page.locator('#check').click();
+  await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('Ukończone!'),{},{timeout:130000});
+  await page.locator('#reset-code').click();
+  await page.getByRole('button',{name:'Potwierdź',exact:true}).click();
+  await page.locator('.lesson-link[href="#naprawa-indeks"]').click();
+  assert.match(await page.locator('#task').innerText(),/dla 1 — „czerwony”, dla 3 — „niebieski”/);
+  assert.match(await page.locator('#task').innerText(),/Teraz dla 3 pojawia się IndexError/);
+  assert.match(await page.locator('#intro').innerText(),/Python liczy pozycje od 0.*indeksy 0, 1, 2.*nie ma indeksu 3/);
+  assert.equal(await page.locator('#stdin').inputValue(),'3');
+  await page.locator('#run').click();
+  await page.waitForFunction(()=>!document.querySelector('#run').disabled);
+  assert.match(await page.locator('#error').innerText(),/IndexError/);
+  assert.match(await page.locator('#input-echo-text').innerText(),/3/);
+  await page.locator('#code').fill('kolory = [\"czerwony\", \"zielony\", \"niebieski\"]\nnumer = int(input())\nprint(kolory[numer - 1])');
+  await page.locator('#check').click();
+  await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('Ukończone!'),{},{timeout:130000});
+  await page.locator('#reset-code').click();
+  await page.getByRole('button',{name:'Potwierdź',exact:true}).click();
+  await page.locator('#course-learn').click();
+  await page.locator('#course-learn[aria-current="page"]').waitFor();
   // Pełny silnik Python, wszystkie rozwiązania wzorcowe i ich dane testowe.
   const modelResults=await page.evaluate(async()=>{
     const {PythonRuntime}=await import('./runtime.js');const {lessons}=await import('./lessons.js');window.testRuntime=new PythonRuntime(()=>{});

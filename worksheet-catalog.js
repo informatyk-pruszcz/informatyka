@@ -366,6 +366,17 @@ export const extraWorksheets = [
     body: `<h2>NIE PRACUJĘ, WIĘC NIE PŁACĘ PODATKÓW? EXCEL SPRAWDZA! • MISJA VAT</h2>
 <p>Masz 14 lat. Nie pracujesz. Nie rozliczasz PIT-u. Myślisz, że nie płacisz żadnych podatków? Sprawdź, ile podatku kryje się w zakupach podobnych do Twoich! Plik: Zakupy_nastolatkow_2000_rekordow.xlsx (2000 rekordów).</p>`,
     source: 'MISJA VAT | 2000 rekordów | dane fikcyjne: 2025 • Klasa VIII • Strona 1–2 z 2'
+  },
+  {
+    id: 'karta-8-2-zrzutka-ekipy',
+    type: 'task',
+    grades: [8],
+    title: '🍕 Projekt: Zrzutka Ekipy (VS Code + Python) — 4 warstwy',
+    section: '2. Programowanie w języku Python',
+    tags: ['Python', 'VS Code', 'Projekt', 'Listy', 'Pętla while', 'Funkcje', 'KartaPracy'],
+    summary: 'Pierwszy pełnoprawny projekt w Pythonie i VS Code: aplikacja do dzielenia rachunku i rozliczeń BLIK w 4 warstwach (baza w 20 min → menu while → funkcje BLIK → Wersja PRO), żywy symulator terminala, ruchomy wskaźnik kroku, 2-poziomowe podpowiedzi i pliki startowe (.md/.py).',
+    body: '',
+    source: 'Projekt praktyczny nauczyciela · Klasa VIII · Dział 2: Programowanie w języku Python'
   }
 ];
 

@@ -13,7 +13,8 @@ def lab_run(payload):
     results = []
     for case in request['cases']:
         output = io.StringIO()
-        transcript = io.StringIO()
+        interactions = []
+        interaction_count = 0
         answers = iter(case.get('input', []))
         namespace = {'__name__': '__main__'}
         error = None
@@ -22,7 +23,6 @@ def lab_run(payload):
                 if output.tell() + len(value) > 20000:
                     raise RuntimeError('LIMIT_OUTPUT')
                 output.write(value)
-                transcript.write(value)
                 return len(value)
             def flush(self):
                 pass
@@ -31,7 +31,10 @@ def lab_run(payload):
                 answer = next(answers)
             except StopIteration:
                 raise EOFError('Brak kolejnej odpowiedzi w polu danych do input().') from None
-            transcript.write(str(prompt) + str(answer) + '\n')
+            nonlocal interaction_count
+            interaction_count += 1
+            if len(interactions) < 100:
+                interactions.append({'prompt': str(prompt)[:500], 'answer': str(answer)[:500]})
             return answer
         # Oddzielny słownik nazw przy każdym uruchomieniu i każdym teście.
         namespace['__builtins__'] = dict(vars(builtins), input=read_answer)
@@ -56,7 +59,8 @@ def lab_run(payload):
                 continue
             if type(value) in (str, int, float, bool, list, tuple):
                 variables[name] = repr(value)[:160]
-        results.append({'output': output.getvalue(), 'transcript': transcript.getvalue()[:24000],
+        results.append({'output': output.getvalue(), 'interactions': interactions,
+                        'interactionsOmitted': max(0, interaction_count - len(interactions)),
                         'error': error, 'features': features, 'variables': variables})
     return json.dumps(results, ensure_ascii=False)
 `);

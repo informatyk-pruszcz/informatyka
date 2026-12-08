@@ -22,7 +22,7 @@ Prawdziwy CPython przez [Pyodide 314.0.7](https://pyodide.org/en/stable/), przyp
 
 Kod ucznia nie ma dostępu do dokumentu i magazynu danych portalu. CSP ogranicza pobieranie zasobów w środowisku wykonawczym do dostawcy silnika. Wynik jest wstawiany jako tekst, nigdy jako HTML. To pracownia edukacyjna, nie platforma do bezpiecznego wykonywania dowolnego wrogiego kodu ani chroniony system egzaminacyjny.
 
-Obsługiwane są programy konsolowe i podstawowa biblioteka standardowa. Bez instalacji pakietów, GUI pulpitu i turtle. `input()` pobiera kolejne wiersze z pola odpowiedzi. Wynik zawiera pytania i użyte odpowiedzi. Każdy test ma nową przestrzeń nazw. Limit wykonania: 6 sekund na serię; limit drukowanego wyniku: 20 000 znaków. Stop przerywa także ładowanie silnika. Kod: maks. 30 000 znaków.
+Obsługiwane są programy konsolowe i podstawowa biblioteka standardowa. Bez instalacji pakietów, GUI pulpitu i turtle. `input()` pobiera kolejne wiersze z pola odpowiedzi. Pytania i wpisane odpowiedzi mają osobny, podpisany panel; „Wynik programu” pokazuje wyłącznie tekst wypisany przez kod. Każdy test ma nową przestrzeń nazw. Limit wykonania: 6 sekund na serię; limit drukowanego wyniku: 20 000 znaków. Stop przerywa także ładowanie silnika. Kod: maks. 30 000 znaków.
 
 Sprawdzarka porównuje rzeczywisty wynik dla 53 przypadków testowych oraz obecność ćwiczonych konstrukcji AST. Nie jest dowodem poprawności dla wszystkich danych. Przycisk „Sprawdź zadanie” zalicza ćwiczenie; „Uruchom” tylko wykonuje kod. Edycja kodu usuwa poprzednie zaliczenie. Przykładowe rozwiązania są jawne.
 

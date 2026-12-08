@@ -20,9 +20,9 @@
   <meta name="twitter:description" content="24 ćwiczenia od podstaw i 12 zadań Napraw kod w Pythonie w przeglądarce dla klas 7–8 bez konta.">
   <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","LearningResource"],"name":"Pracownia Python online – Informatyka w akcji (klasy 7–8)","url":"https://informatyk-pruszcz.github.io/informatyka/python-lab/","inLanguage":"pl","applicationCategory":"EducationalApplication","operatingSystem":"All","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"educationalLevel":"Klasy 7–8 szkoły podstawowej","learningResourceType":["Interactive coding environment","Coding exercise"],"interactivityType":"active","teaches":["Podstawy Pythona: print, zmienne, input","Instrukcje warunkowe if/else i pętle for/while","Debugowanie błędów składni i logiki (Napraw kod)"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Informatyka w akcji","item":"https://informatyk-pruszcz.github.io/informatyka/"},{"@type":"ListItem","position":2,"name":"Pracownia Python","item":"https://informatyk-pruszcz.github.io/informatyka/python-lab/"}]}]}</script>
-  <link rel="stylesheet" href="style.css?v=naprawa1">
+  <link rel="stylesheet" href="style.css?v=python-input-echo-20261208">
   <script type="module" src="layout.js?v=1"></script>
-  <script type="module" src="app.js?v=naprawa1"></script><script defer src="../theme.js"></script>
+  <script type="module" src="app.js?v=python-input-echo-20261208"></script><script defer src="../theme.js"></script>
 <link rel="stylesheet" href="../portal-design.css"></head>
 <body class="portal-editor">
 <a class="skip" href="#code">Przejdź do edytora kodu</a>
@@ -69,6 +69,7 @@
       </div>
       <div class="card output-card">
         <div class="panel-head"><b><span class="number">3</span> Wynik programu</b><span id="runtime-status" class="runtime-status" role="status">Gotowa do startu</span></div>
+        <div id="input-echo" class="input-echo" hidden aria-live="polite"><p>⌨ Dane wpisane do <code>input()</code> <span>— to nie jest wynik programu</span></p><pre id="input-echo-text"></pre></div>
         <pre id="output" tabindex="0" aria-label="Wynik programu">Tutaj zobaczysz wynik swojego programu.
 Kliknij „Uruchom”.</pre>
         <div id="error" class="error" role="status" hidden></div>
@@ -84,7 +85,7 @@ Kliknij „Uruchom”.</pre>
       <summary>Czego się nauczysz w Pracowni Python? (podstawa programowa kl. 7–8)</summary>
       <p>24 ćwiczenia krok po kroku (<code>print</code>, zmienne, <code>input</code>, warunki <code>if/elif/else</code>, pętle <code>for</code> i <code>while</code>, listy, funkcje) + 12 zadań debugowania w dziale „Napraw kod” (<code>SyntaxError</code>, <code>IndentationError</code>, <code>NameError</code>, <code>TypeError</code>). Kod uruchamiasz w przeglądarce bez instalacji i zakładania konta.</p>
     </details>
-    <footer><span>Python w przeglądarce · pierwsze uruchomienie wymaga internetu.</span><nav class="footer-links" aria-label="Inne pracownie"><a href="../html-lab/">Pracownia HTML ↗</a><a href="../klawiatura.html">Trening klawiatury ↗</a><a href="../konkursy/kuratoryjny-trener.html">Trener konkursowy ↗</a><a href="../projekty-viii.html">Notatki C++ i projekty kl. 8 ↗</a></nav></footer>
+    <footer><span>Python w przeglądarce · pierwsze uruchomienie wymaga internetu.</span><nav class="footer-links" aria-label="Inne pracownie"><a href="../klasa8/python-zrzutka-ekipy.html">🍕 Projekt: Zrzutka Ekipy (VS Code) ↗</a><a href="../html-lab/">Pracownia HTML ↗</a><a href="../klawiatura.html">Trening klawiatury ↗</a><a href="../konkursy/kuratoryjny-trener.html">Trener konkursowy ↗</a><a href="../projekty-viii.html">Notatki C++ i projekty kl. 8 ↗</a></nav></footer>
   </main>
 </div>
 <dialog id="modal" aria-labelledby="modal-title"><div class="dialog-head"><h2 id="modal-title"></h2><button id="close-modal" aria-label="Zamknij okno">×</button></div><div id="modal-body"></div><div id="modal-actions" class="actions"></div></dialog>

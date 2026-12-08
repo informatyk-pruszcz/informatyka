@@ -1,6 +1,6 @@
 import {lessons} from './lessons.js';
-import {repairLessons} from './repairs.js';
-import {PythonRuntime} from './runtime.js';
+import {repairLessons} from './repairs.js?v=python-input-echo-20261208';
+import {PythonRuntime} from './runtime.js?v=python-input-echo-20261208';
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -82,6 +82,7 @@ function render(){
   if(current===free)$('#input-help').textContent='Każde input() odczyta kolejny wiersz.';
   $('#input-box').open=current===free||current.tests[0].input.length>0;
   $('#output').textContent=repairing?'Uruchom program. Jeśli zobaczysz błąd, przeczytaj komunikat. Jeśli program działa, porównaj wynik z poleceniem.':'Kliknij „Uruchom”, aby zobaczyć wynik. „Sprawdź zadanie” sprawdza też inne dane.';
+  $('#input-echo').hidden=true;$('#input-echo-text').textContent='';
   $('#variables').replaceChildren();$('#variables-box').open=false;
   $('#error').hidden=$('#feedback').hidden=$('#hint-text').hidden=true;
   $('#check').hidden=$('#solution').hidden=current===free;$('#experiment-box').open=false;
@@ -121,7 +122,13 @@ async function execute(check=false){
     };
     const wrong=failure<0&&check?results.findIndex((r,i)=>!matchesCase(r,cases[i])):-1;
     const shown=failure>=0?results[failure]:(wrong>=0?results[wrong]:results[0]);
-    const result=results[0];$('#output').textContent=shown.transcript||'(Program niczego nie wypisał.)';
+    const result=results[0];
+    const interactions=shown.interactions||[];
+    $('#input-echo').hidden=!interactions.length;
+    const interactionLines=interactions.map(({prompt,answer})=>String(prompt)+String(answer));
+    if(shown.interactionsOmitted)interactionLines.push('… pominięto jeszcze '+shown.interactionsOmitted+' odpowiedzi.');
+    $('#input-echo-text').textContent=interactionLines.join('\n');
+    $('#output').textContent=shown.output||'(Program niczego nie wypisał.)';
     $('#variables').innerHTML=Object.entries(shown.variables).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')||'<dt>—</dt><dd>Brak prostych zmiennych do pokazania.</dd>';
     if(failure>=0){showError(results[failure].error);if(check){delete session.work.passed[lesson.id];feedback(`Test ${failure+1}: program wymaga poprawki. Dane: <code>${esc(cases[failure].input.join(' | ')||'brak')}</code>.`,true);}}
     else if(check){
