@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pracownia Pism w MS Word 2016 (Klasy IV–VIII)</title>
+  <meta name="description" content="Interaktywna pracownia 9 pism w MS Word 2016 (kl. IV–VIII): makieta A4 z rentgenem ¶, inspektor skrótów, checklista 4 warstw i formuła na sierotki.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/pisma-word.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143fd9'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-family='monospace' font-weight='bold'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Pracownia Pism w MS Word 2016 (Klasy IV–VIII)">
+  <meta property="og:description" content="9 wzorów pism od zaproszenia i ogłoszenia po podanie, protokół, reklamację i odwołanie: interaktywna makieta A4 z rentgenem ¶, inspektor MS Word 2016 i kopiowacz formuły Ctrl+H.">
+  <meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/pisma-word.html">
+  <meta property="og:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
+  <meta property="og:image:alt" content="Uczniowie przy komputerach w szkolnej pracowni informatyki">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pracownia Pism w MS Word 2016 (Klasy IV–VIII)">
+  <meta name="twitter:description" content="Interaktywna pracownia 9 pism w MS Word 2016: makieta A4 z rentgenem ¶, inspektor skrótów i checklista 4 warstw.">
+  <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pracownia Pism w MS Word 2016 (Klasy IV–VIII)","url":"https://informatyk-pruszcz.github.io/informatyka/pisma-word.html","inLanguage":"pl","isAccessibleForFree":true,"educationalLevel":"Klasy IV–VIII szkoły podstawowej","learningResourceType":["Interactive simulation","Worksheet","Guide"],"interactivityType":"active","teaches":["Formatowanie pism użytkowych i urzędowych w MS Word 2016","Układ strony A4, marginesy 2,5 cm i znaki niedrukowalne (¶)","Skróty klawiszowe wyrównania (Ctrl+L, Ctrl+E, Ctrl+R, Ctrl+J) i twardej spacji","Usuwanie sierotek za pomocą Zamień (Ctrl+H) i symboli wieloznacznych"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Informatyka w akcji","item":"https://informatyk-pruszcz.github.io/informatyka/"},{"@type":"ListItem","position":2,"name":"Materiały do lekcji","item":"https://informatyk-pruszcz.github.io/informatyka/#library"},{"@type":"ListItem","position":3,"name":"Pracownia Pism w MS Word 2016","item":"https://informatyk-pruszcz.github.io/informatyka/pisma-word.html"}]}]}</script>
+  <link rel="stylesheet" href="./portal-design.css">
+  <link rel="stylesheet" href="./pisma-word.css">
+  <script defer src="./theme.js"></script>
+</head>
+<body data-supports-dark>
+  <a class="portal-skip" href="#main">Przejdź do treści pracowni</a>
+
+  <nav data-portal-bar aria-label="Nawigacja pracowni pism">
+    <a data-portal-return href="./#home">← Menu główne</a>
+    <a href="./#library">Klasa V–VIII (Materiały)</a>
+    <span class="pw-bar-spacer" aria-hidden="true"></span>
+    <button type="button" id="theme">Ciemny motyw</button>
+    <button type="button" id="btn-print">Drukuj A4</button>
+    <button type="button" id="btn-reset">Nowy uczeń</button>
+  </nav>
+
+  <main id="main" class="pw-wrap" tabindex="-1">
+    <header class="pw-hero">
+      <div class="pw-hero-top">
+        <div>
+          <p class="pw-eyebrow">KLASY IV–VIII · MS WORD 2016 · 9 WZORÓW PISM</p>
+          <h1>Pracownia Pism w MS Word 2016</h1>
+          <p class="pw-lead">Kliknij elementy na kartce A4, sprawdź skróty i ustawienia MS Word 2016, a następnie odhaczaj kolejne kroki w 4 warstwach.</p>
+        </div>
+        <div class="pw-total-pill" id="total-progress-pill" aria-live="polite">Postęp ogólny: 0 / 0 kroków</div>
+      </div>
+
+      <div class="pw-filters" role="group" aria-label="Filtr poziomu klas" id="level-filters"></div>
+      <div class="pw-doc-grid" id="doc-switcher" role="group" aria-label="Wybór wzoru pisma"></div>
+    </header>
+
+    <div id="workspace">
+      <noscript>
+        <section class="pw-card">
+          <h2>Włącz obsługę JavaScript</h2>
+          <p>Do wyświetlenia interaktywnej makiety kartki A4, inspektora MS Word 2016 i listy kontrolnej wymagana jest obsługa JavaScript w przeglądarce.</p>
+        </section>
+      </noscript>
+    </div>
+
+    <footer class="pw-footer">
+      <span>Informatyka w akcji · Pracownia Pism w MS Word 2016 (zapis lokalny bez konta)</span>
+      <a href="./#home">Strona główna</a>
+      <a href="./prywatnosc.html">Polityka prywatności</a>
+      <a href="./prywatnosc.html#dostepnosc">Deklaracja dostępności</a>
+    </footer>
+  </main>
+
+  <dialog id="reset-dialog" class="pw-dialog" aria-labelledby="reset-dialog-title">
+    <h2 id="reset-dialog-title">Wyczyścić postęp pracowni?</h2>
+    <p>Usuniesz zapisane odhaczenia, wybrane tematy i aktywny krok ze wszystkich 9 pism na tym urządzeniu. Ustawienia motywu i SPE pozostaną bez zmian.</p>
+    <div class="pw-dialog-actions">
+      <button type="button" class="pw-btn" id="reset-cancel">Anuluj</button>
+      <button type="button" class="pw-btn pw-btn--danger" id="reset-confirm">Wyczyść postęp</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="pw-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module">
+    import {
+      PISMA_DOCS,
+      WORD_ORPHAN_FIND,
+      WORD_ORPHAN_REPLACE,
+      DELTA_PROMPT
+    } from './pisma-word-data.js';
+
+    const STORAGE_KEY = 'inf_pruszcz_pisma_word_v1';
+
+    const LEVEL_FILTERS = [
+      { id: 'all', label: 'Wszystkie' },
+      { id: 'iv-v', label: 'Klasy IV–V · Start' },
+      { id: 'vi-vii', label: 'Klasy VI–VII · Urzędowe' },
+      { id: 'viii', label: 'Klasa VIII · Realne sprawy' }
+    ];
+
+    const LAYOUT_LABELS = {
+      right: 'Wyrównanie do prawej (Ctrl+R)',
+      left: 'Wyrównanie do lewej (Ctrl+L)',
+      center: 'Wyśrodkowanie (Ctrl+E)',
+      justify: 'Justowanie + wcięcie (Ctrl+J)',
+      split: 'Tabela bez krawędzi 2×1',
+      table: 'Tabela Word',
+      footer: 'Stopka dokumentu'
+    };
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+
+    function esc(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function allStepsOf(doc) {
+      return (doc.layers || []).flatMap(layer => layer.steps || []);
+    }
+
+    function defaultDocState(doc) {
+      const steps = allStepsOf(doc);
+      return {
+        topicIndex: null,
+        checked: {},
+        activeStepId: steps[0] ? steps[0].id : null,
+        focusMode: false
+      };
+    }
+
+    function loadState() {
+      const fallback = {
+        version: 1,
+        activeDocId: PISMA_DOCS[0]?.id || '',
+        levelFilter: 'all',
+        xray: false,
+        docs: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return fallback;
+        return {
+          version: 1,
+          activeDocId: PISMA_DOCS.some(d => d.id === parsed.activeDocId) ? parsed.activeDocId : fallback.activeDocId,
+          levelFilter: LEVEL_FILTERS.some(f => f.id === parsed.levelFilter) ? parsed.levelFilter : 'all',
+          xray: Boolean(parsed.xray),
+          docs: parsed.docs && typeof parsed.docs === 'object' ? parsed.docs : {}
+        };
+      } catch {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let selectedZoneIndex = 0;
+    let toastTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignoruj brak miejsca / tryb prywatny
+      }
+    }
+
+    function getDocState(doc) {
+      const base = defaultDocState(doc);
+      const saved = state.docs[doc.id];
+      if (!saved || typeof saved !== 'object') {
+        state.docs[doc.id] = base;
+        return base;
+      }
+      const steps = allStepsOf(doc);
+      const stepIds = new Set(steps.map(s => s.id));
+      const checked = {};
+      if (saved.checked && typeof saved.checked === 'object') {
+        for (const [k, v] of Object.entries(saved.checked)) {
+          if (stepIds.has(k) && v === true) checked[k] = true;
+        }
+      }
+      const validTopic = Number.isInteger(saved.topicIndex) && saved.topicIndex >= 0 && saved.topicIndex < (doc.topics || []).length
+        ? saved.topicIndex
+        : null;
+      const activeStepId = stepIds.has(saved.activeStepId)
+        ? saved.activeStepId
+        : (steps.find(s => !checked[s.id])?.id || steps[0]?.id || null);
+
+      const normalized = {
+        topicIndex: validTopic,
+        checked,
+        activeStepId,
+        focusMode: Boolean(saved.focusMode)
+      };
+      state.docs[doc.id] = normalized;
+      return normalized;
+    }
+
+    function currentDoc() {
+      return PISMA_DOCS.find(d => d.id === state.activeDocId) || PISMA_DOCS[0];
+    }
+
+    function docProgress(doc) {
+      const steps = allStepsOf(doc);
+      const ds = getDocState(doc);
+      const done = steps.filter(s => ds.checked[s.id]).length;
+      return { done, total: steps.length };
+    }
+
+    function showToast(message) {
+      const el = $('#toast');
+      if (!el) return;
+      el.textContent = message;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    async function copyToClipboard(text, okMessage, statusEl) {
+      let copied = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          ta.remove();
+        } catch {
+          copied = false;
+        }
+      }
+      const msg = copied
+        ? okMessage
+        : 'Nie udało się automatycznie skopiować — zaznacz formułę ręcznie i użyj Ctrl+C.';
+      if (statusEl) statusEl.textContent = msg;
+      showToast(msg);
+    }
+
+    function formatXrayInline(text) {
+      return esc(text)
+        .replace(/¶/g, '<span class="pw-xr-pilcrow">¶</span>')
+        .replace(/·/g, '<span class="pw-xr-space">·</span>')
+        .replace(/°/g, '<span class="pw-xr-nbsp">°</span>');
+    }
+
+    function formatZoneContent(zone, isXray) {
+      const raw = isXray ? (zone.xray || zone.preview || '') : (zone.preview || '');
+      const renderStr = s => (isXray ? formatXrayInline(s) : esc(s));
+
+      if (zone.layout === 'split') {
+        const parts = raw.split(' || ');
+        const left = parts[0] || '';
+        const right = parts[1] || '';
+        return `<span class="pw-split-cell">${renderStr(left)}</span><span class="pw-split-cell pw-split-cell--right">${renderStr(right)}</span>`;
+      }
+
+      if (zone.layout === 'table') {
+        const rows = raw.split('\n').filter(r => r.trim().length > 0);
+        const parsedRows = rows.map(r => r.split(' | ').map(c => c.trim()));
+        const maxCols = Math.max(1, ...parsedRows.map(r => r.length));
+        const isKeyValueTable = maxCols === 2;
+        return `<span class="pw-mini-table">${parsedRows.map((cells, rIdx) => {
+          const headClass = !isKeyValueTable && rIdx === 0 ? ' pw-mini-row--head' : '';
+          return `<span class="pw-mini-row${headClass}" style="--cols:${maxCols}">${cells.map((cell, cIdx) => {
+            const keyClass = isKeyValueTable && cIdx === 0 ? ' pw-mini-cell--key' : '';
+            return `<span class="pw-mini-cell${keyClass}">${renderStr(cell)}</span>`;
+          }).join('')}</span>`;
+        }).join('')}</span>`;
+      }
+
+      return renderStr(raw);
+    }
+
+    function formatVisualFormula(str) {
+      return esc(str).replace(/ /g, '<span class="pw-space-glyph" title="Spacja">␣</span>');
+    }
+
+    function renderFiltersAndSwitcher() {
+      const counts = {
+        all: PISMA_DOCS.length,
+        'iv-v': PISMA_DOCS.filter(d => d.level === 'iv-v').length,
+        'vi-vii': PISMA_DOCS.filter(d => d.level === 'vi-vii').length,
+        viii: PISMA_DOCS.filter(d => d.level === 'viii').length
+      };
+
+      const filtersEl = $('#level-filters');
+      filtersEl.innerHTML = LEVEL_FILTERS.map(f => `
+        <button type="button" class="pw-filter-btn" data-filter="${esc(f.id)}" aria-pressed="${state.levelFilter === f.id}">
+          ${esc(f.label)} (${counts[f.id] ?? 0})
+        </button>
+      `).join('');
+
+      const visibleDocs = state.levelFilter === 'all'
+        ? PISMA_DOCS
+        : PISMA_DOCS.filter(d => d.level === state.levelFilter);
+
+      const switcherEl = $('#doc-switcher');
+      switcherEl.innerHTML = visibleDocs.map(doc => {
+        const prog = docProgress(doc);
+        const isDone = prog.total > 0 && prog.done === prog.total;
+        const active = doc.id === state.activeDocId;
+        return `
+          <button type="button" class="pw-doc-card" data-doc-id="${esc(doc.id)}" aria-pressed="${active}">
+            <span class="pw-doc-icon" aria-hidden="true">${esc(doc.icon)}</span>
+            <span class="pw-doc-meta">
+              <span class="pw-doc-name">${esc(doc.name)}</span>
+              <span class="pw-doc-level">${esc(doc.levelLabel)}</span>
+            </span>
+            <span class="pw-doc-progress${isDone ? ' is-done' : ''}" aria-label="Postęp ${prog.done} z ${prog.total} kroków">
+              ${prog.done}/${prog.total}${isDone ? ' ✓' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const totals = PISMA_DOCS.reduce((acc, doc) => {
+        const p = docProgress(doc);
+        acc.done += p.done;
+        acc.total += p.total;
+        return acc;
+      }, { done: 0, total: 0 });
+      $('#total-progress-pill').textContent = `Postęp ogólny: ${totals.done} / ${totals.total} kroków`;
+    }
+
+    function renderInspector(doc) {
+      const zones = doc.zones || [];
+      if (!zones.length) return '';
+      const idx = Math.max(0, Math.min(selectedZoneIndex, zones.length - 1));
+      selectedZoneIndex = idx;
+      const z = zones[idx];
+      const layoutLabel = LAYOUT_LABELS[z.layout] || z.layout;
+      return `
+        <div class="pw-inspector-kicker">
+          <span>Inspektor MS Word 2016</span>
+          <span class="pw-inspector-count">${idx + 1} / ${zones.length}</span>
+        </div>
+        <h4>${esc(z.label)}</h4>
+        <span class="pw-layout-pill">${esc(layoutLabel)}</span>
+        <dl class="pw-spec-list">
+          <div class="pw-spec-row">
+            <dt>Czcionka i rozmiar</dt>
+            <dd>${esc(z.font)}</dd>
+          </div>
+          <div class="pw-spec-row">
+            <dt>Skrót klawiszowy MS Word 2016</dt>
+            <dd><kbd class="pw-kbd">${esc(z.shortcut)}</kbd></dd>
+          </div>
+          <div class="pw-spec-row">
+            <dt>Interlinia i odstępy</dt>
+            <dd>${esc(z.spacing)}</dd>
+          </div>
+        </dl>
+        <div class="pw-tip-box">
+          <strong>Wskazówka praktyczna</strong>
+          ${esc(z.tip)}
+        </div>
+        <div class="pw-inspector-nav">
+          <button type="button" class="pw-btn pw-btn--sm" id="zone-prev" ${idx === 0 ? 'disabled' : ''}>← Poprzedni</button>
+          <button type="button" class="pw-btn pw-btn--sm" id="zone-next" ${idx === zones.length - 1 ? 'disabled' : ''}>Następny →</button>
+        </div>
+      `;
+    }
+
+    function renderWorkspace() {
+      const doc = currentDoc();
+      if (!doc) return;
+      const ds = getDocState(doc);
+      const zones = doc.zones || [];
+      if (selectedZoneIndex >= zones.length) selectedZoneIndex = 0;
+      const prog = docProgress(doc);
+      const pct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
+
+      const selectedTopic = ds.topicIndex !== null ? doc.topics[ds.topicIndex] : null;
+
+      const workspaceEl = $('#workspace');
+      workspaceEl.innerHTML = `
+        <section class="pw-active-head" aria-labelledby="active-doc-title">
+          <div>
+            <div class="pw-active-title-row">
+              <span aria-hidden="true" style="font-size:1.5rem;line-height:1">${esc(doc.icon)}</span>
+              <h2 id="active-doc-title">${esc(doc.name)}</h2>
+            </div>
+            <p class="pw-tagline">${esc(doc.tagline)}</p>
+          </div>
+          <div class="pw-badges">
+            <span class="pw-badge">${esc(doc.levelLabel)}</span>
+            <span class="pw-badge">⏱ ${esc(doc.time)}</span>
+            <span class="pw-badge pw-badge--file" title="Sugerowana nazwa pliku Word">${esc(doc.filename)}</span>
+          </div>
+        </section>
+
+        <!-- Sekcja 1: Makieta Kartki A4 + Inspektor MS Word 2016 -->
+        <section class="pw-studio-grid" aria-labelledby="studio-heading">
+          <h3 id="studio-heading" class="sr-only">Makieta kartki A4 i inspektor MS Word 2016</h3>
+          <div class="pw-sheet-panel">
+            <div class="pw-sheet-toolbar">
+              <span class="pw-sheet-label">Makieta kartki A4 · kliknij dowolny element</span>
+              <button type="button" class="pw-btn pw-btn--toggle pw-btn--sm" id="btn-xray" aria-pressed="${state.xray}">
+                🔍 Rentgen dokumentu (¶)
+              </button>
+            </div>
+            <div class="pw-a4-sheet${state.xray ? ' is-xray' : ''}" id="a4-sheet">
+              <div class="pw-a4-margin">
+                <span class="pw-margin-tag">Marginesy 2,5 cm</span>
+                ${zones.map((z, idx) => `
+                  <button
+                    type="button"
+                    class="pw-zone pw-zone--${esc(z.layout)}"
+                    data-zone-index="${idx}"
+                    aria-pressed="${idx === selectedZoneIndex}"
+                    aria-label="${esc(z.label)} — kliknij, aby sprawdzić ustawienia w MS Word 2016"
+                  >${formatZoneContent(z, state.xray)}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="pw-xray-legend" id="xray-legend" ${state.xray ? '' : 'hidden'}>
+              <span><span class="pw-xr-pilcrow">¶</span> znak akapitu (Enter)</span>
+              <span><span class="pw-xr-space">·</span> zwykła spacja</span>
+              <span><span class="pw-xr-nbsp">°</span> twarda spacja (Ctrl+Shift+Spacja)</span>
+            </div>
+          </div>
+
+          <aside class="pw-inspector" id="zone-inspector" aria-live="polite" aria-label="Inspektor elementu MS Word 2016">
+            ${renderInspector(doc)}
+          </aside>
+        </section>
+
+        <!-- Sekcja 2: Kontekst i inspiracje tematów -->
+        <section class="pw-card" aria-labelledby="why-heading">
+          <h3 id="why-heading">Dlaczego to pismo działa?</h3>
+          <p class="pw-why">${esc(doc.why)}</p>
+          <p class="pw-topics-label">Inspiracje tematów — kliknij temat, który piszesz na lekcji (zapisuje się lokalnie):</p>
+          <div class="pw-topics-grid" role="group" aria-label="Wybór tematu pisma">
+            ${(doc.topics || []).map((t, idx) => `
+              <button type="button" class="pw-topic-pill" data-topic-index="${idx}" aria-pressed="${ds.topicIndex === idx}">
+                <span class="pw-topic-icon" aria-hidden="true">${esc(t.icon)}</span>
+                <span class="pw-topic-copy">
+                  <strong>${esc(t.title)}</strong>
+                  <span>${esc(t.desc)}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+          <p class="pw-topic-status" id="topic-status" role="status" aria-live="polite">
+            ${selectedTopic ? `Wybrany temat: ${esc(selectedTopic.icon)} ${esc(selectedTopic.title)}` : ''}
+          </p>
+        </section>
+
+        <!-- Sekcja 3: Cyfrowa lista kontrolna 4 warstw -->
+        <section aria-labelledby="checklist-heading">
+          <div class="pw-checklist-head">
+            <div class="pw-checklist-top">
+              <h3 id="checklist-heading">Cyfrowa lista kontrolna — 4 warstwy pracy</h3>
+              <button type="button" class="pw-btn pw-btn--toggle pw-btn--sm" id="btn-focus-step" aria-pressed="${ds.focusMode}">
+                🎯 Tryb skupienia (tylko aktywny krok)
+              </button>
+            </div>
+            <div class="pw-progress-meta">
+              <strong id="doc-progress-text">Postęp tego pisma: ${prog.done} / ${prog.total} kroków (${pct}%)</strong>
+              <span class="pw-muted" id="doc-progress-hint">${prog.done === prog.total && prog.total > 0 ? 'Gotowe! Dokument gotowy do zapisu i oddania.' : 'Odhaczaj kroki po wykonaniu w MS Word 2016.'}</span>
+            </div>
+            <div class="pw-progress-track" role="progressbar" aria-label="Postęp pisma ${esc(doc.name)}" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.done}">
+              <div class="pw-progress-fill${prog.done === prog.total && prog.total > 0 ? ' is-complete' : ''}" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="pw-layers${ds.focusMode ? ' is-focus-mode' : ''}" id="layers-container">
+            ${(doc.layers || []).map(layer => {
+              const lDone = (layer.steps || []).filter(s => ds.checked[s.id]).length;
+              const lTotal = (layer.steps || []).length;
+              return `
+                <article class="pw-layer pw-layer--${esc(layer.color)}" aria-labelledby="layer-${esc(layer.id)}">
+                  <div class="pw-layer-head">
+                    <h4 id="layer-${esc(layer.id)}">${esc(layer.icon)} ${esc(layer.title)}</h4>
+                    <span class="pw-layer-count">${lDone} / ${lTotal}</span>
+                  </div>
+                  <div class="pw-steps">
+                    ${(layer.steps || []).map(step => {
+                      const isChecked = Boolean(ds.checked[step.id]);
+                      const isActive = ds.activeStepId === step.id;
+                      const inputId = `step-${doc.id}-${step.id.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+                      return `
+                        <div class="pw-step${isActive ? ' is-active' : ''}${isChecked ? ' is-done' : ''}" data-step-id="${esc(step.id)}">
+                          <div class="pw-step-top">
+                            <label class="pw-step-check" for="${esc(inputId)}">
+                              <input type="checkbox" id="${esc(inputId)}" data-step-check="${esc(step.id)}" ${isChecked ? 'checked' : ''}>
+                              <span class="pw-step-title">${esc(step.id)} · ${esc(step.title)}</span>
+                            </label>
+                            <div class="pw-step-actions">
+                              <span class="pw-now-badge">👉 [TERAZ TEN KROK]</span>
+                              <button type="button" class="pw-btn pw-btn--sm pw-set-now" data-set-active="${esc(step.id)}">Ustaw tutaj</button>
+                            </div>
+                          </div>
+                          <p class="pw-step-body">${esc(step.text)}</p>
+                          ${step.orphanHelper ? `
+                            <div class="pw-orphan-box">
+                              <p class="pw-orphan-title">⚡ Kopiowacz formuły Ctrl+H na sierotki (MS Word 2016)</p>
+                              <div class="pw-orphan-grid">
+                                <div class="pw-orphan-field">
+                                  <span class="pw-orphan-label">Pole „Znajdź” (ze spacją przed i po!)</span>
+                                  <code class="pw-formula-code">${formatVisualFormula(WORD_ORPHAN_FIND)}</code>
+                                  <button type="button" class="pw-btn pw-btn--primary pw-btn--sm" data-copy-orphan="find">📋 Kopiuj pole Znajdź</button>
+                                </div>
+                                <div class="pw-orphan-field">
+                                  <span class="pw-orphan-label">Pole „Zamień na” (ze spacją na początku!)</span>
+                                  <code class="pw-formula-code">${formatVisualFormula(WORD_ORPHAN_REPLACE)}</code>
+                                  <button type="button" class="pw-btn pw-btn--primary pw-btn--sm" data-copy-orphan="replace">📋 Kopiuj pole Zamień na</button>
+                                </div>
+                              </div>
+                              <p class="pw-orphan-warn">
+                                <strong>Uwaga w MS Word 2016:</strong> w oknie Zamień (<kbd>Ctrl+H</kbd>) kliknij przycisk <strong>Więcej &gt;&gt;</strong> i koniecznie zaznacz pole <strong>☑ Użyj symboli wieloznacznych</strong>, a potem kliknij <strong>Zamień wszystko</strong>.
+                              </p>
+                              <p class="pw-copy-status" data-orphan-status role="status" aria-live="polite"></p>
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Sekcja 4: Strefa Rozszerzeń + Zwijana Tabela + Panel dla nauczyciela -->
+        ${(doc.extensions && doc.extensions.length) ? `
+          <section class="pw-card" aria-labelledby="ext-heading">
+            <h3 id="ext-heading">⭐ Strefa rozszerzeń (dla chętnych)</h3>
+            <div class="pw-ext-grid">
+              ${doc.extensions.map(ext => `
+                <div class="pw-ext-card">
+                  <strong>${esc(ext.title)}</strong>
+                  <p>${esc(ext.desc)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <details class="pw-details">
+          <summary>📐 Tabela parametrów MS Word 2016 — pełna ściągawka (${(doc.specs || []).length} pozycji)</summary>
+          <div class="pw-details-body">
+            <div class="pw-table-wrap" tabindex="0" role="region" aria-label="Tabela parametrów MS Word 2016">
+              <table class="pw-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Element dokumentu</th>
+                    <th scope="col">Czcionka i rozmiar</th>
+                    <th scope="col">Wyrównanie</th>
+                    <th scope="col">Interlinia i odstępy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${(doc.specs || []).map(row => `
+                    <tr>
+                      <td><strong>${esc(row.element)}</strong></td>
+                      <td>${esc(row.font)}</td>
+                      <td>${esc(row.align)}</td>
+                      <td>${esc(row.spacing)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        ${doc.teacher ? `
+          <details class="pw-details pw-teacher-details">
+            <summary>👩‍🏫 Panel dla nauczyciela — modelowanie 8 min, pułapki MS Word 2016 i Prompt DELTA</summary>
+            <div class="pw-details-body">
+              <div class="pw-teacher-grid">
+                <section class="pw-teacher-box">
+                  <h4>Modelowanie na rzutniku (8 min)</h4>
+                  <ol>${(doc.teacher.modeling || []).map(item => `<li>${esc(item)}</li>`).join('')}</ol>
+                </section>
+                <section class="pw-teacher-box">
+                  <h4>Co działa na lekcji</h4>
+                  <ul>${(doc.teacher.works || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+                </section>
+                <section class="pw-teacher-box">
+                  <h4>Pułapki MS Word 2016</h4>
+                  <ul>${(doc.teacher.pitfalls || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+                </section>
+              </div>
+
+              <details class="pw-delta-details">
+                <summary>🤖 Prompt DELTA (szablon generowania i weryfikacji kart pism)</summary>
+                <div class="pw-delta-body">
+                  <pre class="pw-delta-pre">${esc(DELTA_PROMPT)}</pre>
+                  <button type="button" class="pw-btn pw-btn--sm" id="btn-copy-delta">📋 Kopiuj Prompt DELTA</button>
+                  <p class="pw-copy-status" id="delta-copy-status" role="status" aria-live="polite"></p>
+                </div>
+              </details>
+            </div>
+          </details>
+        ` : ''}
+      `;
+    }
+
+    function selectDocument(docId, { updateHash = true } = {}) {
+      const target = PISMA_DOCS.find(d => d.id === docId);
+      if (!target) return;
+      state.activeDocId = target.id;
+      if (state.levelFilter !== 'all' && target.level !== state.levelFilter) {
+        state.levelFilter = 'all';
+      }
+      selectedZoneIndex = 0;
+      saveState();
+      if (updateHash && location.hash !== '#' + target.id) {
+        location.hash = '#' + target.id;
+      }
+      renderFiltersAndSwitcher();
+      renderWorkspace();
+    }
+
+    function syncFromHash() {
+      const hashId = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+      if (!hashId) return false;
+      const match = PISMA_DOCS.find(d => d.id === hashId);
+      if (match) {
+        selectDocument(match.id, { updateHash: false });
+        return true;
+      }
+      return false;
+    }
+
+    function updateInspectorAndZones() {
+      const doc = currentDoc();
+      const zones = doc.zones || [];
+      document.querySelectorAll('.pw-zone[data-zone-index]').forEach(btn => {
+        const idx = Number(btn.dataset.zoneIndex);
+        btn.setAttribute('aria-pressed', String(idx === selectedZoneIndex));
+      });
+      const inspector = $('#zone-inspector');
+      if (inspector) inspector.innerHTML = renderInspector(doc);
+    }
+
+    // Delegacja zdarzeń: filtry i przełącznik 9 pism
+    $('#level-filters').addEventListener('click', event => {
+      const btn = event.target.closest('[data-filter]');
+      if (!btn) return;
+      state.levelFilter = btn.dataset.filter;
+      const visible = state.levelFilter === 'all'
+        ? PISMA_DOCS
+        : PISMA_DOCS.filter(d => d.level === state.levelFilter);
+      if (visible.length && !visible.some(d => d.id === state.activeDocId)) {
+        selectDocument(visible[0].id, { updateHash: true });
+        return;
+      }
+      saveState();
+      renderFiltersAndSwitcher();
+    });
+
+    $('#doc-switcher').addEventListener('click', event => {
+      const btn = event.target.closest('[data-doc-id]');
+      if (!btn) return;
+      selectDocument(btn.dataset.docId, { updateHash: true });
+    });
+
+    // Delegacja zdarzeń w głównym obszarze roboczym
+    $('#workspace').addEventListener('click', event => {
+      const doc = currentDoc();
+      if (!doc) return;
+      const ds = getDocState(doc);
+
+      const zoneBtn = event.target.closest('[data-zone-index]');
+      if (zoneBtn) {
+        selectedZoneIndex = Number(zoneBtn.dataset.zoneIndex);
+        updateInspectorAndZones();
+        return;
+      }
+
+      if (event.target.closest('#zone-prev')) {
+        if (selectedZoneIndex > 0) {
+          selectedZoneIndex--;
+          updateInspectorAndZones();
+        }
+        return;
+      }
+
+      if (event.target.closest('#zone-next')) {
+        if (selectedZoneIndex < (doc.zones || []).length - 1) {
+          selectedZoneIndex++;
+          updateInspectorAndZones();
+        }
+        return;
+      }
+
+      if (event.target.closest('#btn-xray')) {
+        state.xray = !state.xray;
+        saveState();
+        renderWorkspace();
+        $('#btn-xray')?.focus();
+        return;
+      }
+
+      const topicBtn = event.target.closest('[data-topic-index]');
+      if (topicBtn) {
+        const idx = Number(topicBtn.dataset.topicIndex);
+        ds.topicIndex = ds.topicIndex === idx ? null : idx;
+        saveState();
+        document.querySelectorAll('[data-topic-index]').forEach(b => {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.topicIndex) === ds.topicIndex));
+        });
+        const st = $('#topic-status');
+        if (st) {
+          st.textContent = ds.topicIndex !== null
+            ? `Wybrany temat: ${doc.topics[ds.topicIndex].icon} ${doc.topics[ds.topicIndex].title}`
+            : 'Odznaczono temat. Możesz wybrać inny lub wymyślić własny.';
+        }
+        return;
+      }
+
+      if (event.target.closest('#btn-focus-step')) {
+        ds.focusMode = !ds.focusMode;
+        saveState();
+        const btn = $('#btn-focus-step');
+        const layers = $('#layers-container');
+        if (btn) btn.setAttribute('aria-pressed', String(ds.focusMode));
+        if (layers) layers.classList.toggle('is-focus-mode', ds.focusMode);
+        return;
+      }
+
+      const setActiveBtn = event.target.closest('[data-set-active]');
+      if (setActiveBtn) {
+        ds.activeStepId = setActiveBtn.dataset.setActive;
+        saveState();
+        renderWorkspace();
+        const targetCheck = document.querySelector(`[data-step-check="${CSS.escape(ds.activeStepId)}"]`);
+        targetCheck?.focus();
+        return;
+      }
+
+      const copyOrphanBtn = event.target.closest('[data-copy-orphan]');
+      if (copyOrphanBtn) {
+        const kind = copyOrphanBtn.dataset.copyOrphan;
+        const box = copyOrphanBtn.closest('.pw-orphan-box');
+        const statusEl = box ? box.querySelector('[data-orphan-status]') : null;
+        if (kind === 'find') {
+          copyToClipboard(
+            WORD_ORPHAN_FIND,
+            'Skopiowano pole „Znajdź” (ze spacją przed i po nawiasie)! Wklej w Ctrl+H.',
+            statusEl
+          );
+        } else {
+          copyToClipboard(
+            WORD_ORPHAN_REPLACE,
+            'Skopiowano pole „Zamień na” (ze spacją na początku)! Pamiętaj o opcji symboli wieloznacznych.',
+            statusEl
+          );
+        }
+        return;
+      }
+
+      if (event.target.closest('#btn-copy-delta')) {
+        copyToClipboard(
+          DELTA_PROMPT,
+          'Skopiowano Prompt DELTA do schowka.',
+          $('#delta-copy-status')
+        );
+      }
+    });
+
+    $('#workspace').addEventListener('change', event => {
+      const check = event.target.closest('[data-step-check]');
+      if (!check) return;
+      const doc = currentDoc();
+      const ds = getDocState(doc);
+      const stepId = check.dataset.stepCheck;
+      const isChecked = check.checked;
+
+      if (isChecked) ds.checked[stepId] = true;
+      else delete ds.checked[stepId];
+
+      // Automatyczne przesunięcie etykiety 👉 [TERAZ TEN KROK] po odhaczeniu aktywnego kroku
+      if (isChecked && ds.activeStepId === stepId) {
+        const steps = allStepsOf(doc);
+        const curIdx = steps.findIndex(s => s.id === stepId);
+        const nextAfter = steps.slice(curIdx + 1).find(s => !ds.checked[s.id]);
+        const firstRemaining = steps.find(s => !ds.checked[s.id]);
+        if (nextAfter) ds.activeStepId = nextAfter.id;
+        else if (firstRemaining) ds.activeStepId = firstRemaining.id;
+      }
+
+      saveState();
+      renderFiltersAndSwitcher();
+      renderWorkspace();
+
+      const sameCheck = document.querySelector(`[data-step-check="${CSS.escape(stepId)}"]`);
+      sameCheck?.focus();
+    });
+
+    // Drukuj A4 & Nowy uczeń
+    $('#btn-print').addEventListener('click', () => window.print());
+
+    const resetDialog = $('#reset-dialog');
+    $('#btn-reset').addEventListener('click', () => {
+      if (typeof resetDialog.showModal === 'function') resetDialog.showModal();
+      else {
+        localStorage.removeItem(STORAGE_KEY);
+        state = loadState();
+        selectedZoneIndex = 0;
+        renderFiltersAndSwitcher();
+        renderWorkspace();
+        showToast('Wyczyszczono postęp. Możesz pracować jako nowy uczeń.');
+      }
+    });
+
+    $('#reset-cancel').addEventListener('click', () => resetDialog.close());
+    $('#reset-confirm').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      state = loadState();
+      selectedZoneIndex = 0;
+      resetDialog.close();
+      if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      renderFiltersAndSwitcher();
+      renderWorkspace();
+      showToast('Wyczyszczono postęp. Możesz pracować jako nowy uczeń.');
+      $('#btn-reset')?.focus();
+    });
+
+    window.addEventListener('hashchange', () => {
+      syncFromHash();
+    });
+
+    // Inicjalizacja
+    if (!syncFromHash()) {
+      renderFiltersAndSwitcher();
+      renderWorkspace();
+    }
+  </script>
+</body>
+</html>
