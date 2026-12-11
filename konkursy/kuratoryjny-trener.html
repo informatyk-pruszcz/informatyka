@@ -2294,9 +2294,15 @@
           <p class="panel-sub">Wybierz etap i dział. W nowych zadaniach najpierw spróbuj samodzielnie, potem skorzystaj ze wskazówki. Pełne rozwiązanie możesz odkryć osobnym przyciskiem.</p>
           ${!EXTRA_BANK.tasks.length ? '<p role="alert">Nie udało się wczytać zestawów 2024–2026. Odśwież stronę, aby spróbować ponownie. Starsze zadania są dostępne poniżej.</p>' : `
           <details class="source-library">
-            <summary>Nowe: ${EXTRA_BANK.tasks.length} ćwiczeń z 8 arkuszy (2024–2026) · Źródła PDF</summary>
-            <p>To adaptacje do samodzielnej nauki. Zadania wieloczęściowe rozbito na krótsze pytania oraz uzupełniono schematami blokowymi, blokami Scratch, tabelami i wycinkami z arkuszy. Wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Za każdą nową część otrzymujesz 1 punkt treningowy; punktacja i czas w oryginałach mogą być inne.</p>
-            <ul>${Object.entries(EXTRA_BANK.stages).map(([id, source]) => `<li><a href="arkusze/${source.file}" target="_blank" rel="noopener">${source.label} — oryginalny PDF</a> · ${EXTRA_BANK.tasks.filter(q => q.stage === id).length} ćwiczeń</li>`).join('')}</ul>
+            <summary>Baza: ${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} arkuszy (2021–2026) · Źródła PDF</summary>
+            <p>Kompletna baza adaptacji do samodzielnej nauki z lat <strong>2021–2026</strong> (${Object.keys(STAGES).length - 1} arkuszy, w tym 67 zadań ze schematami blokowymi, blokami Scratch, tabelami i wycinkami z arkuszy). Zadania wieloczęściowe rozbito na krótsze pytania, a wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Dla 8 arkuszy z lat 2024–2026 poniżej dostępne są oryginalne pliki PDF.</p>
+            <ul>${Object.entries(STAGES).filter(([id]) => id !== 'all').map(([id, label]) => {
+              const count = BANK.filter(q => q.stage === id).length;
+              const pdf = EXTRA_BANK.stages[id];
+              return pdf
+                ? `<li><a href="arkusze/${pdf.file}" target="_blank" rel="noopener">${label} — oryginalny PDF</a> · ${count} ćwiczeń</li>`
+                : `<li><strong>${label}</strong> · ${count} ćwiczeń</li>`;
+            }).join('')}</ul>
           </details>`}
 
           <div class="filter-row" role="group" aria-label="Filtr etapu">
@@ -2569,7 +2575,7 @@
       mainView.innerHTML = `
         <div class="panel">
           <h2>⏱️ Symulator konkursu — trening na czas</h2>
-          <p class="panel-sub">Wylosuj zadania z całej bazy, w tym arkuszy 2024–2026. To trening z dostępnymi podpowiedziami: wybierz <strong>20 lub 60 minut</strong>. Oficjalny czas i punktację sprawdzisz w odpowiednim PDF-ie.</p>
+          <p class="panel-sub">Wylosuj zadania z całej bazy (${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} arkuszy 2021–2026). To trening z dostępnymi podpowiedziami: wybierz <strong>20 lub 60 minut</strong>. Oficjalny czas i punktację sprawdzisz w odpowiednim PDF-ie.</p>
 
           <div class="timer-banner">
             <div>
