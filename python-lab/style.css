@@ -61,6 +61,11 @@ h1 {font-size:clamp(24px,2.1vw,32px);margin:5px 0 0}
 .input-body {padding-top:10px}
 .code-files {display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px}
 .code-files button {font-size:11px;padding:7px 9px}
+.solution-form {display:grid;gap:8px;margin-top:10px}
+.solution-form label {font-weight:650;font-size:13px}
+.solution-form input {font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.solution-form input:focus-visible {outline:3px solid #259880;outline-offset:2px}
+.solution-err {margin:4px 0 0;padding:8px 10px;border-radius:8px;background:var(--warn);color:var(--warnink);font-size:13px;font-weight:600}
 #output {min-height:clamp(220px,43vh,460px);max-height:500px;padding:18px}
 .feedback,.hint {padding:14px;font-size:13px}
 .output-card .feedback {margin:12px}

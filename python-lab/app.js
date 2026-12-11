@@ -5,6 +5,8 @@ import {PythonRuntime} from './runtime.js?v=python-input-echo-20261208';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='python-pracownia-session-v1', TTL=45*60000;
+const SOLUTION_UNLOCK_KEY='python-pracownia-sol-unlocked';
+const SOLUTION_HASH='08bf0eb384de493a7fbc9abe6bbfb2bea089b7d2341b380f8b5ad0fd9daf4164';
 const free={id:'swobodna-pracownia',title:'Twój pomysł. Twój program.',group:'SWOBODNA PRACOWNIA',intro:'Tutaj eksperymentujesz bez listy wymagań. Możesz wczytać własny plik .py. Kod uruchomisz przyciskiem poniżej.',example:'print("Co dziś zbudujesz?")',task:'Zmień przykład, rozbuduj projekt lub napisz własny program. Korzystaj z input(), pętli i funkcji. Zapisz kod, aby zabrać go ze sobą.',starter:'print("Mój własny program!")',tests:[{input:[]}],requirements:[],hints:['Zacznij od małego fragmentu. Uruchom go, zanim dodasz następny.'],experiment:'Zbuduj własny kalkulator, quiz albo grę tekstową.'};
 const byId=new Map([...lessons,...repairLessons,free].map(lesson=>[lesson.id,lesson]));
 let current, course=lessons, hintIndex=0, busy=false, runToken=0, issueLine=0, toastTimer, storageOK=true;
@@ -33,7 +35,7 @@ try{if(!session || typeof session.id!=='string' || !Number.isFinite(session.end)
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(session));storageOK=true;}catch{storageOK=false;}$('#save-state').textContent=storageOK?'Zapisano na tym urządzeniu.':'Zapis przeglądarki niedostępny. Pobierz postęp jako JSON.';}
 function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').style.display='block';toastTimer=setTimeout(()=>$('#toast').style.display='none',5000);}
 function stop(){runToken++;runtime.stop();busy=false;setBusy(false);}
-function resetSession(message){stop();$('#modal').close();session=fresh();persist();location.hash=lessons[0].id;render();$('#sidebar').scrollTop=0;toast(message);}
+function resetSession(message){stop();try{sessionStorage.removeItem(SOLUTION_UNLOCK_KEY);}catch{}$('#modal').close();session=fresh();persist();location.hash=lessons[0].id;render();$('#sidebar').scrollTop=0;toast(message);}
 function checkSession(){
   const shared=storageOK?readSession():session;
   if(shared && shared.id!==session.id){stop();$('#modal').close();try{shared.work=validateWork(shared.work);session=shared;}catch{session=fresh();persist();}render();toast('Wczytano nową sesję z drugiej karty.');return false;}
@@ -167,7 +169,40 @@ $('#hint').onclick=()=>{
   if(course===repairLessons)$('#hint').textContent=hintIndex<current.hints.length?'Pokaż kolejną wskazówkę':'Wyświetlono wszystkie wskazówki';
 };
 $('#reset-code').onclick=()=>confirmAction('Wrócić do kodu startowego?','Obecny kod tego ćwiczenia zostanie zastąpiony. Najpierw możesz pobrać plik .py.',()=>{if(!checkSession())return;$('#code').value=current.starter;saveDraft();issueLine=0;lineNumbers();$('#feedback').hidden=$('#error').hidden=true;});
-$('#solution').onclick=()=>modal('Jedno z możliwych rozwiązań','<p>Najpierw porównaj je ze swoją próbą. Zwróć uwagę na wcięcia i kolejność poleceń.</p><pre>'+esc(current.solution)+'</pre>');
+async function verifySolutionPass(value){
+  if(!crypto?.subtle) return false;
+  const bytes=new TextEncoder().encode('py-lab-sol-v1:'+String(value||'').trim());
+  const buf=await crypto.subtle.digest('SHA-256',bytes);
+  const hex=Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
+  return hex===SOLUTION_HASH;
+}
+function showSolution(){
+  modal('Jedno z możliwych rozwiązań','<p>Najpierw porównaj je ze swoją próbą. Zwróć uwagę na wcięcia i kolejność poleceń.</p><pre>'+esc(current.solution)+'</pre>');
+}
+function openSolutionGate(){
+  try{if(sessionStorage.getItem(SOLUTION_UNLOCK_KEY)==='1'){showSolution();return;}}catch{}
+  modal('Przykładowe rozwiązanie — dostęp na hasło',`<p>Ta opcja jest chroniona hasłem nauczyciela. Najpierw spróbuj skorzystać ze wskazówek.</p><form id="solution-pass-form" class="solution-form"><label for="solution-pass">Hasło dostępu</label><input id="solution-pass" type="password" autocomplete="off" required placeholder="Wpisz hasło"><p id="solution-pass-err" class="solution-err" role="alert" hidden>Nieprawidłowe hasło. Spróbuj ponownie.</p></form>`,[['Anuluj',()=>{}]]);
+  const form=$('#solution-pass-form'), input=$('#solution-pass'), err=$('#solution-pass-err');
+  const submitBtn=document.createElement('button');
+  submitBtn.type='submit';
+  submitBtn.className='primary';
+  submitBtn.textContent='Odblokuj';
+  submitBtn.setAttribute('form','solution-pass-form');
+  $('#modal-actions').append(submitBtn);
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(await verifySolutionPass(input.value)){
+      try{sessionStorage.setItem(SOLUTION_UNLOCK_KEY,'1');}catch{}
+      showSolution();
+    }else{
+      err.hidden=false;
+      input.value='';
+      input.focus();
+    }
+  };
+  input.focus();
+}
+$('#solution').onclick=()=>openSolutionGate();
 $('#previous').onclick=()=>location.hash=current===free?lessons.at(-1).id:course[Math.max(0,course.indexOf(current)-1)].id;
 $('#next').onclick=()=>location.hash=current===free?'naprawa':(course[course.indexOf(current)+1]?.id||(course===repairLessons?lessons[0].id:free.id));
 $('.skip').onclick=event=>{event.preventDefault();$('#code').focus();};
