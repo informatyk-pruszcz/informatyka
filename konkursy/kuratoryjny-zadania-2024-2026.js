@@ -52,7 +52,7 @@
   task('10_b',4,'bin','Oblicz <code>99 div 10</code> i zapisz wynik binarnie. <em>div oznacza dzielenie całkowite.</em>', '1001', 'Najpierw pomiń resztę z dzielenia, potem użyj wag 8, 4, 2, 1.', '99 div 10 = 9. Ponieważ 9 = 8 + 1, wynik to <strong>1001₂</strong>.');
   task('10_c',4,'bin','Zapisz cyfrę szesnastkową F za pomocą czterech bitów.', '1111', 'W HEX po 9 są A=10, B=11, …', 'F₁₆ = 15₁₀ = 8 + 4 + 2 + 1 = <strong>1111₂</strong>.');
   task('10_d',4,'bin','Oblicz <code>127 mod 26</code>. Wynik zapisz binarnie.', '10111', 'Znajdź największą wielokrotność 26 nieprzekraczającą 127.', '4 × 26 = 104, więc reszta to 127 − 104 = 23. 23 = 16 + 4 + 2 + 1, czyli <strong>10111₂</strong>.');
-  task('11',5,'algo','Algorytm oblicza średnią N liczb. Uzupełnij trzy miejsca: początkowe <code>suma = ?</code>, po wczytaniu x: <code>suma = ?</code>, wynik: <code>?</code>.', '<code>0; suma + x; suma / N</code>', 'Na początku niczego jeszcze nie dodano. Średnia to suma podzielona przez liczbę danych.', 'Zaczynamy od 0, dodajemy każde x, a po N liczbach dzielimy sumę przez N. Zakładamy N &gt; 0.', ['<code>1; suma * x; suma / N</code>','<code>0; suma + 1; suma * N</code>','<code>N; x; suma + N</code>']);
+  task('11',5,'algo','Algorytm oblicza średnią N liczb. Uzupełnij trzy miejsca oznaczone <code>?</code>:'+code('N = int(input())\nsuma = ?\nfor i in range(N):\n    x = float(input())\n    suma = ?\nwynik = ?\nprint(wynik)'), '<code>0; suma + x; suma / N</code>', 'Na początku niczego jeszcze nie dodano. Średnia to suma podzielona przez liczbę danych.', 'Zaczynamy od 0, dodajemy każde x, a po N liczbach dzielimy sumę przez N. Zakładamy N &gt; 0.', ['<code>1; suma * x; suma / N</code>','<code>0; suma + 1; suma * N</code>','<code>N; x; suma + N</code>']);
   task('14',6,'app','Która czynność pasuje do narzędzia Google Lens?', 'Rozpoznawanie tekstu na zdjęciu', 'Nazwa Lens znaczy „obiektyw”. Narzędzie analizuje obraz.', 'Lens może odczytywać tekst z obrazu i pomagać w wyszukiwaniu informacji o widocznych obiektach.', ['Fizyczny pomiar zapachu','Zwiększanie pojemności RAM','Wymiana procesora']);
   task('15_a',7,'algo','Algorytm zapamiętuje pierwszą dodatnią liczbę. Każdą większą od zapamiętanej wpisuje na jej miejsce. Zero kończy wprowadzanie. Jaki wynik otrzymasz dla: <code>1, 2, 3, 4, 5, 4, 3, 2, 1, 0</code>?', '5', 'Śledź największą dotąd zapamiętaną liczbę. Zero tylko kończy dane.', 'Algorytm wyznacza maksimum. Zapamiętuje kolejno 1, 2, 3, 4, 5. Późniejsze liczby nie są większe, więc wynik to <strong>5</strong>.');
   task('15_b',7,'algo','Algorytm wyznacza maksimum z co najmniej jednej dodatniej liczby. Zero kończy dane i nie bierze udziału w obliczeniu. Czy wynik może wynosić 0?', 'Nie', 'Jakie wartości mogą być zapamiętane jako maksimum?', 'Maksimum zbioru dodatnich liczb jest dodatnie. Zero jest znacznikiem końca, a nie jedną z liczb do porównania.', ['Tak']);
@@ -126,9 +126,8 @@
 
   // FINAŁ – STYCZEŃ 2025
   stage = 'final25';
-  const starCode = code('ustaw długość na 0\npowtórz 15 razy:\n    zmień długość o 20\n    przesuń o długość kroków\n    obróć o 144 stopnie');
-  task('1_a',2,'algo','Duszek wykonuje skrypt. Ile wynosi zmienna długość na końcu?'+starCode, '300', 'Zmienna rośnie o 20 przy każdym z 15 powtórzeń.', '<strong>15 × 20 = 300</strong>. To długość ostatniego odcinka, nie całej drogi.');
-  task('1_b',2,'algo','Ile wynosi łączna droga duszka w tym skrypcie?'+starCode, '2400', 'Dodaj 20 + 40 + … + 300. Możesz sparować pierwszy wyraz z ostatnim.', '20 × (1 + 2 + … + 15) = 20 × (15 × 16 ÷ 2) = <strong>2400 kroków</strong>. To liczba czterocyfrowa.');
+  task('1_a',2,'algo','Duszek wykonuje poniższy skrypt Scratch. Ile wynosi zmienna długość na końcu?', '300', 'Zmienna rośnie o 20 przy każdym z 15 powtórzeń.', '<strong>15 × 20 = 300</strong>. To długość ostatniego odcinka, nie całej drogi.');
+  task('1_b',2,'algo','Ile wynosi łączna droga duszka w tym skrypcie?', '2400', 'Dodaj 20 + 40 + … + 300. Możesz sparować pierwszy wyraz z ostatnim.', '20 × (1 + 2 + … + 15) = 20 × (15 × 16 ÷ 2) = <strong>2400 kroków</strong>. To liczba czterocyfrowa.');
   task('2',2,'hw','Telefon udostępnia internet innym urządzeniom przez swoją sieć Wi-Fi. Jak nazywa się ta funkcja?', 'Hotspot / punkt dostępu', 'Telefon pełni tu rolę punktu, do którego łączą się inne urządzenia.', '<strong>Hotspot</strong> pozwala udostępnić połączenie, np. z sieci komórkowej, innym urządzeniom przez Wi-Fi.', ['Tryb samolotowy','Kosz','Przypis dolny']);
   task('3_a',3,'bin','Wstaw 0 lub 1 tak, aby <code>1?111₂ &lt; 25₁₀</code>.', '0', 'Porównaj dwie możliwe liczby: 10111₂ i 11111₂.', '10111₂ = 23, a 11111₂ = 31. Tylko <strong>0</strong> daje liczbę mniejszą od 25.');
   task('3_b',3,'bin','Wstaw <strong>najmniejszą</strong> cyfrę HEX w miejsce ?, tak aby <code>25₁₀ &lt; 1?₁₆</code>.', 'A', 'Liczba 19₁₆ jest równa 25. Potrzebujesz większej.', '1A₁₆ = 16 + 10 = 26. <strong>A</strong> jest najmniejszą pasującą cyfrą. W oryginale, bez wymogu najmniejszej, pasują także B–F.');
@@ -184,9 +183,10 @@
   task('10_c',6,'logic','W tej samej siatce 4×4 z odstępami 2 m switch stoi w środkowym punkcie (drugi wiersz, druga kolumna). Jaka jest łączna minimalna długość osobnych kabli do 16 komputerów? Przy samym switchu licz 0 m.'+grid, ['64','64 m'], 'Odległości do kolumn to 2, 0, 2, 4 m. Ta suma powtarza się w czterech wierszach. Dodaj odległości pionowe.', 'Poziomo: (2+0+2+4) × 4 = 32 m. Pionowo również 32 m. Razem <strong>64 m</strong>. Szpula 50 m nie wystarczy.');
   task('11',6,'bin','Które cyfry HEX, poza 3 i 7, mają zapis binarny kończący się na 11?', 'B i F', 'Wartości kończące się na 11 dają resztę 3 przy dzieleniu przez 4.', '3=0011₂, 7=0111₂, <strong>B=1011₂</strong>, <strong>F=1111₂</strong>. Każda następna jest większa o 4.', ['A i E','8 i C','0 i 4']);
   task('12',7,'hw','Która para może służyć do połączenia komputera z siecią lokalną?', 'Ethernet przez RJ-45 oraz Wi-Fi', 'Jedno połączenie jest przewodowe, drugie radiowe.', 'Ethernet na skrętce i Wi-Fi służą do połączeń sieciowych. Dostęp do internetu zależy jeszcze od konfiguracji sieci.', ['HDMI i VGA','Mini-jack i głośniki','Zasilacz i bateria']);
-  task('13_a',7,'algo','Python 3: sprawdzasz palindrom. Który zapis pozwoli pętli przejść przez połowę indeksów słowa?', '<code>range(len(x) // 2)</code>', 'range potrzebuje liczby całkowitej. Operator / w Pythonie 3 zwraca liczbę typu float.', '<code>//</code> wykonuje dzielenie całkowite. Dla długości 5 porównasz pary 0–4 i 1–3. Środkowej litery nie trzeba porównywać. <a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener">Dokumentacja Pythona</a>.', ['<code>range(len(x) / 2)</code>','<code>range(len(x) % 2)</code>','<code>range(0)</code>']);
+  const palindromCode = code('def palindrom(x):\n    for i in range(len(x) ? 2):\n        if x[i] ? x[len(x) - i - 1]:\n            return False\n    return ?');
+  task('13_a',7,'algo','Python 3: sprawdzasz palindrom. Który zapis pozwoli pętli przejść przez połowę indeksów słowa?'+palindromCode, '<code>range(len(x) // 2)</code>', 'range potrzebuje liczby całkowitej. Operator / w Pythonie 3 zwraca liczbę typu float.', '<code>//</code> wykonuje dzielenie całkowite. Dla długości 5 porównasz pary 0–4 i 1–3. Środkowej litery nie trzeba porównywać. <a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener">Dokumentacja Pythona</a>.', ['<code>range(len(x) / 2)</code>','<code>range(len(x) % 2)</code>','<code>range(0)</code>']);
   task('13_b',7,'algo','Wstaw operator w warunku funkcji palindromu:'+code('if x[i] ? x[len(x)-i-1]:\n    return False'), '!=', 'Zwracamy False wtedy, gdy porównywane litery do siebie nie pasują.', '<code>!=</code> znaczy „różne”. Jeśli choć jedna para liter jest różna, słowo nie jest palindromem.');
-  task('13_c',7,'algo','Porównano wszystkie pary liter i żadna się nie różniła. Co powinna zwrócić funkcja sprawdzająca palindrom?', 'True', 'Wszystkie wymagane porównania zakończyły się zgodnością.', 'Funkcja zwraca <code>True</code>. Uwaga: ten return umieszczamy <strong>po pętli</strong>, żeby sprawdzić wszystkie pary.', ['False','Zawsze 0','Losową literę']);
+  task('13_c',7,'algo','Porównano wszystkie pary liter i żadna się nie różniła. Co powinna zwrócić funkcja sprawdzająca palindrom?'+palindromCode, 'True', 'Wszystkie wymagane porównania zakończyły się zgodnością.', 'Funkcja zwraca <code>True</code>. Uwaga: ten return umieszczamy <strong>po pętli</strong>, żeby sprawdzić wszystkie pary.', ['False','Zawsze 0','Losową literę']);
   task('14_a',8,'bin','Zamień 45 na zapis dwójkowy bez zer wiodących.', '101101', 'Użyj wag 32, 16, 8, 4, 2, 1.', '45 = 32 + 8 + 4 + 1. Zatem <strong>101101₂</strong>.');
   task('14_b',8,'bin','Które dwucyfrowe liczby dziesiętne mają w zapisie binarnym same jedynki?', '15, 31, 63', 'Liczby z samych jedynek mają postać 2ⁿ−1. Szukaj wartości od 10 do 99.', '2⁴−1=15, 2⁵−1=31, 2⁶−1=63. Kolejna, 127, ma już trzy cyfry dziesiętne.', ['10, 20, 30','16, 32, 64','11, 22, 33']);
   task('15',9,'app','Chcesz, aby obrazek był linkiem otwieranym w nowej karcie. Gdzie umieścisz <code>href</code> oraz <code>target="_blank"</code>?', 'W znaczniku a otaczającym img', 'Obrazek wyświetla img, a nawigację obsługuje a.', 'Przykład: <code>&lt;a href="https://example.org" target="_blank" rel="noopener"&gt;&lt;img src="logo.jpg" alt="Strona szkoły"&gt;&lt;/a&gt;</code>. Wartość <code>_blank</code> zaczyna się od podkreślenia.', ['Oba wyłącznie w img','Oba w zamykającym /a','W dowolnym p, bez znacznika a']);
@@ -212,6 +212,751 @@
   task('9',5,'app','Czy chmura, np. Dysk Google, służy wyłącznie do pracy na komputerze stacjonarnym?', 'Nie', 'Dostęp do plików może zapewniać przeglądarka lub aplikacja mobilna.', 'Pliki w chmurze można otwierać również na telefonie, korzystając z właściwej aplikacji lub przeglądarki i uprawnień.', ['Tak']);
   task('10',5,'app','Co oznacza składnik A w modelu koloru RGBA?', 'Kanał alfa, czyli stopień krycia / przezroczystości', 'RGB opisuje trzy składowe koloru. A dodaje informację o widoczności.', 'Kanał <strong>alfa</strong> określa krycie. W zapisie CSS rgba wartość alfa 0 to pełna przezroczystość, a 1 — pełne krycie.', ['Adres IP','Wysokość obrazu','Częstotliwość procesora']);
   task('11',5,'hw','Dopasuj jednostki do: przekątnej ekranu, rozdzielczości skanowania, taktowania CPU i szybkości łącza.', 'Cale → dpi → GHz → Mb/s', 'Rozróżnij długość, gęstość punktów, częstotliwość i liczbę bitów na sekundę.', '<strong>Cale</strong> — przekątna; <strong>dpi</strong> — liczba punktów na cal; <strong>GHz</strong> — częstotliwość; <strong>Mb/s</strong> — megabity na sekundę.', ['GHz → cale → dpi → MB','dpi → Mb/s → cale → GHz','Mb/s → GHz → dpi → cale']);
+
+  const arrDown = (x, y) => `<polygon points="${x},${y} ${x-4},${y-7} ${x+4},${y-7}" fill="#334155"/>`;
+  const arrRight = (x, y) => `<polygon points="${x},${y} ${x-7},${y-4} ${x-7},${y+4}" fill="#334155"/>`;
+  const arrUp = (x, y) => `<polygon points="${x},${y} ${x-4},${y+7} ${x+4},${y+7}" fill="#334155"/>`;
+  const svgFont = `font-family="'Segoe UI', Inter, Arial, sans-serif" fill="#0f172a"`;
+
+  const flowRejonowy24_15 = {
+    type: 'svg',
+    viewBox: '0 0 430 468',
+    wide: true,
+    ariaLabel: 'Schemat blokowy algorytmu: wczytuje niezerowe liczby dodatnie x, zapamiętuje największą w zmiennej liczba i po wpisaniu 0 wypisuje wynik.',
+    caption: 'Schemat blokowy algorytmu wyznaczania maksimum z ciągu zakończonego zerem (Etap rejonowy I 2024, zad. 15).',
+    body: [
+      `<rect x="150" y="10" width="120" height="36" rx="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="210" y="33" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>START</text>`,
+      `<line x1="210" y1="46" x2="210" y2="62" stroke="#334155" stroke-width="2"/>` + arrDown(210, 62),
+      `<polygon points="150,62 282,62 270,100 138,100" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="210" y="86" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>Wprowadź x</text>`,
+      `<line x1="210" y1="100" x2="210" y2="114" stroke="#334155" stroke-width="2"/>` + arrDown(210, 114),
+      `<polygon points="210,114 270,137 210,160 150,137" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="210" y="142" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>x == 0</text>`,
+      `<polyline points="270,137 325,137 325,54 210,54" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(210, 62),
+      `<text x="282" y="131" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<line x1="210" y1="160" x2="210" y2="176" stroke="#334155" stroke-width="2"/>` + arrDown(210, 176),
+      `<text x="195" y="172" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<rect x="145" y="176" width="130" height="34" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="210" y="198" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>liczba = x</text>`,
+      `<line x1="210" y1="210" x2="210" y2="230" stroke="#334155" stroke-width="2"/>` + arrDown(210, 230),
+      `<polygon points="150,230 282,230 270,268 138,268" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="210" y="254" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>Wprowadź x</text>`,
+      `<line x1="210" y1="268" x2="210" y2="282" stroke="#334155" stroke-width="2"/>` + arrDown(210, 282),
+      `<polygon points="210,282 270,305 210,328 150,305" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="210" y="310" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>x == 0</text>`,
+      `<polyline points="270,305 345,305 345,346" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(345, 346),
+      `<text x="282" y="299" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="285,346 415,346 403,384 273,384" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="345" y="370" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz liczba</text>`,
+      `<line x1="345" y1="384" x2="345" y2="404" stroke="#334155" stroke-width="2"/>` + arrDown(345, 404),
+      `<rect x="285" y="404" width="120" height="36" rx="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="345" y="427" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>STOP</text>`,
+      `<polyline points="150,305 120,305 120,334" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(120, 334),
+      `<text x="132" y="299" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polygon points="120,334 185,357 120,380 55,357" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="120" y="362" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>x &gt; liczba</text>`,
+      `<polyline points="185,357 205,357 205,400" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(205, 400),
+      `<text x="190" y="351" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<rect x="140" y="400" width="130" height="34" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="205" y="422" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>liczba = x</text>`,
+      `<polyline points="205,434 205,454 24,454 24,220 210,220" fill="none" stroke="#334155" stroke-width="2"/>` + arrRight(210, 220),
+      `<polyline points="55,357 24,357" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<text x="36" y="351" font-size="12" font-weight="700" ${svgFont}>N</text>`
+    ].join('')
+  };
+
+  const flowFinal24_7 = {
+    type: 'svg',
+    viewBox: '0 0 490 426',
+    wide: true,
+    ariaLabel: 'Schemat blokowy sprawdzania roku przestępnego: rok % 4 == 0, rok % 100 == 0 oraz rok % 400 == 0 z blokami Wypisz TAK i Wypisz NIE.',
+    caption: 'Schemat blokowy sprawdzania roku przestępnego (Finał 2024, zad. 7; % oznacza resztę z dzielenia mod).',
+    body: [
+      `<rect x="115" y="10" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="175" y="32" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>START</text>`,
+      `<line x1="175" y1="44" x2="175" y2="58" stroke="#334155" stroke-width="2"/>` + arrDown(175, 58),
+      `<polygon points="118,58 244,58 232,94 106,94" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="175" y="81" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>Podaj rok</text>`,
+      `<line x1="175" y1="94" x2="175" y2="108" stroke="#334155" stroke-width="2"/>` + arrDown(175, 108),
+      `<polygon points="175,108 245,134 175,160 105,134" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="175" y="139" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>rok % 4 == 0</text>`,
+      `<polyline points="105,134 62,134 62,190" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(62, 190),
+      `<text x="80" y="128" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polygon points="16,190 118,190 108,226 6,226" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="62" y="213" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz NIE</text>`,
+      `<polyline points="245,134 275,134 275,166" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(275, 166),
+      `<text x="253" y="128" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="275,166 355,192 275,218 195,192" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="275" y="197" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>rok % 100 == 0</text>`,
+      `<polyline points="195,192 175,192 175,244" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(175, 244),
+      `<text x="180" y="186" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polygon points="129,244 231,244 221,280 119,280" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="175" y="267" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz TAK</text>`,
+      `<polyline points="355,192 365,192 365,224" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(365, 224),
+      `<text x="357" y="186" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="365,224 445,250 365,276 285,250" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="365" y="255" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>rok % 400 == 0</text>`,
+      `<polyline points="285,250 296,250" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<polyline points="285,250 278,250 278,300" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(278, 300),
+      `<text x="276" y="244" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polygon points="234,300 332,300 322,336 224,336" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="278" y="323" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz NIE</text>`,
+      `<polyline points="445,250 435,250" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<polyline points="445,250 434,250 434,300" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<line x1="445" y1="250" x2="434" y2="250" stroke="#334155" stroke-width="2"/>`,
+      `<text x="448" y="244" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="388,300 486,300 476,336 378,336" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="434" y="323" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz TAK</text>`,
+      `<polyline points="62,226 62,360 434,360 434,336" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<line x1="175" y1="280" x2="175" y2="360" stroke="#334155" stroke-width="2"/>`,
+      `<line x1="278" y1="336" x2="278" y2="360" stroke="#334155" stroke-width="2"/>`,
+      `<line x1="220" y1="360" x2="220" y2="380" stroke="#334155" stroke-width="2"/>` + arrDown(220, 380),
+      `<rect x="160" y="380" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="220" y="402" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>STOP</text>`
+    ].join('')
+  };
+  // Poprawka prostego prowadzenia gałęzi T w flowFinal24_7 (bez podwójnej linii):
+  flowFinal24_7.body = [
+    `<rect x="115" y="10" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+    `<text x="175" y="32" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>START</text>`,
+    `<line x1="175" y1="44" x2="175" y2="58" stroke="#334155" stroke-width="2"/>` + arrDown(175, 58),
+    `<polygon points="118,58 244,58 232,94 106,94" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+    `<text x="175" y="81" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>Podaj rok</text>`,
+    `<line x1="175" y1="94" x2="175" y2="108" stroke="#334155" stroke-width="2"/>` + arrDown(175, 108),
+    `<polygon points="175,108 245,134 175,160 105,134" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+    `<text x="175" y="139" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>rok % 4 == 0</text>`,
+    `<polyline points="105,134 62,134 62,190" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(62, 190),
+    `<text x="80" y="128" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+    `<polygon points="16,190 118,190 108,226 6,226" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+    `<text x="62" y="213" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz NIE</text>`,
+    `<polyline points="245,134 275,134 275,166" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(275, 166),
+    `<text x="253" y="128" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+    `<polygon points="275,166 355,192 275,218 195,192" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+    `<text x="275" y="197" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>rok % 100 == 0</text>`,
+    `<polyline points="195,192 175,192 175,244" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(175, 244),
+    `<text x="180" y="186" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+    `<polygon points="129,244 231,244 221,280 119,280" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+    `<text x="175" y="267" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz TAK</text>`,
+    `<polyline points="355,192 365,192 365,224" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(365, 224),
+    `<text x="357" y="186" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+    `<polygon points="365,224 445,250 365,276 285,250" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+    `<text x="365" y="255" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>rok % 400 == 0</text>`,
+    `<polyline points="285,250 278,250 278,300" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(278, 300),
+    `<text x="275" y="244" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+    `<polygon points="234,300 332,300 322,336 224,336" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+    `<text x="278" y="323" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz NIE</text>`,
+    `<polyline points="445,250 455,250 455,300" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(455, 300),
+    `<text x="448" y="244" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+    `<polygon points="400,300 486,300 476,336 390,336" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+    `<text x="438" y="323" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz TAK</text>`,
+    `<polyline points="62,226 62,360 438,360 438,336" fill="none" stroke="#334155" stroke-width="2"/>`,
+    `<line x1="175" y1="280" x2="175" y2="360" stroke="#334155" stroke-width="2"/>`,
+    `<line x1="278" y1="336" x2="278" y2="360" stroke="#334155" stroke-width="2"/>`,
+    `<line x1="220" y1="360" x2="220" y2="380" stroke="#334155" stroke-width="2"/>` + arrDown(220, 380),
+    `<rect x="160" y="380" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+    `<text x="220" y="402" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>STOP</text>`
+  ].join('');
+
+  const flowSzkolny25_14 = {
+    type: 'svg',
+    viewBox: '0 0 430 432',
+    wide: true,
+    ariaLabel: 'Schemat blokowy algorytmu mnożenia dziesięciu liczb: licznik = 0, iloczyn = kropki, pętla wczytująca liczbę i warunek licznik równy kropki.',
+    caption: 'Schemat blokowy algorytmu mnożenia 10 liczb z maskowanymi polami (Etap szkolny XI 2025, zad. 14).',
+    body: [
+      `<rect x="145" y="10" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="205" y="32" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>START</text>`,
+      `<line x1="205" y1="44" x2="205" y2="60" stroke="#334155" stroke-width="2"/>` + arrDown(205, 60),
+      `<rect x="120" y="60" width="170" height="46" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="205" y="80" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>licznik = 0</text>`,
+      `<text x="205" y="98" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>iloczyn = .....</text>`,
+      `<line x1="205" y1="106" x2="205" y2="128" stroke="#334155" stroke-width="2"/>` + arrDown(205, 128),
+      `<polygon points="124,128 298,128 286,166 112,166" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="205" y="152" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>Wprowadź: liczba</text>`,
+      `<line x1="205" y1="166" x2="205" y2="184" stroke="#334155" stroke-width="2"/>` + arrDown(205, 184),
+      `<rect x="98" y="184" width="214" height="46" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="205" y="204" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>iloczyn = iloczyn * liczba</text>`,
+      `<text x="205" y="222" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>licznik = licznik + 1</text>`,
+      `<line x1="205" y1="230" x2="205" y2="246" stroke="#334155" stroke-width="2"/>` + arrDown(205, 246),
+      `<polygon points="205,246 285,274 205,302 125,274" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="205" y="279" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>licznik == .....</text>`,
+      `<polyline points="125,274 42,274 42,116 205,116" fill="none" stroke="#334155" stroke-width="2"/>` + arrRight(205, 116),
+      `<text x="72" y="268" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polyline points="285,274 340,274 340,322" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(340, 322),
+      `<text x="302" y="268" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="276,322 416,322 404,360 264,360" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="340" y="346" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz: iloczyn</text>`,
+      `<line x1="340" y1="360" x2="340" y2="380" stroke="#334155" stroke-width="2"/>` + arrDown(340, 380),
+      `<rect x="280" y="380" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="340" y="402" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>STOP</text>`
+    ].join('')
+  };
+
+  const flowRejonowy26_14 = {
+    type: 'svg',
+    viewBox: '0 0 490 448',
+    wide: true,
+    ariaLabel: 'Schemat blokowy zamiany liczby dodatniej L na zapis binarny w tekście T przez dopisywanie reszt L mod 2 z lewej strony i dzielenie L = L div 2.',
+    caption: 'Schemat blokowy algorytmu tworzącego napis T z kolejnych reszt z dzielenia L przez 2 (Etap rejonowy I 2026, zad. 14).',
+    body: [
+      `<rect x="200" y="10" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="260" y="32" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>START</text>`,
+      `<line x1="260" y1="44" x2="260" y2="58" stroke="#334155" stroke-width="2"/>` + arrDown(260, 58),
+      `<polygon points="196,58 336,58 324,94 184,94" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="260" y="81" text-anchor="middle" font-size="14" font-weight="600" ${svgFont}>Podaj liczbę L</text>`,
+      `<line x1="260" y1="94" x2="260" y2="110" stroke="#334155" stroke-width="2"/>` + arrDown(260, 110),
+      `<rect x="172" y="110" width="176" height="40" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="260" y="128" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Niech tekst T</text>`,
+      `<text x="260" y="144" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>będzie pusty.</text>`,
+      `<line x1="260" y1="150" x2="260" y2="174" stroke="#334155" stroke-width="2"/>` + arrDown(260, 174),
+      `<polygon points="260,174 320,198 260,222 200,198" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="260" y="203" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>L &gt; 0</text>`,
+      `<polyline points="320,198 410,198 410,248" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(410, 248),
+      `<text x="344" y="192" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polygon points="348,248 482,248 470,286 336,286" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="410" y="272" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz tekst T</text>`,
+      `<line x1="410" y1="286" x2="410" y2="306" stroke="#334155" stroke-width="2"/>` + arrDown(410, 306),
+      `<rect x="350" y="306" width="120" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="410" y="328" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>STOP</text>`,
+      `<polyline points="200,198 182,198 182,228" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(182, 228),
+      `<text x="184" y="192" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="182,228 256,254 182,280 108,254" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="182" y="259" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>L mod 2 == 0</text>`,
+      `<polyline points="108,254 98,254 98,302" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(98, 302),
+      `<text x="95" y="248" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<rect x="26" y="302" width="144" height="48" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="98" y="322" text-anchor="middle" font-size="12" font-weight="600" ${svgFont}>Dodaj cyfrę 0 z lewej</text>`,
+      `<text x="98" y="339" text-anchor="middle" font-size="12" font-weight="600" ${svgFont}>strony do tekstu T.</text>`,
+      `<polyline points="256,254 266,254 266,302" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(266, 302),
+      `<text x="260" y="248" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<rect x="194" y="302" width="144" height="48" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="266" y="322" text-anchor="middle" font-size="12" font-weight="600" ${svgFont}>Dodaj cyfrę 1 z lewej</text>`,
+      `<text x="266" y="339" text-anchor="middle" font-size="12" font-weight="600" ${svgFont}>strony do tekstu T.</text>`,
+      `<polyline points="98,350 98,366 266,366 266,350" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<line x1="182" y1="366" x2="182" y2="384" stroke="#334155" stroke-width="2"/>` + arrDown(182, 384),
+      `<rect x="122" y="384" width="120" height="36" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="182" y="407" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>L = L div 2</text>`,
+      `<polyline points="122,402 12,402 12,162 260,162" fill="none" stroke="#334155" stroke-width="2"/>` + arrRight(260, 162)
+    ].join('')
+  };
+
+  const flowFinal26_5 = (maskWeight) => ({
+    type: 'svg',
+    viewBox: '0 0 490 388',
+    wide: true,
+    ariaLabel: `Schemat blokowy algorytmu zamiany liczby binarnej na dziesiętną z polami I, II, III, IV${maskWeight ? ' oraz zamaskowaną aktualizacją wagi x' : ' oraz blokiem x = 2 * x'}.`,
+    caption: maskWeight
+      ? 'Schemat blokowy zamiany zapisu binarnego na dziesiętny (Finał 2026, zad. 5; zmienna x oznacza wagę kolejnej pozycji binarnej).'
+      : 'Schemat blokowy zamiany zapisu binarnego na dziesiętny z blokami I–IV (Finał 2026, zad. 5).',
+    body: [
+      `<rect x="265" y="10" width="110" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="320" y="32" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>START</text>`,
+      `<line x1="320" y1="44" x2="320" y2="58" stroke="#334155" stroke-width="2"/>` + arrDown(320, 58),
+      `<polygon points="260,58 392,58 380,94 248,94" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="320" y="81" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Podaj liczbę</text>`,
+      `<line x1="320" y1="94" x2="320" y2="110" stroke="#334155" stroke-width="2"/>` + arrDown(320, 110),
+      `<rect x="255" y="110" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="320" y="129" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>wynik = .....</text>`,
+      `<text x="320" y="146" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>x = .....</text>`,
+      `<line x1="320" y1="154" x2="320" y2="180" stroke="#334155" stroke-width="2"/>` + arrDown(320, 180),
+      `<polygon points="320,180 374,210 320,240 266,210" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="320" y="216" text-anchor="middle" font-size="16" font-weight="700" ${svgFont}>II</text>`,
+      `<polyline points="374,210 422,210 422,256" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(422, 256),
+      `<text x="386" y="204" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<polygon points="366,256 482,256 470,294 354,294" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>`,
+      `<text x="418" y="280" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>Wypisz wynik</text>`,
+      `<line x1="418" y1="294" x2="418" y2="318" stroke="#334155" stroke-width="2"/>` + arrDown(418, 318),
+      `<rect x="363" y="318" width="110" height="34" rx="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`,
+      `<text x="418" y="340" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>STOP</text>`,
+      `<polyline points="266,210 215,210 215,244" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(215, 244),
+      `<text x="238" y="204" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polygon points="215,244 269,274 215,304 161,274" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>`,
+      `<text x="215" y="280" text-anchor="middle" font-size="16" font-weight="700" ${svgFont}>III</text>`,
+      `<polyline points="269,274 298,274 298,320" fill="none" stroke="#334155" stroke-width="2"/>` + arrDown(298, 320),
+      `<text x="278" y="268" font-size="12" font-weight="700" ${svgFont}>N</text>`,
+      `<rect x="248" y="320" width="100" height="36" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="298" y="344" text-anchor="middle" font-size="16" font-weight="700" ${svgFont}>IV</text>`,
+      `<polyline points="161,274 82,274 82,250" fill="none" stroke="#334155" stroke-width="2"/>` + arrUp(82, 250),
+      `<text x="128" y="268" font-size="12" font-weight="700" ${svgFont}>T</text>`,
+      `<polyline points="248,338 82,338 82,274" fill="none" stroke="#334155" stroke-width="2"/>`,
+      `<rect x="22" y="218" width="120" height="32" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="82" y="239" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>${maskWeight ? 'x = .....' : 'x = 2 * x'}</text>`,
+      `<line x1="82" y1="218" x2="82" y2="202" stroke="#334155" stroke-width="2"/>` + arrUp(82, 202),
+      `<rect x="22" y="166" width="120" height="36" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`,
+      `<text x="82" y="190" text-anchor="middle" font-size="16" font-weight="700" ${svgFont}>I</text>`,
+      `<polyline points="142,184 220,184 220,166 320,166" fill="none" stroke="#334155" stroke-width="2"/>` + arrRight(320, 166)
+    ].join('')
+  });
+
+  const scratchRej24xii_11 = (blocks, ariaLabel, caption) => ({
+    type: 'scratch',
+    ariaLabel,
+    caption,
+    blocks
+  });
+
+  const final25Visual = {
+    type: 'group',
+    caption: 'Skrypt w języku Scratch oraz kształt spiralnej gwiazdy (Finał 2025, zad. 1; bez podanych długości odcinków).',
+    items: [
+      {
+        type: 'scratch',
+        ariaLabel: 'Skrypt Scratch: po kliknięciu zielonej flagi idź do x 0 y 0, wyczyść wszystko, przyłóż pisak, ustaw długość na 0, powtórz 15 razy zmień długość o 20, przesuń o długość kroków i obróć w prawo o 144 stopnie, na końcu zatrzymaj wszystko.',
+        caption: 'Skrypt Scratch dla 15 powtórzeń.',
+        blocks: [
+          { kind: 'hat', cat: 'events', text: 'kiedy kliknięto ⚑' },
+          { kind: 'stack', cat: 'motion', text: 'Idź do x: [0] y: [0]' },
+          { kind: 'stack', cat: 'pen', text: 'wyczyść wszystko' },
+          { kind: 'stack', cat: 'pen', text: 'Przyłóż pisak' },
+          { kind: 'stack', cat: 'variables', text: 'ustaw [długość ▾] na [0]' },
+          { kind: 'c-start', cat: 'control', text: 'powtórz [15] razy' },
+          { kind: 'stack', cat: 'variables', text: 'zmień [długość ▾] o [20]' },
+          { kind: 'stack', cat: 'motion', text: 'przesuń o [długość] kroków' },
+          { kind: 'stack', cat: 'motion', text: 'obróć ↻ o [144] stopni' },
+          { kind: 'c-end', cat: 'control' },
+          { kind: 'cap', cat: 'control', text: 'zatrzymaj [wszystko ▾]' }
+        ]
+      },
+      {
+        type: 'svg',
+        viewBox: '0 0 240 240',
+        ariaLabel: 'Spiralna pięcioramienna gwiazda o rosnących ramionach narysowana przez duszka Scratch.',
+        caption: 'Kształt rysowanej spiralnej gwiazdy.',
+        body: [
+          `<polyline points="113.2,118.8 117.4,105.9 125.8,131.7 92.9,107.8 147.1,107.8 92.2,147.7 117.4,70.3 146.8,160.6 58.9,96.8 181.1,96.8 71.3,176.6 117.4,34.6 167.7,189.5 25.0,85.8 215.0,85.8 50.3,205.4" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`,
+          `<circle cx="113.2" cy="118.8" r="4" fill="#c2410c"/>`
+        ].join('')
+      }
+    ]
+  };
+
+  const rej24Venn = {
+    type: 'svg',
+    viewBox: '0 0 420 205',
+    ariaLabel: 'Diagram Venna: dwa zachodzące na siebie zbiory Urządzenia wejściowe (input) oraz Urządzenia wyjściowe (output) ze wspólną częścią pośrodku.',
+    caption: 'Diagram Venna ilustrujący podział na urządzenia wejściowe, wyjściowe oraz wejściowo-wyjściowe (Etap rejonowy I 2024, zad. 7).',
+    body: [
+      `<ellipse cx="145" cy="90" rx="120" ry="68" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="2.5"/>`,
+      `<ellipse cx="275" cy="90" rx="120" ry="68" fill="rgba(180,83,9,0.10)" stroke="#b45309" stroke-width="2.5"/>`,
+      `<text x="95" y="86" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Tylko</text>`,
+      `<text x="95" y="103" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>wejście</text>`,
+      `<text x="210" y="86" text-anchor="middle" font-size="12" font-weight="700" ${svgFont}>Wejście</text>`,
+      `<text x="210" y="102" text-anchor="middle" font-size="12" font-weight="700" ${svgFont}>i wyjście</text>`,
+      `<text x="325" y="86" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Tylko</text>`,
+      `<text x="325" y="103" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>wyjście</text>`,
+      `<text x="145" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8" font-family="'Segoe UI', Inter, Arial, sans-serif">Urządzenia wejściowe (input)</text>`,
+      `<text x="285" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309" font-family="'Segoe UI', Inter, Arial, sans-serif">Urządzenia wyjściowe (output)</text>`
+    ].join('')
+  };
+
+  const rej24Sierpinski = (showP1) => ({
+    type: 'svg',
+    viewBox: '0 0 460 175',
+    wide: true,
+    ariaLabel: showP1
+      ? 'Dywan Sierpińskiego: krok zerowy to czarny kwadrat o boku a=9 (pole P0=81), krok pierwszy ma wycięty środkowy kwadrat (P1=72), krok drugi jest pustym polem do uzupełnienia.'
+      : 'Dywan Sierpińskiego: krok zerowy to czarny kwadrat o boku a=9 (pole P0=81), krok pierwszy ma wycięty środkowy kwadrat (P1=?), krok drugi jest pustym polem.',
+    caption: showP1
+      ? 'Dywan Sierpińskiego dla boku a = 9: krok zerowy (P₀ = 81), krok pierwszy (P₁ = 72) i krok drugi (P₂ = ?).'
+      : 'Dywan Sierpińskiego dla boku a = 9: krok zerowy (P₀ = 81), krok pierwszy (P₁ = ?) i krok drugi.',
+    body: [
+      `<text x="30" y="75" text-anchor="middle" font-size="14" font-weight="700" ${svgFont}>a=9</text>`,
+      `<rect x="52" y="24" width="90" height="90" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>`,
+      `<text x="97" y="138" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Krok zerowy</text>`,
+      `<text x="97" y="156" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>P₀ = 81</text>`,
+      `<rect x="190" y="24" width="90" height="90" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>`,
+      `<rect x="220" y="54" width="30" height="30" fill="#ffffff"/>`,
+      `<text x="235" y="138" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Krok pierwszy</text>`,
+      `<text x="235" y="156" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>${showP1 ? 'P₁ = 72' : 'P₁ = ?'}</text>`,
+      `<rect x="330" y="24" width="90" height="90" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>`,
+      `<text x="375" y="77" text-anchor="middle" font-size="22" font-weight="700" ${svgFont}>?</text>`,
+      `<text x="375" y="138" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Krok drugi</text>`,
+      `<text x="375" y="156" text-anchor="middle" font-size="13" font-weight="600" ${svgFont}>P₂ = ?</text>`
+    ].join('')
+  });
+
+  const crosswordCells = [
+    [2,0],[2,1],[3,1],[4,1],[5,1],[2,2],[5,2],[2,3],[5,3],
+    [0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[2,5]
+  ].map(([c, r]) => `<rect x="${16 + c * 28}" y="${16 + r * 28}" width="28" height="28" fill="#f8fafc" stroke="#334155" stroke-width="2"/>`).join('');
+
+  const rej24Crossword = {
+    type: 'svg',
+    viewBox: '0 0 430 202',
+    wide: true,
+    ariaLabel: 'Siatka krzyżówki binarnej z arkusza: dwa słowa poziome (4-bitowe i 8-bitowe) oraz dwa pionowe (6-bitowe i 4-bitowe).',
+    caption: 'Siatka krzyżówki binarnej z arkusza (Etap rejonowy I 2024, zad. 10 — kontekst układu; w zad. 10.d użyto działania 127 mod 26).',
+    body: [
+      crosswordCells,
+      `<text x="262" y="42" font-size="13" font-weight="700" ${svgFont}>Poziomo:</text>`,
+      `<text x="262" y="62" font-size="12" ${svgFont}>• wiersz górny: 4 bity (99 div 10)</text>`,
+      `<text x="262" y="80" font-size="12" ${svgFont}>• wiersz dolny: 8 bitów (255)</text>`,
+      `<text x="262" y="112" font-size="13" font-weight="700" ${svgFont}>Pionowo:</text>`,
+      `<text x="262" y="132" font-size="12" ${svgFont}>• prawa kolumna: 4 bity (F₁₆)</text>`,
+      `<text x="262" y="150" font-size="12" ${svgFont}>• lewa kolumna: układ 6 pól</text>`
+    ].join('')
+  };
+
+  const rej26_20Tabela = {
+    type: 'image',
+    src: 'img/rej26-20-tabela.png',
+    width: 680,
+    height: 588,
+    alt: 'Tabela MS Excel A1:B9 z kolumnami Kod ucznia i Wynik, w której wyniki 80%, 90% oraz 100% zostały automatycznie wyróżnione na zielono.',
+    caption: 'Tabela wyników uczniów w MS Excel (Etap rejonowy I 2026, zad. 20).'
+  };
+
+  const rej24xii_6Visual = {
+    type: 'image',
+    src: 'img/rej24xii-6-wybory.png',
+    width: 860,
+    height: 526,
+    alt: 'Zrzut ekranu z programu MS Excel: wstążka Wyrównanie, tabela wyników wyborów A1:B6 (Jasiu 8, Małgosia 7, Adam 6, Ewa 5, Łącznie 26) oraz wykres udziałów z etykietą 31% przy Jasiu.',
+    caption: 'Arkusz wyborów klasowych ze wstążką i wykresem (Etap rejonowy XII 2024, zad. 6).'
+  };
+
+  const VISUALS = {
+    ark_rejonowy24_2: {
+      type: 'image',
+      src: 'img/rej24-2-cc.png',
+      width: 600,
+      height: 245,
+      alt: 'Plakietka licencji Creative Commons z symbolami CC, BY, NC oraz SA.',
+      caption: 'Grafika licencji Creative Commons z arkusza (Etap rejonowy I 2024, zad. 2).'
+    },
+    ark_rejonowy24_6_a: {
+      type: 'excel',
+      cols: ['A', 'B'],
+      rows: [
+        { n: 1, cells: ['x', 'y'], header: true },
+        { n: 2, cells: ['1', '1'] },
+        { n: 3, cells: ['2', '0'] },
+        { n: 4, cells: ['3', '1'] },
+        { n: 5, cells: ['4', '0'] },
+        { n: 6, cells: ['5', '1'] }
+      ],
+      activeCell: 'B2',
+      caption: 'Fragment arkusza MS Excel (Etap rejonowy I 2024, zad. 6): dla liczb x w A2:A6 kolumna B zawiera 1 dla nieparzystych i 0 dla parzystych.'
+    },
+    ark_rejonowy24_6_b: {
+      type: 'excel',
+      cols: ['A', 'B'],
+      rows: [
+        { n: 1, cells: ['x', 'y'], header: true },
+        { n: 2, cells: ['1', '1'] },
+        { n: 3, cells: ['2', '0'] },
+        { n: 4, cells: ['3', '1'] },
+        { n: 5, cells: ['4', '0'] },
+        { n: 6, cells: ['5', '1'] },
+        { n: 7, cells: ['6', '0'] },
+        { n: 8, cells: ['7', '1'] },
+        { n: 9, cells: ['8', '0'] },
+        { n: 10, cells: ['9', '1'] }
+      ],
+      caption: 'Przykładowa tabela w MS Excel z zakresem B2:B10 zawierającym wyłącznie zera i jedynki.'
+    },
+    ark_rejonowy24_6_c: {
+      type: 'image',
+      src: 'img/rej24-6-wykres-xy.png',
+      width: 760,
+      height: 301,
+      alt: 'Wykres z arkusza konkursowego pokazujący zależność dwóch serii liczbowych.',
+      caption: 'Przykładowy wykres z arkusza konkursowego (Etap Rejonowy 2024, zad. 6) — porównaj układ punktów i osi.'
+    },
+    ark_rejonowy24_7_a: rej24Venn,
+    ark_rejonowy24_7_b: rej24Venn,
+    ark_rejonowy24_8_a: rej24Sierpinski(false),
+    ark_rejonowy24_8_b: rej24Sierpinski(true),
+    ark_rejonowy24_10_a: rej24Crossword,
+    ark_rejonowy24_10_b: rej24Crossword,
+    ark_rejonowy24_10_c: rej24Crossword,
+    ark_rejonowy24_10_d: rej24Crossword,
+    ark_rejonowy24_15_a: flowRejonowy24_15,
+    ark_rejonowy24_15_b: flowRejonowy24_15,
+    ark_rejonowy24_18: {
+      type: 'image',
+      src: 'img/rej24-18-paski-word-writer.png',
+      width: 900,
+      height: 659,
+      alt: 'Dwa zrzuty pasków narzędzi edytorów tekstu: Microsoft Word oraz LibreOffice Writer z przyciskiem ¶.',
+      caption: 'Paski narzędzi programów Microsoft Word i LibreOffice Writer (Etap rejonowy I 2024, zad. 18).'
+    },
+    ark_final24_4_a: {
+      type: 'image',
+      src: 'img/fin24-4-firefox.png',
+      width: 900,
+      height: 188,
+      alt: 'Pasek adresu przeglądarki Firefox z numerowanymi elementami od 1 do 4.',
+      caption: 'Pasek adresu przeglądarki Firefox (Finał 2024, zad. 4).'
+    },
+    ark_final24_4_b: {
+      type: 'image',
+      src: 'img/fin24-4-firefox.png',
+      width: 900,
+      height: 188,
+      alt: 'Pasek adresu przeglądarki Firefox z numerowanymi elementami od 1 do 4.',
+      caption: 'Pasek adresu przeglądarki Firefox z oznaczeniem połączenia HTTPS (Finał 2024, zad. 4).'
+    },
+    ark_final24_6_b: {
+      type: 'image',
+      src: 'img/fin24-6-zlacza.png',
+      width: 840,
+      height: 155,
+      alt: 'Trzy zdjęcia końcówek kabli i wtyczek komputerowych z arkusza konkursowego.',
+      caption: 'Końcówki kabli z arkusza konkursowego (Finał 2024, zad. 6).'
+    },
+    ark_final24_7_a: flowFinal24_7,
+    ark_final24_7_b: flowFinal24_7,
+    ark_final24_9: {
+      type: 'image',
+      src: 'img/fin24-9-win11-zip.png',
+      width: 680,
+      height: 961,
+      alt: 'Menu kontekstowe systemu Windows 11 dla pliku skompresowanego ZIP.',
+      caption: 'Menu kontekstowe archiwum ZIP w systemie Windows 11 (Finał 2024, zad. 9).'
+    },
+    ark_szkolny24_2: {
+      type: 'image',
+      src: 'img/sz24-2-paint.png',
+      width: 840,
+      height: 484,
+      alt: 'Okno programu Paint z rozwiniętym menu Obróć oraz dwoma symetrycznymi dymkami komiksowymi.',
+      caption: 'Menu Obróć i rysunek dwóch chmurek w programie Paint (Etap szkolny XI 2024, zad. 2).'
+    },
+    ark_szkolny24_3: {
+      type: 'image',
+      src: 'img/sz24-3-tabela.png',
+      width: 860,
+      height: 179,
+      alt: 'Tabela terminów konkursu oraz siatka 9 ikon wyrównania tekstu w komórce.',
+      caption: 'Tabela oraz przyciski wyrównania w komórce (Etap szkolny XI 2024, zad. 3).'
+    },
+    ark_szkolny24_5: {
+      type: 'image',
+      src: 'img/sz24-5-powerpoint-stopka.png',
+      width: 760,
+      height: 99,
+      alt: 'Pasek stanu w stopce programu Microsoft PowerPoint z ikonami widoków (Normalny, Sortowanie slajdów, Widok do czytania, Pokaz slajdów) oraz suwakiem powiększenia.',
+      caption: 'Stopka okna programu Microsoft PowerPoint (Etap szkolny XI 2024, zad. 5).'
+    },
+    ark_szkolny24_13: {
+      type: 'image',
+      src: 'img/sz24-13-zlacza.png',
+      width: 800,
+      height: 249,
+      alt: 'Zdjęcia trzech końcówek kabli wideo i multimedialnych: DVI, HDMI oraz VGA.',
+      caption: 'Złącza DVI, HDMI i VGA z arkusza konkursowego (Etap szkolny XI 2024, zad. 13).'
+    },
+    ark_rejonowy24xii_5: {
+      type: 'image',
+      src: 'img/rej24xii-5-sortowanie.png',
+      width: 900,
+      height: 499,
+      alt: 'Tabela szkół z kolumnami Nazwa szkoły, Powiat i Gmina oraz 3-poziomowe okno Sortuj według.',
+      caption: 'Tabela szkół i 3-poziomowe okno Sortuj według (Etap rejonowy XII 2024, zad. 5).'
+    },
+    ark_rejonowy24xii_6_a: rej24xii_6Visual,
+    ark_rejonowy24xii_6_b: rej24xii_6Visual,
+    ark_rejonowy24xii_6_c: rej24xii_6Visual,
+    ark_rejonowy24xii_11_a: scratchRej24xii_11([
+      { kind: 'hat', cat: 'events', text: 'kiedy kliknięto ⚑' },
+      { kind: 'stack', cat: 'pen', text: 'wyczyść wszystko' },
+      { kind: 'stack', cat: 'pen', text: 'Przyłóż pisak' },
+      { kind: 'stack', cat: 'motion', text: 'Idź do x: [0] y: [0]' },
+      { kind: 'c-start', cat: 'control', text: 'powtórz [5] razy' },
+      { kind: 'stack', cat: 'motion', text: 'przesuń o [100] kroków' },
+      { kind: 'stack', cat: 'motion', text: 'obróć ↻ o [72] stopni' },
+      { kind: 'c-end', cat: 'control' },
+      { kind: 'cap', cat: 'control', text: 'zatrzymaj [wszystko ▾]' }
+    ], 'Skrypt Scratch: po kliknięciu zielonej flagi wyczyść wszystko, przyłóż pisak, idź do x 0 y 0, powtórz 5 razy przesuń o 100 kroków i obróć w prawo o 72 stopnie, zatrzymaj wszystko.', 'Skrypt Scratch z obrotem o 72° (Etap rejonowy XII 2024, zad. 11).'),
+    ark_rejonowy24xii_11_b: scratchRej24xii_11([
+      { kind: 'hat', cat: 'events', text: 'kiedy kliknięto ⚑' },
+      { kind: 'stack', cat: 'pen', text: 'wyczyść wszystko' },
+      { kind: 'stack', cat: 'pen', text: 'Przyłóż pisak' },
+      { kind: 'stack', cat: 'motion', text: 'Idź do x: [0] y: [0]' },
+      { kind: 'c-start', cat: 'control', text: 'powtórz [5] razy' },
+      { kind: 'stack', cat: 'motion', text: 'przesuń o [100] kroków' },
+      { kind: 'stack', cat: 'motion', text: 'obróć ↻ o [144] stopni' },
+      { kind: 'c-end', cat: 'control' },
+      { kind: 'cap', cat: 'control', text: 'zatrzymaj [wszystko ▾]' }
+    ], 'Skrypt Scratch: po kliknięciu zielonej flagi wyczyść wszystko, przyłóż pisak, idź do x 0 y 0, powtórz 5 razy przesuń o 100 kroków i obróć w prawo o 144 stopnie, zatrzymaj wszystko.', 'Skrypt Scratch z obrotem o 144° (Etap rejonowy XII 2024, zad. 11).'),
+    ark_rejonowy24xii_11_c: scratchRej24xii_11([
+      { kind: 'hat', cat: 'events', text: 'kiedy kliknięto ⚑' },
+      { kind: 'stack', cat: 'pen', text: 'wyczyść wszystko' },
+      { kind: 'stack', cat: 'pen', text: 'Przyłóż pisak' },
+      { kind: 'stack', cat: 'motion', text: 'Idź do x: [0] y: [0]' },
+      { kind: 'c-start', cat: 'control', text: 'powtórz [5] razy' },
+      { kind: 'stack', cat: 'motion', text: 'przesuń o [100] kroków' },
+      { kind: 'stack', cat: 'motion', text: 'przesuń o [-100] kroków' },
+      { kind: 'stack', cat: 'motion', text: 'obróć ↻ o [72] stopni' },
+      { kind: 'c-end', cat: 'control' },
+      { kind: 'cap', cat: 'control', text: 'zatrzymaj [wszystko ▾]' }
+    ], 'Skrypt Scratch: po kliknięciu zielonej flagi wyczyść wszystko, przyłóż pisak, idź do x 0 y 0, powtórz 5 razy przesuń o 100 kroków, przesuń o -100 kroków i obróć w prawo o 72 stopnie, zatrzymaj wszystko.', 'Skrypt Scratch z ruchami 100 i -100 kroków (Etap rejonowy XII 2024, zad. 11).'),
+    ark_rejonowy24xii_12: {
+      type: 'image',
+      src: 'img/rej24xii-12-xfd.png',
+      width: 720,
+      height: 627,
+      alt: 'Prawy dolny róg arkusza Excel z zaznaczoną ostatnią komórką XFD1048576 i widocznymi kolumnami XFB, XFC, XFD.',
+      caption: 'Prawy dolny róg arkusza z komórką XFD1048576 (Etap rejonowy XII 2024, zad. 12).'
+    },
+    ark_rejonowy24xii_15: {
+      type: 'image',
+      src: 'img/rej24xii-15-html-tabela.png',
+      width: 860,
+      height: 290,
+      alt: 'Zrzut ekranu z przeglądarki przedstawiający tabelę HTML: pierwszy wiersz z nagłówkiem Wojewódzki Konkurs z Informatyki rozciągniętym nad trzema kolumnami etap szkolny, etap rejonowy i finał wojewódzki.',
+      caption: 'Wygląd tabeli HTML w przeglądarce (Etap rejonowy XII 2024, zad. 15).'
+    },
+    ark_final25_1_a: final25Visual,
+    ark_final25_1_b: final25Visual,
+    ark_final25_2: {
+      type: 'image',
+      src: 'img/fin25-2-ikony-sieci.png',
+      width: 760,
+      height: 115,
+      alt: 'Trzy ikony łączności z paska stanu smartfona z arkusza konkursowego.',
+      caption: 'Ikony połączeń sieciowych na smartfonie (Finał 2025, zad. 2).'
+    },
+    ark_final25_8: {
+      type: 'svg',
+      viewBox: '0 0 540 165',
+      wide: true,
+      ariaLabel: 'Trzy pierwsze kroki drzewa Pitagorasa: poziom 1 ma 1 kwadrat, poziom 2 dodaje 2 obrócone kwadraty, poziom 3 dodaje kolejne 4 mniejsze kwadraty.',
+      caption: 'Pierwsze trzy poziomy drzewa Pitagorasa: 1, potem +2, potem +4 nowe kwadraty (Finał 2025, zad. 8).',
+      body: [
+        `<polygon points="58.0,132.0 92.0,132.0 92.0,98.0 58.0,98.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>`,
+        `<text x="75" y="152" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Poziom 1 (1)</text>`,
+        `<polygon points="218.0,132.0 252.0,132.0 252.0,98.0 218.0,98.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>`,
+        `<polygon points="218.0,98.0 235.0,81.0 218.0,64.0 201.0,81.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>`,
+        `<polygon points="235.0,81.0 252.0,98.0 269.0,81.0 252.0,64.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>`,
+        `<text x="235" y="152" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Poziom 2 (+2)</text>`,
+        `<polygon points="413.0,132.0 447.0,132.0 447.0,98.0 413.0,98.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>`,
+        `<polygon points="413.0,98.0 430.0,81.0 413.0,64.0 396.0,81.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>`,
+        `<polygon points="396.0,81.0 396.0,64.0 379.0,64.0 379.0,81.0" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>`,
+        `<polygon points="396.0,64.0 413.0,64.0 413.0,47.0 396.0,47.0" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>`,
+        `<polygon points="430.0,81.0 447.0,98.0 464.0,81.0 447.0,64.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>`,
+        `<polygon points="447.0,64.0 464.0,64.0 464.0,47.0 447.0,47.0" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>`,
+        `<polygon points="464.0,64.0 464.0,81.0 481.0,81.0 481.0,64.0" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>`,
+        `<text x="430" y="152" text-anchor="middle" font-size="13" font-weight="700" ${svgFont}>Poziom 3 (+4)</text>`
+      ].join('')
+    },
+    ark_szkolny25_6: {
+      type: 'image',
+      src: 'img/sz25-6-scratch-kierunek.png',
+      width: 760,
+      height: 965,
+      alt: 'Scena programu Scratch z duszkiem kotem, współrzędnymi oraz otwartą tarczą kierunku ustawioną na 90 (strzałka w prawo).',
+      caption: 'Ustawienia kierunku duszka w programie Scratch (Etap szkolny XI 2025, zad. 6).'
+    },
+    ark_szkolny25_10: {
+      type: 'image',
+      src: 'img/sz25-10-klawisze.png',
+      width: 680,
+      height: 330,
+      alt: 'Zdjęcie dwóch klawiszy na klawiaturze: po lewej klawisz Windows, po prawej klawisz menu kontekstowego.',
+      caption: 'Klawisz Windows oraz klawisz menu kontekstowego (Etap szkolny XI 2025, zad. 10).'
+    },
+    ark_szkolny25_13: {
+      type: 'image',
+      src: 'img/sz25-13-pole-nazwy.png',
+      width: 720,
+      height: 276,
+      alt: 'Fragment arkusza MS Excel z podpowiedzią „Pole nazwy” po lewej stronie paska formuły.',
+      caption: 'Pole nazwy po lewej stronie paska formuły w MS Excel (Etap szkolny XI 2025, zad. 13).'
+    },
+    ark_szkolny25_14_a: flowSzkolny25_14,
+    ark_szkolny25_14_b: flowSzkolny25_14,
+    ark_szkolny25_15: {
+      type: 'image',
+      src: 'img/sz25-15-intel-inside.png',
+      width: 500,
+      height: 499,
+      alt: 'Naklejka „intel inside” z symbolami zarejestrowanego znaku towarowego ® oraz znaku towarowego ™.',
+      caption: 'Naklejka „intel inside” z symbolami ® i ™ (Etap szkolny XI 2025, zad. 15).'
+    },
+    ark_rejonowy26_7_a: {
+      type: 'excel',
+      cols: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+      rows: [
+        { n: 1, cells: ['7', ':', '2', '=', '3', 'reszty', '1'] }
+      ],
+      highlight: ['E1', 'G1'],
+      caption: 'Wiersz 1 arkusza MS Excel (Etap rejonowy I 2026, zad. 7): dzielenie A1 przez C1, iloraz całkowity w E1 i reszta w G1.'
+    },
+    ark_rejonowy26_7_b: {
+      type: 'excel',
+      cols: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+      rows: [
+        { n: 1, cells: ['7', ':', '2', '=', '3', 'reszty', '1'] }
+      ],
+      highlight: ['E1', 'G1'],
+      caption: 'Wiersz 1 arkusza MS Excel (Etap rejonowy I 2026, zad. 7): reszta z dzielenia A1 przez C1 w komórce G1.'
+    },
+    ark_rejonowy26_12: {
+      type: 'image',
+      src: 'img/rej26-12-kable.png',
+      width: 780,
+      height: 377,
+      alt: 'Symbole połączeń bezprzewodowych oraz zdjęcia czterech końcówek kabli z arkusza konkursowego.',
+      caption: 'Symbole połączeń bezprzewodowych i końcówki przewodów (Etap rejonowy I 2026, zad. 12).'
+    },
+    ark_rejonowy26_14_a: flowRejonowy26_14,
+    ark_rejonowy26_14_b: flowRejonowy26_14,
+    ark_rejonowy26_16: {
+      type: 'excel',
+      cols: ['T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'AA', 'AB'],
+      rows: [
+        { n: 1, cells: ['20', '21', '22', '23', '24', '25', '26', '27', '28'] }
+      ],
+      highlight: ['Z1', 'AA1'],
+      caption: 'Fragment pierwszego wiersza arkusza MS Excel z przejściem od kolumny Z do AA (Etap rejonowy I 2026, zad. 16).'
+    },
+    ark_rejonowy26_17: {
+      type: 'image',
+      src: 'img/rej26-17-ikony-programy.png',
+      width: 880,
+      height: 210,
+      alt: 'Dziewięć ikon programów komputerowych i systemów operacyjnych oznaczonych numerami rzymskimi I–IX.',
+      caption: 'Ikony programów i systemów operacyjnych (Etap rejonowy I 2026, zad. 17).'
+    },
+    ark_rejonowy26_20_a: rej26_20Tabela,
+    ark_rejonowy26_20_b: {
+      type: 'group',
+      caption: 'Tabela wyników uczniów oraz rozwinięte menu „Filtry tekstu” w MS Excel (Etap rejonowy I 2026, zad. 20).',
+      items: [
+        rej26_20Tabela,
+        {
+          type: 'image',
+          src: 'img/rej26-20-filtr.png',
+          width: 760,
+          height: 528,
+          alt: 'Rozwinięte menu filtrowania kolumny Kod ucznia w MS Excel z podmenu Filtry tekstu: Równa się, Nie równa się, Zaczyna się od, Kończy się na, Zawiera, Nie zawiera.',
+          caption: 'Menu „Filtry tekstu” w MS Excel.'
+        }
+      ]
+    },
+    ark_final26_5_a: flowFinal26_5(false),
+    ark_final26_5_b: flowFinal26_5(true),
+    ark_final26_5_c: flowFinal26_5(false),
+    ark_final26_7: {
+      type: 'excel',
+      cols: ['A', 'B'],
+      rows: [
+        { n: 1, cells: ['95', 'Laureat'] },
+        { n: 2, cells: ['90', 'Laureat'] },
+        { n: 3, cells: ['75', 'Finalista'] },
+        { n: 4, cells: ['50', 'Finalista'] },
+        { n: 5, cells: ['45', 'Uczestnik'] }
+      ],
+      caption: 'Fragment arkusza MS Excel z przykładowymi punktami w kolumnie A oraz oczekiwanym tytułem w kolumnie B.'
+    }
+  };
+
+  for (const item of tasks) {
+    if (VISUALS[item.id]) item.visual = VISUALS[item.id];
+  }
 
   window.KURATORYJNY_2024_2026 = { stages, tasks };
 })();

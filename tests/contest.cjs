@@ -1,6 +1,5 @@
 /* Test merytoryczny danych oraz przejścia ucznia w przeglądarce.
- * Uruchom serwer repozytorium i: node tests/contest.cjs
- * BASE_URL domyślnie http://127.0.0.1:4239, BROWSER_EXE opcjonalnie Edge. */
+ * Uruchom: node tests/contest.cjs (lub z BASE_URL / BROWSER_EXE). */
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -32,6 +31,94 @@ for (const q of tasks) {
     assert.equal(new Set(q.options).size, q.options.length, q.id);
   } else assert.ok(q.accepted.length && q.accepted.every(a => a.length));
 }
+
+// Walidacja statyczna pól item.visual dla całej bazy 214 zadań
+const VALID_VISUAL_TYPES = new Set(['image', 'excel', 'scratch', 'svg', 'group']);
+const seenSvgIds = new Set();
+const visualTypesFound = new Set();
+
+function collectVisualTypes(visual, out = new Set()) {
+  if (!visual) return out;
+  out.add(visual.type);
+  if (visual.type === 'group' && Array.isArray(visual.items)) {
+    for (const sub of visual.items) collectVisualTypes(sub, out);
+  }
+  return out;
+}
+
+function validateVisualEntry(qid, visual, isTopLevel = true) {
+  assert.ok(visual && typeof visual === 'object', `${qid}: visual musi być obiektem`);
+  assert.ok(VALID_VISUAL_TYPES.has(visual.type), `${qid}: nieprawidłowy visual.type: ${visual.type}`);
+  visualTypesFound.add(visual.type);
+  if (isTopLevel) {
+    assert.ok(typeof visual.caption === 'string' && visual.caption.trim().length > 0, `${qid}: wymagany niepusty visual.caption`);
+  } else {
+    assert.notEqual(visual.type, 'group', `${qid}: niedozwolone zagnieżdżenie group w group`);
+  }
+
+  if (visual.type === 'image') {
+    assert.ok(typeof visual.alt === 'string' && visual.alt.trim().length > 0, `${qid}: wymagany niepusty visual.alt`);
+    assert.match(String(visual.src || ''), /^img\/[a-z0-9-]+\.(png|jpg|jpeg|svg)$/, `${qid}: nieprawidłowa ścieżka visual.src: ${visual.src}`);
+    const imgPath = path.join(root, 'konkursy', visual.src);
+    assert.ok(fs.existsSync(imgPath) && fs.statSync(imgPath).size > 0, `${qid}: brak pliku obrazu ${visual.src}`);
+    assert.ok(Number.isFinite(visual.width) && visual.width > 0, `${qid}: wymagana dodatnia szerokość image.width`);
+    assert.ok(Number.isFinite(visual.height) && visual.height > 0, `${qid}: wymagana dodatnia wysokość image.height`);
+  } else if (visual.type === 'svg') {
+    assert.ok(typeof visual.ariaLabel === 'string' && visual.ariaLabel.trim().length > 0, `${qid}: wymagany niepusty visual.ariaLabel dla svg`);
+    assert.ok(typeof visual.viewBox === 'string' && visual.viewBox.trim().length > 0, `${qid}: wymagany visual.viewBox`);
+    assert.ok(typeof visual.body === 'string' && visual.body.trim().length > 0, `${qid}: wymagany niepusty visual.body`);
+    assert.ok(!/<script/i.test(visual.body), `${qid}: niedozwolony <script w visual.body`);
+    assert.ok(!/\bon[a-z0-9_]+\s*=/i.test(visual.body), `${qid}: niedozwolony atrybut on*= w visual.body`);
+    assert.ok(!/javascript\s*:/i.test(visual.body), `${qid}: niedozwolone javascript: w visual.body`);
+    const localIds = new Set();
+    for (const match of visual.body.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)) {
+      const idVal = match[1];
+      assert.notEqual(idVal, 'arrow', `${qid}: niedozwolone wspólne id="arrow" w SVG`);
+      assert.ok(!localIds.has(idVal), `${qid}: zduplikowane id="${idVal}" w jednym SVG`);
+      assert.ok(!seenSvgIds.has(idVal), `${qid}: kolizja id="${idVal}" między zadaniami SVG`);
+      localIds.add(idVal);
+      seenSvgIds.add(idVal);
+    }
+  } else if (visual.type === 'scratch') {
+    assert.ok(typeof visual.ariaLabel === 'string' && visual.ariaLabel.trim().length > 0, `${qid}: wymagany niepusty visual.ariaLabel dla scratch`);
+    assert.ok(Array.isArray(visual.blocks) && visual.blocks.length > 0, `${qid}: wymagana niepusta tablica blocks w scratch`);
+    for (const block of visual.blocks) {
+      assert.ok(block && typeof block.kind === 'string' && block.kind.length > 0, `${qid}: blok scratch bez kind`);
+      assert.ok(typeof block.cat === 'string' && block.cat.length > 0, `${qid}: blok scratch bez cat`);
+      if (block.kind !== 'c-end') {
+        assert.ok(typeof block.text === 'string' && block.text.trim().length > 0, `${qid}: blok scratch bez tekstu`);
+      }
+    }
+  } else if (visual.type === 'excel') {
+    assert.ok(Array.isArray(visual.cols) && visual.cols.length > 0, `${qid}: wymagane kolumny excel.cols`);
+    assert.ok(Array.isArray(visual.rows) && visual.rows.length > 0, `${qid}: wymagane wiersze excel.rows`);
+    for (const row of visual.rows) {
+      assert.ok(row && row.n !== undefined && Array.isArray(row.cells) && row.cells.length > 0, `${qid}: nieprawidłowy wiersz excel`);
+    }
+  } else if (visual.type === 'group') {
+    assert.ok(Array.isArray(visual.items) && visual.items.length >= 2, `${qid}: group musi zawierać co najmniej 2 elementy`);
+    for (const sub of visual.items) validateVisualEntry(qid, sub, false);
+  }
+}
+
+const visualTasks = all.filter(q => Boolean(q.visual));
+for (const q of visualTasks) validateVisualEntry(q.id, q.visual, true);
+
+// Pokrycie wszystkich 4 kategorii wizualnych (schematy blokowe, Scratch, Excel, zdjęcia/ilustracje)
+assert.ok(visualTasks.some(q => q.cat === 'algo' && collectVisualTypes(q.visual).has('svg')), 'Brak schematów blokowych SVG w kategorii algo');
+assert.ok(visualTypesFound.has('scratch'), 'Brak zadań z blokami Scratch (type: scratch)');
+assert.ok(visualTypesFound.has('excel'), 'Brak zadań z tabelami Excel (type: excel)');
+assert.ok(visualTypesFound.has('image'), 'Brak zadań ze zdjęciami/zrzutami ekranu (type: image)');
+assert.ok(visualTasks.some(q => ['hw', 'app', 'logic'].includes(q.cat) && (collectVisualTypes(q.visual).has('image') || collectVisualTypes(q.visual).has('svg'))), 'Brak materiałów wizualnych w kategorii zdjęć/diagramów');
+
+// Wyjątki wyłączone z automatu graficznego oraz zachowanie istniejących siatek 2026
+assert.equal(all.find(q => q.id === 'rej22_18')?.visual, undefined, 'rej22_18 nie może mieć sprzecznej grafiki zegara');
+assert.equal(all.find(q => q.id === 'ark_szkolny24_6')?.visual, undefined, 'ark_szkolny24_6 nie może mieć sprzecznego zrzutu listy');
+for (const gridId of ['ark_rejonowy26_10_b', 'ark_rejonowy26_10_c']) {
+  const item = all.find(q => q.id === gridId);
+  assert.ok(item && (item.visual || /<figure class="task-figure">/.test(item.q)), `${gridId} musi zachować swoją ilustrację`);
+}
+
 const answer = id => tasks.find(q => q.id === `ark_${id}`)?.accepted?.[0];
 const expected = (id, value) => assert.equal(answer(id), String(value), id);
 expected('rejonowy24_8_a', 9*9*8/9);
@@ -63,16 +150,63 @@ assert.equal(distances.filter(d=>d===64).length,4);
 expected('rejonowy26_14_a', (45).toString(2));
 expected('final26_4_a', Math.floor(0xFE/0xD).toString(2));
 expected('final26_4_b', (0xCB%0xA).toString(2));
-console.log('Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID; obliczenia poprawne.');
+console.log(`Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID, ${visualTasks.length} zadań z visual; obliczenia poprawne.`);
+
+async function resolveBaseUrl() {
+  if (process.env.BASE_URL) {
+    return { base: process.env.BASE_URL.replace(/\/$/, ''), server: null };
+  }
+  for (const candidate of ['http://127.0.0.1:4239/informatyka', 'http://127.0.0.1:4239']) {
+    try {
+      const res = await fetch(`${candidate}/konkursy/kuratoryjny-trener.html`, { signal: AbortSignal.timeout(800) });
+      if (res.ok) return { base: candidate, server: null };
+    } catch {}
+  }
+  const { startServer } = await import('../scripts/serve.mjs');
+  const server = await startServer(0);
+  return { base: server.url.replace(/\/$/, ''), server };
+}
+
+function resolveBrowserExe() {
+  if (process.env.BROWSER_EXE) return process.env.BROWSER_EXE;
+  try {
+    const pwExe = chromium.executablePath();
+    if (pwExe && fs.existsSync(pwExe)) return pwExe;
+  } catch {}
+  if (process.platform === 'win32' && process.env.LOCALAPPDATA) {
+    const pwRoot = path.join(process.env.LOCALAPPDATA, 'ms-playwright');
+    if (fs.existsSync(pwRoot)) {
+      for (const dir of fs.readdirSync(pwRoot)) {
+        if (!dir.startsWith('chromium_headless_shell-')) continue;
+        for (const sub of ['chrome-headless-shell-win64', 'chrome-win']) {
+          const candidate = path.join(pwRoot, dir, sub, 'chrome-headless-shell.exe');
+          if (fs.existsSync(candidate)) return candidate;
+        }
+      }
+    }
+    const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+    if (fs.existsSync(edge)) return edge;
+  }
+  return undefined;
+}
 
 (async () => {
-  const base = (process.env.BASE_URL || 'http://127.0.0.1:4239').replace(/\/$/, '');
-  const browser = await chromium.launch({headless:true, ...(process.env.BROWSER_EXE ? {executablePath:process.env.BROWSER_EXE} : {})});
+  const { base, server } = await resolveBaseUrl();
+  const executablePath = resolveBrowserExe();
+  const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
   try {
-    const context = await browser.newContext({viewport:{width:1366,height:900}});
+    const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+    const pageErrors = [];
+    const consoleErrors = [];
+    const failedRequests = [];
+    const attachMonitor = p => {
+      p.on('pageerror', e => pageErrors.push(e.message));
+      p.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
+      p.on('response', res => { if (res.status() >= 400) failedRequests.push(`${res.status()} ${res.url()}`); });
+      p.on('requestfailed', req => failedRequests.push(`FAILED ${req.url()} (${req.failure()?.errorText || 'unknown'})`));
+    };
+    context.on('page', attachMonitor);
     const page = await context.newPage();
-    const errors = [];
-    page.on('pageerror',e=>errors.push(e.message));
     const key = 'inf_pruszcz_konkurs_kuratoryjny_v1';
     // Istniejący postęp i brudnopis muszą przetrwać rozszerzenie bazy,
     // ale przed wyborem ucznia brudnopis musi pozostać ukryty w oknie wyboru sesji.
@@ -108,6 +242,169 @@ console.log('Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID; obliczenia po
     assert.equal(await page.locator('#bank-list .question-card').count(),tasks.filter(q=>q.stage==='final26'&&q.cat==='bin').length);
     await page.locator('[data-cat="all"]').click();
     await page.locator('[data-stage="all"]').click();
+
+    // Weryfikacja wszystkich zadań wizualnych (visual + istniejące ark_rejonowy26_10_b/c)
+    const visualIdsToVerify = [...new Set([...visualTasks.map(q => q.id), 'ark_rejonowy26_10_b', 'ark_rejonowy26_10_c'])];
+    for (const qid of visualIdsToVerify) {
+      const q = all.find(item => item.id === qid);
+      const card = page.locator(`[data-qid="${qid}"]`);
+      await card.scrollIntoViewIfNeeded();
+      const figCount = await card.locator('.task-figure').count();
+      assert.ok(figCount >= 1, `${qid}: brak .task-figure w DOM`);
+      const capTexts = await card.locator('.task-figure figcaption').allTextContents();
+      assert.ok(capTexts.some(t => t.trim().length > 0), `${qid}: brak lub pusty <figcaption>`);
+
+      const types = collectVisualTypes(q?.visual);
+      if (!q?.visual && (qid === 'ark_rejonowy26_10_b' || qid === 'ark_rejonowy26_10_c')) {
+        types.add('svg');
+      }
+      if (types.has('group')) {
+        assert.ok(await card.locator('.task-figure .task-figure-group').count() >= 1, `${qid}: brak .task-figure-group`);
+      }
+      if (types.has('image')) {
+        await card.locator('.task-figure img').evaluateAll(async imgs => {
+          if (!imgs.length) throw new Error('Brak elementu <img>');
+          for (const img of imgs) {
+            if (!img.complete) {
+              await new Promise((resolve, reject) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', () => reject(new Error('Błąd ładowania obrazu: ' + img.getAttribute('src'))), { once: true });
+              });
+            }
+            await img.decode().catch(() => {});
+            if (!img.complete || img.naturalWidth <= 0) {
+              throw new Error('Obraz niezaładowany lub naturalWidth === 0: ' + img.getAttribute('src'));
+            }
+          }
+        });
+      }
+      if (types.has('svg') || types.has('scratch')) {
+        const svgMetrics = await card.locator('.task-figure svg').evaluateAll(svgs =>
+          svgs.map(svg => {
+            const r = svg.getBoundingClientRect();
+            return { w: r.width, h: r.height, ariaLabel: svg.getAttribute('aria-label') || '' };
+          })
+        );
+        assert.ok(svgMetrics.length >= 1, `${qid}: brak elementu <svg>`);
+        for (const m of svgMetrics) {
+          assert.ok(m.w > 0 && m.h > 0, `${qid}: <svg> ma zerowe wymiary (${m.w}x${m.h})`);
+          assert.ok(m.ariaLabel.trim().length > 0, `${qid}: <svg> bez aria-label`);
+        }
+      }
+      if (types.has('excel')) {
+        const wrapMetrics = await card.locator('.task-figure .task-table-wrap').evaluateAll(wraps =>
+          wraps.map(w => ({
+            tabindex: w.getAttribute('tabindex'),
+            role: w.getAttribute('role'),
+            ariaLabel: w.getAttribute('aria-label') || ''
+          }))
+        );
+        assert.ok(wrapMetrics.length >= 1, `${qid}: brak .task-table-wrap`);
+        for (const w of wrapMetrics) {
+          assert.equal(w.tabindex, '0', `${qid}: .task-table-wrap musi mieć tabindex="0"`);
+          assert.equal(w.role, 'region', `${qid}: .task-table-wrap musi mieć role="region"`);
+          assert.ok(w.ariaLabel.trim().length > 0, `${qid}: .task-table-wrap musi mieć niepusty aria-label`);
+        }
+        const tableMetrics = await card.locator('.task-figure .task-table-wrap table.excel-grid').evaluateAll(tables =>
+          tables.map(t => {
+            const r = t.getBoundingClientRect();
+            return { w: r.width, h: r.height, rows: t.querySelectorAll('tr').length, cells: t.querySelectorAll('th, td').length };
+          })
+        );
+        assert.ok(tableMetrics.length >= 1, `${qid}: brak tabeli .excel-grid w .task-table-wrap`);
+        for (const t of tableMetrics) {
+          assert.ok(t.w > 0 && t.h > 0 && t.rows > 0 && t.cells > 0, `${qid}: tabela .excel-grid nie wyrenderowała się poprawnie`);
+        }
+      }
+    }
+
+    // Regresje antyspoilerowe na wyrenderowanym .task-figure (tekst SVG, aria-label, figcaption)
+    const getRenderedFigureText = async qid => page.locator(`[data-qid="${qid}"] .task-figure`).evaluateAll(figs =>
+      figs.map(fig => {
+        const aria = [...fig.querySelectorAll('[aria-label]')].map(el => el.getAttribute('aria-label') || '');
+        const captions = [...fig.querySelectorAll('figcaption')].map(el => el.textContent || '');
+        const svgTexts = [...fig.querySelectorAll('svg text, svg tspan')].map(el => el.textContent || '');
+        return [fig.textContent || '', ...aria, ...captions, ...svgTexts].join('\n');
+      }).join('\n')
+    );
+    const figText8a = await getRenderedFigureText('ark_rejonowy24_8_a');
+    assert.ok(!figText8a.includes('72'), 'ark_rejonowy24_8_a: .task-figure nie może zdradzać odpowiedzi 72');
+    const figText8b = await getRenderedFigureText('ark_rejonowy24_8_b');
+    assert.ok(!figText8b.includes('64'), 'ark_rejonowy24_8_b: .task-figure nie może zdradzać odpowiedzi 64');
+    const figText5b = await getRenderedFigureText('ark_final26_5_b');
+    assert.ok(!/2\s*\*\s*x/i.test(figText5b), 'ark_final26_5_b: .task-figure nie może zdradzać 2 * x');
+
+    // Kontrola układu, dostępności (axe-core WCAG 2.1 AA) i braku poziomego przewijania
+    // na 1366x900 (jasny + ciemny) oraz 390x844 (jasny + SPE)
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    const waitTransitions = () => page.evaluate(() => Promise.race([
+      Promise.all(document.getAnimations().filter(a => a.playState === 'running').map(a => a.finished.catch(() => {}))),
+      new Promise(resolve => setTimeout(resolve, 400))
+    ]));
+    const assertAxeClean = async label => {
+      await waitTransitions();
+      const violations = await page.evaluate(async () => {
+        const res = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+        return res.violations
+          .filter(v => v.impact === 'critical' || v.impact === 'serious')
+          .map(v => `${v.id} (${v.impact}): ${v.nodes.map(n => n.target.join(' ')).join(', ')}`);
+      });
+      assert.deepEqual(violations, [], `${label}: krytyczne/poważne naruszenia axe-core WCAG 2.1 AA`);
+    };
+    const assertNoOverflow = async label => {
+      const metrics = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      }));
+      assert.ok(metrics.scrollWidth <= metrics.innerWidth + 1, `${label}: poziome przelewanie (${metrics.scrollWidth} > ${metrics.innerWidth})`);
+    };
+
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.locator('.hero-card').scrollIntoViewIfNeeded();
+    await assertNoOverflow('1366x900 light');
+
+    // 1366x900 dark mode
+    await page.locator('#theme').click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('dark')), true, 'Tryb ciemny nie został włączony');
+    await waitTransitions();
+    await assertNoOverflow('1366x900 dark');
+    await assertAxeClean('1366x900 dark');
+
+    // 390x844 light mode
+    await page.locator('#theme').click();
+    assert.equal(await page.evaluate(() => document.body.classList.contains('dark')), false, 'Tryb jasny nie został przywrócony');
+    await waitTransitions();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await assertNoOverflow('390x844 light');
+
+    // 390x844 SPE mode (spe-font + data-spe-scale="130" + spe-spacing)
+    await page.locator('#spe-comfort-toggle').scrollIntoViewIfNeeded();
+    await page.locator('#spe-comfort-toggle').click();
+    await page.locator('#spe-comfort-panel').waitFor({ state: 'visible' });
+    await page.locator('#spe-opt-font').check();
+    await page.locator('[data-spe-scale-btn="130"]').click();
+    await page.locator('#spe-opt-spacing').check();
+    await page.locator('#spe-comfort-panel .spe-panel-close').click();
+    assert.equal(await page.evaluate(() =>
+      document.body.classList.contains('spe-font') &&
+      document.documentElement.dataset.speScale === '130' &&
+      document.body.classList.contains('spe-spacing')
+    ), true, 'Nie udało się włączyć pełnego trybu SPE');
+    for (const qid of visualIdsToVerify) {
+      await page.locator(`[data-qid="${qid}"]`).scrollIntoViewIfNeeded();
+    }
+    await waitTransitions();
+    await assertNoOverflow('390x844 SPE');
+    await assertAxeClean('390x844 SPE');
+
+    // Przywrócenie domyślnych ustawień SPE oraz widoku desktop przed testami punktacji
+    await page.locator('#spe-comfort-toggle').scrollIntoViewIfNeeded();
+    await page.locator('#spe-comfort-toggle').click();
+    await page.locator('#spe-comfort-panel').waitFor({ state: 'visible' });
+    await page.locator('#spe-opt-reset').click();
+    await page.locator('#spe-comfort-panel .spe-panel-close').click();
+    await page.setViewportSize({ width: 1366, height: 900 });
+
     // Dla każdego nowego zadania: błąd daje wskazówkę; odkrycie nie daje punktów;
     // poprawna odpowiedź zalicza raz, także po ponownym kliknięciu.
     const check = await page.evaluate(({tasks,key})=>{
@@ -179,7 +476,12 @@ console.log('Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID; obliczenia po
     assert.match(await page.locator('#bank-description').textContent(),/214 ćwiczeń/);
     await page.locator('.back-link').click();
     await portalCard.waitFor();
-    assert.deepEqual(errors,[]);
-    console.log('Przeglądarka: filtry, PDF-y, 152 odpowiedzi i wskazówki, punkty, F5, stary postęp, generator, trening i widok 390 px — OK.');
-  } finally {await browser.close();}
+    assert.deepEqual(pageErrors, [], `Błędy JS (pageerror): ${pageErrors.join(' | ')}`);
+    assert.deepEqual(consoleErrors, [], `Błędy konsoli: ${consoleErrors.join(' | ')}`);
+    assert.deepEqual(failedRequests, [], `Nieudane żądania sieciowe: ${failedRequests.join(' | ')}`);
+    console.log(`Przeglądarka: filtry, PDF-y, ${visualIdsToVerify.length} grafik/tabel/SVG, 152 odpowiedzi i wskazówki, punkty, F5, stary postęp, generator, trening, 1366/390 px, dark i SPE — OK.`);
+  } finally {
+    await browser.close();
+    if (server) await server.close();
+  }
 })().catch(e=>{console.error(e);process.exitCode=1;});

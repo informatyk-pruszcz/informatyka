@@ -325,9 +325,29 @@
     .source-library li { margin: 6px 0; font-size: .88rem; }
     .source-library p { margin-top: 12px; font-size: .86rem; }
     .task-note { margin: 12px 0; padding: 12px; background: var(--primary-soft); color: #1e3a8a; border-radius: 10px; font-size: .9rem; font-weight: 500; }
-    .task-figure { margin: 14px 0; padding: 12px; background: #fff; color: #0f172a; border: 1px solid var(--border); border-radius: 12px; }
-    .task-figure svg { display: block; width: min(100%, 360px); height: auto; margin: auto; }
-    .task-figure figcaption { font-size: .83rem; font-weight: 500; }
+    .task-figure { margin: 14px 0; padding: 12px; background: #ffffff; color: #0f172a; border: 1px solid var(--border); border-radius: 12px; max-width: 100%; }
+    .task-figure img { display: block; max-width: 100%; width: auto; height: auto; margin: 0 auto; border-radius: 8px; }
+    .task-figure svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+    .task-figure--wide svg { max-width: 560px; }
+    .task-figure-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: center; }
+    .task-figure-group > * { min-width: 0; }
+    .task-figure-item { min-width: 0; }
+    .task-subcaption { margin-top: 6px; font-size: 0.8rem; color: #334155; text-align: center; }
+    .task-table-wrap { overflow-x: auto; max-width: 100%; }
+    .task-table-wrap:focus-visible { outline: 3px solid var(--focus, #2563eb); outline-offset: 2px; border-radius: 6px; }
+    .excel-formula-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-family: 'Consolas', monospace; font-size: 0.84rem; color: #0f172a; }
+    .excel-name-box { border: 1px solid #cbd5e1; background: #f8fafc; padding: 3px 8px; border-radius: 4px; font-weight: 700; min-width: 52px; text-align: center; flex-shrink: 0; }
+    .excel-fx-label { font-style: italic; font-weight: 700; color: #475569; padding: 0 2px; flex-shrink: 0; }
+    .excel-fx-box { flex: 1; min-width: 0; border: 1px solid #cbd5e1; background: #ffffff; padding: 3px 8px; border-radius: 4px; overflow-x: auto; white-space: nowrap; text-align: left; }
+    .excel-grid { border-collapse: collapse; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.88rem; color: #0f172a; background: #ffffff; margin: 0 auto; min-width: max-content; }
+    .excel-grid th, .excel-grid td { border: 1px solid #cbd5e1; padding: 5px 10px; text-align: center; white-space: nowrap; }
+    .excel-grid thead th, .excel-grid tbody th { background: #f1f5f9; color: #334155; font-weight: 700; font-size: 0.8rem; }
+    .excel-grid .excel-corner { width: 28px; min-width: 28px; }
+    .excel-grid tr.excel-header-row td { font-weight: 700; background: #f8fafc; }
+    .excel-grid td.excel-active { outline: 2px solid #15803d; outline-offset: -2px; font-weight: 700; }
+    .excel-grid td.excel-highlight { background: #dcfce7; color: #14532d; font-weight: 700; }
+    .task-figure figcaption { margin-top: 8px; font-size: 0.84rem; color: #334155; line-height: 1.45; font-weight: 500; }
+    html[data-spe-scale="130"] pre.code-box, body.spe-spacing pre.code-box { white-space: pre-wrap; word-break: break-word; }
     button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
     @media (max-width: 500px) {
       .question-card { padding: 14px; }
@@ -526,6 +546,48 @@
     }
     .power-table th { background: var(--surface-alt); font-weight: 800; }
 
+    .comp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 16px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .comp-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .comp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .comp-search {
+      min-width: 210px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    .comp-search:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .comp-status {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
     .compendium-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -536,6 +598,18 @@
       border-radius: 14px;
       padding: 16px 18px;
       background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .comp-card code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .comp-card.comp-card-wide {
+      grid-column: 1 / -1;
+      background: var(--amber-soft);
+      border-color: #d97706;
     }
     .comp-card h3 {
       font-size: 1.05rem;
@@ -545,11 +619,57 @@
       align-items: center;
       gap: 8px;
     }
+    .comp-card.comp-card-wide h3 {
+      color: #92400e;
+    }
     .comp-card ul {
       padding-left: 18px;
       font-size: 0.9rem;
+      flex: 1;
     }
     .comp-card li { margin-bottom: 6px; }
+    .comp-card-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .comp-practice-btn {
+      appearance: none;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .comp-practice-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .comp-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .timer-banner {
       background: #0f172a;
@@ -652,10 +772,30 @@
     body.dark .q-pill.stage-final { background: #31215a; color: #ddd6fe; }
     body.dark .q-pill.stage-gen { background: #113a2d; color: #a7f3d0; }
     body.dark .task-note { background: #1a3554; color: #dbeafe; }
+    body.dark .task-figure { background: #ffffff; color: #0f172a; border-color: var(--border); }
+    body.dark .task-figure figcaption, body.dark .task-subcaption { color: #334155; }
     body.dark .comp-card h3 { color: #93c5fd; }
+    body.dark .comp-card.comp-card-wide { background: #3b2a10; border-color: #f59e0b; }
+    body.dark .comp-card.comp-card-wide h3 { color: #fde68a; }
+    body.dark .comp-practice-btn { background: #1a3554; color: #bfdbfe; border-color: #3b5875; }
+    body.dark .comp-practice-btn:hover { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
+    body.dark .comp-search { background: var(--surface); color: var(--ink); border-color: var(--border); }
     body.dark .session-dialog { background: var(--surface); color: var(--ink); border-color: var(--border); }
     @media (max-width: 900px) {
       .topbar { position: static; }
+    }
+    @media (max-width: 600px) {
+      .compendium-grid { grid-template-columns: 1fr; }
+      .comp-search { width: 100%; min-width: 0; }
+    }
+    @media print {
+      .topbar, .hero-card, .mode-tabs, .scratchpad-wrap, .comp-toolbar, .comp-status, .comp-card-foot, .skip-link { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .container, .panel { max-width: none !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; }
+      .compendium-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .comp-card { break-inside: avoid; page-break-inside: avoid; padding: 10px 12px !important; border: 1px solid #94a3b8 !important; background: #ffffff !important; }
+      .comp-card h3 { font-size: 0.95rem !important; color: #0f172a !important; }
+      .comp-card ul { font-size: 0.8rem !important; }
     }
   </style>
 <link rel="stylesheet" href="../portal-design.css"><script defer src="../theme.js"></script></head>
@@ -948,7 +1088,7 @@
       },
       {
         id: 'rej22_8', stage: 'rejonowy22', cat: 'algo', pts: 2,
-        q: '8. [Etap rejonowy 2022] Funkcja silnia(N) w języku Python ma obliczać N! = 1 · 2 · 3 · ... · N:\ndef silnia(N):\n    x = [ ?1 ]\n    for i in range(1, [ ?2 ]):\n        x = x * i\n    return x\nCo należy wstawić w miejsca [ ?1 ] oraz [ ?2 ]?',
+        q: '8. [Etap rejonowy 2022] Funkcja silnia(N) w języku Python ma obliczać N! = 1 · 2 · 3 · ... · N:<pre class="code-box">def silnia(N):\n    x = [ ?1 ]\n    for i in range(1, [ ?2 ]):\n        x = x * i\n    return x</pre>Co należy wstawić w miejsca [ ?1 ] oraz [ ?2 ]?',
         options: [
           'A. ?1 = 0, ?2 = N',
           'B. ?1 = 1, ?2 = N',
@@ -961,6 +1101,13 @@
       {
         id: 'rej22_12', stage: 'rejonowy22', cat: 'hw', pts: 1,
         q: '12. [Etap rejonowy 2022] W czterech narożnikach kwadratowego pokoju o wymiarach 5 m × 5 m stoją 3 komputery oraz 1 przełącznik sieciowy (switch). Jaka jest minimalna łączna długość trzech kabli sieciowych poprowadzonych wyłącznie wzdłuż ścian od każdego komputera bezpośrednio do switcha?',
+        visual: {
+          type: 'svg',
+          viewBox: '0 0 320 260',
+          ariaLabel: 'Plan kwadratowego pokoju o boku 5 metrów: w trzech narożnikach stoją komputery, a w lewym dolnym narożniku znajduje się switch',
+          caption: 'Plan pokoju 5 m × 5 m z trzema komputerami i switchem w narożnikach (Etap rejonowy 2022, zad. 12).',
+          body: '<rect x="64" y="38" width="192" height="176" fill="none" stroke="#16a34a" stroke-width="3"/><text x="160" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">5 m</text><text x="160" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">5 m</text><text x="86" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">5 m</text><text x="234" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">5 m</text><g fill="#0f172a"><rect x="34" y="18" width="38" height="26" rx="3"/><rect x="39" y="22" width="28" height="16" fill="#e2e8f0"/><rect x="46" y="46" width="14" height="4"/><rect x="76" y="18" width="12" height="32" rx="2"/><circle cx="82" cy="25" r="2" fill="#22c55e"/><rect x="234" y="18" width="38" height="26" rx="3"/><rect x="239" y="22" width="28" height="16" fill="#e2e8f0"/><rect x="246" y="46" width="14" height="4"/><rect x="276" y="18" width="12" height="32" rx="2"/><circle cx="282" cy="25" r="2" fill="#22c55e"/><rect x="234" y="196" width="38" height="26" rx="3"/><rect x="239" y="200" width="28" height="16" fill="#e2e8f0"/><rect x="246" y="224" width="14" height="4"/><rect x="276" y="196" width="12" height="32" rx="2"/><circle cx="282" cy="203" r="2" fill="#22c55e"/><rect x="34" y="204" width="52" height="18" rx="3"/><circle cx="43" cy="213" r="2.5" fill="#22c55e"/><circle cx="52" cy="213" r="2.5" fill="#22c55e"/><rect x="61" y="210" width="18" height="6" fill="#94a3b8"/></g><text x="60" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Switch</text><text x="60" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Komputer 1</text><text x="260" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Komputer 2</text><text x="260" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Komputer 3</text>'
+        },
         options: [
           'A. 15 metrów',
           'B. 17,5 metra',
@@ -973,6 +1120,17 @@
       {
         id: 'rej22_13', stage: 'rejonowy22', cat: 'excel', pts: 1,
         q: '13. [Etap rejonowy 2022] W komórce A1 wpisano liczbę 0,5, a w komórce A2 wpisano liczbę 2. W komórce A3 otrzymano wynik 0,25. Którą formułę wpisano w A3?',
+        visual: {
+          type: 'excel',
+          cols: ['A'],
+          rows: [
+            { n: 1, cells: ['0,5'] },
+            { n: 2, cells: ['2'] },
+            { n: 3, cells: ['0,25'] }
+          ],
+          activeCell: 'A3',
+          caption: 'Fragment arkusza MS Excel z komórkami A1:A3 (Etap rejonowy 2022, zad. 13).'
+        },
         options: [
           'A. Wszystkie wymienione poniżej formuły dają wynik 0,25',
           'B. =A1*A1',
@@ -984,7 +1142,15 @@
       },
       {
         id: 'rej22_14', stage: 'rejonowy22', cat: 'algo', pts: 3,
-        q: '14. [Etap rejonowy 2022] Algorytm przyjmuje liczbę całkowitą dodatnią a, zeruje zmienne c=0 oraz d=0, a następnie w pętli dopóki a > 0 wykonuje:\nc = c + 1\nd = d + (a mod 10)\na = a div 10\nJakie będą wartości c oraz d po wykonaniu algorytmu dla a = 2022?',
+        q: '14. [Etap rejonowy 2022] Przeanalizuj schemat blokowy algorytmu (Wejście: liczba naturalna a, Wyjście: c, d). Jakie będą wartości c oraz d po wykonaniu algorytmu dla a = 2022?',
+        visual: {
+          type: 'svg',
+          viewBox: '0 0 440 530',
+          wide: true,
+          ariaLabel: 'Schemat blokowy: START, Wprowadź a, c=0 i d=0, pętla dopóki a nie jest równe 0 wykonująca b = a mod 10, c = c + 1, a = (a - b) / 10, d = d + b, następnie Wypisz c i Wypisz d, STOP',
+          caption: 'Schemat blokowy algorytmu zliczania cyfr i ich sumy (Etap rejonowy 2022, zad. 14).',
+          body: '<g fill="#ffffff" stroke="#0f172a" stroke-width="2" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600"><rect x="160" y="10" width="120" height="36" rx="18" fill="#f8fafc"/><text x="220" y="33" text-anchor="middle" stroke="none" fill="#0f172a">START</text><line x1="220" y1="46" x2="220" y2="66"/><polygon points="220,70 215,61 225,61" fill="#0f172a" stroke="none"/><polygon points="152,70 298,70 288,108 142,108"/><text x="220" y="94" text-anchor="middle" stroke="none" fill="#0f172a">Wprowadź a</text><line x1="220" y1="108" x2="220" y2="128"/><polygon points="220,132 215,123 225,123" fill="#0f172a" stroke="none"/><rect x="150" y="132" width="140" height="44" rx="4"/><text x="220" y="150" text-anchor="middle" stroke="none" fill="#0f172a">c = 0</text><text x="220" y="168" text-anchor="middle" stroke="none" fill="#0f172a">d = 0</text><line x1="220" y1="176" x2="220" y2="202"/><polygon points="220,206 215,197 225,197" fill="#0f172a" stroke="none"/><rect x="135" y="206" width="170" height="48" rx="4"/><text x="220" y="226" text-anchor="middle" stroke="none" fill="#0f172a">b = a mod 10</text><text x="220" y="244" text-anchor="middle" stroke="none" fill="#0f172a">c = c + 1</text><line x1="220" y1="254" x2="220" y2="272"/><polygon points="220,276 215,267 225,267" fill="#0f172a" stroke="none"/><rect x="135" y="276" width="170" height="48" rx="4"/><text x="220" y="296" text-anchor="middle" stroke="none" fill="#0f172a">a = (a − b) / 10</text><text x="220" y="314" text-anchor="middle" stroke="none" fill="#0f172a">d = d + b</text><line x1="220" y1="324" x2="220" y2="344"/><polygon points="220,348 215,339 225,339" fill="#0f172a" stroke="none"/><polygon points="220,348 294,382 220,416 146,382"/><text x="220" y="387" text-anchor="middle" stroke="none" fill="#0f172a">a == 0?</text><polyline points="146,382 56,382 56,191 215,191" fill="none"/><polygon points="219,191 210,186 210,196" fill="#0f172a" stroke="none"/><text x="122" y="374" text-anchor="middle" stroke="none" fill="#b91c1c">N</text><polyline points="294,382 340,382 340,412" fill="none"/><polygon points="340,416 335,407 345,407" fill="#0f172a" stroke="none"/><text x="314" y="374" text-anchor="middle" stroke="none" fill="#15803d">T</text><polygon points="278,416 410,416 398,460 266,460"/><text x="338" y="434" text-anchor="middle" stroke="none" fill="#0f172a">Wypisz c</text><text x="338" y="452" text-anchor="middle" stroke="none" fill="#0f172a">Wypisz d</text><line x1="338" y1="460" x2="338" y2="478"/><polygon points="338,482 333,473 343,473" fill="#0f172a" stroke="none"/><rect x="283" y="482" width="110" height="36" rx="18" fill="#f8fafc"/><text x="338" y="505" text-anchor="middle" stroke="none" fill="#0f172a">STOP</text></g>'
+        },
         options: [
           'A. c = 4, d = 6',
           'B. c = 6, d = 4',
@@ -997,6 +1163,14 @@
       {
         id: 'rej22_17', stage: 'rejonowy22', cat: 'algo', pts: 2,
         q: '17. [Etap rejonowy 2022] Konstrukcja fraktala – krzywej Kocha: w kroku 0 mamy 1 odcinek o długości 1. W każdym kolejnym kroku każdy odcinek dzielimy na 3 równe części i środkową zastępujemy dwoma bokami trójkąta równobocznego (czyli z 1 odcinka powstają 4 krótsze odcinki). Z ilu odcinków składa się krzywa Kocha w kroku 4?',
+        visual: {
+          type: 'svg',
+          viewBox: '0 0 540 155',
+          wide: true,
+          ariaLabel: 'Trzy pierwsze kroki konstrukcji krzywej Kocha: Krok 0 z jednym odcinkiem l, Krok 1 z czterema odcinkami po l/3, Krok 2 z szesnastoma odcinkami po l/9',
+          caption: 'Pierwsze trzy kroki konstrukcji krzywej Kocha (Etap rejonowy 2022, zad. 17).',
+          body: '<g font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155"><rect x="10" y="10" width="160" height="130" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="20" y="130" font-weight="700">Krok 0</text><text x="90" y="42" text-anchor="middle" font-style="italic">l</text><line x1="28" y1="54" x2="28" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="152" y1="54" x2="152" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="28" y1="58" x2="152" y2="58" stroke="#94a3b8" stroke-width="1"/><line x1="28" y1="84" x2="152" y2="84" stroke="#0f172a" stroke-width="2.2"/><text x="28" y="103" text-anchor="middle">A</text><text x="152" y="103" text-anchor="middle">B</text><rect x="190" y="10" width="160" height="130" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="200" y="130" font-weight="700">Krok 1</text><text x="270" y="34" text-anchor="middle" font-style="italic">l</text><text x="228" y="64" text-anchor="middle" font-size="11">1/3 l</text><line x1="208" y1="42" x2="208" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="332" y1="42" x2="332" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="208" y1="46" x2="332" y2="46" stroke="#94a3b8" stroke-width="1"/><line x1="249" y1="48" x2="249" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="208" y1="70" x2="291" y2="70" stroke="#94a3b8" stroke-width="1"/><polyline points="208,84 249,84 270,48 291,84 332,84" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/><text x="208" y="103" text-anchor="middle">A</text><text x="332" y="103" text-anchor="middle">B</text><rect x="370" y="10" width="160" height="130" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="380" y="130" font-weight="700">Krok 2</text><text x="450" y="34" text-anchor="middle" font-style="italic">l</text><text x="396" y="64" text-anchor="middle" font-size="11">1/9 l</text><line x1="388" y1="42" x2="388" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="512" y1="42" x2="512" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="388" y1="46" x2="512" y2="46" stroke="#94a3b8" stroke-width="1"/><line x1="402" y1="54" x2="402" y2="88" stroke="#94a3b8" stroke-width="1"/><line x1="388" y1="70" x2="429" y2="70" stroke="#94a3b8" stroke-width="1"/><polyline points="388,84 401.8,84 408.7,72.1 415.6,84 429.3,84 436.2,72.1 429.3,60.1 443.1,60.1 450,48.2 456.9,60.1 470.7,60.1 463.8,72.1 470.7,84 484.4,84 491.3,72.1 498.2,84 512,84" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/><text x="388" y="103" text-anchor="middle">A</text><text x="512" y="103" text-anchor="middle">B</text></g>'
+        },
         type: 'text',
         accepted: ['256'],
         placeholder: 'Wpisz liczbę odcinków',
@@ -1013,6 +1187,14 @@
       {
         id: 'rej22_19', stage: 'rejonowy22', cat: 'excel', pts: 2,
         q: '19. [Etap rejonowy 2022] W komórce A1 wpisano liczbę 100, a w komórce B1 liczbę 15. Jakie wyniki zwrócą kolejno formuły: (1) =CZ.CAŁK.DZIELENIA(A1;B1), (2) =DWÓJK.NA.DZIES(A1), (3) =DZIES.NA.SZESN(B1), (4) =RZYMSKIE(A1)?',
+        visual: {
+          type: 'excel',
+          cols: ['A', 'B'],
+          rows: [
+            { n: 1, cells: ['100', '15'] }
+          ],
+          caption: 'Dane wejściowe w komórkach A1 i B1 arkusza MS Excel (Etap rejonowy 2022, zad. 19).'
+        },
         options: [
           'A. (1) 6, (2) 4, (3) F, (4) C',
           'B. (1) 6,67, (2) 100, (3) E, (4) L',
@@ -1071,6 +1253,14 @@
       {
         id: 'fin22_5', stage: 'final22', cat: 'algo', pts: 2,
         q: '5. [Finał 2022] Schemat blokowy wczytuje dwie liczby naturalne x oraz y, oblicza na początku pomocniczą zmienną wynik = x * y, następnie wykonuje klasyczny algorytm Euklidesa (odejmowanie mniejszej od większej dopóki x ≠ y), a na końcu wypisuje: wynik / x. Jaka liczba zostanie wypisana dla danych wejściowych x = 21 oraz y = 35?',
+        visual: {
+          type: 'svg',
+          viewBox: '0 0 460 510',
+          wide: true,
+          ariaLabel: 'Schemat blokowy algorytmu Euklidesa obliczającego NWW: START, Podaj x, y, wynik = x * y, pętla dopóki x różne od y odejmuje mniejszą liczbę od większej, następnie Wypisz wynik / x, STOP',
+          caption: 'Schemat blokowy obliczania NWW przez algorytm Euklidesa (Finał 2022, zad. 5).',
+          body: '<g fill="#ffffff" stroke="#0f172a" stroke-width="2" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600"><rect x="170" y="10" width="120" height="34" rx="17" fill="#f8fafc"/><text x="230" y="32" text-anchor="middle" stroke="none" fill="#0f172a">START</text><line x1="230" y1="44" x2="230" y2="62"/><polygon points="230,66 225,57 235,57" fill="#0f172a" stroke="none"/><polygon points="162,66 308,66 298,102 152,102"/><text x="230" y="89" text-anchor="middle" stroke="none" fill="#0f172a">Podaj x, y</text><line x1="230" y1="102" x2="230" y2="120"/><polygon points="230,124 225,115 235,115" fill="#0f172a" stroke="none"/><rect x="155" y="124" width="150" height="38" rx="4"/><text x="230" y="148" text-anchor="middle" stroke="none" fill="#0f172a">wynik = x * y</text><line x1="230" y1="162" x2="230" y2="186"/><polygon points="230,190 225,181 235,181" fill="#0f172a" stroke="none"/><polygon points="230,190 300,222 230,254 160,222"/><text x="230" y="227" text-anchor="middle" stroke="none" fill="#0f172a">x == y?</text><polyline points="300,222 375,222 375,244" fill="none"/><polygon points="375,248 370,239 380,239" fill="#0f172a" stroke="none"/><text x="322" y="214" text-anchor="middle" stroke="none" fill="#15803d">T</text><polygon points="310,248 448,248 438,286 300,286"/><text x="374" y="272" text-anchor="middle" stroke="none" fill="#0f172a">Wypisz wynik / x</text><line x1="374" y1="286" x2="374" y2="306"/><polygon points="374,310 369,301 379,301" fill="#0f172a" stroke="none"/><rect x="319" y="310" width="110" height="34" rx="17" fill="#f8fafc"/><text x="374" y="332" text-anchor="middle" stroke="none" fill="#0f172a">STOP</text><line x1="230" y1="254" x2="230" y2="362"/><polygon points="230,366 225,357 235,357" fill="#0f172a" stroke="none"/><text x="242" y="274" text-anchor="middle" stroke="none" fill="#b91c1c">N</text><polygon points="230,366 300,398 230,430 160,398"/><text x="230" y="403" text-anchor="middle" stroke="none" fill="#0f172a">x &gt; y?</text><polyline points="160,398 105,398 105,432" fill="none"/><polygon points="105,436 100,427 110,427" fill="#0f172a" stroke="none"/><text x="135" y="390" text-anchor="middle" stroke="none" fill="#15803d">T</text><rect x="45" y="436" width="120" height="36" rx="4"/><text x="105" y="459" text-anchor="middle" stroke="none" fill="#0f172a">x = x − y</text><polyline points="300,398 355,398 355,432" fill="none"/><polygon points="355,436 350,427 360,427" fill="#0f172a" stroke="none"/><text x="325" y="390" text-anchor="middle" stroke="none" fill="#b91c1c">N</text><rect x="295" y="436" width="120" height="36" rx="4"/><text x="355" y="459" text-anchor="middle" stroke="none" fill="#0f172a">y = y − x</text><polyline points="105,472 105,492 355,492 355,472" fill="none"/><polyline points="105,492 24,492 24,176 225,176" fill="none"/><polygon points="229,176 220,171 220,181" fill="#0f172a" stroke="none"/></g>'
+        },
         type: 'text',
         accepted: ['105'],
         placeholder: 'Wpisz wynik liczbowy',
@@ -1125,6 +1315,14 @@
       {
         id: 'rej23_4', stage: 'rejonowy23', cat: 'excel', pts: 1,
         q: '4. [Etap rejonowy 2023] Do czego służy „Pole nazwy” znajdujące się w programie MS Excel po lewej stronie paska formuły?',
+        visual: {
+          type: 'image',
+          src: 'img/rej23-4-pole-nazwy.png',
+          width: 720,
+          height: 246,
+          alt: 'Zrzut ekranu paska formuły w programie MS Excel z podpowiedzią Pole nazwy przy komórce A1',
+          caption: 'Pole nazwy po lewej stronie paska formuły w MS Excel (Etap rejonowy 2023, zad. 4).'
+        },
         options: [
           'A. Każda z wymienionych odpowiedzi jest prawidłowa',
           'B. Wyświetla adres aktualnie zaznaczonej komórki (np. B4)',
@@ -1169,6 +1367,15 @@
       {
         id: 'rej23_12', stage: 'rejonowy23', cat: 'excel', pts: 1,
         q: '12. [Etap rejonowy 2023] W arkuszu Excela zaznaczono jednocześnie dwa niesąsiadujące ze sobą wiersze komórek: A1:D1 oraz A5:D5. Który klawisz musiał być przytrzymany podczas zaznaczania drugiego zakresu myszką?',
+        visual: {
+          type: 'image',
+          src: 'img/rej23-12-excel-wykres.png',
+          width: 900,
+          height: 408,
+          wide: true,
+          alt: 'Okno programu MS Excel z tabelą grup języka angielskiego A1:D6 oraz wykresem kołowym dla klasy VII',
+          caption: 'Arkusz MS Excel z tabelą A1:D6 i wykresem kołowym dla klasy VII (Etap rejonowy 2023, zad. 12).'
+        },
         options: [
           'A. Shift',
           'B. Ctrl',
@@ -1458,7 +1665,7 @@
       },
       {
         id: 'fin23_5', stage: 'final23', cat: 'algo', pts: 2,
-        q: '5. [Finał 2023] Funkcja Dec2Bin(x) wypisuje od końca kolejne cyfry zapisu dwójkowego liczby x:\nwhile (x [ ?1 ] 0):\n    wypisz(x [ ?2 ] 2)\n    x = x div 2\nJakie operatory należy wstawić w miejsca [ ?1 ] oraz [ ?2 ] (w C++/Pythonie reszta z dzielenia to %)?',
+        q: '5. [Finał 2023] Funkcja Dec2Bin(x) wypisuje od końca kolejne cyfry zapisu dwójkowego liczby x:<pre class="code-box">while (x [ ?1 ] 0):\n    wypisz(x [ ?2 ] 2)\n    x = x div 2</pre>Jakie operatory należy wstawić w miejsca [ ?1 ] oraz [ ?2 ] (w C++/Pythonie reszta z dzielenia to %)?',
         options: [
           'A. ?1 to >, natomiast ?2 to % (reszta z dzielenia przez 2)',
           'B. ?1 to ==, natomiast ?2 to *',
@@ -1859,6 +2066,218 @@
     // --- RENDEROWANIE WIDOKÓW ---
     const mainView = document.getElementById('main-view');
 
+    function esc(text) {
+      return String(text == null ? '' : text).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function safeImgSrc(src) {
+      const s = String(src || '').trim();
+      return /^img\/[a-z0-9-]+\.(png|jpg|jpeg|svg)$/.test(s) ? s : '';
+    }
+
+    function renderImageVisual(v, inGroup) {
+      const src = safeImgSrc(v.src);
+      if (!src) return '';
+      const w = Number(v.width);
+      const h = Number(v.height);
+      const dims = (Number.isInteger(w) && w > 0 && Number.isInteger(h) && h > 0)
+        ? ` width="${w}" height="${h}"` : '';
+      const img = `<img src="${esc(src)}"${dims} alt="${esc(v.alt || '')}" loading="lazy" decoding="async">`;
+      if (inGroup) {
+        return `<div class="task-figure-item">${img}${v.caption ? `<div class="task-subcaption">${esc(v.caption)}</div>` : ''}</div>`;
+      }
+      return `<figure class="task-figure${v.wide ? ' task-figure--wide' : ''}">${img}${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
+    }
+
+    function renderExcel(v, inGroup) {
+      const cols = Array.isArray(v.cols) ? v.cols : [];
+      const rows = Array.isArray(v.rows) ? v.rows : [];
+      const active = v.activeCell ? String(v.activeCell) : '';
+      const highlights = new Set(Array.isArray(v.highlight) ? v.highlight.map(String) : []);
+      const fxBar = (v.activeCell || v.formula)
+        ? `<div class="excel-formula-bar" aria-label="Pasek formuły MS Excel"><span class="excel-name-box">${esc(v.activeCell || '')}</span><span class="excel-fx-label" aria-hidden="true">fx</span><span class="excel-fx-box">${esc(v.formula || '')}</span></div>`
+        : '';
+      const head = `<thead><tr><th class="excel-corner" scope="col" aria-label="Wiersz"></th>${cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>`;
+      const body = `<tbody>${rows.map(row => {
+        const rowNum = row && row.n != null ? row.n : '';
+        const cells = Array.isArray(row && row.cells) ? row.cells : [];
+        const tds = cols.map((col, idx) => {
+          const addr = `${col}${rowNum}`;
+          const cls = [];
+          if (addr === active) cls.push('excel-active');
+          if (highlights.has(addr)) cls.push('excel-highlight');
+          return `<td${cls.length ? ` class="${cls.join(' ')}"` : ''}>${esc(cells[idx] != null ? cells[idx] : '')}</td>`;
+        }).join('');
+        return `<tr${row && row.header ? ' class="excel-header-row"' : ''}><th scope="row">${esc(rowNum)}</th>${tds}</tr>`;
+      }).join('')}</tbody>`;
+      const inner = `<div class="task-table-wrap" tabindex="0" role="region" aria-label="${esc(v.ariaLabel || v.caption || 'Tabela MS Excel')}">${fxBar}<table class="excel-grid">${head}${body}</table></div>`;
+      if (inGroup) {
+        return `<div class="task-figure-item">${inner}${v.caption ? `<div class="task-subcaption">${esc(v.caption)}</div>` : ''}</div>`;
+      }
+      return `<figure class="task-figure${v.wide ? ' task-figure--wide' : ''}">${inner}${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
+    }
+
+    function renderScratch(v, inGroup) {
+      const blocks = Array.isArray(v.blocks) ? v.blocks : [];
+      if (!blocks.length) return '';
+      const PALETTE = {
+        events: { fill: '#facc15', stroke: '#ca8a04', text: '#0f172a' },
+        control: { fill: '#c2410c', stroke: '#9a3412', text: '#ffffff' },
+        motion: { fill: '#1d4ed8', stroke: '#1e40af', text: '#ffffff' },
+        pen: { fill: '#047857', stroke: '#065f46', text: '#ffffff' },
+        sensing: { fill: '#0e7490', stroke: '#155e75', text: '#ffffff' },
+        variables: { fill: '#b91c1c', stroke: '#991b1b', text: '#ffffff' }
+      };
+      const tokenize = raw => {
+        const parts = String(raw || '').split(/(\[[^\]]+\])/g).filter(Boolean);
+        return parts.map(p => (p.startsWith('[') && p.endsWith(']'))
+          ? { pill: true, text: p.slice(1, -1) }
+          : { pill: false, text: p });
+      };
+      const measureTokens = tokens => {
+        let w = 0;
+        for (const t of tokens) {
+          if (t.pill) w += Math.max(26, t.text.length * 7.6 + 16) + 6;
+          else w += t.text.length * 7.4 + 4;
+        }
+        return Math.max(128, Math.ceil(w + 26));
+      };
+      const rowH = 34;
+      const hatBump = 12;
+      const cFootH = 20;
+      const indentW = 16;
+      const pad = 8;
+      const notchPath = (x, y) => `L ${x + 12},${y} L ${x + 16},${y + 4} L ${x + 30},${y + 4} L ${x + 34},${y}`;
+      const notchBottom = (x, y) => `L ${x + 34},${y} L ${x + 30},${y + 4} L ${x + 16},${y + 4} L ${x + 12},${y}`;
+
+      let y = pad;
+      let indent = 0;
+      let maxW = 180;
+      const cStack = [];
+      const shapes = [];
+
+      for (const blk of blocks) {
+        const kind = blk.kind || 'stack';
+        const col = PALETTE[blk.cat] || PALETTE.motion;
+        if (kind === 'c-end') {
+          indent = Math.max(0, indent - 1);
+          const bx = pad + indent * indentW;
+          const open = cStack.pop();
+          const barW = Math.max(120, (open ? open.w : 170));
+          const spineX = bx;
+          if (open) {
+            const innerH = y - open.innerTop;
+            shapes.push(`<rect x="${spineX}" y="${open.innerTop - 2}" width="${indentW}" height="${innerH + 4}" fill="${col.fill}" stroke="${col.stroke}" stroke-width="1.2"/>`);
+          }
+          const d = `M ${bx},${y} L ${bx + indentW},${y} ${notchPath(bx + indentW, y)} L ${bx + barW - 4},${y} Q ${bx + barW},${y} ${bx + barW},${y + 4} L ${bx + barW},${y + cFootH - 4} Q ${bx + barW},${y + cFootH} ${bx + barW - 4},${y + cFootH} ${notchBottom(bx, y + cFootH)} L ${bx + 4},${y + cFootH} Q ${bx},${y + cFootH} ${bx},${y + cFootH - 4} Z`;
+          shapes.push(`<path d="${d}" fill="${col.fill}" stroke="${col.stroke}" stroke-width="1.4"/>`);
+          maxW = Math.max(maxW, bx + barW + pad);
+          y += cFootH;
+          continue;
+        }
+
+        const tokens = tokenize(blk.text);
+        const bw = measureTokens(tokens);
+        const bx = pad + indent * indentW;
+        maxW = Math.max(maxW, bx + bw + pad);
+
+        if (kind === 'hat') {
+          const topY = y + hatBump;
+          const botY = topY + rowH;
+          const d = `M ${bx},${topY} C ${bx + 18},${y - 4} ${bx + 76},${y - 4} ${bx + 96},${topY} L ${bx + bw - 4},${topY} Q ${bx + bw},${topY} ${bx + bw},${topY + 4} L ${bx + bw},${botY - 4} Q ${bx + bw},${botY} ${bx + bw - 4},${botY} ${notchBottom(bx, botY)} L ${bx + 4},${botY} Q ${bx},${botY} ${bx},${botY - 4} Z`;
+          shapes.push(`<path d="${d}" fill="${col.fill}" stroke="${col.stroke}" stroke-width="1.4"/>`);
+          shapes.push(renderScratchTokens(tokens, bx + 12, topY + rowH / 2 + 4, col.text));
+          y = botY;
+        } else {
+          const topY = y;
+          const botY = topY + rowH;
+          const hasBottomNotch = kind !== 'cap';
+          const bottomEdge = kind === 'c-start'
+            ? `L ${bx + bw},${botY - 4} Q ${bx + bw},${botY} ${bx + bw - 4},${botY} ${notchBottom(bx + indentW, botY)} L ${bx + indentW},${botY} L ${bx},${botY}`
+            : hasBottomNotch
+              ? `L ${bx + bw},${botY - 4} Q ${bx + bw},${botY} ${bx + bw - 4},${botY} ${notchBottom(bx, botY)} L ${bx + 4},${botY} Q ${bx},${botY} ${bx},${botY - 4}`
+              : `L ${bx + bw},${botY - 4} Q ${bx + bw},${botY} ${bx + bw - 4},${botY} L ${bx + 4},${botY} Q ${bx},${botY} ${bx},${botY - 4}`;
+          const d = `M ${bx},${topY + 4} Q ${bx},${topY} ${bx + 4},${topY} ${notchPath(bx, topY)} L ${bx + bw - 4},${topY} Q ${bx + bw},${topY} ${bx + bw},${topY + 4} ${bottomEdge} Z`;
+          shapes.push(`<path d="${d}" fill="${col.fill}" stroke="${col.stroke}" stroke-width="1.4"/>`);
+          shapes.push(renderScratchTokens(tokens, bx + 12, topY + rowH / 2 + 4, col.text));
+          y = botY;
+          if (kind === 'c-start') {
+            cStack.push({ innerTop: botY, w: bw });
+            indent += 1;
+          }
+        }
+      }
+
+      const svgW = Math.max(200, Math.ceil(maxW));
+      const svgH = Math.ceil(y + pad + 4);
+      const svg = `<svg role="img" aria-label="${esc(v.ariaLabel || v.caption || 'Skrypt w języku Scratch')}" viewBox="0 0 ${svgW} ${svgH}" style="max-width:${Math.min(440, Math.max(240, svgW))}px;">${shapes.join('')}</svg>`;
+      if (inGroup) {
+        return `<div class="task-figure-item">${svg}${v.caption ? `<div class="task-subcaption">${esc(v.caption)}</div>` : ''}</div>`;
+      }
+      return `<figure class="task-figure${v.wide ? ' task-figure--wide' : ''}">${svg}${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
+    }
+
+    function renderScratchTokens(tokens, startX, textY, textColor) {
+      let cx = startX;
+      const out = [];
+      for (const t of tokens) {
+        if (t.pill) {
+          const pw = Math.max(26, Math.ceil(t.text.length * 7.6 + 16));
+          const rx = t.text.includes('▾') ? 4 : 10;
+          out.push(`<rect x="${cx}" y="${textY - 14}" width="${pw}" height="20" rx="${rx}" fill="#ffffff" stroke="#334155" stroke-width="1"/>`);
+          out.push(`<text x="${cx + pw / 2}" y="${textY}" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">${esc(t.text)}</text>`);
+          cx += pw + 6;
+        } else {
+          const trimmed = t.text;
+          if (trimmed.includes('⚑')) {
+            const before = trimmed.replace('⚑', '');
+            if (before) {
+              out.push(`<text x="${cx}" y="${textY}" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="${textColor}">${esc(before)}</text>`);
+              cx += before.length * 7.3 + 2;
+            }
+            out.push(`<path d="M ${cx + 2},${textY + 2} L ${cx + 2},${textY - 12} L ${cx + 14},${textY - 9} L ${cx + 2},${textY - 4}" fill="#15803d" stroke="#14532d" stroke-width="1.3" stroke-linejoin="round"/>`);
+            cx += 18;
+          } else {
+            out.push(`<text x="${cx}" y="${textY}" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="${textColor}">${esc(trimmed)}</text>`);
+            cx += trimmed.length * 7.3 + 4;
+          }
+        }
+      }
+      return out.join('');
+    }
+
+    function renderSvgVisual(v, inGroup) {
+      const vb = /^\d+(\.\d+)?\s+\d+(\.\d+)?\s+\d+(\.\d+)?\s+\d+(\.\d+)?$/.test(String(v.viewBox || '').trim())
+        ? String(v.viewBox).trim() : '0 0 420 300';
+      const svg = `<svg role="img" aria-label="${esc(v.ariaLabel || v.caption || 'Ilustracja zadania')}" viewBox="${esc(vb)}">${v.body || ''}</svg>`;
+      if (inGroup) {
+        return `<div class="task-figure-item">${svg}${v.caption ? `<div class="task-subcaption">${esc(v.caption)}</div>` : ''}</div>`;
+      }
+      return `<figure class="task-figure${v.wide ? ' task-figure--wide' : ''}">${svg}${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
+    }
+
+    function renderVisualItem(v, inGroup) {
+      if (!v || typeof v !== 'object') return '';
+      if (v.type === 'image') return renderImageVisual(v, inGroup);
+      if (v.type === 'excel') return renderExcel(v, inGroup);
+      if (v.type === 'scratch') return renderScratch(v, inGroup);
+      if (v.type === 'svg') return renderSvgVisual(v, inGroup);
+      return '';
+    }
+
+    function renderVisual(v) {
+      if (!v || typeof v !== 'object') return '';
+      if (v.type === 'group') {
+        const items = Array.isArray(v.items) ? v.items : [];
+        const inner = items.map(item => renderVisualItem(item, true)).join('');
+        if (!inner) return '';
+        return `<figure class="task-figure task-figure--wide"><div class="task-figure-group">${inner}</div>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
+      }
+      return renderVisualItem(v, false);
+    }
+
     function norm(s) {
       return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
@@ -1876,7 +2295,7 @@
           ${!EXTRA_BANK.tasks.length ? '<p role="alert">Nie udało się wczytać zestawów 2024–2026. Odśwież stronę, aby spróbować ponownie. Starsze zadania są dostępne poniżej.</p>' : `
           <details class="source-library">
             <summary>Nowe: ${EXTRA_BANK.tasks.length} ćwiczeń z 8 arkuszy (2024–2026) · Źródła PDF</summary>
-            <p>To adaptacje do samodzielnej nauki. Zadania wieloczęściowe rozbito na krótsze pytania, a część ilustracji opisano słowami. Wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Za każdą nową część otrzymujesz 1 punkt treningowy; punktacja i czas w oryginałach mogą być inne.</p>
+            <p>To adaptacje do samodzielnej nauki. Zadania wieloczęściowe rozbito na krótsze pytania oraz uzupełniono schematami blokowymi, blokami Scratch, tabelami i wycinkami z arkuszy. Wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Za każdą nową część otrzymujesz 1 punkt treningowy; punktacja i czas w oryginałach mogą być inne.</p>
             <ul>${Object.entries(EXTRA_BANK.stages).map(([id, source]) => `<li><a href="arkusze/${source.file}" target="_blank" rel="noopener">${source.label} — oryginalny PDF</a> · ${EXTRA_BANK.tasks.filter(q => q.stage === id).length} ćwiczeń</li>`).join('')}</ul>
           </details>`}
 
@@ -1924,6 +2343,7 @@
           </div>
           ${item.source ? `<p class="q-source">Adaptacja · zadanie ${item.source.number} · strona ${item.source.page} · <a href="arkusze/${item.source.file}#page=${item.source.page}" target="_blank" rel="noopener">Zobacz oryginał (PDF)</a></p>` : ''}
           <div class="q-title">${item.q.replace(/\n/g, '<br>')}</div>
+          ${renderVisual(item.visual)}
           ${item.options ? `
             <div class="options-list">
               ${item.options.map((opt, idx) => `
@@ -2177,83 +2597,239 @@
       bindQuestionCards(mainView);
     }
 
+    const COMPENDIUM_SECTIONS = [
+      {
+        id: 'bin',
+        group: 'bin',
+        bankCat: 'bin',
+        title: '🔢 1. Systemy liczbowe, kodowanie i jednostki',
+        items: [
+          '<strong>Potęgi dwójki:</strong> 2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128, 2⁸=256, 2⁹=512, 2¹⁰=1024; <strong>2³⁰ = 1 073 741 824</strong> (4 bajty = 32 bity), <strong>2³² − 1 ≈ 4,29 mld</strong>.',
+          '<strong>Same jedynki binarnie (2ⁿ − 1):</strong> dwucyfrowe dziesiętne to <strong>15</strong> (1111₂), <strong>31</strong> (11111₂), <strong>63</strong> (111111₂); <strong>255</strong> = <code>11111111₂</code>.',
+          '<strong>Ile bitów na N różnych kodów:</strong> szukaj najmniejszego <code>n</code>, dla którego <code>2ⁿ ≥ N</code> (np. 20 uczniów → 2⁴=16 za mało, <strong>2⁵=32 → 5 bitów</strong>).',
+          '<strong>System HEX (podstawa 16):</strong> A=10, B=11, C=12, D=13, E=14, F=15. Jedna cyfra HEX = 4 bity (<code>F₁₆ = 1111₂</code>); końcówka <code>11₂</code> → cyfry <code>3, 7, B, F</code>. Zapis BIN bez zer wiodących nigdy nie jest krótszy od HEX.',
+          '<strong>Operatory <code>div</code> i <code>mod</code>:</strong> <code>div</code> = dzielenie całkowite bez reszty; <code>mod</code> = reszta (<code>x mod 10</code> = ostatnia cyfra, <code>x mod 2 == 0</code> = liczba parzysta).',
+          '<strong>Transfer i jednostki:</strong> <strong>1 bajt (B) = 8 bitów (b)</strong>! Czas wysłania <code>500 MB</code> łączem <code>100 Mb/s</code>: <code>500 × 8 / 100 = 40 s</code>; <code>100 MB/s = 800 Mb/s &gt; 200 Mb/s</code>. Dodatkowo: <code>1 GHz = 1000 MHz</code>, <code>1 cal = 2,54 cm</code>.',
+          '<strong>Kolor RGB i RGBA:</strong> 24 bity = 3 bajty (<code>#FFFFFF</code> biały, <code>#000000</code> czarny, <code>#0000FF</code> niebieski). Kanał <strong>A (alfa)</strong> w RGBA to krycie / przezroczystość (<code>0</code> przezroczysty, <code>1</code> pełne krycie).'
+        ]
+      },
+      {
+        id: 'excel',
+        group: 'excel',
+        bankCat: 'excel',
+        title: '📊 2. MS Excel 2016 (wersja polska)',
+        items: [
+          '<strong>Dzielenie całkowite i reszta:</strong> <code>=CZ.CAŁK.DZIELENIA(A1;B1)</code> (div) oraz <code>=MOD(A1;B1)</code> (mod; <code>=MOD(A2;2)</code> daje <code>0</code> dla parzystej, <code>1</code> dla nieparzystej).',
+          '<strong>Konwersje i statystyka:</strong> <code>=DWÓJK.NA.DZIES(100)</code> → 4; <code>=DZIES.NA.DWÓJK(100;8)</code> → <code>01100100</code>; <code>=DZIES.NA.SZESN(15)</code> → <code>F</code>; <code>=RZYMSKIE(100)</code> → <code>C</code>; <code>=MIN(B:B)</code> (cała kolumna).',
+          '<strong>Warunki i zliczanie:</strong> dla samych 0 i 1 równoważne są <code>=SUMA(...)</code>, <code>=LICZ.JEŻELI(...;1)</code> i <code>=SUMA.JEŻELI(...;1)</code>. Zagnieżdżone <code>=JEŻELI(A1&gt;=90;"Laureat";JEŻELI(A1&gt;=50;"Finalista";"Uczestnik"))</code> buduj <strong>od najwyższego progu</strong>!',
+          '<strong>Numeracja kolumn (system 26-kowy):</strong> A=1 … Z=26, AA=27, <strong>CV=100</strong> (<code>3×26+22</code>), ostatnia kolumna <strong>XFD = 16 384</strong>, ostatni wiersz <code>1 048 576</code>.',
+          '<strong>Interfejs i praca z tabelą:</strong> <strong>Pole nazwy</strong> (na lewo od paska formuły) pokazuje adres aktywnej komórki; <strong>Zawijaj tekst</strong> łamie nagłówek na 2 wiersze; <strong>Formatowanie warunkowe</strong> wyróżnia komórki regułą; <strong>Tabela przestawna</strong> podsumowuje grupy danych; <strong>Filtry tekstu</strong> np. <em>Zaczyna się od: 8</em>.',
+          '<strong>Sortowanie, zaznaczanie i wykresy:</strong> sortowanie wielopoziomowe od największej grupy (<code>Powiat → Gmina → Szkoła</code>); rozłączne zakresy z <kbd>Ctrl</kbd>; punkty <code>(x, y)</code> → zawsze wykres <strong>Punktowy (XY)</strong>; udziały z dziurką w środku → <strong>Pierścieniowy</strong>.'
+        ]
+      },
+      {
+        id: 'scratch',
+        group: 'algo',
+        bankCat: 'algo',
+        title: '🐱 3. Scratch — kierunki, kąty i pisak',
+        items: [
+          '<strong>Tarcza kierunków w Scratchu:</strong> <strong>0° = góra</strong>, <strong>90° = prawo</strong> (domyślny), <strong>180° = dół</strong>, <strong>−90° = lewo</strong>.',
+          '<strong>Wielokąt foremny o <em>n</em> bokach:</strong> pętla <code>powtórz n razy</code> z obrotem <code>360° / n</code> — trójkąt <code>120°</code>, kwadrat <code>90°</code>, <strong>pięciokąt <code>72°</code></strong>, sześciokąt <code>60°</code>.',
+          '<strong>Gwiazda pięcioramienna:</strong> <code>powtórz 5 razy</code> + <code>przesuń o 100</code> + <strong><code>obróć o 144°</code></strong> (bo 2 × 72° = 144°).',
+          '<strong>Promienie ze środka:</strong> sekwencja <code>przesuń o 100</code> → <code>przesuń o −100</code> → <code>obróć o 72°</code> wraca do punktu startowego i rysuje 5 promieni.',
+          '<strong>Spirala ze zmienną (Finał 2025):</strong> gdy <code>długość</code> rośnie o 20 w 15 powtórzeniach, ostatni odcinek ma <code>15 × 20 = 300</code>, a <strong>cała droga</strong> to <code>20 × (15 × 16 / 2) = 2400</code> kroków.',
+          '<strong>Kolejność bloków pisaka:</strong> najpierw <code>wyczyść wszystko</code> i <code>idź do x: 0 y: 0</code>, dopiero potem <code>przyłóż pisak</code> (inaczej duszek narysuje kreskę z poprzedniego miejsca).'
+        ]
+      },
+      {
+        id: 'flow_py',
+        group: 'algo',
+        bankCat: 'algo',
+        title: '📐 4. Schematy blokowe i Python 3',
+        items: [
+          '<strong>Kształty bloków schematu:</strong> owal / zaokrąglony prostokąt = <code>START / STOP</code>; równoległobok = <code>Wejście / Wyjście</code>; prostokąt = <code>Operacja</code>; romb = <code>Warunek (T / N)</code>.',
+          '<strong>Wartości początkowe zmiennych:</strong> dla sumy <code>suma = 0</code>; dla <strong>iloczynu zawsze <code>iloczyn = 1</code></strong> (start od 0 zeruje wynik!); dla zamiany BIN→DEC od prawej: <code>wynik = 0</code>, <code>waga = 1</code> i co bit <code>waga = 2 * waga</code>.',
+          '<strong>Dzielenie w Pythonie 3:</strong> <code>/</code> daje wynik ułamkowy (<code>1 / 2 = 0.5</code>), <strong><code>//</code></strong> dzielenie całkowite (wymagane np. w <code>range(len(x) // 2)</code>), <code>%</code> reszta (<code>x %= y</code> oznacza <code>x = x % y</code>; parzystość: <code>C % 2 == 0</code>).',
+          '<strong>Granice pętli:</strong> w <code>range(1, N + 1)</code> prawa granica nie wchodzi do pętli. Dla licznika startującego od 0 i 16 odczytów warunek kontynuacji to <code>licznik &lt; 16</code> (nie <code>&lt;= 16</code>).',
+          '<strong>Palindrom i maksimum:</strong> w palindromie porównuj <code>x[i] != x[len(x) - i - 1]</code>, a <code>return True</code> daj <strong>po pętli</strong>. Przy maksimum z liczb dodatnich zakończonych zerem (znacznik końca) wynik nigdy nie wynosi 0.'
+        ]
+      },
+      {
+        id: 'algo',
+        group: 'algo',
+        bankCat: 'algo',
+        title: '⚙️ 5. Algorytmy klasyczne i fraktale',
+        items: [
+          '<strong>Liczba pierwsza N &gt; 1:</strong> ma dokładnie 2 dzielniki w przedziale od 1 do N (<code>licznik == 2</code>).',
+          '<strong>Cyfry liczby (<code>a mod 10</code> i <code>a div 10</code>):</strong> pętla odcina kolejne cyfry od prawej — zlicza liczbę cyfr oraz ich sumę.',
+          '<strong>Euklides (NWD) i NWW:</strong> od większej odejmuj mniejszą aż będą równe (gdy od razu <code>x == y</code>, liczba odejmowań = <strong>0</strong>!). <code>NWW(x, y) = (x · y) / NWD(x, y)</code>.',
+          '<strong>Rok przestępny:</strong> dzieli się przez <code>400</code> <strong>lub</strong> (dzieli się przez <code>4</code> i <strong>nie</strong> dzieli przez <code>100</code>) → <code>2000</code> <strong>TAK</strong>, <code>2100</code> <strong>NIE</strong>.',
+          '<strong>Reguła Collatza:</strong> parzyste <code>n / 2</code>, nieparzyste <code>3n + 1</code>. Start od <code>2ᵏ</code> wymaga dokładnie <code>k</code> dzieleń do 1 (dla <code>2²⁰²⁵</code> → <strong>2025 kroków</strong>).',
+          '<strong>Fraktale i ciągi:</strong> trójkątne <code>Tₙ = n·(n+1)/2</code>; <strong>Krzywa Kocha</strong> w kroku <code>k</code>: <code>4ᵏ</code> odcinków, długość <code>(4/3)ᵏ</code>; <strong>Dywan Sierpińskiego</strong>: co krok zostaje <code>8/9</code> pola (<code>81 → 72 → 64</code>); <strong>Drzewo Pitagorasa</strong>: poziom <code>k</code> dodaje <code>2ᵏ⁻¹</code> kwadratów; <strong>Liczba wesoła</strong>: suma kwadratów cyfr prowadzi do 1 (np. 19).'
+        ]
+      },
+      {
+        id: 'hw',
+        group: 'hw',
+        bankCat: 'hw',
+        title: '🛡️ 6. Sieci, Sprzęt i Cyberbezpieczeństwo',
+        items: [
+          '<strong>Adresy IP i pula:</strong> IPv4 = <strong>4 bajty</strong> (32 bity), IPv6 = <strong>16 bajtów</strong> (128 bitów). Liczba adresów od <code>a</code> do <code>b</code> włącznie to <strong><code>b − a + 1</code></strong> (np. 10–30 to 21 adresów; minus drukarka = 20).',
+          '<strong>Złącza i sieci:</strong> LAN przewodowy = <strong>Ethernet RJ-45 (8P8C)</strong>, radiowy = <strong>Wi-Fi</strong>; obraz + dźwięk = <strong>HDMI</strong>; tylko obraz = VGA/DVI; nośniki = <strong>USB</strong>; krótki dystans = <strong>Bluetooth</strong>, <strong>NFC</strong> (do 20 cm); <strong>Hotspot</strong> udostępnia sieć z telefonu; centralny switch = <strong>topologia gwiazdy</strong>; <strong>CPU_FAN</strong> = wentylator procesora.',
+          '<strong>Urządzenia We/Wy i ekran:</strong> wejściowe (klawiatura, kamera, mikrofon, tablet graficzny bez ekranu), wyjściowe (monitor, drukarka, głośnik), <strong>wejściowo-wyjściowe</strong> (ekran dotykowy). Proporcje <strong>16:9</strong>: 1920×1080, 2560×1440, 3840×2160 (2560×1080 to 64:27!).',
+          '<strong>Ochrona i uwierzytelnianie:</strong> <strong>HTTPS</strong> szyfruje transmisję, ale <strong>nie gwarantuje uczciwości</strong> strony; <strong>2FA</strong> = drugi składnik tożsamości; <strong>CAPTCHA</strong> odróżnia człowieka od bota; <strong>Windows Hello</strong> = PIN, twarz lub odcisk palca; <strong>IoT</strong> = Internet rzeczy; <strong>backup</strong> = kopia zapasowa.',
+          '<strong>Zagrożenia i higiena cyfrowa:</strong> <strong>Phishing</strong> (podszywanie się), <strong>Pharming</strong> (fałszywe przekierowanie/DNS), <strong>Vishing</strong> (rozmowa telefoniczna), <strong>Skimming</strong> (kopiowanie karty w bankomacie), <strong>Sharenting</strong> (zdjęcia dzieci wrzucane przez rodziców), <strong>FOMO</strong> (lęk przed ominięciem), <strong>Phubbing</strong> (telefon zamiast rozmówcy), <strong>Netykieta</strong>.'
+        ]
+      },
+      {
+        id: 'logic',
+        group: 'logic',
+        bankCat: 'logic',
+        title: '🪪 7. PESEL, Szyfry, Turnieje i Kręgle',
+        items: [
+          '<strong>Numer PESEL (<code>RRMMDDPPPPC</code>):</strong> wagi 10 cyfr: <code>1, 3, 7, 9, 1, 3, 7, 9, 1, 3</code>. Cyfra kontrolna: <code>(10 − (S mod 10)) mod 10</code>. Płeć (10. cyfra): parzysta = kobieta, nieparzysta = mężczyzna.',
+          '<strong>Wyciąganie dnia <code>DD</code> z PESEL:</strong> <code>(PESEL div 100000) mod 100</code> (najpierw odcinasz 5 ostatnich cyfr <code>PPPPC</code>, potem bierzesz 2 ostatnie z <code>RRMMDD</code>).',
+          '<strong>Szyfr Vigenère’a (A=0 … Z=25):</strong> szyfrowanie <code>(tekst + klucz) mod 26</code>; odszyfrowywanie <code>(szyfrogram − klucz + 26) mod 26</code>; klucz powtarzaj cyklicznie.',
+          '<strong>Kod Morse’a:</strong> kropka = <code>0</code>, kreska = <code>1</code> — pamiętaj o oddzielaniu kolejnych liter spacją.',
+          '<strong>Turniej „każdy z każdym” dla <em>n</em> drużyn:</strong> <code>n · (n − 1) / 2</code> meczów (wygrana 3 pkt, remis 1 pkt, porażka 0 pkt).',
+          '<strong>Kręgle (Bowling) i siatka 4×4:</strong> <em>spare</em> (<code>/</code>) = 10 + 1 kolejny rzut; <em>strike</em> (<code>X</code>) = 10 + 2 kolejne rzuty. Optymalny switch w siatce 4×4 stoi w dowolnym z <strong>4 środkowych punktów</strong>.'
+        ]
+      },
+      {
+        id: 'app',
+        group: 'app',
+        bankCat: 'app',
+        title: '🖼️ 8. Grafika, Edytory, HTML i Prawo',
+        items: [
+          '<strong>Rozmiar skanu i zdjęć (bajty):</strong> skan = <code>(szer_cale × dpi) × (wys_cale × dpi) × 3 B</code> (24-bit RGB); zdjęcia nieskompresowane = <code>szer_px × wys_px × 3 B × liczba_zdjęć</code>.',
+          '<strong>Formaty plików i modele koloru:</strong> wektorowy = <strong>SVG</strong> (Inkscape); warstwy GIMP = <strong>XCF</strong>; rastrowy bezstratny z przezroczystością = <strong>PNG</strong>; dźwięk = <strong>M4A</strong>; dokument = <strong>PDF</strong> (zachowuje klikalne linki, <strong>usuwa animacje przejść</strong> slajdów). Modele koloru: <strong>RGB, CMYK, HSV</strong>.',
+          '<strong>Edytory, prezentacje i Windows:</strong> <code>¶</code> = znaki niedrukowane; <kbd>Ctrl+B/I/U</kbd>; <kbd>Ctrl+Enter</kbd> = podział strony; <strong>przypis dolny</strong> (konkretny fragment) ≠ <strong>stopka</strong> (dół każdej strony); korespondencja seryjna = Word/Writer; pokaz od bieżącego slajdu = <kbd>Shift+F5</kbd>; film jako łącze trzeba przenieść osobno, osadzony jest w pliku; przeciąganie na tym samym dysku przenosi (<kbd>Ctrl</kbd> kopiuje, <kbd>Shift</kbd> przenosi); ZIP → <em>Wyodrębnij wszystkie</em>; <kbd>Shift+F10</kbd> = menu kontekstowe.',
+          '<strong>HTML5 i Poczta:</strong> favicon <code>&lt;link rel="icon" href="..."&gt;</code> w <code>&lt;head&gt;</code>; link w nowej karcie <code>&lt;a href="..." target="_blank"&gt;</code>; lista numerowana <code>&lt;ol&gt;</code>, punktowana <code>&lt;ul&gt;</code>; scalanie kolumn <code>colspan</code> (wierszy <code>rowspan</code>); <strong>radio</strong> (1 wybór) vs <strong>checkbox</strong> (wiele); pole <strong>UDW (BCC)</strong> ukrywa odbiorców.',
+          '<strong>Prawo, chmura i AI:</strong> <code>©</code> prawo autorskie, <code>®</code> zarejestrowany znak towarowy, <code>™</code> znak handlowy; <strong>Creative Commons</strong> = warunki korzystania z utworu; <strong>Prompt</strong> = polecenie dla AI; chmura: dostęp <em>Ograniczony</em> + rola <em>Edytor</em> / <em>Komentujący</em> / <em>Przeglądający</em>.'
+        ]
+      },
+      {
+        id: 'traps',
+        group: 'traps',
+        bankCat: 'all',
+        wide: true,
+        title: '⚠️ 9. Top 10 pułapek z oficjalnych arkuszy (2021–2026)',
+        items: [
+          '<strong>Bajt (B) vs bit (b):</strong> zawsze sprawdzaj wielkość litery — <code>1 MB/s = 8 Mb/s</code>!',
+          '<strong>Rok 2100 nie jest przestępny:</strong> dzieli się przez 100, ale nie przez 400 (za to 2000 jest przestępny).',
+          '<strong>Iloczyn startuje od 1, nie od 0:</strong> start od 0 wyzeruje każdy wynik mnożenia (i pamiętaj: iloczyn cyfr <code>0..9</code> wynosi 0!).',
+          '<strong>Granice pętli:</strong> w Pythonie <code>range(1, N + 1)</code>, a dla 16 odczytów od <code>licznik = 0</code> warunek to <code>licznik &lt; 16</code>.',
+          '<strong>Zagnieżdżone <code>=JEŻELI</code> z <code>&gt;=</code>:</strong> sprawdzaj progi od najwyższego (<code>&gt;=90</code>, potem <code>&gt;=50</code>), inaczej 95 dostanie niższy tytuł.',
+          '<strong>Kłódka HTTPS nie dowodzi uczciwości strony:</strong> oznacza tylko szyfrowane połączenie — zawsze weryfikuj domenę.',
+          '<strong>Pula adresów <code>a..b</code> włącznie:</strong> liczba adresów to <code>b − a + 1</code> (nie samo <code>b − a</code>!).',
+          '<strong>PowerPoint i PDF:</strong> pokaz od bieżącego slajdu to <kbd>Shift+F5</kbd> (nie samo <kbd>F5</kbd>); eksport do PDF zachowuje hiperłącza, ale usuwa animowane przejścia.',
+          '<strong>Przypis dolny vs Stopka:</strong> przypis objaśnia konkretne słowo z numerkiem, a stopka powtarza np. numer strony na dole każdej kartki.',
+          '<strong>Scratch — kierunek 0° to góra:</strong> domyślny kierunek w prawo to 90°, a gwiazda pięcioramienna wymaga obrotu o <strong>144°</strong> (pięciokąt: 72°).'
+        ]
+      }
+    ];
+
+    const COMPENDIUM_FILTERS = [
+      { id: 'all', label: 'Wszystkie (9)' },
+      { id: 'bin', label: '🔢 Systemy i jednostki' },
+      { id: 'excel', label: '📊 Excel' },
+      { id: 'algo', label: '⚙️ Scratch, schematy i Python' },
+      { id: 'hw', label: '🛡️ Sieci i sprzęt' },
+      { id: 'logic', label: '🪪 PESEL, szyfry i logika' },
+      { id: 'app', label: '🖼️ Grafika, Word i HTML' },
+      { id: 'traps', label: '⚠️ Pułapki' }
+    ];
+
+    let compFilter = 'all';
+    let compQuery = '';
+
     function renderCompendiumMode() {
+      const qNorm = compQuery.trim().toLowerCase();
+      const visible = COMPENDIUM_SECTIONS.filter(sec => {
+        if (compFilter !== 'all' && sec.group !== compFilter) return false;
+        if (!qNorm) return true;
+        const plain = (sec.title + ' ' + sec.items.join(' ')).replace(/<[^>]+>/g, ' ').toLowerCase();
+        return plain.includes(qNorm);
+      });
+
+      const cardsHtml = visible.length
+        ? visible.map(sec => `
+            <article class="comp-card${sec.wide ? ' comp-card-wide' : ''}">
+              <h3>${sec.title}</h3>
+              <ul>
+                ${sec.items.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+              <div class="comp-card-foot">
+                <button class="comp-practice-btn" type="button" data-practice-cat="${sec.bankCat}">
+                  ${sec.bankCat === 'all' ? 'Ćwicz wszystkie zadania w Banku →' : 'Ćwicz ten dział w Banku →'}
+                </button>
+              </div>
+            </article>
+          `).join('')
+        : `<div class="comp-empty">Brak wpisów pasujących do hasła „${esc(compQuery.trim())}”. Wyczyść wyszukiwarkę lub wybierz „Wszystkie (9)”.</div>`;
+
       mainView.innerHTML = `
         <div class="panel">
           <h2>🧠 Kompendium „Pewniaki Kuratoryjne” (Klasy 6–8)</h2>
-          <p class="panel-sub">Zestawienie najważniejszych wzorów, funkcji i pułapek z oficjalnych arkuszy Pomorskiego Kuratoryjnego Konkursu Informatycznego.</p>
+          <p class="panel-sub">Kompletne zestawienie najważniejszych wzorów, funkcji i pułapek ze wszystkich oficjalnych arkuszy Pomorskiego Kuratoryjnego Konkursu Informatycznego (2021–2026).</p>
+
+          <div class="comp-toolbar">
+            <div class="comp-filters" role="group" aria-label="Filtruj działy kompendium">
+              ${COMPENDIUM_FILTERS.map(f => `
+                <button class="chip${compFilter === f.id ? ' active' : ''}" type="button" data-comp-filter="${f.id}" aria-pressed="${compFilter === f.id ? 'true' : 'false'}">${f.label}</button>
+              `).join('')}
+            </div>
+            <div class="comp-actions">
+              <label class="sr-only" for="comp-search">Szukaj wzoru, funkcji lub pojęcia w kompendium</label>
+              <input id="comp-search" class="comp-search" type="search" value="${esc(compQuery)}" placeholder="Szukaj (np. PESEL, MOD, 144°, IPv6)…">
+              <button class="btn-outline" id="comp-print" type="button">🖨️ Drukuj ściągawkę A4</button>
+            </div>
+          </div>
+
+          <div class="comp-status" aria-live="polite">Wyświetlane karty: <strong>${visible.length}</strong> z ${COMPENDIUM_SECTIONS.length}</div>
 
           <div class="compendium-grid">
-            <div class="comp-card">
-              <h3>🔢 1. Systemy liczbowe i pamięć</h3>
-              <ul>
-                <li><strong>Potęgi dwójki:</strong> 2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128, 2⁸=256, 2⁹=512, 2¹⁰=1024.</li>
-                <li><strong>2³⁰ = 1 073 741 824</strong> (ponad 1 miliard, mieści się w 4 bajtach = 32 bitach).</li>
-                <li><strong>2³² − 1 ≈ 4,29 mld</strong> (największa liczba całkowita bez znaku 32-bitowa).</li>
-                <li><strong>Kolor RGB (#RRGGBB):</strong> 24 bity = 3 bajty. <code>#FFFFFF</code> = biały, <code>#000000</code> = czarny, <code>#0000FF</code> = <code>rgb(0,0,255)</code> = niebieski (8 jedynek binarnych).</li>
-              </ul>
-            </div>
-
-            <div class="comp-card">
-              <h3>📊 2. Funkcje MS Excel 2016</h3>
-              <ul>
-                <li><code>=CZ.CAŁK.DZIELENIA(A1;B1)</code> → część całkowita z dzielenia (div).</li>
-                <li><code>=DWÓJK.NA.DZIES(100)</code> → zamienia 100₂ na 4₁₀.</li>
-                <li><code>=DZIES.NA.DWÓJK(100;8)</code> → zamienia 100₁₀ na 8-bitowe <code>01100100</code>.</li>
-                <li><code>=DZIES.NA.SZESN(15)</code> → zwraca <code>F</code>.</li>
-                <li><code>=RZYMSKIE(100)</code> → zwraca <code>C</code>.</li>
-                <li><code>=MIN(B:B)</code> → minimum w całej kolumnie B.</li>
-                <li>Zaznaczanie rozłącznych zakresów (np. A1:D1 i A5:D5): z wciśniętym klawiszem <kbd>Ctrl</kbd>.</li>
-                <li>Wykres współrzędnych matematycznych (X, Y): zawsze wykres <strong>Punktowy</strong>!</li>
-              </ul>
-            </div>
-
-            <div class="comp-card">
-              <h3>⚙️ 3. Algorytmy i Programowanie</h3>
-              <ul>
-                <li><strong>Liczba pierwsza N > 1:</strong> ma dokładnie 2 dzielniki w przedziale od 1 do N (<code>licznik == 2</code>).</li>
-                <li><strong>Schemat z <code>a mod 10</code> i <code>a div 10</code>:</strong> zlicza liczbę cyfr oraz sumę cyfr liczby.</li>
-                <li><strong>NWW(x, y):</strong> <code>(x * y) / NWD(x, y)</code>.</li>
-                <li><strong>Liczby trójkątne:</strong> <code>Tₙ = n · (n + 1) / 2</code> (dla n=10 → 55).</li>
-                <li><strong>Krzywa Kocha w kroku k:</strong> ma <code>4ᵏ</code> odcinków (w kroku 4 → 256 odcinków) i długość <code>(4/3)ᵏ</code>.</li>
-                <li><strong>Liczba wesoła:</strong> suma kwadratów cyfr prowadzi do 1 (np. 19 → 82 → 68 → 100 → 1).</li>
-              </ul>
-            </div>
-
-            <div class="comp-card">
-              <h3>🛡️ 4. Sieci, Sprzęt i Cyberbezpieczeństwo</h3>
-              <ul>
-                <li><strong>Adresy IP:</strong> IPv4 = <strong>4 bajty</strong> (32 bity), IPv6 = <strong>16 bajtów</strong> (128 bitów).</li>
-                <li><strong>Phishing:</strong> podszywanie się pod bank/instytucję.</li>
-                <li><strong>Pharming:</strong> przekierowanie na fałszywą stronę WWW (np. DNS).</li>
-                <li><strong>Vishing:</strong> wyłudzanie danych przez rozmowę telefoniczną/głosową.</li>
-                <li><strong>Skimming:</strong> skopiowanie paska karty płatniczej w bankomacie.</li>
-                <li><strong>Zasięg NFC:</strong> do 20 cm. <strong>CPU_FAN:</strong> wentylator procesora.</li>
-              </ul>
-            </div>
-
-            <div class="comp-card">
-              <h3>🪪 5. Numer PESEL, Turnieje i Kręgle</h3>
-              <ul>
-                <li><strong>Wagi PESEL (10 cyfr):</strong> <code>1, 3, 7, 9, 1, 3, 7, 9, 1, 3</code>. Cyfra kontrolna: <code>(10 − (S mod 10)) mod 10</code>.</li>
-                <li><strong>Płeć w PESEL (10. cyfra):</strong> parzysta (0,2,4,6,8) = kobieta; nieparzysta (1,3,5,7,9) = mężczyzna.</li>
-                <li><strong>Turniej „każdy z każdym” dla n drużyn:</strong> <code>n · (n − 1) / 2</code> meczów.</li>
-                <li><strong>Kręgle (Bowling):</strong> <em>spare</em> (<code>/</code>) = 10 + 1 kolejny rzut; <em>strike</em> (<code>X</code>) = 10 + 2 kolejne rzuty.</li>
-              </ul>
-            </div>
-
-            <div class="comp-card">
-              <h3>🖼️ 6. Rozmiar skanu, Word, HTML i Poczta</h3>
-              <ul>
-                <li><strong>Rozmiar skanu (w bajtach):</strong> <code>(szer_cale × dpi) × (wys_cale × dpi) × 3 bajty (dla 24-bit RGB)</code>.</li>
-                <li><strong>HTML5 Favicon:</strong> <code>&lt;link rel="icon" href="ikona.jpg"&gt;</code> w sekcji <code>&lt;head&gt;</code>.</li>
-                <li><strong>Poczta e-mail:</strong> pole <strong>UDW (BCC)</strong> ukrywa adresy odbiorców przed pozostałymi.</li>
-                <li><strong>Symbole prawne:</strong> <code>©</code> prawo autorskie, <code>®</code> zarejestrowany znak towarowy, <code>™</code> znak handlowy.</li>
-              </ul>
-            </div>
+            ${cardsHtml}
           </div>
         </div>
       `;
+
+      mainView.querySelectorAll('[data-comp-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          compFilter = btn.dataset.compFilter || 'all';
+          renderCompendiumMode();
+        });
+      });
+
+      const searchInput = document.getElementById('comp-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          compQuery = searchInput.value;
+          const pos = searchInput.selectionStart;
+          renderCompendiumMode();
+          const nextInput = document.getElementById('comp-search');
+          if (nextInput) {
+            nextInput.focus();
+            if (typeof pos === 'number') nextInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+
+      const printBtn = document.getElementById('comp-print');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+
+      mainView.querySelectorAll('[data-practice-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = 'bank';
+          state.stageFilter = 'all';
+          state.catFilter = btn.dataset.practiceCat || 'all';
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
     }
 
     function render() {
