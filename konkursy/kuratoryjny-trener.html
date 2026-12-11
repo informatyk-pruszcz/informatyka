@@ -651,6 +651,34 @@
       color: #ffffff;
       border-color: var(--primary);
     }
+    .comp-task-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .comp-task-link {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: #ffffff;
+      color: #92400e;
+      border: 1px solid #d97706;
+      line-height: 1.4;
+    }
+    .comp-task-link:hover, .comp-task-link:focus-visible {
+      background: #92400e;
+      color: #ffffff;
+      border-color: #92400e;
+    }
+    .question-card.jump-highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+    }
     .comp-empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -779,6 +807,8 @@
     body.dark .comp-card.comp-card-wide h3 { color: #fde68a; }
     body.dark .comp-practice-btn { background: #1a3554; color: #bfdbfe; border-color: #3b5875; }
     body.dark .comp-practice-btn:hover { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
+    body.dark .comp-task-link { background: #1c2838; color: #fde68a; border-color: #f59e0b; }
+    body.dark .comp-task-link:hover, body.dark .comp-task-link:focus-visible { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
     body.dark .comp-search { background: var(--surface); color: var(--ink); border-color: var(--border); }
     body.dark .session-dialog { background: var(--surface); color: var(--ink); border-color: var(--border); }
     @media (max-width: 900px) {
@@ -2721,16 +2751,16 @@
         wide: true,
         title: '⚠️ 9. Top 10 pułapek z oficjalnych arkuszy (2021–2026)',
         items: [
-          '<strong>Bajt (B) vs bit (b):</strong> zawsze sprawdzaj wielkość litery — <code>1 MB/s = 8 Mb/s</code>!',
-          '<strong>Rok 2100 nie jest przestępny:</strong> dzieli się przez 100, ale nie przez 400 (za to 2000 jest przestępny).',
-          '<strong>Iloczyn startuje od 1, nie od 0:</strong> start od 0 wyzeruje każdy wynik mnożenia (i pamiętaj: iloczyn cyfr <code>0..9</code> wynosi 0!).',
-          '<strong>Granice pętli:</strong> w Pythonie <code>range(1, N + 1)</code>, a dla 16 odczytów od <code>licznik = 0</code> warunek to <code>licznik &lt; 16</code>.',
-          '<strong>Zagnieżdżone <code>=JEŻELI</code> z <code>&gt;=</code>:</strong> sprawdzaj progi od najwyższego (<code>&gt;=90</code>, potem <code>&gt;=50</code>), inaczej 95 dostanie niższy tytuł.',
-          '<strong>Kłódka HTTPS nie dowodzi uczciwości strony:</strong> oznacza tylko szyfrowane połączenie — zawsze weryfikuj domenę.',
-          '<strong>Pula adresów <code>a..b</code> włącznie:</strong> liczba adresów to <code>b − a + 1</code> (nie samo <code>b − a</code>!).',
-          '<strong>PowerPoint i PDF:</strong> pokaz od bieżącego slajdu to <kbd>Shift+F5</kbd> (nie samo <kbd>F5</kbd>); eksport do PDF zachowuje hiperłącza, ale usuwa animowane przejścia.',
-          '<strong>Przypis dolny vs Stopka:</strong> przypis objaśnia konkretne słowo z numerkiem, a stopka powtarza np. numer strony na dole każdej kartki.',
-          '<strong>Scratch — kierunek 0° to góra:</strong> domyślny kierunek w prawo to 90°, a gwiazda pięcioramienna wymaga obrotu o <strong>144°</strong> (pięciokąt: 72°).'
+          '<strong>Bajt (B) vs bit (b):</strong> zawsze sprawdzaj wielkość litery — <code>1 MB/s = 8 Mb/s</code>! <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_rejonowy24xii_9_a" data-jump-task="ark_rejonowy24xii_9_a">Rejon XII 2024 · zad. 9.a</a><a class="comp-task-link" href="#zad-ark_rejonowy24_19" data-jump-task="ark_rejonowy24_19">Rejon I 2024 · zad. 19</a><a class="comp-task-link" href="#zad-ark_szkolny25_12_c" data-jump-task="ark_szkolny25_12_c">Szkolny 2025 · zad. 12.c</a></span>',
+          '<strong>Rok 2100 nie jest przestępny:</strong> dzieli się przez 100, ale nie przez 400 (za to 2000 jest przestępny). <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_final24_7_a" data-jump-task="ark_final24_7_a">Finał 2024 · zad. 7.a</a><a class="comp-task-link" href="#zad-ark_final24_7_b" data-jump-task="ark_final24_7_b">Finał 2024 · zad. 7.b</a></span>',
+          '<strong>Iloczyn startuje od 1, nie od 0:</strong> start od 0 wyzeruje każdy wynik mnożenia (i pamiętaj: iloczyn cyfr <code>0..9</code> wynosi 0!). <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_szkolny25_14_a" data-jump-task="ark_szkolny25_14_a">Szkolny 2025 · zad. 14.a</a><a class="comp-task-link" href="#zad-ark_szkolny25_14_b" data-jump-task="ark_szkolny25_14_b">Szkolny 2025 · zad. 14.b</a></span>',
+          '<strong>Granice pętli:</strong> w Pythonie <code>range(1, N + 1)</code>, a dla 16 odczytów od <code>licznik = 0</code> warunek to <code>licznik &lt; 16</code>. <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_rejonowy24xii_13_a" data-jump-task="ark_rejonowy24xii_13_a">Rejon XII 2024 · zad. 13.a</a><a class="comp-task-link" href="#zad-ark_szkolny24_8" data-jump-task="ark_szkolny24_8">Szkolny 2024 · zad. 8</a></span>',
+          '<strong>Zagnieżdżone <code>=JEŻELI</code> z <code>&gt;=</code>:</strong> sprawdzaj progi od najwyższego (<code>&gt;=90</code>, potem <code>&gt;=50</code>), inaczej 95 dostanie niższy tytuł. <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_final26_7" data-jump-task="ark_final26_7">Finał 2026 · zad. 7</a></span>',
+          '<strong>Kłódka HTTPS nie dowodzi uczciwości strony:</strong> oznacza tylko szyfrowane połączenie — zawsze weryfikuj domenę. <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_final24_4_b" data-jump-task="ark_final24_4_b">Finał 2024 · zad. 4.b</a></span>',
+          '<strong>Pula adresów <code>a..b</code> włącznie:</strong> liczba adresów to <code>b − a + 1</code> (nie samo <code>b − a</code>!). <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_final24_6_a" data-jump-task="ark_final24_6_a">Finał 2024 · zad. 6.a</a></span>',
+          '<strong>PowerPoint i PDF:</strong> pokaz od bieżącego slajdu to <kbd>Shift+F5</kbd> (nie samo <kbd>F5</kbd>); eksport do PDF zachowuje hiperłącza, ale usuwa animowane przejścia. <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_szkolny24_5" data-jump-task="ark_szkolny24_5">Szkolny 2024 · zad. 5</a><a class="comp-task-link" href="#zad-ark_rejonowy24_3" data-jump-task="ark_rejonowy24_3">Rejon I 2024 · zad. 3</a><a class="comp-task-link" href="#zad-ark_rejonowy24xii_1" data-jump-task="ark_rejonowy24xii_1">Rejon XII 2024 · zad. 1</a></span>',
+          '<strong>Przypis dolny vs Stopka:</strong> przypis objaśnia konkretne słowo z numerkiem, a stopka powtarza np. numer strony na dole każdej kartki. <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_rejonowy24_9" data-jump-task="ark_rejonowy24_9">Rejon I 2024 · zad. 9</a><a class="comp-task-link" href="#zad-ark_rejonowy24xii_3" data-jump-task="ark_rejonowy24xii_3">Rejon XII 2024 · zad. 3</a></span>',
+          '<strong>Scratch — kierunek 0° to góra:</strong> domyślny kierunek w prawo to 90°, a gwiazda pięcioramienna wymaga obrotu o <strong>144°</strong> (pięciokąt: 72°). <span class="comp-task-links"><a class="comp-task-link" href="#zad-ark_szkolny25_6" data-jump-task="ark_szkolny25_6">Szkolny 2025 · zad. 6</a><a class="comp-task-link" href="#zad-ark_rejonowy24xii_11_a" data-jump-task="ark_rejonowy24xii_11_a">Rejon XII 2024 · zad. 11.a</a><a class="comp-task-link" href="#zad-ark_rejonowy24xii_11_b" data-jump-task="ark_rejonowy24xii_11_b">Rejon XII 2024 · zad. 11.b</a></span>'
         ]
       }
     ];
@@ -2836,6 +2866,32 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
+
+      mainView.querySelectorAll('[data-jump-task]').forEach(link => {
+        link.addEventListener('click', ev => {
+          ev.preventDefault();
+          jumpToTask(link.dataset.jumpTask);
+        });
+      });
+    }
+
+    function jumpToTask(taskId) {
+      const target = BANK.find(item => item.id === taskId);
+      if (!target) return;
+      state.mode = 'bank';
+      state.stageFilter = target.stage;
+      state.catFilter = 'all';
+      saveState();
+      render();
+      try { history.replaceState(null, '', '#zad-' + taskId); } catch (e) {}
+      const card = mainView.querySelector(`.question-card[data-qid="${taskId}"]`);
+      if (card) {
+        card.classList.add('jump-highlight');
+        card.setAttribute('tabindex', '-1');
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        card.focus({ preventScroll: true });
+      }
     }
 
     function render() {
@@ -2968,7 +3024,15 @@
       scratchEl.value = state.scratchpad || '';
       try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
       render();
+      if (location.hash.startsWith('#zad-')) {
+        jumpToTask(location.hash.slice(5));
+      }
     }
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#zad-')) {
+        jumpToTask(location.hash.slice(5));
+      }
+    });
   </script>
 </body>
 </html>
