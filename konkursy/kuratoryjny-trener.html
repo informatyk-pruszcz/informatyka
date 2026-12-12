@@ -485,6 +485,44 @@
       border: 1px solid #fcd34d;
       color: #78350f;
     }
+    .feedback-box code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .hint-step-actions {
+      margin-top: 10px;
+    }
+    .btn-hint-next {
+      background: #ffffff;
+      color: #78350f;
+      border: 1px solid #d97706;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+    .btn-hint-next:hover, .btn-hint-next:focus-visible {
+      background: #fef3c7;
+      border-color: #b45309;
+    }
+    .hint-step-2 {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(180, 83, 9, 0.45);
+    }
+    .key-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.86rem;
+    }
+    .exam-hint-stat {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-top: 4px;
+    }
 
     .gen-grid {
       display: grid;
@@ -792,6 +830,10 @@
     body.dark .chip.active { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
     body.dark .feedback-box.ok { background: #113a2d; border-color: #34d399; color: #d1fae5; }
     body.dark .feedback-box.hint { background: #3b2a10; border-color: #f59e0b; color: #fef3c7; }
+    body.dark .btn-hint-next { background: #1b2f45; color: #fef3c7; border-color: #f59e0b; }
+    body.dark .btn-hint-next:hover, body.dark .btn-hint-next:focus-visible { background: #26405c; border-color: #fde68a; }
+    body.dark .hint-step-2 { border-top-color: rgba(251, 191, 36, 0.45); }
+    body.dark .key-note { background: #1a3554; color: #dbeafe; border-left-color: #60a5fa; }
     body.dark .exam-timeout-alert { background: #3b2a10; color: #fef3c7; border-color: #f59e0b; }
     body.dark kbd, body.dark .code-pill { background: #1e344b; color: #ecf3fa; border-color: #4b6a88; box-shadow: 0 2px 0 #4b6a88; }
     body.dark .scratchpad textarea { background: #1a2d3d; color: #ecf3fa; border-color: #3b5875; }
@@ -936,6 +978,7 @@
   </dialog>
 
   <script src="kuratoryjny-zadania-2024-2026.js?v=20261112-1"></script>
+  <script src="kuratoryjny-podpowiedzi.js?v=20261212-1"></script>
   <script>
     const STORAGE_KEY = 'inf_pruszcz_konkurs_kuratoryjny_v1';
     const EXTRA_BANK = window.KURATORYJNY_2024_2026 || { stages: {}, tasks: [] };
@@ -1733,6 +1776,26 @@
 
     BANK.push(...EXTRA_BANK.tasks);
 
+    const HINTS_MAP = window.KURATORYJNY_HINTS || {};
+    for (const item of BANK) {
+      const h = HINTS_MAP[item.id];
+      if (h) {
+        item.hints = [h.hint1, h.hint2].filter(Boolean);
+        if (h.hint1) item.hint = h.hint1;
+        if (h.keyNote) item.keyNote = h.keyNote;
+        if (Array.isArray(h.acceptedExtra) && Array.isArray(item.accepted)) {
+          const seen = new Set(item.accepted.map(a => String(a).trim().toLowerCase()));
+          for (const extra of h.acceptedExtra) {
+            const key = String(extra).trim().toLowerCase();
+            if (key && !seen.has(key)) {
+              item.accepted.push(String(extra));
+              seen.add(key);
+            }
+          }
+        }
+      }
+    }
+
     // --- STAN APLIKACJI (LOCALSTORAGE) ---
     const SESSION_KEY = 'inf_pruszcz_konkurs_session_active_v1';
 
@@ -2393,7 +2456,7 @@
             </div>
           `}
           <div class="question-actions">
-            ${item.hint ? '<button type="button" class="btn btn-outline btn-hint">Pokaż wskazówkę 💡</button>' : ''}
+            <button type="button" class="btn btn-outline btn-hint" data-hint-step="0">Wskazówka 1/2 💡</button>
             <button type="button" class="btn btn-outline btn-show-explain">Pokaż rozwiązanie</button>
           </div>
           <div class="feedback-box" id="fb-${item.id}" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -2401,12 +2464,14 @@
       `;
     }
 
-    function bindQuestionCards(root) {
+    function bindQuestionCards(root, { isExam = false } = {}) {
       root.querySelectorAll('.question-card').forEach(card => {
         const qid = card.dataset.qid;
         const item = BANK.find(x => x.id === qid);
         if (!item) return;
         const fb = card.querySelector('.feedback-box');
+        const hintBtn = card.querySelector('.btn-hint');
+        let hintStep = 0;
 
         const markSolved = () => {
           if (!state.solvedIds.includes(item.id)) {
@@ -2428,23 +2493,59 @@
           app: 'Przypomnij sobie standardowe znaczniki, rozszerzenia plików lub zasady działania opisanej aplikacji.',
           logic: 'Rozpisz warunki zadania w brudnopisie na mniejsze etapy i sprawdź wzory w zakładce Kompendium.'
         };
-        const showHint = () => {
+        const getHintPair = () => {
+          const fallback = FALLBACK_HINTS[item.cat] || 'Przeanalizuj dokładnie treść zadania i spróbuj jeszcze raz.';
+          const h1 = (Array.isArray(item.hints) && item.hints[0]) || item.hint || fallback;
+          const h2 = (Array.isArray(item.hints) && item.hints[1]) || 'Sprawdź warunki brzegowe i typową pułapkę w treści zadania, a w razie potrzeby kliknij „Pokaż rozwiązanie”.';
+          return [h1, h2];
+        };
+        const recordExamHint = step => {
+          if (!isExam) return;
+          examHintsUsed.add(`${item.id}:${step}`);
+          const countEl = document.getElementById('exam-hints-count');
+          if (countEl) countEl.textContent = String(examHintsUsed.size);
+        };
+        const renderExplainHtml = () => {
+          const keyNoteHtml = item.keyNote
+            ? `<div class="key-note"><strong>📋 Logika z oficjalnego klucza komisji:</strong> ${item.keyNote}</div>`
+            : '';
+          return `${item.explain}${keyNoteHtml}`;
+        };
+        const showHint = (targetStep = 1) => {
+          const [h1, h2] = getHintPair();
+          const step = Math.min(Math.max(targetStep, 1), 2);
+          hintStep = Math.max(hintStep, step);
+          recordExamHint(hintStep);
           fb.className = 'feedback-box show hint';
-          const hintText = item.hint || `${FALLBACK_HINTS[item.cat] || 'Przeanalizuj dokładnie treść zadania i spróbuj jeszcze raz.'} Jeśli potrzebujesz pełnego wyjaśnienia, kliknij „Pokaż rozwiązanie”.`;
-          fb.innerHTML = `<strong>💡 Wskazówka — spróbuj jeszcze raz:</strong><br>${hintText}`;
+          if (hintStep === 1) {
+            fb.innerHTML = `<strong>💡 Wskazówka 1/2 (naprowadzenie):</strong><br>${h1}<div class="hint-step-actions"><button type="button" class="btn btn-outline btn-hint-next">Pokaż wskazówkę 2/2 (tok z klucza) →</button></div>`;
+            const nextBtn = fb.querySelector('.btn-hint-next');
+            if (nextBtn) nextBtn.onclick = () => showHint(2);
+            if (hintBtn) {
+              hintBtn.dataset.hintStep = '1';
+              hintBtn.textContent = 'Wskazówka 2/2 💡';
+            }
+          } else {
+            fb.innerHTML = `<strong>💡 Wskazówka 1/2 (naprowadzenie):</strong><br>${h1}<div class="hint-step-2"><strong>🔑 Wskazówka 2/2 (tok rozumowania wg klucza):</strong><br>${h2}</div>`;
+            if (hintBtn) {
+              hintBtn.dataset.hintStep = '2';
+              hintBtn.textContent = 'Wskazówki 2/2 ✓';
+            }
+          }
         };
         const showSuccess = () => {
           const alreadySolved = state.solvedIds.includes(item.id);
           fb.className = 'feedback-box show ok';
-          fb.innerHTML = `<strong>✅ Poprawna odpowiedź! ${alreadySolved ? 'To zadanie masz już zaliczone.' : `+${item.pts} pkt`}</strong><br>${item.explain}`;
+          fb.innerHTML = `<strong>✅ Poprawna odpowiedź! ${alreadySolved ? 'To zadanie masz już zaliczone.' : `+${item.pts} pkt`}</strong><br>${renderExplainHtml()}`;
           markSolved();
         };
-        const hintBtn = card.querySelector('.btn-hint');
-        if (hintBtn) hintBtn.onclick = showHint;
+        if (hintBtn) {
+          hintBtn.onclick = () => showHint(hintStep < 2 ? hintStep + 1 : 2);
+        }
         card.querySelector('.btn-show-explain').onclick = () => {
           fb.className = 'feedback-box show hint';
           // Odkrycie rozwiązania samo nie nalicza punktów ani zaliczenia.
-          fb.innerHTML = `<strong>💡 Rozwiązanie krok po kroku:</strong><br>${item.explain}`;
+          fb.innerHTML = `<strong>💡 Rozwiązanie krok po kroku:</strong><br>${renderExplainHtml()}`;
         };
 
         if (item.options) {
@@ -2457,7 +2558,7 @@
                 showSuccess();
               } else {
                 btn.classList.add('wrong');
-                showHint();
+                showHint(Math.max(hintStep, 1));
               }
             };
           });
@@ -2476,7 +2577,7 @@
             if (ok) {
               showSuccess();
             } else {
-              showHint();
+              showHint(Math.max(hintStep, 1));
             }
           };
           checkBtn.onclick = verify;
@@ -2569,12 +2670,14 @@
     let examSecondsLeft = 1200;
     let examQuestions = [];
     let examRunning = false;
+    let examHintsUsed = new Set();
 
     function startExam(minutes, count) {
       clearInterval(examTimer);
       examSecondsLeft = minutes * 60;
       const shuffled = [...BANK].sort(() => Math.random() - 0.5);
       examQuestions = shuffled.slice(0, count);
+      examHintsUsed = new Set();
       examRunning = true;
       renderExamMode();
       examTimer = setInterval(() => {
@@ -2611,6 +2714,7 @@
             <div>
               <div style="font-size:0.82rem; color:#93c5fd; font-weight:700;">POZOSTAŁY CZAS KONKURSU</div>
               <div class="timer-digits" id="exam-timer-digits">${m}:${s}</div>
+              <div class="exam-hint-stat" aria-live="polite">💡 Użyte wskazówki w tym podejściu: <b id="exam-hints-count">${examHintsUsed.size}</b></div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn btn-emerald" id="exam-start-20">▶ Krótki trening (20 min • 10 zadań)</button>
@@ -2630,7 +2734,7 @@
 
       document.getElementById('exam-start-20').onclick = () => startExam(20, 10);
       document.getElementById('exam-start-60').onclick = () => startExam(60, 18);
-      bindQuestionCards(mainView);
+      bindQuestionCards(mainView, { isExam: true });
     }
 
     const COMPENDIUM_SECTIONS = [
@@ -2918,6 +3022,7 @@
       examTimer = null;
       examRunning = false;
       examQuestions = [];
+      examHintsUsed = new Set();
       examSecondsLeft = 1200;
       try {
         localStorage.removeItem(STORAGE_KEY);

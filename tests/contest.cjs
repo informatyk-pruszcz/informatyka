@@ -8,7 +8,9 @@ const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-zadania-2024-2026.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-podpowiedzi.js'), 'utf8'), context);
 const { tasks, stages } = context.window.KURATORYJNY_2024_2026;
+const hintsMap = context.window.KURATORYJNY_HINTS;
 const html = fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-trener.html'), 'utf8');
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(inline);
@@ -31,6 +33,22 @@ for (const q of tasks) {
     assert.equal(new Set(q.options).size, q.options.length, q.id);
   } else assert.ok(q.accepted.length && q.accepted.every(a => a.length));
 }
+
+// Walidacja statyczna 2-stopniowych podpowiedzi dla wszystkich 214 zadań
+assert.equal(Object.keys(hintsMap).length, 214, 'Wymagane dokładnie 214 wpisów w KURATORYJNY_HINTS');
+for (const q of all) {
+  const h = hintsMap[q.id];
+  assert.ok(h, `Brak wpisu podpowiedzi dla ${q.id}`);
+  assert.ok(Array.isArray(q.hints) && q.hints.length === 2, `${q.id}: brak scalonych 2 wskazówek`);
+  assert.ok(q.hints[0].trim().length >= 15 && q.hints[1].trim().length >= 15, `${q.id}: zbyt krótkie wskazówki`);
+  assert.notEqual(q.hints[0].trim(), q.hints[1].trim(), `${q.id}: identyczne hint1 i hint2`);
+  for (const field of [q.hints[0], q.hints[1], q.keyNote || '']) {
+    assert.ok(!/<script|\bon[a-z0-9_]+\s*=|javascript\s*:/i.test(field), `${q.id}: niebezpieczny kod w podpowiedzi`);
+  }
+}
+assert.ok(all.find(q => q.id === 'ark_rejonowy26_16')?.accepted?.includes('CV'), 'ark_rejonowy26_16 powinno akceptować CV wg klucza I 2026');
+assert.ok(all.find(q => q.id === 'ark_szkolny25_12_c')?.accepted?.includes('bit'), 'ark_szkolny25_12_c powinno akceptować bit wg klucza XI 2025');
+assert.ok(all.find(q => q.id === 'rej22_25')?.accepted?.includes('50 mbps'), 'rej22_25 powinno akceptować 50 mbps');
 
 // Walidacja statyczna pól item.visual dla całej bazy 214 zadań
 const VALID_VISUAL_TYPES = new Set(['image', 'excel', 'scratch', 'svg', 'group']);
@@ -405,22 +423,26 @@ function resolveBrowserExe() {
     await page.locator('#spe-comfort-panel .spe-panel-close').click();
     await page.setViewportSize({ width: 1366, height: 900 });
 
-    // Dla każdego nowego zadania: błąd daje wskazówkę; odkrycie nie daje punktów;
+    // Dla każdego nowego zadania: błąd daje wskazówkę 1/2 (z możliwością 2/2); odkrycie nie daje punktów;
     // poprawna odpowiedź zalicza raz, także po ponownym kliknięciu.
-    const check = await page.evaluate(({tasks,key})=>{
-      const before=JSON.parse(localStorage.getItem(key));
+    const check = await page.evaluate(({tasks,key,hintsMap})=>{
+      const before=JSON.parse(localStorage.getItem(key) || '{"solvedIds":[],"points":0}');
+      const strip = s => String(s || '').replace(/<[^>]+>/g, '');
       for(const q of tasks) {
         const card=document.querySelector(`[data-qid="${q.id}"]`);
         const fb=card.querySelector('.feedback-box');
         const fail=message=>{throw new Error(q.id+': '+message)};
-        const beforePoints=JSON.parse(localStorage.getItem(key)).points;
+        const beforePoints=(JSON.parse(localStorage.getItem(key) || '{"points":0}')).points;
         if(q.options) card.querySelector(`[data-opt="${(q.correct+1)%q.options.length}"]`).click();
         else {card.querySelector('input').value='błędna odpowiedź';card.querySelector('.btn-check-text').click();}
-        if(!fb.innerHTML.includes(q.hint)) fail('brak właściwej wskazówki');
+        const expectedHint = hintsMap[q.id]?.hint1 || q.hint;
+        if(!strip(fb.innerHTML).includes(strip(expectedHint))) fail('brak właściwej wskazówki 1/2');
+        if(!card.querySelector('.btn-hint-next')) fail('brak przycisku wskazówki 2/2');
         if(card.classList.contains('solved-ok')) fail('zaliczono błędną odpowiedź');
         card.querySelector('.btn-show-explain').click();
         if(!fb.innerHTML.includes(q.explain)) fail('brak rozwiązania');
-        if(JSON.parse(localStorage.getItem(key)).points!==beforePoints) fail('punkty za podgląd');
+        if(hintsMap[q.id]?.keyNote && !card.querySelector('.key-note')) fail('brak uwagi z klucza (.key-note)');
+        if(JSON.parse(localStorage.getItem(key) || '{"points":0}').points!==beforePoints) fail('punkty za podgląd');
         for(let n=0;n<2;n++) {
           if(q.options) card.querySelector(`[data-opt="${q.correct}"]`).click();
           else {card.querySelector('input').value=q.accepted[0];card.querySelector('.btn-check-text').click();}
@@ -430,7 +452,7 @@ function resolveBrowserExe() {
         if(JSON.parse(localStorage.getItem(key)).points!==beforePoints+q.pts) fail('duplikacja punktów');
       }
       return {before,after:JSON.parse(localStorage.getItem(key))};
-    },{tasks,key});
+    },{tasks,key,hintsMap});
     assert.equal(check.after.solvedIds.length,153);
     assert.equal(check.after.points,159);
     await page.reload();
@@ -446,6 +468,13 @@ function resolveBrowserExe() {
     await page.locator('[data-mode="exam"]').click();
     await page.locator('#exam-start-20').click();
     assert.equal(await page.locator('#exam-questions-slot .question-card').count(),10);
+    assert.equal(await page.locator('#exam-hints-count').textContent(), '0', 'Licznik wskazówek powinien startować od 0');
+    await page.locator('#exam-questions-slot .question-card').first().locator('.btn-hint').click();
+    assert.equal(await page.locator('#exam-hints-count').textContent(), '1', 'Po 1. wskazówce licznik powinien wynosić 1');
+    await page.locator('#exam-questions-slot .question-card').first().locator('.btn-hint').click();
+    assert.equal(await page.locator('#exam-hints-count').textContent(), '2', 'Po 2. wskazówce licznik powinien wynosić 2');
+    await page.locator('#exam-start-20').click();
+    assert.equal(await page.locator('#exam-hints-count').textContent(), '0', 'Nowe losowanie powinno zresetować licznik wskazówek');
     const sampledIds = await page.locator('#exam-questions-slot .question-card').evaluateAll(cards=>cards.map(c=>c.dataset.qid));
     assert.equal(new Set(sampledIds).size,10);
     assert.ok(sampledIds.every(id=>all.some(q=>q.id===id)));
@@ -465,6 +494,26 @@ function resolveBrowserExe() {
     await freshTab.locator('#btn-session-fresh').click();
     assert.equal(await freshTab.locator('#stat-pts').textContent(),'0');
     assert.equal(await freshTab.locator('#scratchpad-text').inputValue(),'');
+    // Przepływ 2-stopniowych podpowiedzi na starszym (sz21_1) i nowszym (ark_rejonowy26_16) zadaniu oraz wariant CV
+    for (const qid of ['sz21_1', 'ark_rejonowy26_16']) {
+      const card = freshTab.locator(`[data-qid="${qid}"]`);
+      await card.scrollIntoViewIfNeeded();
+      if (qid === 'sz21_1') {
+        await card.locator('[data-opt="1"]').click();
+      } else {
+        await card.locator('.ans-input').fill('ZZ1');
+        await card.locator('.btn-check-text').click();
+      }
+      await card.locator('.btn-hint-next').waitFor({ state: 'visible' });
+      assert.equal(await card.locator('.hint-step-2').count(), 0, `${qid}: krok 2/2 nie może być widoczny przed kliknięciem`);
+      await card.locator('.btn-hint-next').click();
+      await card.locator('.hint-step-2').waitFor({ state: 'visible' });
+      await card.locator('.btn-show-explain').click();
+      await card.locator('.key-note').waitFor({ state: 'visible' });
+    }
+    await freshTab.locator('[data-qid="ark_rejonowy26_16"] .ans-input').fill('CV');
+    await freshTab.locator('[data-qid="ark_rejonowy26_16"] .btn-check-text').click();
+    await freshTab.locator('[data-qid="ark_rejonowy26_16"].solved-ok').waitFor();
     await freshTab.close();
     // Powrót do portalu
     await page.goto(base+'/#contest');
