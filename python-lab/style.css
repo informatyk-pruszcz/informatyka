@@ -4,7 +4,7 @@
 @media(min-width:1600px){.editor{height:370px}#code,#lines{font-size:16px}#lines>span{height:28.8px}#output{min-height:320px}.lesson-grid p{font-size:14px}}
 @media(max-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr)}main{padding:0 20px 20px}.top{gap:12px}.lesson-grid{grid-template-columns:1fr 1fr}.lesson-grid .mission{grid-column:1/-1}.runtime-status{max-width:180px}.workspace{grid-template-columns:1fr}.editor{height:280px}#output{min-height:160px}}
 @media(max-width:800px){.layout,body.focus-mode.menu-open .layout{grid-template-columns:1fr}#sidebar{display:none;position:static;height:auto;border-bottom:1px solid var(--line)}#menu{display:block}.class-label{display:none}.top{padding:13px 16px}.top-actions{width:100%;margin-left:0}.back{margin-left:auto}.logo{font-size:16px}.session-strip{gap:8px}.lesson-grid{gap:10px}main{padding:0 16px 16px}.heading{margin:20px 0}.below{flex-direction:column}.step{font-size:10px}.lesson-bottom span{display:none}}
-@media(max-width:480px){.lesson-grid{grid-template-columns:1fr}.lesson-grid .mission{grid-column:auto}.top{gap:10px}.back{padding:6px;font-size:10px}.logo>span{width:34px;height:34px}.logo small{font-size:7px}.session-strip>div{flex-wrap:wrap}.panel-head{padding:10px}.lesson-grid .card{padding:15px}.heading{align-items:start}.actions button{flex-grow:1}.editor-foot{font-size:9px}h1{font-size:25px}}
+@media(max-width:480px){.lesson-grid{grid-template-columns:1fr}.lesson-grid .mission{grid-column:auto}.top{gap:10px}.back{padding:6px;font-size:10px}.logo>span{width:34px;height:34px}.logo .logo-mark{width:34px;height:34px}.logo small{font-size:7px}.session-strip>div{flex-wrap:wrap}.panel-head{padding:10px}.lesson-grid .card{padding:15px}.heading{align-items:start}.actions button{flex-grow:1}.editor-foot{font-size:9px}h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 /* Pracownia: polecenie obok kodu i wyniku. Menu oddaje całą swoją kolumnę. */
@@ -14,6 +14,7 @@
 #menu {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:123px;background:var(--bg)}
 .logo {font-size:17px;gap:10px}
 .logo>span {width:40px;height:40px}
+.logo .logo-mark {width:40px;height:40px;border-radius:10px;display:block;flex-shrink:0}
 .back {background:var(--surface);border-color:var(--line)}
 .layout,body.focus-mode .layout {grid-template-columns:236px minmax(0,1fr)}
 body.sidebar-collapsed .layout {grid-template-columns:minmax(0,1fr)}
@@ -106,6 +107,7 @@ body.focus-mode .instructions p {font-size:15px}
   .top {padding:10px 12px;gap:8px}
   #menu {min-width:112px;padding:8px;font-size:11px}
   .logo>span {width:32px;height:32px}
+  .logo .logo-mark {width:32px;height:32px}
   .back {order:3;margin:0;font-size:11px;padding:6px}
   .top-actions {order:4;gap:5px}
   .top-actions button {font-size:11px;padding:7px 9px}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="k-cup" x1="18" y1="14" x2="46" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <path d="M19 19H12.5C10.5 19 10.5 29 16 31.5L20 31.5" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 19H51.5C53.5 19 53.5 29 48 31.5L44 31.5" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.5 14H45.5V26C45.5 34.5 39.5 40.5 32 40.5C24.5 40.5 18.5 34.5 18.5 26V14Z" fill="url(#k-cup)" stroke="#a78bfa" stroke-width="2"/>
+  <path d="M29 40.5H35V46.5H29Z" fill="#38bdf8"/>
+  <rect x="20.5" y="46.5" width="23" height="6" rx="3" fill="#facc15"/>
+  <path d="M32 19L34.4 24.4L40 25L35.8 28.8L37 34.5L32 31.4L27 34.5L28.2 28.8L24 25L29.6 24.4Z" fill="#facc15"/>
+</svg>
