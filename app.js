@@ -262,7 +262,7 @@ modal(id?'Edytuj materiał':'Nowy materiał',`<form id="edit-form"><div class="f
  const next={version:1,items:data.items.some(x=>x.id===id)?data.items.map(x=>x.id===id?item:x):[item,...data.items]};validateDatabase(next);if(persist(next)){$('#dialog').close();render();toast('Zapisano materiał na tym urządzeniu.');}}catch(err){$('#edit-error').textContent=err.message;$('#edit-error').scrollIntoView({block:'nearest'});}};
 }
 $('#classes').innerHTML=[4,5,6,7,8].map(g=>`<a href="#class/${g}"><span class="grade-dot" style="${color(g)}">${g}</span>Klasa ${classNumerals[g]}</a>`).join('');
-$('#search-form').onsubmit=e=>{e.preventDefault();query=$('#search').value.trim();grade=type=tag=section='';fromSearch=true;nav('library');};
+$('#search-form').onsubmit=e=>{e.preventDefault();if(window.matchMedia('(max-width:800px),(pointer:coarse)').matches)$('#search').blur();query=$('#search').value.trim();grade=type=tag=section='';fromSearch=true;nav('library');};
 $('#menu').onclick=()=>setMenuOpen(!document.body.classList.contains('menu-open'));
 if($('#student-progress-btn'))$('#student-progress-btn').onclick=()=>{setMenuOpen(false);openProgressModal($('#dialog'),$('#dialog-content'),toast);};
 if($('#close-sidebar'))$('#close-sidebar').onclick=()=>{setMenuOpen(false);$('#menu').focus();};

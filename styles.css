@@ -409,12 +409,21 @@ body[data-route="home"] .main-menu-link{display:none}
 }
 @media(max-width:560px){
   .shell>header{position:static}
+  .portal-shell .shell>header{height:auto;min-height:70px}
   .portal-shell main{padding:16px 14px 36px}
   .skill-choices{margin-bottom:1rem}
   .skill-choices a{padding:.6rem .85rem}
   .filters select{min-height:44px}
   .filters .btn,.more-filters>summary{min-height:44px}
   #search-form{min-height:44px;padding:6px 12px}
+}
+/* Lupka jako przycisk wyszukiwania (działa także dotykiem) */
+#search-form .search-submit{flex:0 0 auto;display:grid;place-items:center;width:32px;height:32px;margin:-4px 0 -4px -6px;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;font-size:17px;line-height:1;cursor:pointer}
+#search-form .search-submit:hover{background:var(--soft);color:var(--accent)}
+#search-form .search-submit:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#search-form input{min-width:0;flex:1}
+@media(max-width:800px),(pointer:coarse){
+  #search-form .search-submit{width:40px;height:40px;margin:-6px 0 -6px -8px}
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(min-width:1200px){
