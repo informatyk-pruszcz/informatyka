@@ -1,32 +1,74 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: school
+// Document ID: content (singleton public materials document)
+// Fields:
+//   - version: int (required, must equal 1) - schema version
+//   - items: list<map> (required, max 500 elements; first/last checked as map)
+//   - revision: int (required, 1 on create, strictly +1 on update)
+//   - updatedAt: timestamp (required, must equal request.time)
+//
+// Collection: teacherExams/{dataset}/files
+// Document ID: {group}
+// Access: Published via IAM/Admin SDK; single-document get for verified teacher only.
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.uid == 'AGOOU43jEYaHaB5BCqw4wpWiqax1'
+        && request.auth.token.email_verified == true;
+    }
+
+    function validSchoolContent(data) {
+      return data.keys().hasAll(['version', 'items', 'revision', 'updatedAt'])
+        && data.keys().hasOnly(['version', 'items', 'revision', 'updatedAt'])
+        && data.version is int
+        && data.version == 1
+        && data.items is list
+        && data.items.size() <= 500
+        && (
+          data.items.size() == 0
+          || (
+            data.items[0] is map
+            && data.items[data.items.size() - 1] is map
+          )
+        )
+        && data.revision is int
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
     match /teacherExams/{dataset}/files/{group} {
-      allow get: if request.auth != null
-        && request.auth.uid == 'AGOOU43jEYaHaB5BCqw4wpWiqax1';
+      allow get: if isTeacher();
       // Publikacja plików przez właściciela projektu z użyciem IAM.
       allow list, write: if false;
     }
-    match /school/content {
-      allow read: if true;
 
-      allow create, update: if request.auth != null
-        && request.auth.uid == 'AGOOU43jEYaHaB5BCqw4wpWiqax1'
-        && request.resource.data.keys().hasOnly([
-          'version', 'items', 'revision', 'updatedAt'
-        ])
-        && request.resource.data.version == 1
-        && request.resource.data.items is list
-        && request.resource.data.items.size() <= 500
-        && request.resource.data.revision is int
-        && request.resource.data.updatedAt == request.time
-        && (
-          (resource == null && request.resource.data.revision == 1)
-          || (resource != null && request.resource.data.revision == resource.data.revision + 1)
-        );
+    match /school/content {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isTeacher()
+        && validSchoolContent(request.resource.data)
+        && request.resource.data.revision == 1;
+
+      allow update: if isTeacher()
+        && validSchoolContent(request.resource.data)
+        && resource.data.get('revision', 0) is int
+        && request.resource.data.revision == resource.data.get('revision', 0) + 1;
 
       allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

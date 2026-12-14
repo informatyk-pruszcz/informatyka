@@ -27,13 +27,15 @@ const EXACT_ALLOWED_KEYS = new Set([
   'k5-album1-v2',
   'k5-album2-v2',
   'ppt-podzespoly-v1',
-  'ppt-swieta-parallax-v1'
+  'ppt-swieta-parallax-v1',
+  'k7-gimp31-v1'
 ]);
 
 const ALLOWED_PREFIXES = [
   'inf_pruszcz_',
   'inf-pruszcz-',
-  'inf-pilots:'
+  'inf-pilots:',
+  'informatyka-trasa-v1-'
 ];
 
 const FORBIDDEN_EXACT = new Set([
