@@ -223,6 +223,15 @@ export function summarizeProgress() {
   if (pilotCount > 0) {
     items.push({ area: 'Ćwiczenia interaktywne (Pilotaże)', detail: `Zapisane moduły: ${pilotCount}` });
   }
+  if (all['inf_pruszcz_viz_v1']) {
+    const d = safeJson(all['inf_pruszcz_viz_v1']);
+    const completed = Object.values(d?.completed || {}).filter(Boolean).length;
+    const binaryHits = Number(d?.binarySolved || 0);
+    const parts = [];
+    if (completed) parts.push(`sprawdzone wizualizacje: ${completed}`);
+    if (binaryHits) parts.push(`rozwiązane wyzwania binarne: ${binaryHits}`);
+    items.push({ area: 'Wizualizacje 3D i Wykresy', detail: parts.length ? parts.join(' · ') : 'Zapisana aktywność w symulatorach' });
+  }
 
   const speActive = [];
   if (all['informatyka-spe-font'] === 'on') speActive.push('Czcionka SPE');

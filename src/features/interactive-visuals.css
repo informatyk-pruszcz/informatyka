@@ -1,0 +1,321 @@
+/* Interaktywne wizualizacje 3D, wykresy na żywo i symulatory sieci/binarne (100% offline, WCAG 2.1 AA, SPE) */
+.viz-panel {
+  margin: 24px 0 18px;
+  border: 1px solid var(--portal-line, #d4dce8);
+  border-radius: 14px;
+  background: var(--portal-paper, #fcfbf7);
+  padding: 18px 20px;
+}
+
+.viz-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--portal-line, #d4dce8);
+  margin-bottom: 14px;
+}
+
+.viz-head h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--portal-ink, #101d39);
+}
+
+.viz-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--portal-muted, #475569);
+  line-height: 1.5;
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--portal-tint, #ebefff);
+  color: var(--portal-ink, #101d39);
+  border: 1px solid var(--portal-line, #d4dce8);
+  white-space: nowrap;
+}
+
+.viz-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.viz-canvas-wrap {
+  background: var(--portal-surface, #ffffff);
+  border: 1px solid var(--portal-line, #d4dce8);
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.viz-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.viz-canvas:active {
+  cursor: grabbing;
+}
+
+.viz-canvas:focus-visible {
+  outline: 3px solid var(--portal-blue, #143fd9);
+  outline-offset: 2px;
+}
+
+.viz-svg-stage {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: var(--portal-surface, #ffffff);
+  border: 1px solid var(--portal-line, #d4dce8);
+}
+
+.viz-controls {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.viz-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.viz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--portal-line, #d4dce8);
+  background: var(--portal-surface, #ffffff);
+  color: var(--portal-ink, #101d39);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.viz-btn:hover {
+  border-color: var(--portal-blue, #143fd9);
+  background: var(--portal-tint, #ebefff);
+}
+
+.viz-btn[aria-pressed="true"],
+.viz-btn.is-active {
+  background: var(--portal-blue, #143fd9);
+  border-color: var(--portal-blue, #143fd9);
+  color: #ffffff;
+}
+
+body.dark .viz-btn[aria-pressed="true"],
+body.dark .viz-btn.is-active {
+  background: var(--portal-blue, #9bb4ff);
+  border-color: var(--portal-blue, #9bb4ff);
+  color: #0f172a;
+}
+
+.viz-btn:focus-visible,
+.viz-slider-row input:focus-visible,
+.viz-check-row input:focus-visible,
+.viz-select:focus-visible,
+.viz-bit-card:focus-visible {
+  outline: 3px solid var(--portal-blue, #143fd9);
+  outline-offset: 2px;
+}
+
+.viz-slider-row {
+  display: grid;
+  gap: 4px;
+  background: var(--portal-surface, #ffffff);
+  border: 1px solid var(--portal-line, #d4dce8);
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+
+.viz-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--portal-ink, #101d39);
+}
+
+.viz-slider-head output {
+  font-weight: 800;
+  color: var(--portal-blue, #143fd9);
+}
+
+.viz-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--portal-blue, #143fd9);
+  cursor: pointer;
+}
+
+.viz-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--portal-surface, #ffffff);
+  border: 1px solid var(--portal-line, #d4dce8);
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+
+.viz-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--portal-ink, #101d39);
+}
+
+.viz-check-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--portal-blue, #143fd9);
+  cursor: pointer;
+}
+
+.viz-select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--portal-line, #d4dce8);
+  background: var(--portal-surface, #ffffff);
+  color: var(--portal-ink, #101d39);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viz-readout {
+  background: var(--portal-surface, #ffffff);
+  border: 1px solid var(--portal-line, #d4dce8);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--portal-ink, #101d39);
+}
+
+.viz-readout strong {
+  color: var(--portal-blue, #143fd9);
+}
+
+.viz-formula-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--portal-tint, #ebefff);
+  color: var(--portal-ink, #101d39);
+  border: 1px solid var(--portal-line, #d4dce8);
+}
+
+.viz-formula-box code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-weight: 700;
+}
+
+/* Karty binarne 8-4-2-1 */
+.viz-binary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 10px;
+}
+
+.viz-bit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 11px;
+  border: 2px solid var(--portal-line, #d4dce8);
+  background: var(--portal-surface, #ffffff);
+  color: var(--portal-ink, #101d39);
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.viz-bit-card:hover {
+  border-color: var(--portal-blue, #143fd9);
+}
+
+.viz-bit-card[aria-pressed="true"] {
+  border-color: var(--portal-blue, #143fd9);
+  background: var(--portal-tint, #ebefff);
+}
+
+.viz-bit-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--portal-ink, #101d39);
+}
+
+.viz-bit-digit {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 28px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 15px;
+  border: 1px solid var(--portal-line, #d4dce8);
+  background: var(--portal-paper, #fcfbf7);
+  color: var(--portal-ink, #101d39);
+}
+
+.viz-bit-card[aria-pressed="true"] .viz-bit-digit {
+  background: var(--portal-blue, #143fd9);
+  border-color: var(--portal-blue, #143fd9);
+  color: #ffffff;
+}
+
+body.dark .viz-bit-card[aria-pressed="true"] .viz-bit-digit {
+  background: var(--portal-blue, #9bb4ff);
+  border-color: var(--portal-blue, #9bb4ff);
+  color: #0f172a;
+}
+
+@media (max-width: 850px) {
+  .viz-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .viz-panel {
+    padding: 14px 12px;
+  }
+  .viz-btn {
+    min-height: 44px;
+  }
+}

@@ -4,7 +4,7 @@ import {resolve, relative, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
-const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.gif':'image/gif','.woff2':'font/woff2','.zip':'application/zip','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.wasm':'application/wasm','.pdf':'application/pdf'};
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.gif':'image/gif','.ico':'image/x-icon','.woff2':'font/woff2','.zip':'application/zip','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.wasm':'application/wasm','.pdf':'application/pdf'};
 const offlineCloud = 'export async function connectCloud(onData,onStatus,onTeacher){onStatus("Lokalny podgląd — bez połączenia z Firebase");onTeacher(false);return {isTeacher:()=>false};}';
 
 export async function startServer(port = 0) {
