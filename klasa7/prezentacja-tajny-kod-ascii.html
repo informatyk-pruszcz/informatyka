@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <title>Tajny kod maszyn: Kod ASCII i binarny wyścig | Informatyka w akcji (kl. 7)</title>
+  <meta name="description" content="Interaktywna prezentacja dla klasy 7: symulator Ludzki Bajt 5-bit, cyfrowy Flipper Binarny 8-bit, dekoder ASCII, Tablica Liderów wyścigu i pakiet do druku A4.">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa7/prezentacja-tajny-kod-ascii.html">
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: rgba(15, 22, 38, 0.88);
+      --panel-solid: #11192d;
+      --card: rgba(20, 30, 52, 0.9);
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(148, 163, 184, 0.32);
+      --line-strong: rgba(203, 213, 225, 0.62);
+
+      /* Paleta: Dark Tech / Laboratorium Serwerowe (bez niebiesko-fioletowego AI gradientu) */
+      --cyan: #38bdf8;
+      --cyan-dark: #0369a1;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --emerald: #10b981;
+      --emerald-bg: #064e3b;
+      --crimson: #d91b42;
+      --crimson-bg: #7f1d1d;
+
+      --font-head: "Syne", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+    }
+
+    body.spe-mode {
+      font-size: 108%;
+      letter-spacing: 0.02em;
+    }
+    body.spe-mode .bg-photo {
+      animation: none !important;
+      filter: brightness(0.24) saturate(0.6);
+    }
+    body.spe-mode #hero-canvas { display: none; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    label[for],
+    [role="tab"]:not([aria-disabled="true"]),
+    [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.42; }
+
+    :focus-visible { outline: 3px solid var(--amber-bright); outline-offset: 2px; }
+
+    .skip-link {
+      position: fixed; left: 12px; top: -64px;
+      background: var(--amber-bright); color: #0b0f19;
+      padding: 8px 14px; border-radius: var(--r-sm);
+      font-weight: 800; text-decoration: none; z-index: 2000;
+    }
+    .skip-link:focus { top: 12px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* 100vw x 100dvh Viewport-Locked Deck */
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 52px minmax(0, 1fr) 50px;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .app-shell > * { min-width: 0; }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 20px;
+      background: rgba(11, 15, 25, 0.94);
+      border-bottom: 1px solid var(--line);
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-tag {
+      padding: 4px 9px; border-radius: 7px;
+      background: var(--cyan); color: #0b0f19;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-weight: 700; font-size: 0.88rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toolbar { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 6px 12px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--line-strong);
+      background: var(--panel-solid);
+      color: var(--ink);
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      transition: transform 140ms var(--ease), border-color 140ms ease, background-color 140ms ease;
+    }
+    .btn:hover { border-color: var(--cyan); background: #192642; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn[aria-pressed="true"] { background: var(--amber-bright); color: #0b0f19; border-color: var(--amber-bright); }
+    .btn-cyan { background: var(--cyan); color: #0b0f19; border-color: var(--cyan); }
+    .btn-cyan:hover { background: #7dd3fc; border-color: #7dd3fc; }
+    .btn-crimson { background: var(--crimson); color: #ffffff; border-color: var(--crimson); }
+    .btn-crimson:hover { background: #be123c; border-color: #be123c; }
+    .btn-lg { min-height: 44px; padding: 10px 20px; font-size: 0.94rem; border-radius: 12px; }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(16px, 2.4vh, 32px) clamp(24px, 4vw, 56px);
+      overflow: clip;
+      contain: paint;
+      isolation: isolate;
+    }
+    .slide.is-active { display: flex; }
+
+    .bg-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: -3;
+      filter: brightness(0.36) saturate(1.1);
+    }
+    .scrim {
+      position: absolute; inset: 0; z-index: -2;
+      background: linear-gradient(125deg, rgba(11, 15, 25, 0.94) 0%, rgba(13, 25, 44, 0.80) 55%, rgba(11, 15, 25, 0.92) 100%);
+    }
+    .scrim-amber {
+      background: linear-gradient(125deg, rgba(11, 15, 25, 0.94) 0%, rgba(36, 24, 12, 0.78) 58%, rgba(11, 15, 25, 0.92) 100%);
+    }
+    #hero-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none;
+    }
+
+    .slide-inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.8vh, 20px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .credit {
+      position: absolute; right: 16px; bottom: 8px; z-index: 3;
+      font-size: 0.7rem; color: var(--muted);
+      background: rgba(11, 15, 25, 0.78);
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.spe-mode) .slide.is-active .bg-photo { animation: slowZoom 20s ease-out forwards; }
+      body:not(.spe-mode) .slide.is-active .stagger { animation: riseIn 420ms var(--ease) both; }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(2) { animation-delay: 65ms; }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(3) { animation-delay: 130ms; }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(4) { animation-delay: 195ms; }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(5) { animation-delay: 250ms; }
+    }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px; margin: 0;
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; color: var(--cyan);
+    }
+    .phase-chip {
+      padding: 2px 9px; border-radius: 6px;
+      background: var(--amber-bright); color: #0b0f19;
+      font-size: 0.76rem; font-weight: 800;
+    }
+    h1.hero-h1 {
+      margin: 0;
+      font-family: var(--font-head);
+      font-size: clamp(2.1rem, 4.6vw, 3.85rem);
+      line-height: 1.03; letter-spacing: -0.025em;
+    }
+    .accent-cyan { color: var(--cyan); }
+    .accent-amber { color: var(--amber-bright); }
+    h2.slide-h2 {
+      margin: 0;
+      font-family: var(--font-head);
+      font-size: clamp(1.45rem, 2.7vw, 2.25rem);
+      line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0; font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+      color: var(--muted); max-width: 68ch;
+    }
+
+    /* Slide 1: Hero Timeline */
+    .hero-phases {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+    }
+    .phase-card {
+      padding: 12px 14px; border-radius: var(--r-md);
+      background: var(--panel); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .phase-time { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--amber-bright); }
+    .phase-label { font-size: 0.84rem; font-weight: 700; }
+
+    /* Slide 2: Human Byte 5-bit Simulator */
+    .human-byte-bar {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+    }
+    .hb-card {
+      padding: clamp(12px, 1.8vh, 20px) 12px;
+      border-radius: var(--r-md);
+      border: 2px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: transform 200ms var(--ease), border-color 160ms ease, background-color 160ms ease;
+    }
+    .hb-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .hb-card[aria-pressed="true"] {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      transform: translateY(-6px);
+    }
+    .hb-weight { font-family: var(--font-mono); font-size: clamp(1.5rem, 2.8vw, 2.3rem); font-weight: 800; color: var(--amber-bright); }
+    .hb-bit {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--line-strong);
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 1.35rem; font-weight: 800;
+      background: #0b0f19;
+    }
+    .hb-card[aria-pressed="true"] .hb-bit { background: var(--cyan); color: #0b0f19; border-color: var(--cyan); }
+    .hb-pose { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    .hb-readout-row {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: stretch;
+    }
+    .readout-box {
+      padding: 14px 18px; border-radius: var(--r-md);
+      background: var(--panel); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .mono-big { font-family: var(--font-mono); font-size: clamp(1.1rem, 2vw, 1.55rem); font-weight: 800; color: var(--cyan); }
+
+    /* Slide 3: KPI Counters + Comparison */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card {
+      padding: 16px 20px; border-radius: var(--r-md);
+      background: var(--panel); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-num { font-family: var(--font-mono); font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 800; color: var(--amber-bright); line-height: 1.05; }
+    .compare-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .info-box {
+      padding: 16px 18px; border-radius: var(--r-md);
+      background: var(--panel); border: 1.5px solid var(--line);
+    }
+    .info-box.hl-cyan { border-color: var(--cyan); }
+    .info-box.hl-amber { border-color: var(--amber); }
+
+    /* Slide 4: 8-bit Paper Flipper + ASCII Decoder */
+    .flipper-8 { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+    .flap-btn {
+      padding: 12px 6px;
+      border-radius: var(--r-sm);
+      border: 2px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: transform 180ms var(--ease), border-color 150ms ease, background-color 150ms ease;
+    }
+    .flap-btn:hover { border-color: var(--cyan); }
+    .flap-btn[aria-pressed="true"] { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); }
+    .flap-btn.hacker-hi { border-color: var(--amber-bright); }
+    .flap-w { font-size: 0.96rem; font-weight: 800; color: var(--amber-bright); }
+    .flap-v {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: #0b0f19; border: 1.5px solid var(--line-strong);
+      display: grid; place-items: center; font-size: 1.15rem; font-weight: 800;
+    }
+    .flap-btn[aria-pressed="true"] .flap-v { background: var(--emerald); color: #0b0f19; border-color: var(--emerald); }
+    .flap-state { font-size: 0.7rem; color: var(--muted); font-family: var(--font-body); }
+
+    .ascii-out-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+    .ascii-char-stage {
+      padding: 14px 18px; border-radius: var(--r-md);
+      background: var(--panel); border: 2px solid var(--cyan);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .ascii-glyph {
+      min-width: 82px; height: 82px; border-radius: 14px;
+      background: #0b0f19; border: 2px solid var(--amber-bright);
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 2.6rem; font-weight: 800; color: var(--amber-bright);
+    }
+
+    /* Slide 5: Worked Example + Warmup Keys */
+    .warmup-split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+    .mini-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.88rem; }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--line); padding: 7px 8px; text-align: center;
+    }
+    .mini-table th { background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
+    .reveal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .rev-btn {
+      padding: 10px 12px; border-radius: var(--r-sm);
+      border: 1.5px solid var(--line-strong);
+      background: var(--panel); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700;
+      text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .rev-btn[aria-pressed="true"] { background: var(--emerald-bg); border-color: var(--emerald); }
+
+    /* Slide 6: Scrum Roles */
+    .roles-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .role-card {
+      padding: 16px; border-radius: var(--r-md);
+      background: var(--panel); border: 2px solid var(--line);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 240ms var(--ease), border-color 200ms ease;
+    }
+    .role-card.role-hl { border-color: var(--cyan); transform: translateY(-4px); }
+    .role-badge {
+      align-self: flex-start; padding: 3px 10px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800;
+      background: var(--cyan); color: #0b0f19;
+    }
+    .seat-tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--amber-bright); font-weight: 800; }
+
+    /* Slide 7: LIVE Race Leaderboard + Timer */
+    .race-layout { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 16px; align-items: start; }
+    .lb-table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--r-md); overflow: hidden; }
+    .lb-table th, .lb-table td {
+      border: 1px solid var(--line); padding: 7px 8px; text-align: center; font-size: 0.85rem;
+    }
+    .lb-table th { background: #14203b; color: var(--cyan); font-weight: 800; }
+    .stage-chk {
+      min-width: 64px; min-height: 34px; padding: 4px 8px;
+      border-radius: 7px; border: 1.5px solid var(--line-strong);
+      background: #0b0f19; color: var(--muted);
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800;
+    }
+    .stage-chk[aria-pressed="true"] { background: var(--emerald-bg); color: #ffffff; border-color: var(--emerald); }
+    .race-timer-box {
+      padding: 16px; border-radius: var(--r-md);
+      background: var(--panel); border: 2px solid var(--cyan);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .race-clock { font-family: var(--font-mono); font-size: 2.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .penalty-box {
+      width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
+      background: var(--crimson-bg); border: 1.5px solid #fb7185;
+      text-align: center; font-weight: 800; font-size: 0.88rem;
+    }
+    .penalty-box[hidden] { display: none; }
+
+    /* Slide 8: Interactive ASCII Table */
+    .ascii-grid-wrap { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 14px; align-items: start; }
+    .ascii-cells {
+      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px;
+    }
+    .ascii-cell {
+      padding: 6px 4px; border-radius: 8px;
+      border: 1.5px solid var(--line); background: var(--panel);
+      color: var(--ink); font-family: var(--font-mono);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .ascii-cell:hover, .ascii-cell[aria-pressed="true"] { border-color: var(--amber-bright); background: #1c2c4e; }
+    .ascii-cell strong { font-size: 1rem; color: var(--cyan); }
+    .ascii-cell span { font-size: 0.72rem; color: var(--muted); }
+    .ascii-inspect {
+      padding: 16px; border-radius: var(--r-md);
+      background: var(--panel); border: 2px solid var(--amber-bright);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    /* Slide 9: Criteria & Debrief */
+    .debrief-grid { display: grid; grid-template-columns: 0.95fr 1.2fr; gap: 16px; align-items: start; }
+    .grade-row {
+      display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center;
+      padding: 9px 12px; border-radius: var(--r-sm);
+      background: var(--panel); border: 1px solid var(--line); font-size: 0.86rem;
+    }
+    .grade-pill { font-weight: 800; color: var(--amber-bright); }
+
+    /* Slide 10: Exit Ticket */
+    .exit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .exit-card {
+      padding: 18px; border-radius: var(--r-md);
+      background: var(--panel); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .self-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .self-btn {
+      padding: 12px; border-radius: var(--r-sm);
+      border: 1.5px solid var(--line-strong); background: #0b0f19; color: var(--ink);
+      font-family: inherit; font-weight: 700; font-size: 0.85rem;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .self-btn:hover { border-color: var(--cyan); }
+    .self-count { font-family: var(--font-mono); font-size: 1.35rem; color: var(--amber-bright); font-weight: 800; }
+
+    /* Bottom Dock */
+    .bottom-bar {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+      padding: 0 20px;
+      background: rgba(11, 15, 25, 0.96);
+      border-top: 1px solid var(--line);
+      z-index: 50;
+      position: relative;
+    }
+    .bottom-progress {
+      position: absolute; top: 0; left: 0; height: 3px; width: 10%;
+      background: var(--cyan); transition: width 320ms var(--ease);
+    }
+    .dots { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .dot {
+      width: 28px; height: 28px; border-radius: 999px;
+      border: 1.5px solid var(--line-strong); background: var(--panel-solid);
+      color: var(--ink); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .dot[aria-current="step"] { background: var(--cyan); color: #0b0f19; border-color: var(--cyan); }
+    .counter { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 800; }
+
+    /* Notes Drawer & Overview Modal */
+    .notes-drawer {
+      position: fixed; top: 52px; right: 0; bottom: 50px; width: min(420px, 92vw);
+      background: #0f172a; border-left: 2px solid var(--cyan);
+      padding: 18px; overflow-y: auto; z-index: 90;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .notes-drawer[hidden], .ov-modal[hidden] { display: none; }
+    .notes-box { padding: 12px 14px; border-radius: var(--r-sm); background: #16213b; border: 1px solid var(--line); font-size: 0.88rem; }
+    .ov-modal {
+      position: fixed; inset: 0; background: rgba(5, 8, 16, 0.88);
+      z-index: 120; display: grid; place-items: center; padding: 20px;
+    }
+    .ov-dialog {
+      width: min(980px, 100%); max-height: 86vh; overflow-y: auto;
+      background: #0f172a; border: 2px solid var(--line-strong);
+      border-radius: var(--r-lg); padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .ov-btn {
+      padding: 12px; border-radius: var(--r-sm);
+      border: 1.5px solid var(--line); background: #16213b; color: var(--ink);
+      font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px;
+    }
+    .ov-btn:hover, .ov-btn.is-current { border-color: var(--cyan); background: #1d2e54; }
+
+    /* Printable A4 Pack (Student Worksheet + Flipper + Cipher Strips) */
+    .print-pack { display: none; }
+    @media print {
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #111 !important; font-size: 10.5pt; }
+      .app-shell, .notes-drawer, .ov-modal { display: none !important; }
+      .print-pack { display: block !important; }
+      .print-pack h1 { font-size: 15pt; margin: 0 0 6pt; }
+      .print-pack h2 { font-size: 11.5pt; margin: 10pt 0 4pt; border-bottom: 1px solid #333; padding-bottom: 2pt; }
+      .print-pack table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 9.5pt; }
+      .print-pack th, .print-pack td { border: 1px solid #444; padding: 4pt; text-align: center; }
+      .page-break { page-break-before: always; }
+      .flipper-print td { height: 54pt; font-size: 18pt; font-weight: 800; vertical-align: top; }
+      .strip-box { border: 1.5px dashed #333; padding: 8pt 10pt; margin: 8pt 0; font-family: Consolas, monospace; font-size: 11pt; }
+    }
+
+    /* Mobile Fallback (allow scroll on small phones) */
+    @media (max-width: 900px) {
+      html, body { overflow-y: auto; height: auto; }
+      .app-shell { height: auto; min-height: 100dvh; grid-template-rows: auto 1fr auto; overflow: visible; }
+      .stage { min-height: 76vh; overflow: visible; }
+      .slide { position: relative; min-height: 76vh; overflow: visible; }
+      .hero-phases, .human-byte-bar, .kpi-grid, .compare-2, .hb-readout-row, .ascii-out-grid, .warmup-split, .roles-4, .race-layout, .ascii-grid-wrap, .debrief-grid, .exit-grid {
+        grid-template-columns: 1fr;
+      }
+      .flipper-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .ascii-cells { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .top-bar { flex-wrap: wrap; padding: 8px 12px; height: auto; }
+      .bottom-bar { grid-template-columns: 1fr; padding: 10px 12px; justify-items: center; }
+      .credit { position: static; margin-top: 8px; align-self: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#stage" class="skip-link">Przejdź do slajdu</a>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-tag">KLASA 7</span>
+        <span class="brand-name">Tajny kod maszyn: Kod ASCII i binarny wyścig (45 min)</span>
+      </div>
+      <nav class="toolbar" aria-label="Narzędzia prezentera">
+        <a href="../#item/topic-7-1-1" class="btn" style="text-decoration:none;">Wróć do notatki</a>
+        <button type="button" class="btn" id="btn-ov" aria-haspopup="dialog" aria-controls="ov-modal" title="Siatka slajdów (G)">Slajdy (G)</button>
+        <button type="button" class="btn" id="btn-notes" aria-pressed="false" aria-controls="notes-drawer" title="Notatki i klucz (N)">Klucz (N)</button>
+        <button type="button" class="btn" id="btn-print" title="Wydrukuj kartę pracy, flipper i paski A4">Drukuj pakiet A4</button>
+        <button type="button" class="btn" id="btn-spe" aria-pressed="false" title="Tryb czytelny SPE">SPE</button>
+        <button type="button" class="btn btn-cyan" id="btn-fs" aria-pressed="false" title="Pełny ekran (F)">Pełny ekran</button>
+      </nav>
+    </header>
+
+    <main class="stage" id="stage" tabindex="-1">
+      <div class="sr-only" aria-live="polite" id="announcer"></div>
+
+      <!-- SLAJD 1: HERO + CANVAS -->
+      <section class="slide is-active" data-title="Misja: Tajny kod maszyn" aria-label="Slajd 1 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/5078/14373537355_2dc03cbce3_b.jpg" alt="" width="1024" height="683" fetchpriority="high">
+        <div class="scrim" aria-hidden="true"></div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="slide-inner">
+          <p class="kicker stagger">DZIAŁ 1.1: KOMPUTER W ŻYCIU CZŁOWIEKA <span class="phase-chip">100% OFFLINE DLA UCZNIÓW</span></p>
+          <h1 class="hero-h1 stagger">Tajny kod maszyn: <span class="accent-cyan">Kod ASCII</span> i <span class="accent-amber">binarny wyścig</span></h1>
+          <p class="lead stagger">
+            Padł prąd w serwerowni, telefony nie działają, a trzeba odzyskać hasło awaryjne. Dziś zamieniamy klasę w ludzki procesor i łamiemy 3 szyfry wyłącznie za pomocą zer, jedynek i papierowych klapek.
+          </p>
+          <div class="hero-phases stagger">
+            <div class="phase-card"><span class="phase-time">0-7 min</span><span class="phase-label">Ludzki Bajt (ruch)</span></div>
+            <div class="phase-card"><span class="phase-time">7-14 min</span><span class="phase-label">Bit, Bajt, ASCII</span></div>
+            <div class="phase-card"><span class="phase-time">14-34 min</span><span class="phase-label">Wyścig 3 etapów</span></div>
+            <div class="phase-card"><span class="phase-time">34-40 min</span><span class="phase-label">Podium i wnioski</span></div>
+            <div class="phase-card"><span class="phase-time">40-45 min</span><span class="phase-label">Bilet wyjścia</span></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;" class="stagger">
+            <button type="button" class="btn btn-cyan btn-lg" data-jump="2">Start: Rozgrzewka „Ludzki Bajt”</button>
+            <button type="button" class="btn btn-lg" id="hero-print">Wydrukuj kartę pracy + paski A4</button>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. Bob Mical | CC BY-NC (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 2: LUDZKI BAJT 5-BIT -->
+      <section class="slide" data-title="Rozgrzewka: Ludzki Bajt (5 bitów)" aria-label="Slajd 2 z 10">
+        <img class="bg-photo" src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L25zMTA1NTQtaW1hZ2Uta3d2d3F4aDkuanBn.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <p class="kicker stagger">FAZA I: CS UNPLUGGED <span class="phase-chip">0-7 MIN</span></p>
+          <h2 class="slide-h2 stagger">Rozgrzewka „Ludzki Bajt”: stoisz = <span class="accent-cyan">1</span>, kucasz = <span class="accent-amber">0</span></h2>
+          <p class="lead stagger">5 ochotników przed tablicą trzyma kartki 16, 8, 4, 2, 1. Klikaj karty poniżej, aby sprawdzić ich ustawienie na żywo.</p>
+
+          <div class="human-byte-bar stagger" id="hb-bar">
+            <button type="button" class="hb-card" data-w="16" aria-pressed="false"><span class="hb-weight">16</span><span class="hb-bit">0</span><span class="hb-pose">Kuca (pomijam)</span></button>
+            <button type="button" class="hb-card" data-w="8" aria-pressed="false"><span class="hb-weight">8</span><span class="hb-bit">0</span><span class="hb-pose">Kuca (pomijam)</span></button>
+            <button type="button" class="hb-card" data-w="4" aria-pressed="true"><span class="hb-weight">4</span><span class="hb-bit">1</span><span class="hb-pose">Stoi (dodaję!)</span></button>
+            <button type="button" class="hb-card" data-w="2" aria-pressed="false"><span class="hb-weight">2</span><span class="hb-bit">0</span><span class="hb-pose">Kuca (pomijam)</span></button>
+            <button type="button" class="hb-card" data-w="1" aria-pressed="true"><span class="hb-weight">1</span><span class="hb-bit">1</span><span class="hb-pose">Stoi (dodaję!)</span></button>
+          </div>
+
+          <div class="hb-readout-row stagger">
+            <div class="readout-box" aria-live="polite">
+              <span style="font-size:0.82rem; color:var(--muted); font-weight:700;">Złota rymowanka: Jedynka wagę dodaje, zero nic nam nie daje!</span>
+              <span class="mono-big" id="hb-formula">00101₂ = 4 + 1 = 5</span>
+            </div>
+            <div class="readout-box">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+                <strong style="font-size:0.84rem; color:var(--amber-bright);">Rundy dla klasy (10 s):</strong>
+                <button type="button" class="btn btn-crimson" id="hb-10s-btn">Start 10 s</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn hb-target" data-target="5">Cel: 5</button>
+                <button type="button" class="btn hb-target" data-target="11">Cel: 11</button>
+                <button type="button" class="btn hb-target" data-target="19">Cel: 19</button>
+                <button type="button" class="btn hb-target" data-target="13">Cel: 13</button>
+                <button type="button" class="btn hb-target" data-target="21">Cel: 21</button>
+                <button type="button" class="btn" id="hb-clear">Zeruj</button>
+              </div>
+              <span id="hb-challenge-status" style="font-size:0.82rem; color:var(--muted);" aria-live="polite">Wybierz cel rundy i uruchom odliczanie.</span>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: Rawpixel | CC0 (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 3: BIT, BAJT, ASCII + KPI -->
+      <section class="slide" data-title="Bit, Bajt i tabela ASCII" aria-label="Slajd 3 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/7200/6792354978_e6356ddd9b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <p class="kicker stagger">FAZA II: FUNDAMENTY <span class="phase-chip">7-14 MIN</span></p>
+          <h2 class="slide-h2 stagger">Jak z samych zer i jedynek powstają litery?</h2>
+
+          <div class="kpi-grid stagger">
+            <div class="kpi-card">
+              <span class="kpi-num" data-count="8">8</span>
+              <strong>bitów = 1 Bajt (1 B)</strong>
+              <span style="font-size:0.84rem; color:var(--muted);">Tyle miejsca zajmuje 1 zwykła litera w kodzie ASCII.</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num" data-count="256">256</span>
+              <strong>możliwych kombinacji w 1 bajcie</strong>
+              <span style="font-size:0.84rem; color:var(--muted);">Od 00000000 (0) do 11111111 (255).</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num" data-count="65">65</span>
+              <strong>kod ASCII wielkiej litery „A”</strong>
+              <span style="font-size:0.84rem; color:var(--muted);">Zapis 8-bitowy: 01000001 (64 + 1).</span>
+            </div>
+          </div>
+
+          <div class="compare-2 stagger">
+            <div class="info-box hl-cyan">
+              <strong style="color:var(--cyan); display:block; margin-bottom:4px;">Bit (b) i Bajt (B)</strong>
+              <p style="margin:0; font-size:0.92rem; color:var(--muted);">
+                Procesor to miliardy mikroskopijnych przełączników: prąd płynie (<strong>1</strong>) albo nie płynie (<strong>0</strong>). Łącząc 8 takich bitów w paczkę (1 bajt), możemy zapisać dowolną liczbę od 0 do 255.
+              </p>
+            </div>
+            <div class="info-box hl-amber">
+              <strong style="color:var(--amber-bright); display:block; margin-bottom:4px;">Tabela ASCII (słownik maszyn)</strong>
+              <p style="margin:0; font-size:0.92rem; color:var(--muted);">
+                Komputer nie zna alfabetu, więc inżynierowie umówili się na tabelę kodów: każda litera, cyfra i znak interpunkcyjny ma swój stały numer (np. <strong>A = 65</strong>, <strong>0 = 48</strong>, <strong>! = 33</strong>).
+              </p>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. Defence Images | CC BY-NC (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 4: CYFROWY FLIPPER 8-BIT + SKROT HAKERA -->
+      <section class="slide" data-title="Flipper Binarny 8-bit i Skrót Hakera" aria-label="Slajd 4 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/7200/6792354978_e6356ddd9b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim scrim-amber" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p class="kicker stagger">MODELOWANIE NA ŻYWO <span class="phase-chip">FLIPPER 8-BIT</span></p>
+              <h2 class="slide-h2 stagger">Cyfrowy Flipper Binarny: zaginaj klapki i czytaj ASCII</h2>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-cyan" id="hacker-btn" aria-pressed="false">Pokaż skrót hakera (010...)</button>
+              <button type="button" class="btn f-preset" data-val="65">A (65)</button>
+              <button type="button" class="btn f-preset" data-val="66">B (66)</button>
+              <button type="button" class="btn f-preset" data-val="55">7 (55)</button>
+              <button type="button" class="btn f-preset" data-val="33">! (33)</button>
+              <button type="button" class="btn" id="f-zero">Zeruj</button>
+            </div>
+          </div>
+
+          <div class="flipper-8 stagger" id="flipper-8">
+            <button type="button" class="flap-btn" data-w="128" aria-pressed="false"><span class="flap-w">128</span><span class="flap-v">0</span><span class="flap-state">Zagięta</span></button>
+            <button type="button" class="flap-btn" data-w="64" aria-pressed="true"><span class="flap-w">64</span><span class="flap-v">1</span><span class="flap-state">Otwarta</span></button>
+            <button type="button" class="flap-btn" data-w="32" aria-pressed="false"><span class="flap-w">32</span><span class="flap-v">0</span><span class="flap-state">Zagięta</span></button>
+            <button type="button" class="flap-btn" data-w="16" aria-pressed="false"><span class="flap-w">16</span><span class="flap-v">0</span><span class="flap-state">Zagięta</span></button>
+            <button type="button" class="flap-btn" data-w="8" aria-pressed="false"><span class="flap-w">8</span><span class="flap-v">0</span><span class="flap-state">Zagięta</span></button>
+            <button type="button" class="flap-btn" data-w="4" aria-pressed="false"><span class="flap-w">4</span><span class="flap-v">0</span><span class="flap-state">Zagięta</span></button>
+            <button type="button" class="flap-btn" data-w="2" aria-pressed="false"><span class="flap-w">2</span><span class="flap-v">0</span><span class="flap-state">Zagięta</span></button>
+            <button type="button" class="flap-btn" data-w="1" aria-pressed="true"><span class="flap-w">1</span><span class="flap-v">1</span><span class="flap-state">Otwarta</span></button>
+          </div>
+
+          <div class="ascii-out-grid stagger">
+            <div class="ascii-char-stage" aria-live="polite">
+              <div>
+                <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">ZAPIS 8-BITOWY I SUMA WAG</div>
+                <div class="mono-big" id="f-bin">01000001₂ = 65</div>
+                <div id="f-sum" style="font-size:0.86rem; color:var(--muted);">Dodane klapki: 64 + 1</div>
+              </div>
+              <div class="ascii-glyph" id="f-glyph" aria-label="Znak ASCII">A</div>
+            </div>
+
+            <div class="info-box hl-amber" id="hacker-box" aria-live="polite">
+              <strong style="color:var(--amber-bright); display:block; margin-bottom:4px;">Tajny skrót hakera (wielkie litery A-Z)</strong>
+              <p style="margin:0; font-size:0.88rem; color:var(--muted);" id="hacker-note">
+                Wszystkie wielkie litery zaczynają się od <strong>010...</strong> (otwarta klapka <strong>64</strong>), a pozostałe 5 bitów to numer litery w alfabecie! Np. A = 64 + 1 = 65, B = 64 + 2 = 66.
+              </p>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. Defence Images | CC BY-NC (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 5: ETAP 0 ROZGRZEWKA Z KARTY PRACY -->
+      <section class="slide" data-title="Etap 0: Rozgrzewka z Karty Pracy" aria-label="Slajd 5 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/6013/6012447158_e90cb317e2_b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <p class="kicker stagger">USE: WZÓR I PRÓBA INDYWIDUALNA <span class="phase-chip">ETAP 0</span></p>
+          <h2 class="slide-h2 stagger">Sprawdźmy Rozgrzewkę z Karty Pracy przed startem wyścigu</h2>
+
+          <div class="warmup-split stagger">
+            <div class="info-box hl-cyan">
+              <strong style="color:var(--cyan); display:block; margin-bottom:8px;">Wzór krok po kroku: ile to jest 1011₂?</strong>
+              <table class="mini-table">
+                <thead><tr><th>Waga</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead>
+                <tbody>
+                  <tr><td>Kod</td><td><strong>1</strong></td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td></tr>
+                  <tr><td>Akcja</td><td style="color:var(--emerald);">+8</td><td style="color:var(--muted);">pomiń</td><td style="color:var(--emerald);">+2</td><td style="color:var(--emerald);">+1</td></tr>
+                </tbody>
+              </table>
+              <p style="margin:10px 0 0; font-family:var(--font-mono); font-weight:800; color:var(--amber-bright);">Wynik: 8 + 2 + 1 = 11</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <strong style="font-size:0.9rem; color:var(--amber-bright);">Kliknij zadanie, aby odsłonić wynik na tablicy:</strong>
+              <div class="reveal-grid">
+                <button type="button" class="rev-btn" data-ans="8 + 2 = 10" aria-pressed="false"><span>Zad. 1a: 1010₂</span><span class="rev-val">Odsłoń</span></button>
+                <button type="button" class="rev-btn" data-ans="4 + 1 = 5" aria-pressed="false"><span>Zad. 1b: 0101₂</span><span class="rev-val">Odsłoń</span></button>
+                <button type="button" class="rev-btn" data-ans="2 + 1 = 3" aria-pressed="false"><span>Zad. 1c: 0011₂</span><span class="rev-val">Odsłoń</span></button>
+                <button type="button" class="rev-btn" data-ans="0 1 0 1 1" aria-pressed="false"><span>Zad. 2: 11 (5-bit)</span><span class="rev-val">Odsłoń</span></button>
+                <button type="button" class="rev-btn" data-ans="0 1 1 1 1" aria-pressed="false"><span>Zad. 2: 15 (5-bit)</span><span class="rev-val">Odsłoń</span></button>
+                <button type="button" class="rev-btn" data-ans="1 0 0 0 1" aria-pressed="false"><span>Zad. 2: 17 (5-bit)</span><span class="rev-val">Odsłoń</span></button>
+                <button type="button" class="rev-btn" data-ans="1 1 0 0 1" aria-pressed="false" style="grid-column:1 / -1;"><span>Zad. 2: 25 (5-bit)</span><span class="rev-val">Odsłoń</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. NWABR | CC BY (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 6: ROLE SCRUM I ZASADY WYSCIGU -->
+      <section class="slide" data-title="Role Scrum i zasady wyścigu" aria-label="Slajd 6 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/6013/6012447158_e90cb317e2_b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim scrim-amber" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p class="kicker stagger">MECHANIKA ESCAPE ROOM / SCRUM <span class="phase-chip">4 ROLE ROTACYJNE</span></p>
+              <h2 class="slide-h2 stagger">Podział ról w zespołach 4-osobowych</h2>
+            </div>
+            <button type="button" class="btn btn-cyan" id="rotate-roles-btn">Symuluj rotację po etapie</button>
+          </div>
+
+          <div class="roles-4 stagger" id="roles-grid">
+            <article class="role-card">
+              <span class="seat-tag" data-seat>OSOBA 1</span>
+              <span class="role-badge">CPU (Kalkulator)</span>
+              <p style="margin:0; font-size:0.88rem; color:var(--muted);">Obsługuje papierowy Flipper Binarny, zagina klapki i podaje głośno sumę otwartych wag.</p>
+            </article>
+            <article class="role-card">
+              <span class="seat-tag" data-seat>OSOBA 2</span>
+              <span class="role-badge">DEKODER (ASCII)</span>
+              <p style="margin:0; font-size:0.88rem; color:var(--muted);">Wyszukuje obliczoną liczbę w tabeli kodów ASCII na karcie pracy i zapisuje właściwy znak.</p>
+            </article>
+            <article class="role-card">
+              <span class="seat-tag" data-seat>OSOBA 3</span>
+              <span class="role-badge">QA (Tester błędów)</span>
+              <p style="margin:0; font-size:0.88rem; color:var(--muted);">Sprawdza sumę kontrolną. Ratuje zespół przed komunikatem „BŁĄD TRANSMISJI” i karą 15 sekund.</p>
+            </article>
+            <article class="role-card">
+              <span class="seat-tag" data-seat>OSOBA 4</span>
+              <span class="role-badge">KURIER (Pakiet)</span>
+              <p style="margin:0; font-size:0.88rem; color:var(--muted);">Biegnie do biurka nauczyciela (Serwera) z rozwiązaniem i odbiera kolejny tajny pasek szyfrogramu.</p>
+            </article>
+          </div>
+
+          <div class="info-box hl-amber stagger" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <span><strong>Zasada główna:</strong> Po każdym zaliczonym etapie przesuwacie role o 1 miejsce. Błąd w znaku = powrót do bazy i 15 sekund kary!</span>
+            <button type="button" class="btn btn-crimson" data-jump="7">Przejdź do Tablicy Liderów</button>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. NWABR | CC BY (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 7: LIVE TABLICA LIDEROW + MINUTNIK 20 MIN -->
+      <section class="slide" data-title="LIVE: Binarny Wyścig ASCII" aria-label="Slajd 7 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/7018/6575915467_c1858f38a8_b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <p class="kicker stagger">FAZA III: MODIFY -> CREATE <span class="phase-chip">14-34 MIN | LIVE</span></p>
+          <h2 class="slide-h2 stagger">Tablica Liderów: Operacja „Odblokuj Serwer”</h2>
+
+          <div class="race-layout stagger">
+            <div>
+              <table class="lb-table" aria-label="Tablica liderów zespołów">
+                <thead>
+                  <tr><th>Zespół</th><th>Etap 1 (Odszyfruj)</th><th>Etap 2 (Z cyfrą)</th><th>Etap 3 (Zakoduj!)</th><th>Gwiazdka</th><th>Wynik</th></tr>
+                </thead>
+                <tbody id="lb-body"></tbody>
+              </table>
+            </div>
+
+            <div class="race-timer-box">
+              <span style="font-size:0.8rem; font-weight:800; color:var(--cyan);">CZAS WYŚCIGU</span>
+              <span class="race-clock" id="race-clock">20:00</span>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+                <button type="button" class="btn btn-cyan" id="race-toggle">Start</button>
+                <button type="button" class="btn" id="race-reset">Reset</button>
+                <button type="button" class="btn" data-rmin="10">10m</button>
+                <button type="button" class="btn" data-rmin="15">15m</button>
+                <button type="button" class="btn" data-rmin="20">20m</button>
+              </div>
+              <button type="button" class="btn btn-crimson" id="penalty-btn" style="width:100%;">BŁĄD TRANSMISJI (kara 15 s)</button>
+              <div class="penalty-box" id="penalty-box" hidden aria-live="polite">BŁĄD TRANSMISJI! Powrót do bazy: 15 s</div>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. Technewatches | CC BY (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 8: INTERAKTYWNA MINI-TABELA ASCII -->
+      <section class="slide" data-title="Interaktywna Mini-Tabela ASCII" aria-label="Slajd 8 z 10">
+        <img class="bg-photo" src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L25zMTA1NTQtaW1hZ2Uta3d2d3F4aDkuanBn.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p class="kicker stagger">SŁOWNIK MASZYN <span class="phase-chip">ASCII 33-90</span></p>
+              <h2 class="slide-h2 stagger">Interaktywna Mini-Tabela ASCII</h2>
+            </div>
+            <div style="display:flex; gap:6px;" role="group" aria-label="Filtr znaków ASCII">
+              <button type="button" class="btn ascii-filter" data-filter="all" aria-pressed="true">Wszystkie</button>
+              <button type="button" class="btn ascii-filter" data-filter="letters" aria-pressed="false">Litery A-Z</button>
+              <button type="button" class="btn ascii-filter" data-filter="digits" aria-pressed="false">Cyfry 0-9 i !</button>
+            </div>
+          </div>
+
+          <div class="ascii-grid-wrap stagger">
+            <div class="ascii-cells" id="ascii-cells"></div>
+            <div class="ascii-inspect" aria-live="polite">
+              <span style="font-size:0.8rem; color:var(--amber-bright); font-weight:800;">PODGLĄD WYBRANEGO ZNAKU</span>
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="ascii-glyph" id="insp-glyph">A</div>
+                <div>
+                  <div id="insp-dec" style="font-family:var(--font-mono); font-size:1.35rem; font-weight:800; color:var(--cyan);">Kod: 65</div>
+                  <div id="insp-bin" style="font-family:var(--font-mono); font-size:0.98rem; color:var(--ink);">0100 0001₂</div>
+                </div>
+              </div>
+              <div id="insp-sum" style="font-size:0.86rem; color:var(--muted);">Suma wag: 64 + 1 = 65</div>
+              <p style="margin:0; font-size:0.82rem; color:var(--muted);">Kliknij dowolny znak z tabeli po lewej, aby sprawdzić jego kod 8-bitowy podczas omawiania wyścigu.</p>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: Rawpixel | CC0 (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 9: PODIUM, REFLEKSJA I OCENY -->
+      <section class="slide" data-title="Podium, wnioski i kryteria ocen" aria-label="Slajd 9 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/5338/9423201690_c6a8fbbeeb_b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim scrim-amber" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <p class="kicker stagger">FAZA IV: OMÓWIENIE I FEEDBACK <span class="phase-chip">34-40 MIN</span></p>
+          <h2 class="slide-h2 stagger">Wnioski po wyścigu i wymagania na oceny („Lubię to!”)</h2>
+
+          <div class="debrief-grid stagger">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="info-box hl-cyan">
+                <strong style="color:var(--cyan); display:block; margin-bottom:4px;">Pytania do klasy</strong>
+                <ul style="margin:0; padding-left:18px; font-size:0.9rem; color:var(--muted); display:flex; flex-direction:column; gap:6px;">
+                  <li>Gdzie najczęściej pojawiały się „błędy transmisji”?</li>
+                  <li>W jaki sposób rola testera (QA) ratowała zespół przed karą 15 s?</li>
+                  <li>Jakie wiadomości z codziennego życia (SMS, czat, dokument) lecą w takich samych 8-bitowych paczkach?</li>
+                </ul>
+              </div>
+              <div class="info-box hl-amber" id="podium-summary">
+                <strong style="color:var(--amber-bright); display:block; margin-bottom:4px;">Podsumowanie Tablicy Liderów</strong>
+                <span id="podium-text" style="font-size:0.9rem; color:var(--muted);">Zaznacz ukończone etapy na Slajdzie 7, aby wyświetlić podium zespołów.</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="grade-row"><span class="grade-pill">Dostateczna</span><span>Wymienia sposoby reprezentowania danych; z pomocą tabeli odczytuje proste liczby binarne (4-bitowe).</span></div>
+              <div class="grade-row"><span class="grade-pill">Dobra</span><span>Odczytuje znaki z tabeli kodów ASCII i aktywnie dekoduje komunikaty w wyścigu zespołowym.</span></div>
+              <div class="grade-row"><span class="grade-pill">Bardzo dobra</span><span>Samodzielnie wyjaśnia istotę systemu binarnego, bitu i bajtu; bezbłędnie przelicza 8-bitowe kody ASCII na litery.</span></div>
+              <div class="grade-row"><span class="grade-pill">Celująca</span><span>Bezbłędnie zamienia liczby dziesiętne na dwójkowy i samodzielnie koduje hasło w 8-bitowym kodzie ASCII.</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. clemsonunivlibrary | CC BY-NC (Openverse)</span>
+      </section>
+
+      <!-- SLAJD 10: BILET WYJSCIA -->
+      <section class="slide" data-title="Bilet wyjścia (Exit Ticket)" aria-label="Slajd 10 z 10">
+        <img class="bg-photo" src="https://live.staticflickr.com/5078/14373537355_2dc03cbce3_b.jpg" alt="" width="1024" height="683" loading="lazy">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="slide-inner">
+          <p class="kicker stagger">FAZA V: PODSUMOWANIE I RETRIEVAL PRACTICE <span class="phase-chip">40-45 MIN</span></p>
+          <h2 class="slide-h2 stagger">Bilet wyjścia: sprawdź, co zabierasz z dzisiejszej lekcji</h2>
+
+          <div class="exit-grid stagger">
+            <div class="exit-card">
+              <strong style="color:var(--cyan);">1. Prawda czy Fałsz?</strong>
+              <p style="margin:0; font-size:1.05rem; font-weight:700;">Jeden bajt (1 B) składa się z dokładnie 8 bitów.</p>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-cyan" id="pf-reveal" aria-expanded="false" aria-controls="pf-ans">Sprawdź odpowiedź</button>
+              </div>
+              <div id="pf-ans" hidden style="padding:10px 12px; border-radius:8px; background:var(--emerald-bg); border:1.5px solid var(--emerald); font-weight:700;">
+                PRAWDA (P): 1 bajt = 8 bitów (tyle bitów miał każdy pasek z naszego wyścigu ASCII).
+              </div>
+            </div>
+
+            <div class="exit-card">
+              <strong style="color:var(--amber-bright);">2. Dokończ zdanie na karcie pracy:</strong>
+              <p style="margin:0; font-size:1rem; font-weight:700;">„Tabela ASCII jest komputerowi potrzebna po to, aby...”</p>
+              <div>
+                <button type="button" class="btn" id="ascii-ans-btn" aria-expanded="false" aria-controls="ascii-ans">Pokaż wzorcową odpowiedź</button>
+              </div>
+              <div id="ascii-ans" hidden style="padding:10px 12px; border-radius:8px; background:#14203b; border:1.5px solid var(--cyan); font-size:0.92rem;">
+                ...zamieniać liczby (zera i jedynki) na konkretne litery, cyfry i znaki wyświetlane na ekranie.
+              </div>
+            </div>
+          </div>
+
+          <div class="exit-card stagger">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong>3. Szybka samoocena klasy (kliknij, aby zliczyć ręce w górze):</strong>
+              <button type="button" class="btn" id="self-reset">Wyzeruj liczniki</button>
+            </div>
+            <div class="self-row">
+              <button type="button" class="self-btn" data-self="0"><span class="self-count" id="sc-0">0</span><span>Ogarniam bez problemu</span></button>
+              <button type="button" class="self-btn" data-self="1"><span class="self-count" id="sc-1">0</span><span>Z tabelą daję radę</span></button>
+              <button type="button" class="self-btn" data-self="2"><span class="self-count" id="sc-2">0</span><span>Potrzebuję jeszcze 1 przykładu</span></button>
+            </div>
+          </div>
+        </div>
+        <span class="credit">Tło: fot. Bob Mical | CC BY-NC (Openverse)</span>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bottom-progress" id="bottom-progress" aria-hidden="true"></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn" id="btn-prev" aria-label="Poprzedni slajd">Wstecz</button>
+        <button type="button" class="btn btn-cyan" id="btn-next" aria-label="Następny slajd">Dalej</button>
+      </div>
+      <div class="dots" id="dots" role="navigation" aria-label="Wybór slajdu"></div>
+      <div class="counter" id="counter">01 / 10</div>
+    </footer>
+  </div>
+
+  <!-- NOTATKI I KLUCZ SEDZIOWSKI -->
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="Notatki i klucz sędziowski dla nauczyciela">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:8px;">
+      <strong style="color:var(--cyan);">Klucz sędziowski (tylko dla nauczyciela)</strong>
+      <button type="button" class="btn" id="close-notes">Zamknij</button>
+    </div>
+    <div class="notes-box">
+      <strong id="note-head" style="color:var(--amber-bright);">Slajd 1</strong>
+      <p id="note-text" style="margin:6px 0 0; color:var(--muted);"></p>
+    </div>
+    <div class="notes-box">
+      <strong style="color:var(--emerald);">Klucz wyścigu (Etapy 1-3)</strong>
+      <ul style="margin:6px 0 0; padding-left:18px; color:var(--muted); display:flex; flex-direction:column; gap:5px;">
+        <li><strong style="color:var(--ink);">Etap 1: B A J T</strong> (01000010=66, 01000001=65, 01001010=74, 01010100=84)</li>
+        <li><strong style="color:var(--ink);">Etap 2: K O D 7</strong> (01001011=75, 01001111=79, 01000100=68, 00110111=55)</li>
+        <li><strong style="color:var(--ink);">Etap 3 (Finał C P U !):</strong><br>
+          C (67) = 01000011<br>
+          P (80) = 01010000<br>
+          U (85) = 01010101<br>
+          ! (33) = 00100001
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- OVERVIEW MODAL (G / ESC) -->
+  <div class="ov-modal" id="ov-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+    <div class="ov-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="ov-h" style="margin:0; font-family:var(--font-head); font-size:1.25rem;">Przegląd wszystkich slajdów (10)</h2>
+        <button type="button" class="btn" id="close-ov">Zamknij (Esc)</button>
+      </div>
+      <div class="ov-grid" id="ov-grid"></div>
+    </div>
+  </div>
+
+  <!-- PAKIET DO DRUKU A4: KARTA PRACY + FLIPPER + PASKI SZYFROGRAMOW -->
+  <section class="print-pack" aria-label="Pakiet do druku A4">
+    <h1>MISJA: TAJNY KOD MASZYN: BINARNY WYŚCIG ASCII (Klasa 7)</h1>
+    <p>Imię i nazwisko: .................................................. Klasa: 7 ..... Zespół nr: ..... Data: ....................</p>
+    <p><strong>Ściąga:</strong> 1 Bajt (B) = 8 bitów (b). Jedynka (1) wagę dodaje, zero (0) nic nie daje. Wzór: 1011₂ = 8 + 2 + 1 = 11.</p>
+
+    <h2>Etap 0: Rozgrzewka indywidualna</h2>
+    <p>Zad. 1 (odkoduj): [ ] 1010₂ = ........ | [ ] 0101₂ = ........ | [ ] 0011₂ = ........</p>
+    <table>
+      <thead><tr><th>Liczba</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th><th>Sprawdź sumę</th></tr></thead>
+      <tbody>
+        <tr><td><strong>11</strong></td><td></td><td></td><td></td><td></td><td></td><td>= 11?</td></tr>
+        <tr><td><strong>15</strong></td><td></td><td></td><td></td><td></td><td></td><td>= 15?</td></tr>
+        <tr><td><strong>17</strong></td><td></td><td></td><td></td><td></td><td></td><td>= 17?</td></tr>
+        <tr><td><strong>25</strong></td><td></td><td></td><td></td><td></td><td></td><td>= 25?</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Mini-Tabela ASCII (do wyścigu)</h2>
+    <table>
+      <tbody>
+        <tr><td><strong>!</strong>=33</td><td><strong>0</strong>=48</td><td><strong>1</strong>=49</td><td><strong>2</strong>=50</td><td><strong>3</strong>=51</td><td><strong>4</strong>=52</td><td><strong>5</strong>=53</td><td><strong>6</strong>=54</td><td><strong>7</strong>=55</td><td><strong>8</strong>=56</td><td><strong>9</strong>=57</td></tr>
+        <tr><td><strong>A</strong>=65</td><td><strong>B</strong>=66</td><td><strong>C</strong>=67</td><td><strong>D</strong>=68</td><td><strong>E</strong>=69</td><td><strong>F</strong>=70</td><td><strong>G</strong>=71</td><td><strong>H</strong>=72</td><td><strong>I</strong>=73</td><td><strong>J</strong>=74</td><td><strong>K</strong>=75</td></tr>
+        <tr><td><strong>L</strong>=76</td><td><strong>M</strong>=77</td><td><strong>N</strong>=78</td><td><strong>O</strong>=79</td><td><strong>P</strong>=80</td><td><strong>Q</strong>=81</td><td><strong>R</strong>=82</td><td><strong>S</strong>=83</td><td><strong>T</strong>=84</td><td><strong>U</strong>=85</td><td><strong>V</strong>=86</td></tr>
+        <tr><td><strong>W</strong>=87</td><td><strong>X</strong>=88</td><td><strong>Y</strong>=89</td><td><strong>Z</strong>=90</td><td colspan="7">Role: CPU (wagi) • DEKODER (ASCII) • QA (kontrola) • KURIER (bieg do Serwera)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Wyścig: Etap 1, Etap 2 i Etap 3 (Finał: zakoduj!)</h2>
+    <table>
+      <thead><tr><th>Etap / Znak</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th><th>Kod ASCII</th><th>Znak</th></tr></thead>
+      <tbody>
+        <tr><td>E1 / 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E1 / 2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E1 / 3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E1 / 4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E2 / 1-4</td><td colspan="10">Hasło Etapu 1: ___ ___ ___ ___ | Hasło Etapu 2 (z cyfrą): ___ ___ ___ ___</td></tr>
+        <tr><td>E3 / Finał 1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E3 / Finał 2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E3 / Finał 3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>E3 / Finał 4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Bilet wyjścia:</strong> 1. Jeden bajt (1 B) ma dokładnie 8 bitów [ P / F ] | 2. Tabela ASCII służy komputerowi do: .................................................................</p>
+
+    <div class="page-break">
+      <h1>PAKIET NAUCZYCIELA: FLIPPER BINARNY I PASKI SZYFROGRAMÓW (DO POCIĘCIA)</h1>
+      <p>Natnij pionowe linie między polami od dołu do 3/4 wysokości. Zagięta klapka = 0, otwarta = 1.</p>
+      <table class="flipper-print">
+        <tbody><tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></tbody>
+      </table>
+
+      <div class="strip-box">
+        <strong>PASEK #1 (ETAP 1: Odszyfruj 4 litery):</strong><br>
+        Znak 1: 0 1 0 0 0 0 1 0 | Znak 2: 0 1 0 0 0 0 0 1 | Znak 3: 0 1 0 0 1 0 1 0 | Znak 4: 0 1 0 1 0 1 0 0
+      </div>
+      <div class="strip-box">
+        <strong>PASEK #2 (ETAP 2: Odszyfruj 3 litery i 1 cyfrę):</strong><br>
+        Znak 1: 0 1 0 0 1 0 1 1 | Znak 2: 0 1 0 0 1 1 1 1 | Znak 3: 0 1 0 0 0 1 0 0 | Znak 4: 0 0 1 1 0 1 1 1
+      </div>
+      <div class="strip-box">
+        <strong>KARTA FINAŁOWA (ETAP 3: ZAKODUJ na 8-bitowy binarny):</strong><br>
+        Hasło ratunkowe: <strong>C P U !</strong> (wykrzyknik ! też jest w tabeli ASCII!)
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      let cur = 0;
+
+      const dotsEl = document.getElementById("dots");
+      const ovGrid = document.getElementById("ov-grid");
+      const counter = document.getElementById("counter");
+      const bProg = document.getElementById("bottom-progress");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const announcer = document.getElementById("announcer");
+      const notesDrawer = document.getElementById("notes-drawer");
+      const btnNotes = document.getElementById("btn-notes");
+      const ovModal = document.getElementById("ov-modal");
+      const btnOv = document.getElementById("btn-ov");
+
+      const teacherNotes = [
+        "Wprowadzenie w fabułę (0-2 min): padł prąd w serwerowni, klasa pracuje dziś jako ludzki procesor. Możesz od razu wydrukować pakiet A4.",
+        "Wywołaj 5 ochotników przed tablicę z kartkami 16, 8, 4, 2, 1. Zrób 3 szybkie rundy (5, 11, 19) z minutnikiem 10 s i przypomnij rymowankę.",
+        "Krótko połącz bity w 1 bajt (8 bitów) i pokaż po co istnieje tabela ASCII (komputer zna tylko liczby, A = 65).",
+        "Modelowanie (USE): pokaż działanie Flippera 8-bit i kliknij „Pokaż skrót hakera (010...)”, żeby klasa zobaczyła wzorzec 64 + numer litery.",
+        "Rozdaj Karty Pracy i daj 3 minuty na Etap 0. Następnie klikaj kafelki na ekranie, aby szybko sprawdzić wyniki z całą klasą.",
+        "Podziel klasę na zespoły 4-osobowe, rozdaj papierowe Flippery i kliknij „Symuluj rotację po etapie”, aby pokazać zmianę ról.",
+        "START WYŚCIGU (20 min)! Klikaj zaliczone etapy zespołów 1-6. Przy błędzie litery wciśnij czerwony przycisk „BŁĄD TRANSMISJI” (15 s kary).",
+        "Pomocnicza interaktywna tabela ASCII do szybkiego sprawdzenia dowolnego znaku po wyścigu lub podczas wyjaśniania błędów.",
+        "Omówienie (34-40 min): ogłoszenie podium z Tablicy Liderów, rozmowa o roli QA i omówienie kryteriów na oceny „Lubię to!”.",
+        "Bilet wyjścia (40-45 min): uczniowie wypełniają dolną ramkę karty, potem odsłaniasz odpowiedzi i zliczasz ręce w samoocenie."
+      ];
+
+      function buildNav() {
+        dotsEl.innerHTML = "";
+        ovGrid.innerHTML = "";
+        slides.forEach(function (s, i) {
+          const title = s.dataset.title || ("Slajd " + (i + 1));
+          const d = document.createElement("button");
+          d.type = "button"; d.className = "dot"; d.textContent = String(i + 1);
+          d.setAttribute("aria-label", "Slajd " + (i + 1) + ": " + title);
+          d.addEventListener("click", function () { go(i); });
+          dotsEl.appendChild(d);
+
+          const c = document.createElement("button");
+          c.type = "button"; c.className = "ov-btn";
+          c.innerHTML = "<strong style=\"color:var(--cyan); font-family:var(--font-mono); font-size:0.76rem;\">SLAJD " + String(i + 1).padStart(2, "0") + "</strong><span style=\"font-weight:700; font-size:0.9rem;\">" + title + "</span>";
+          c.addEventListener("click", function () { closeOv(); go(i); });
+          ovGrid.appendChild(c);
+        });
+      }
+
+      function animateKpis(slideEl) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("spe-mode")) return;
+        slideEl.querySelectorAll("[data-count]").forEach(function (el) {
+          const target = Number(el.dataset.count);
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - start) / 650);
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      function go(n, updateHash) {
+        const clamped = Math.max(0, Math.min(total - 1, n));
+        cur = clamped;
+        slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+        dotsEl.querySelectorAll(".dot").forEach(function (d, i) {
+          if (i === cur) d.setAttribute("aria-current", "step");
+          else d.removeAttribute("aria-current");
+        });
+        ovGrid.querySelectorAll(".ov-btn").forEach(function (c, i) { c.classList.toggle("is-current", i === cur); });
+        counter.textContent = String(cur + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+        bProg.style.width = (((cur + 1) / total) * 100) + "%";
+        btnPrev.disabled = cur === 0;
+        btnNext.disabled = cur === total - 1;
+
+        const title = slides[cur].dataset.title || ("Slajd " + (cur + 1));
+        document.getElementById("note-head").textContent = "Slajd " + (cur + 1) + ": " + title;
+        document.getElementById("note-text").textContent = teacherNotes[cur];
+        announcer.textContent = "Slajd " + (cur + 1) + " z " + total + ": " + title;
+
+        if (updateHash !== false) {
+          history.replaceState(null, "", "#slide-" + (cur + 1));
+        }
+        animateKpis(slides[cur]);
+        if (cur === 8) updatePodiumSummary();
+      }
+
+      btnPrev.addEventListener("click", function () { go(cur - 1); });
+      btnNext.addEventListener("click", function () { go(cur + 1); });
+      document.querySelectorAll("[data-jump]").forEach(function (b) {
+        b.addEventListener("click", function () { go(Number(b.dataset.jump) - 1); });
+      });
+
+      /* Toolbar Controls */
+      const btnSpe = document.getElementById("btn-spe");
+      btnSpe.addEventListener("click", function () {
+        const on = document.body.classList.toggle("spe-mode");
+        btnSpe.setAttribute("aria-pressed", String(on));
+      });
+      const btnFs = document.getElementById("btn-fs");
+      btnFs.addEventListener("click", function () {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+        else document.exitFullscreen().catch(function () {});
+      });
+      document.addEventListener("fullscreenchange", function () {
+        const on = Boolean(document.fullscreenElement);
+        btnFs.setAttribute("aria-pressed", String(on));
+        btnFs.textContent = on ? "Wyjdź" : "Pełny ekran";
+      });
+      document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+      document.getElementById("hero-print").addEventListener("click", function () { window.print(); });
+
+      function toggleNotes(force) {
+        const open = typeof force === "boolean" ? force : notesDrawer.hidden;
+        notesDrawer.hidden = !open;
+        btnNotes.setAttribute("aria-pressed", String(open));
+        if (!open) btnNotes.focus();
+      }
+      btnNotes.addEventListener("click", function () { toggleNotes(); });
+      document.getElementById("close-notes").addEventListener("click", function () { toggleNotes(false); });
+
+      function openOv() { ovModal.hidden = false; document.getElementById("close-ov").focus(); }
+      function closeOv() { if (ovModal.hidden) return; ovModal.hidden = true; btnOv.focus(); }
+      btnOv.addEventListener("click", openOv);
+      document.getElementById("close-ov").addEventListener("click", closeOv);
+      ovModal.addEventListener("click", function (e) { if (e.target === ovModal) closeOv(); });
+
+      /* Keyboard + Swipe + Debounced Wheel */
+      document.addEventListener("keydown", function (e) {
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "Escape") {
+          if (!ovModal.hidden) { closeOv(); return; }
+          if (!notesDrawer.hidden) { toggleNotes(false); return; }
+          openOv(); return;
+        }
+        if (!ovModal.hidden) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && tag !== "BUTTON")) { e.preventDefault(); go(cur + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+        else if (e.key === "Home") { e.preventDefault(); go(0); }
+        else if (e.key === "End") { e.preventDefault(); go(total - 1); }
+        else if (e.key === "g" || e.key === "G") openOv();
+        else if (e.key === "n" || e.key === "N") toggleNotes();
+        else if (e.key === "f" || e.key === "F") btnFs.click();
+      });
+
+      let wheelLock = 0;
+      document.getElementById("stage").addEventListener("wheel", function (e) {
+        if (window.innerWidth <= 900 || !ovModal.hidden) return;
+        const now = Date.now();
+        if (now - wheelLock < 500) return;
+        if (Math.abs(e.deltaY) > 36) {
+          wheelLock = now;
+          go(cur + (e.deltaY > 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      let touchX = 0;
+      document.getElementById("stage").addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      document.getElementById("stage").addEventListener("touchend", function (e) {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 55) go(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      /* Slide 1: Subtle Interactive Canvas Particles */
+      (function initCanvas() {
+        const canvas = document.getElementById("hero-canvas");
+        if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0, mx = -999, my = -999;
+        const nodes = Array.from({ length: 28 }, function () {
+          return { x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0005, vy: (Math.random() - 0.5) * 0.0005, bit: Math.random() > 0.5 ? "1" : "0" };
+        });
+        function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
+        resize();
+        window.addEventListener("resize", resize);
+        canvas.parentElement.addEventListener("mousemove", function (e) {
+          const r = canvas.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+        });
+        function tick() {
+          if (cur === 0 && !document.body.classList.contains("spe-mode")) {
+            ctx.clearRect(0, 0, w, h);
+            ctx.font = "700 13px JetBrains Mono, monospace";
+            nodes.forEach(function (n) {
+              n.x = (n.x + n.vx + 1) % 1;
+              n.y = (n.y + n.vy + 1) % 1;
+              const px = n.x * w, py = n.y * h;
+              const dist = Math.hypot(px - mx, py - my);
+              ctx.fillStyle = dist < 140 ? "rgba(56, 189, 248, 0.55)" : "rgba(56, 189, 248, 0.16)";
+              ctx.fillText(n.bit, px, py);
+            });
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
+
+      /* Slide 2: Human Byte 5-bit Simulator */
+      const hbCards = Array.from(document.querySelectorAll(".hb-card"));
+      let hbGoal = null, hbTimerId = null;
+      function renderHB() {
+        let bits = "", sum = 0; const active = [];
+        hbCards.forEach(function (c) {
+          const on = c.getAttribute("aria-pressed") === "true";
+          const w = Number(c.dataset.w);
+          c.querySelector(".hb-bit").textContent = on ? "1" : "0";
+          c.querySelector(".hb-pose").textContent = on ? "Stoi (dodaję!)" : "Kuca (pomijam)";
+          bits += on ? "1" : "0";
+          if (on) { sum += w; active.push(w); }
+        });
+        const expr = active.length ? active.join(" + ") : "0";
+        document.getElementById("hb-formula").textContent = bits + "₂ = " + expr + " = " + sum;
+        if (hbGoal !== null) {
+          const st = document.getElementById("hb-challenge-status");
+          if (sum === hbGoal) st.textContent = "BRAWO! Ludzki procesor ułożył dokładnie " + hbGoal + " (" + bits + "₂)!";
+          else st.textContent = "Cel rundy: " + hbGoal + " | Aktualna suma: " + sum;
+        }
+      }
+      hbCards.forEach(function (c) {
+        c.addEventListener("click", function () {
+          c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
+          renderHB();
+        });
+      });
+      document.querySelectorAll(".hb-target").forEach(function (b) {
+        b.addEventListener("click", function () {
+          hbGoal = Number(b.dataset.target);
+          hbCards.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          renderHB();
+        });
+      });
+      document.getElementById("hb-clear").addEventListener("click", function () {
+        hbGoal = null;
+        hbCards.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        document.getElementById("hb-challenge-status").textContent = "Wybierz cel rundy i uruchom odliczanie.";
+        renderHB();
+      });
+      document.getElementById("hb-10s-btn").addEventListener("click", function () {
+        if (hbTimerId) clearInterval(hbTimerId);
+        let left = 10;
+        const btn = document.getElementById("hb-10s-btn");
+        btn.textContent = "10 s";
+        hbTimerId = setInterval(function () {
+          left -= 1;
+          btn.textContent = left > 0 ? (left + " s") : "STOP!";
+          if (left <= 0) { clearInterval(hbTimerId); hbTimerId = null; setTimeout(function () { btn.textContent = "Start 10 s"; }, 1800); }
+        }, 1000);
+      });
+
+      /* Slide 4: 8-bit Paper Flipper + ASCII */
+      const flaps = Array.from(document.querySelectorAll(".flap-btn"));
+      function renderFlipper() {
+        let bits = "", sum = 0; const parts = [];
+        flaps.forEach(function (f) {
+          const on = f.getAttribute("aria-pressed") === "true";
+          const w = Number(f.dataset.w);
+          f.querySelector(".flap-v").textContent = on ? "1" : "0";
+          f.querySelector(".flap-state").textContent = on ? "Otwarta" : "Zagięta";
+          bits += on ? "1" : "0";
+          if (on) { sum += w; parts.push(w); }
+        });
+        document.getElementById("f-bin").textContent = bits + "₂ = " + sum;
+        document.getElementById("f-sum").textContent = "Dodane klapki: " + (parts.length ? parts.join(" + ") : "brak");
+        const glyph = (sum >= 33 && sum <= 126) ? String.fromCharCode(sum) : (sum === 32 ? "SP" : "?");
+        document.getElementById("f-glyph").textContent = glyph;
+      }
+      function setFlipperVal(val) {
+        flaps.forEach(function (f) {
+          const w = Number(f.dataset.w);
+          f.setAttribute("aria-pressed", String((val & w) !== 0));
+        });
+        renderFlipper();
+      }
+      flaps.forEach(function (f) {
+        f.addEventListener("click", function () {
+          f.setAttribute("aria-pressed", String(f.getAttribute("aria-pressed") !== "true"));
+          renderFlipper();
+        });
+      });
+      document.querySelectorAll(".f-preset").forEach(function (b) {
+        b.addEventListener("click", function () { setFlipperVal(Number(b.dataset.val)); });
+      });
+      document.getElementById("f-zero").addEventListener("click", function () { setFlipperVal(0); });
+      document.getElementById("hacker-btn").addEventListener("click", function () {
+        const on = this.getAttribute("aria-pressed") !== "true";
+        this.setAttribute("aria-pressed", String(on));
+        flaps.forEach(function (f, i) { f.classList.toggle("hacker-hi", on && i < 3); });
+        if (on) setFlipperVal(65);
+      });
+
+      /* Slide 5: Warmup Reveals */
+      document.querySelectorAll(".rev-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const on = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", String(on));
+          b.querySelector(".rev-val").textContent = on ? b.dataset.ans : "Odsłoń";
+        });
+      });
+
+      /* Slide 6: Scrum Role Rotation */
+      let rotStep = 0;
+      const roleCards = Array.from(document.querySelectorAll("#roles-grid .role-card"));
+      document.getElementById("rotate-roles-btn").addEventListener("click", function () {
+        rotStep = (rotStep + 1) % 4;
+        roleCards.forEach(function (card, i) {
+          const person = ((i + rotStep) % 4) + 1;
+          card.querySelector("[data-seat]").textContent = "OSOBA " + person;
+          card.classList.add("role-hl");
+          setTimeout(function () { card.classList.remove("role-hl"); }, 350);
+        });
+      });
+
+      /* Slide 7: LIVE Race Leaderboard + Timer + 15s Penalty */
+      const teams = Array.from({ length: 6 }, function (_, i) { return { name: "Zespół " + (i + 1), s: [false, false, false, false] }; });
+      const lbBody = document.getElementById("lb-body");
+      function renderLB() {
+        lbBody.innerHTML = "";
+        teams.forEach(function (t, ti) {
+          const tr = document.createElement("tr");
+          const score = t.s.filter(Boolean).length;
+          tr.innerHTML = "<td><strong>" + t.name + "</strong></td>";
+          t.s.forEach(function (val, si) {
+            const td = document.createElement("td");
+            const btn = document.createElement("button");
+            btn.type = "button"; btn.className = "stage-chk";
+            btn.setAttribute("aria-pressed", String(val));
+            btn.textContent = val ? "OK" : (si === 3 ? "Bonus" : ("E" + (si + 1)));
+            btn.addEventListener("click", function () { teams[ti].s[si] = !teams[ti].s[si]; renderLB(); });
+            td.appendChild(btn); tr.appendChild(td);
+          });
+          const tdScore = document.createElement("td");
+          tdScore.innerHTML = "<strong style=\"color:var(--amber-bright);\">" + score + " / 4</strong>";
+          tr.appendChild(tdScore);
+          lbBody.appendChild(tr);
+        });
+      }
+      function updatePodiumSummary() {
+        const ranked = teams.map(function (t) { return { name: t.name, pts: t.s.filter(Boolean).length }; })
+          .filter(function (x) { return x.pts > 0; })
+          .sort(function (a, b) { return b.pts - a.pts; });
+        const el = document.getElementById("podium-text");
+        if (!ranked.length) el.textContent = "Zaznacz ukończone etapy na Slajdzie 7, aby wyświetlić podium zespołów.";
+        else el.textContent = ranked.slice(0, 3).map(function (x, i) { return "#" + (i + 1) + " " + x.name + " (" + x.pts + "/4)"; }).join("  |  ");
+      }
+
+      let rTotal = 20 * 60, rLeft = rTotal, rId = null;
+      const rClock = document.getElementById("race-clock");
+      const rToggle = document.getElementById("race-toggle");
+      function drawRaceClock() {
+        rClock.textContent = String(Math.floor(rLeft / 60)).padStart(2, "0") + ":" + String(rLeft % 60).padStart(2, "0");
+      }
+      function stopRace() { if (rId) { clearInterval(rId); rId = null; } rToggle.textContent = "Start"; }
+      rToggle.addEventListener("click", function () {
+        if (rId) { stopRace(); return; }
+        if (rLeft <= 0) rLeft = rTotal;
+        rToggle.textContent = "Pauza";
+        rId = setInterval(function () {
+          rLeft -= 1; drawRaceClock();
+          if (rLeft <= 0) stopRace();
+        }, 1000);
+      });
+      document.getElementById("race-reset").addEventListener("click", function () { stopRace(); rLeft = rTotal; drawRaceClock(); });
+      document.querySelectorAll("[data-rmin]").forEach(function (b) {
+        b.addEventListener("click", function () { stopRace(); rTotal = Number(b.dataset.rmin) * 60; rLeft = rTotal; drawRaceClock(); });
+      });
+
+      let penId = null;
+      document.getElementById("penalty-btn").addEventListener("click", function () {
+        if (penId) clearInterval(penId);
+        let pLeft = 15;
+        const box = document.getElementById("penalty-box");
+        box.hidden = false;
+        box.textContent = "BŁĄD TRANSMISJI! Powrót do bazy: " + pLeft + " s";
+        penId = setInterval(function () {
+          pLeft -= 1;
+          if (pLeft > 0) box.textContent = "BŁĄD TRANSMISJI! Powrót do bazy: " + pLeft + " s";
+          else { clearInterval(penId); penId = null; box.textContent = "Kara zakończona. Zespół wraca do wyścigu!"; }
+        }, 1000);
+      });
+
+      /* Slide 8: Interactive ASCII Table */
+      const asciiList = [{ ch: "!", code: 33, g: "digits" }];
+      for (let c = 48; c <= 57; c++) asciiList.push({ ch: String.fromCharCode(c), code: c, g: "digits" });
+      for (let c = 65; c <= 90; c++) asciiList.push({ ch: String.fromCharCode(c), code: c, g: "letters" });
+
+      const cellsWrap = document.getElementById("ascii-cells");
+      function inspectAscii(item) {
+        const bin = item.code.toString(2).padStart(8, "0");
+        const weights = [128, 64, 32, 16, 8, 4, 2, 1].filter(function (w) { return (item.code & w) !== 0; });
+        document.getElementById("insp-glyph").textContent = item.ch;
+        document.getElementById("insp-dec").textContent = "Kod: " + item.code;
+        document.getElementById("insp-bin").textContent = bin.slice(0, 4) + " " + bin.slice(4) + "₂";
+        document.getElementById("insp-sum").textContent = "Suma wag: " + weights.join(" + ") + " = " + item.code;
+      }
+      function renderAsciiTable(filter) {
+        cellsWrap.innerHTML = "";
+        asciiList.filter(function (x) { return filter === "all" || x.g === filter; }).forEach(function (item) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "ascii-cell"; b.setAttribute("aria-pressed", "false");
+          b.innerHTML = "<strong>" + item.ch + "</strong><span>" + item.code + "</span>";
+          b.addEventListener("click", function () {
+            cellsWrap.querySelectorAll(".ascii-cell").forEach(function (el) { el.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", "true");
+            inspectAscii(item);
+          });
+          cellsWrap.appendChild(b);
+        });
+      }
+      document.querySelectorAll(".ascii-filter").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".ascii-filter").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          renderAsciiTable(b.dataset.filter);
+        });
+      });
+
+      /* Slide 10: Exit Ticket */
+      document.getElementById("pf-reveal").addEventListener("click", function () {
+        const ans = document.getElementById("pf-ans");
+        const open = ans.hidden;
+        ans.hidden = !open;
+        this.setAttribute("aria-expanded", String(open));
+        this.textContent = open ? "Ukryj odpowiedź" : "Sprawdź odpowiedź";
+      });
+      document.getElementById("ascii-ans-btn").addEventListener("click", function () {
+        const ans = document.getElementById("ascii-ans");
+        const open = ans.hidden;
+        ans.hidden = !open;
+        this.setAttribute("aria-expanded", String(open));
+        this.textContent = open ? "Ukryj odpowiedź" : "Pokaż wzorcową odpowiedź";
+      });
+      const selfCounts = [0, 0, 0];
+      document.querySelectorAll(".self-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const i = Number(b.dataset.self);
+          selfCounts[i] += 1;
+          document.getElementById("sc-" + i).textContent = String(selfCounts[i]);
+        });
+      });
+      document.getElementById("self-reset").addEventListener("click", function () {
+        [0, 1, 2].forEach(function (i) { selfCounts[i] = 0; document.getElementById("sc-" + i).textContent = "0"; });
+      });
+
+      /* Init */
+      buildNav();
+      renderHB();
+      renderFlipper();
+      renderLB();
+      drawRaceClock();
+      renderAsciiTable("all");
+      inspectAscii(asciiList.find(function (x) { return x.ch === "A"; }));
+
+      const hashMatch = location.hash.match(/^#slide-(\d+)$/);
+      go(hashMatch ? (Number(hashMatch[1]) - 1) : 0, false);
+    })();
+  </script>
+</body>
+</html>

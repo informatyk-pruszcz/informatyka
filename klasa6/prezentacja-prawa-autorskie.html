@@ -1,0 +1,1844 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <title>Prawa autorskie, licencje i rzetelność informacji | Informatyka w akcji (kl. 6–8)</title>
+  <meta name="description" content="Interaktywna prezentacja lekcyjna dla klas 6–8: prawa autorskie, dekoder licencji Creative Commons, warsztat cytowania, skaner wiarygodności i karta pracy A4.">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa6/prezentacja-prawa-autorskie.html">
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <style>
+    :root {
+      --bg-deep: #090d1c;
+      --bg-panel: rgba(13, 19, 38, 0.86);
+      --bg-panel-solid: #111933;
+      --bg-card: rgba(20, 29, 56, 0.88);
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(148, 163, 184, 0.34);
+      --line-strong: rgba(203, 213, 225, 0.65);
+
+      /* Mocne, dynamiczne kolory (/slides) */
+      --coral: #d91b42;
+      --coral-soft: rgba(217, 27, 66, 0.22);
+      --amber: #ffb703;
+      --amber-soft: rgba(255, 183, 3, 0.18);
+      --cyan: #38bdf8;
+      --cobalt: #2563eb;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+
+      --grad-fire: linear-gradient(120deg, #ff3b5c 0%, #ff7b00 52%, #ffb703 100%);
+      --grad-electric: linear-gradient(120deg, #38bdf8 0%, #6366f1 55%, #ff3b5c 100%);
+      --grad-emerald: linear-gradient(120deg, #34d399 0%, #38bdf8 100%);
+
+      --font-display: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    body.spe-mode {
+      font-size: 112%;
+      letter-spacing: 0.02em;
+      line-height: 1.62;
+    }
+    body.spe-mode .slide-bg-img {
+      animation: none !important;
+      filter: brightness(0.32) saturate(0.7);
+    }
+    body.spe-mode .display-grad {
+      background: none !important;
+      -webkit-text-fill-color: #ffffff !important;
+      color: #ffffff !important;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-deep);
+      color: var(--ink);
+      font-family: var(--font-display);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    label[for],
+    [role="tab"]:not([aria-disabled="true"]),
+    [role="button"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 14px;
+      top: -64px;
+      background: var(--amber);
+      color: #090d1c;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      text-decoration: none;
+      z-index: 2000;
+    }
+    .skip-link:focus { top: 14px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Progress Line (/slides signature) */
+    .top-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 10%;
+      background: var(--grad-fire);
+      z-index: 1200;
+      transition: width 360ms var(--ease);
+    }
+
+    /* App Layout */
+    .deck-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .deck-shell > * { min-width: 0; }
+
+    /* Presenter Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 22px;
+      background: rgba(9, 13, 28, 0.92);
+      border-bottom: 1px solid var(--line);
+      z-index: 60;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--grad-fire);
+      color: #090d1c;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-strong);
+      background: rgba(17, 25, 51, 0.9);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: transform 150ms var(--ease), border-color 150ms ease, background-color 150ms ease;
+    }
+    .btn:hover {
+      border-color: var(--amber);
+      background: rgba(30, 41, 78, 0.95);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0); }
+    .btn[aria-pressed="true"] {
+      background: var(--amber);
+      color: #090d1c;
+      border-color: var(--amber);
+    }
+    .btn-fire {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral);
+    }
+    .btn-fire:hover {
+      background: #e11d48;
+      border-color: #e11d48;
+    }
+    .btn-big {
+      min-height: 50px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    /* 16:9 Cinema Stage */
+    .stage-wrap {
+      display: grid;
+      place-items: center;
+      padding: clamp(10px, 1.8vw, 24px);
+    }
+
+    .slide-deck {
+      position: relative;
+      width: min(1260px, 100%);
+      aspect-ratio: 16 / 9;
+      min-height: 600px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: #0c1226;
+      box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px, 3.6vw, 52px);
+      overflow-y: auto;
+      isolation: isolate;
+    }
+    .slide.is-active {
+      display: flex;
+    }
+
+    /* Full-bleed Photo Layer + Dramatic Scrim */
+    .slide-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.46) saturate(1.18);
+      transform: scale(1.02);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.spe-mode) .slide.is-active .slide-bg-img {
+        animation: kenBurns 18s ease-out forwards;
+      }
+      body:not(.spe-mode) .slide.is-active .slide-inner {
+        animation: deckEnter 440ms var(--ease) both;
+      }
+      body:not(.spe-mode) .slide.is-active.dir-prev .slide-inner {
+        animation: deckEnterPrev 440ms var(--ease) both;
+      }
+      body:not(.spe-mode) .slide.is-active .stagger {
+        animation: riseStagger 460ms var(--ease) both;
+      }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(2) { animation-delay: 75ms; }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(3) { animation-delay: 145ms; }
+      body:not(.spe-mode) .slide.is-active .stagger:nth-child(4) { animation-delay: 215ms; }
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1.0); }
+      to { transform: scale(1.08); }
+    }
+    @keyframes deckEnter {
+      from { opacity: 0; transform: translateX(34px) scale(0.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes deckEnterPrev {
+      from { opacity: 0; transform: translateX(-34px) scale(0.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes riseStagger {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(125deg, rgba(9, 13, 28, 0.92) 0%, rgba(15, 23, 52, 0.78) 55%, rgba(9, 13, 28, 0.88) 100%);
+    }
+    .slide-scrim.scrim-warm {
+      background: linear-gradient(130deg, rgba(16, 10, 28, 0.93) 0%, rgba(42, 16, 36, 0.78) 55%, rgba(9, 13, 28, 0.9) 100%);
+    }
+    .slide-scrim.scrim-cool {
+      background: linear-gradient(130deg, rgba(7, 16, 36, 0.93) 0%, rgba(12, 34, 68, 0.78) 55%, rgba(9, 13, 28, 0.9) 100%);
+    }
+
+    .slide-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-credit {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(9, 13, 28, 0.82);
+      border: 1px solid var(--line);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Typography */
+    .slide-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .time-chip {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--coral);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    h1.hero-display {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.1rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+    .display-grad {
+      background: var(--grad-fire);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #ff7b00;
+    }
+    h2.deck-h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3.1vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    .deck-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    /* Slide 1: Timeline Strip */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .tl-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tl-min {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .tl-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Slide 2: 3D Flip Photo Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .flip-card { perspective: 1000px; min-height: 150px; }
+    .flip-btn {
+      width: 100%; height: 100%; min-height: 150px;
+      padding: 0; border: 0; background: transparent;
+      color: inherit; font-family: inherit; text-align: left;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 500ms var(--ease);
+    }
+    .flip-btn[aria-pressed="true"] { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-panel);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .flip-btn:hover .flip-front { border-color: var(--amber); }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #172554;
+      border-color: var(--cyan);
+    }
+    .flip-tag { font-size: 0.78rem; font-weight: 800; color: var(--amber); }
+    .flip-back .flip-tag { color: var(--cyan); }
+    .flip-title { font-size: 1.03rem; font-weight: 800; }
+    .flip-sub { font-size: 0.84rem; color: var(--muted); }
+
+    /* Slide 3: Dramatic Photo Split Pillars */
+    .pillars-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .pillar-photo-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--line);
+      padding: 22px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 6px;
+      isolation: isolate;
+    }
+    .pillar-photo-card.law { border-color: var(--cyan); }
+    .pillar-photo-card.truth { border-color: var(--amber); }
+    .pillar-photo-card img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.42);
+    }
+    .pillar-photo-card::after {
+      content: "";
+      position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, rgba(9, 13, 28, 0.25) 0%, rgba(9, 13, 28, 0.92) 78%);
+    }
+    .pillar-photo-card h3 { margin: 0; font-size: 1.45rem; font-weight: 900; }
+    .pillar-photo-card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+
+    .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      min-height: 44px; padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg-panel);
+      color: var(--ink);
+      font-family: inherit; font-size: 0.94rem; font-weight: 800;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral);
+    }
+    .tab-panel {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+      font-size: 1.02rem;
+    }
+    .tab-panel[hidden] { display: none; }
+
+    /* Slide 4: CC Decoder */
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .cc-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cc-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; min-height: 66px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--line);
+      background: var(--bg-panel);
+      color: var(--ink);
+      font-family: inherit; text-align: left;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .cc-btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .cc-btn[aria-pressed="true"] {
+      border-color: var(--amber);
+      background: rgba(255, 183, 3, 0.16);
+    }
+    .cc-circle {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 0.95rem;
+      flex-shrink: 0;
+      background: #090d1c;
+    }
+    .cc-btn[aria-pressed="true"] .cc-circle {
+      background: var(--amber);
+      color: #090d1c;
+      border-color: var(--amber);
+    }
+    .cc-panel {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 2px solid var(--amber);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .cc-code {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #090d1c;
+      background: var(--amber);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      align-self: flex-start;
+    }
+
+    /* Slide 5: Timer + Group Steps */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.15fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .timer-box {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      border: 2px solid var(--cyan);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 196px; height: 196px;
+      display: grid; place-items: center;
+    }
+    .ring-wrap svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: rgba(148, 163, 184, 0.28); stroke-width: 12; }
+    .ring-prog {
+      fill: none; stroke: var(--cyan); stroke-width: 12; stroke-linecap: round;
+      transition: stroke-dashoffset 450ms linear, stroke 250ms ease;
+    }
+    .ring-prog.is-low { stroke: var(--coral); }
+    .timer-num {
+      font-size: 2.7rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .steps-ol {
+      margin: 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .steps-ol li {
+      display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+      font-size: 0.95rem;
+    }
+    .step-n {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: var(--coral);
+      color: #ffffff;
+      display: grid; place-items: center;
+      font-weight: 900;
+    }
+
+    /* Slide 6: Courtroom TAK/NIE */
+    .case-panel {
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .case-text {
+      margin: 0;
+      font-size: clamp(1.1rem, 1.85vw, 1.45rem);
+      font-weight: 800;
+    }
+    .vote-strip {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px; align-items: center;
+    }
+    .vote-bar {
+      height: 18px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden; display: flex;
+    }
+    .v-yes { background: var(--emerald); transition: width 320ms var(--ease); }
+    .v-no { background: var(--coral); transition: width 320ms var(--ease); }
+    .verdict {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: #064e3b;
+      border: 2px solid #34d399;
+      color: #f8fafc;
+    }
+    .verdict.is-bad {
+      background: #7f1d1d;
+      border-color: #fb7185;
+    }
+    .verdict[hidden] { display: none; }
+
+    /* Slide 7: Real Bison Photo Citation Builder */
+    .citation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .bison-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .bison-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      display: block;
+    }
+    .caption-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #0b1228;
+      border: 1.5px dashed var(--line-strong);
+      min-height: 58px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .caption-box.is-complete {
+      border-style: solid;
+      border-color: #34d399;
+      background: #064e3b;
+    }
+    .q-track {
+      height: 10px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      overflow: hidden;
+    }
+    .q-fill { height: 100%; width: 0; background: var(--grad-emerald); transition: width 320ms var(--ease); }
+    .chip-stack { display: flex; flex-direction: column; gap: 9px; }
+    .chip-btn {
+      width: 100%; min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg-panel);
+      color: var(--ink);
+      font-family: inherit; font-size: 0.94rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      text-align: left;
+    }
+    .chip-btn:hover { border-color: var(--amber); }
+    .chip-btn.ok { background: #064e3b; border-color: #34d399; }
+    .chip-btn.bad { background: #7f1d1d; border-color: #fb7185; }
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      min-height: 48px;
+    }
+
+    /* Slide 8: Detective Scanner */
+    .scanner-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .scan-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 2px solid var(--line);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .scan-card.bad-side { border-color: rgba(255, 59, 92, 0.7); }
+    .scan-card.ok-side { border-color: rgba(16, 185, 129, 0.7); }
+    .scan-quote {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #0b1228;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .clue-ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .clue-btn {
+      width: 100%; min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg-panel-solid);
+      color: var(--ink);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      text-align: left;
+    }
+    .clue-btn.hit-bad { background: #7f1d1d; border-color: #fb7185; }
+    .clue-btn.hit-ok { background: #064e3b; border-color: #34d399; }
+
+    /* Slide 9: Forum Quote */
+    .big-question {
+      padding: 24px 28px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border-left: 6px solid var(--amber);
+      font-size: clamp(1.25rem, 2.3vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .persp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .persp-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .persp-body {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #0b1228;
+      border: 1px solid var(--line);
+      font-size: 0.96rem;
+    }
+    .persp-body[hidden] { display: none; }
+
+    /* Slide 10: 3 Rules + Class Input */
+    .rules-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .rule-tile {
+      min-height: 148px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--line);
+      background: var(--bg-panel);
+      color: var(--ink);
+      font-family: inherit; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform 160ms var(--ease), border-color 160ms ease;
+    }
+    .rule-tile:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .rule-tile[aria-pressed="true"] { background: #064e3b; border-color: #34d399; }
+    .rule-idx { font-size: 1.7rem; font-weight: 900; color: var(--amber); }
+    .rule-tile[aria-pressed="true"] .rule-idx { color: #6ee7b7; }
+
+    .class-form {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line);
+    }
+    .field-wrap { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .field-wrap label { font-size: 0.86rem; font-weight: 800; color: var(--amber); }
+    .field-wrap input {
+      width: 100%; min-height: 44px; padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-strong);
+      background: #0b1228; color: var(--ink);
+      font-family: inherit; font-size: 1rem;
+    }
+    .field-wrap input::placeholder { color: #94a3b8; opacity: 1; }
+    .class-banner {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: #78350f;
+      border: 2px solid var(--amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.04rem;
+    }
+    .class-banner[hidden] { display: none; }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 22px;
+      background: rgba(9, 13, 28, 0.95);
+      border-top: 1px solid var(--line);
+    }
+    .dots-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .dot-btn {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg-panel-solid);
+      color: var(--ink);
+      font-weight: 800; font-size: 0.78rem;
+      display: grid; place-items: center;
+    }
+    .dot-btn:hover { border-color: var(--amber); }
+    .dot-btn[aria-current="step"] {
+      background: var(--coral);
+      color: #ffffff;
+      border-color: var(--coral);
+    }
+    .counter { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Drawers & Modals */
+    .notes-drawer {
+      position: fixed; top: 60px; right: 0; bottom: 58px;
+      width: min(410px, 92vw);
+      background: #0f172a;
+      border-left: 2px solid var(--amber);
+      padding: 20px; overflow-y: auto; z-index: 90;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .notes-drawer[hidden], .overview-modal[hidden] { display: none; }
+    .notes-box {
+      padding: 14px; border-radius: var(--radius-sm);
+      background: #172238; border: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .overview-modal {
+      position: fixed; inset: 0;
+      background: rgba(5, 8, 18, 0.84);
+      z-index: 120; display: grid; place-items: center; padding: 20px;
+    }
+    .overview-card {
+      width: min(980px, 100%); max-height: 86vh; overflow-y: auto;
+      background: #0f172a; border: 2px solid var(--line-strong);
+      border-radius: var(--radius-lg); padding: 22px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+    }
+    .ov-item {
+      padding: 14px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--line); background: #172238;
+      color: var(--ink); font-family: inherit; text-align: left;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .ov-item:hover, .ov-item.is-current { border-color: var(--amber); background: #1e2e4f; }
+
+    /* Print A4 Worksheet */
+    .print-sheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+      .top-progress, .deck-shell, .notes-drawer, .overview-modal { display: none !important; }
+      .print-sheet { display: block !important; }
+      .print-sheet h1 { font-size: 16pt; margin: 0 0 6pt; }
+      .print-sheet h2 { font-size: 12pt; margin: 11pt 0 4pt; border-bottom: 1px solid #333; padding-bottom: 2pt; }
+      .print-sheet .p-box { border: 1px solid #444; padding: 7pt 10pt; margin: 5pt 0; border-radius: 4pt; }
+      .print-sheet .dots { border-bottom: 1px dotted #444; height: 17pt; margin: 4pt 0; }
+    }
+
+    /* Responsive Mobile/Tablet */
+    @media (max-width: 960px) {
+      .slide-deck { aspect-ratio: auto; min-height: 72vh; }
+      .slide { position: relative; min-height: 72vh; }
+      .timeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillars-split, .cc-grid, .timer-grid, .citation-grid, .scanner-split, .persp-grid, .rules-3 {
+        grid-template-columns: 1fr;
+      }
+      .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .top-bar { flex-direction: column; align-items: stretch; padding: 10px 12px; }
+      .btn { min-height: 44px; font-size: 0.82rem; padding: 8px 10px; }
+      .flip-grid, .cc-tiles { grid-template-columns: 1fr; }
+      .bottom-dock { grid-template-columns: 1fr; justify-items: center; padding: 10px 12px; }
+      .vote-strip { grid-template-columns: 1fr; }
+      .photo-credit { position: static; margin-top: 12px; align-self: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#slide-deck" class="skip-link">Przejdź do prezentacji</a>
+  <div class="top-progress" id="top-progress" aria-hidden="true"></div>
+
+  <div class="deck-shell">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <div class="brand-icon" aria-hidden="true">CC</div>
+        <div style="min-width:0;">
+          <div class="brand-title">Prawa autorskie, licencje i rzetelność informacji</div>
+          <div class="brand-sub">Klasy 6-8 | 45 min | Unplugged | Program „Lubię to!”</div>
+        </div>
+      </div>
+
+      <nav class="toolbar" aria-label="Narzędzia prezentacji">
+        <a href="../#item/topic-6-1-3" class="btn" style="text-decoration:none;">Wróć do notatki</a>
+        <button type="button" class="btn" id="btn-overview" aria-haspopup="dialog" aria-controls="overview-modal" title="Przegląd slajdów (G)">Slajdy</button>
+        <button type="button" class="btn" id="btn-notes" aria-pressed="false" aria-controls="notes-drawer" title="Notatki i klucz (N)">Notatki</button>
+        <button type="button" class="btn" id="btn-print" title="Wydrukuj kartę pracy A4">Drukuj kartę A4</button>
+        <button type="button" class="btn" id="btn-spe" aria-pressed="false" title="Tryb czytelny SPE">SPE</button>
+        <button type="button" class="btn btn-fire" id="btn-fullscreen" aria-pressed="false" title="Pełny ekran (F)">Pełny ekran</button>
+      </nav>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="sr-only" aria-live="polite" id="announcer"></div>
+      <div class="slide-deck" id="slide-deck" tabindex="-1">
+
+        <!-- SLAJD 1: HERO -->
+        <section class="slide is-active" data-title="Start: Prawa autorskie i rzetelność" aria-label="Slajd 1 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/3421/3987494832_8449b74a15_b.jpg" alt="" width="1024" height="683" fetchpriority="high">
+          <div class="slide-scrim" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Lekcja informatyki | Klasy 6-8 <span class="time-chip">45 MIN</span></p>
+            <h1 class="hero-display stagger">Prawa autorskie, <span class="display-grad">licencje</span> i rzetelność informacji</h1>
+            <p class="deck-lead stagger">
+              Lekcja bez komputerów: sprawdzimy, kiedy korzystanie z materiałów z sieci jest uczciwe, jak poprawnie podać autora i po czym poznać wiarygodne źródło.
+            </p>
+            <div class="timeline-strip stagger">
+              <div class="tl-card"><span class="tl-min">8 min</span><span class="tl-name">Rozgrzewka klasy</span></div>
+              <div class="tl-card"><span class="tl-min">20 min</span><span class="tl-name">Karta pracy w grupach</span></div>
+              <div class="tl-card"><span class="tl-min">10 min</span><span class="tl-name">Forum i spór na argumenty</span></div>
+              <div class="tl-card"><span class="tl-min">7 min</span><span class="tl-name">3 zasady + hasło klasy</span></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;" class="stagger">
+              <button type="button" class="btn btn-fire btn-big" data-jump="2">Rozpocznij rozgrzewkę</button>
+              <button type="button" class="btn btn-big" id="hero-print-btn">Wydrukuj kartę pracy A4</button>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: fot. IBRoomba | CC BY-NC (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 2: ROZGRZEWKA -->
+        <section class="slide" data-title="Rozgrzewka: Fair czy faul?" aria-label="Slajd 2 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/2748/4064143718_e72239030c_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim scrim-warm" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Etap 1: Rozmowa sterowana <span class="time-chip">8 MIN</span></p>
+            <h2 class="deck-h2 stagger">Skąd bierzemy zdjęcia, teksty i muzykę? <span class="display-grad">Fair czy faul?</span></h2>
+            <p class="deck-lead stagger">Kliknij wybrane kafelki, aby odwrócić kartę i zadać klasie pytanie na rozgrzewkę.</p>
+
+            <div class="flip-grid stagger">
+              <div class="flip-card">
+                <button type="button" class="flip-btn" aria-pressed="false">
+                  <span class="flip-face flip-front"><span class="flip-tag">SYTUACJA 01</span><span class="flip-title">Zdjęcie z wyszukiwarki w prezentacji</span><span class="flip-sub">Kliknij, aby odwrócić</span></span>
+                  <span class="flip-face flip-back"><span class="flip-tag">PYTANIE DO KLASY</span><span class="flip-title">Czy podpis „Źródło: Google” wystarczy, żeby uszanować autora?</span><span class="flip-sub">Kliknij ponownie</span></span>
+                </button>
+              </div>
+              <div class="flip-card">
+                <button type="button" class="flip-btn" aria-pressed="false">
+                  <span class="flip-face flip-front"><span class="flip-tag">SYTUACJA 02</span><span class="flip-title">Skopiowany opis z bloga jako własny</span><span class="flip-sub">Kliknij, aby odwrócić</span></span>
+                  <span class="flip-face flip-back"><span class="flip-tag">PYTANIE DO KLASY</span><span class="flip-title">Dlaczego cudzy tekst podpisany własnym nazwiskiem to problem?</span><span class="flip-sub">Kliknij ponownie</span></span>
+                </button>
+              </div>
+              <div class="flip-card">
+                <button type="button" class="flip-btn" aria-pressed="false">
+                  <span class="flip-face flip-front"><span class="flip-tag">SYTUACJA 03</span><span class="flip-title">Hit z radia w tle filmiku na TikToku</span><span class="flip-sub">Kliknij, aby odwrócić</span></span>
+                  <span class="flip-face flip-back"><span class="flip-tag">PYTANIE DO KLASY</span><span class="flip-title">Czemu platformy wyciszają dźwięk bez zgody twórcy?</span><span class="flip-sub">Kliknij ponownie</span></span>
+                </button>
+              </div>
+              <div class="flip-card">
+                <button type="button" class="flip-btn" aria-pressed="false">
+                  <span class="flip-face flip-front"><span class="flip-tag">SYTUACJA 04</span><span class="flip-title">Alarmowy post: „Podaj dalej, zanim usuną!”</span><span class="flip-sub">Kliknij, aby odwrócić</span></span>
+                  <span class="flip-face flip-back"><span class="flip-tag">PYTANIE DO KLASY</span><span class="flip-title">Co sprawdzić w 10 sekund, zanim wyślesz taką wiadomość?</span><span class="flip-sub">Kliknij ponownie</span></span>
+                </button>
+              </div>
+              <div class="flip-card">
+                <button type="button" class="flip-btn" aria-pressed="false">
+                  <span class="flip-face flip-front"><span class="flip-tag">SYTUACJA 05</span><span class="flip-title">Grafika na licencji Creative Commons</span><span class="flip-sub">Kliknij, aby odwrócić</span></span>
+                  <span class="flip-face flip-back"><span class="flip-tag">PYTANIE DO KLASY</span><span class="flip-title">Czy „darmowe w sieci” zawsze znaczy „bez żadnych warunków”?</span><span class="flip-sub">Kliknij ponownie</span></span>
+                </button>
+              </div>
+              <div class="flip-card">
+                <button type="button" class="flip-btn" aria-pressed="false">
+                  <span class="flip-face flip-front"><span class="flip-tag">SYTUACJA 06</span><span class="flip-title">Twoje własne zdjęcie z telefonu</span><span class="flip-sub">Kliknij, aby odwrócić</span></span>
+                  <span class="flip-face flip-back"><span class="flip-tag">PYTANIE DO KLASY</span><span class="flip-title">Od którego momentu Twoje zdjęcie chroni prawo autorskie?</span><span class="flip-sub">Kliknij ponownie</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: fot. Ed Yourdon | CC BY-NC-SA (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 3: DWA FILARY I CELE -->
+        <section class="slide" data-title="Dwa filary i cele lekcji" aria-label="Slajd 3 z 10">
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Plan działania <span class="time-chip">2 FILARY</span></p>
+            <h2 class="deck-h2 stagger">Dwa pytania, które musisz sobie zadać w sieci</h2>
+
+            <div class="pillars-split stagger">
+              <article class="pillar-photo-card law">
+                <img src="https://live.staticflickr.com/151/351409399_f566fc829f_b.jpg" alt="" width="1024" height="683" loading="lazy">
+                <span style="color:var(--cyan); font-weight:900; font-size:0.84rem;">FILAR 1</span>
+                <h3>Prawo i licencje</h3>
+                <p><strong>Czy wolno użyć i jak to oznaczyć?</strong> Szanujemy własność intelektualną, sprawdzamy warunki (np. Creative Commons) oraz podajemy autora i źródło.</p>
+              </article>
+              <article class="pillar-photo-card truth">
+                <img src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg5NDMwOTMtaW1hZ2Uta3d2dXR2ZDEuanBn.jpg" alt="" width="1024" height="683" loading="lazy">
+                <span style="color:var(--amber); font-weight:900; font-size:0.84rem;">FILAR 2</span>
+                <h3>Rzetelność informacji</h3>
+                <p><strong>Czy to prawda i skąd to wiemy?</strong> Oceniamy wiarygodność źródeł, szukamy autora, daty i potwierdzenia w innych niezależnych opracowaniach.</p>
+              </article>
+            </div>
+
+            <div class="stagger" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="tabs-row" role="tablist" aria-label="Cele lekcji">
+                <button type="button" class="tab-btn" role="tab" id="tab-knows" aria-selected="true" aria-controls="panel-knows">Po lekcji wiem</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-can" aria-selected="false" aria-controls="panel-can">Po lekcji potrafię</button>
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-knows" aria-labelledby="tab-knows">
+                Dlaczego należy szanować własność intelektualną i podawać autora oraz źródło zasobów, czym są licencje (np. Creative Commons) oraz na co zwracać uwagę przy ocenie rzetelności informacji.
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-can" aria-labelledby="tab-can" hidden>
+                Ocenić wybrane sytuacje korzystania z materiałów z Internetu pod kątem zgodności z prawem i etyką, wskazać elementy poprawnego cytowania i oznaczenia źródła oraz rozpoznać sygnały wiarygodnego lub niewiarygodnego źródła.
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Zdjęcia: seychelles88 (CC BY-NC-SA) oraz Rawpixel (CC0)</span>
+        </section>
+
+        <!-- SLAJD 4: DEKODER CREATIVE COMMONS -->
+        <section class="slide" data-title="Dekoder Creative Commons" aria-label="Slajd 4 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/6055/6428164883_3cea00c533_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim scrim-cool" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Filar 1 w praktyce <span class="time-chip">CREATIVE COMMONS</span></p>
+            <h2 class="deck-h2 stagger">Dekoder licencji: kliknij symbole i sprawdź zasady</h2>
+
+            <div class="cc-grid stagger">
+              <div class="cc-tiles">
+                <button type="button" class="cc-btn" data-cc="BY" aria-pressed="true">
+                  <span class="cc-circle">BY</span>
+                  <span><strong style="display:block;">Uznanie autorstwa</strong><span style="font-size:0.82rem; color:var(--muted);">Podaj autora, opis i źródło</span></span>
+                </button>
+                <button type="button" class="cc-btn" data-cc="NC" aria-pressed="false">
+                  <span class="cc-circle">NC</span>
+                  <span><strong style="display:block;">Niekomercyjnie</strong><span style="font-size:0.82rem; color:var(--muted);">Bez celów zarobkowych</span></span>
+                </button>
+                <button type="button" class="cc-btn" data-cc="SA" aria-pressed="false">
+                  <span class="cc-circle">SA</span>
+                  <span><strong style="display:block;">Te same warunki</strong><span style="font-size:0.82rem; color:var(--muted);">Przeróbka na tej samej CC</span></span>
+                </button>
+                <button type="button" class="cc-btn" data-cc="ND" aria-pressed="false">
+                  <span class="cc-circle">ND</span>
+                  <span><strong style="display:block;">Bez przeróbek</strong><span style="font-size:0.82rem; color:var(--muted);">Użyj tylko w oryginale</span></span>
+                </button>
+                <button type="button" class="cc-btn" data-cc="CC0" aria-pressed="false" style="grid-column: 1 / -1;">
+                  <span class="cc-circle">CC0</span>
+                  <span><strong style="display:block;">Domena publiczna (CC0)</strong><span style="font-size:0.82rem; color:var(--muted);">Pełna swoboda użycia, ale w szkole i tak warto podać źródło</span></span>
+                </button>
+              </div>
+
+              <div class="cc-panel" aria-live="polite">
+                <span class="cc-code" id="cc-formula">CC BY</span>
+                <p id="cc-summary" style="margin:0; font-weight:800; font-size:1.04rem;">
+                  Możesz użyć materiału w prezentacji i go przerobić, jeśli podasz autora, opis i źródło.
+                </p>
+                <ul id="cc-rules-list" style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:7px;">
+                  <li>W projekcie szkolnym: wolno użyć bez opłat.</li>
+                  <li>Obowiązkowo podaj imię i nazwisko autora oraz miejsce publikacji.</li>
+                  <li>Przeróbki (np. przycięcie kadru): dozwolone.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: fot. Al_HikesAZ | CC BY-NC (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 5: PRACA W GRUPACH + MINUTNIK -->
+        <section class="slide" data-title="Praca w grupach (20 min)" aria-label="Slajd 5 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/4027/5166665076_d476a7d1a4_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Etap 2: Praca w zespołach 3-4 osobowych <span class="time-chip">20 MIN</span></p>
+            <h2 class="deck-h2 stagger">Karta pracy w grupach: czas start!</h2>
+
+            <div class="timer-grid stagger">
+              <div class="timer-box">
+                <div class="ring-wrap">
+                  <svg viewBox="0 0 196 196" width="196" height="196" aria-hidden="true">
+                    <circle class="ring-track" cx="98" cy="98" r="85"/>
+                    <circle class="ring-prog" id="timer-ring" cx="98" cy="98" r="85" stroke-dasharray="534.07" stroke-dashoffset="0"/>
+                  </svg>
+                  <span class="timer-num" id="timer-display">20:00</span>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-fire" id="timer-toggle">Start</button>
+                  <button type="button" class="btn" id="timer-reset">Reset</button>
+                  <button type="button" class="btn" id="timer-sound" aria-pressed="true">Dźwięk: wł.</button>
+                </div>
+                <div class="btn-row" aria-label="Szybki wybór czasu">
+                  <button type="button" class="btn" data-minutes="5">5 min</button>
+                  <button type="button" class="btn" data-minutes="10">10 min</button>
+                  <button type="button" class="btn" data-minutes="15">15 min</button>
+                  <button type="button" class="btn" data-minutes="20">20 min</button>
+                </div>
+                <p id="timer-status" style="margin:0; font-size:0.84rem; color:var(--muted);" aria-live="polite">Minutnik gotowy na 20 minut.</p>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <ol class="steps-ol">
+                  <li><span class="step-n">1</span><div><strong>Zadanie 1:</strong> Oceńcie 3 sytuacje (TAK / NIE) i dopiszcie po 1 krótkim powodzie.</div></li>
+                  <li><span class="step-n">2</span><div><strong>Zadanie 2:</strong> Ułóżcie poprawny podpis pod zdjęciem żubra (autor + opis + źródło).</div></li>
+                  <li><span class="step-n">3</span><div><strong>Zadanie 3:</strong> Wpiszcie po 2 znaki ostrzegawcze (Przekaz A) i 2 mocne strony (Przekaz B).</div></li>
+                  <li><span class="step-n">4</span><div><strong>Zadanie 4:</strong> Zapiszcie w 2-3 zdaniach wspólny wniosek grupy do dyskusji na forum.</div></li>
+                </ol>
+                <div><button type="button" class="btn" id="s5-print-btn">Drukuj kartę pracy A4</button></div>
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: fot. sridgway | CC BY (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 6: ZADANIE 1 SAD NAD INTERNETEM -->
+        <section class="slide" data-title="Zadanie 1: Sąd nad Internetem" aria-label="Slajd 6 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/151/351409399_f566fc829f_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim scrim-cool" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Etap 3: Omówienie na forum klasy <span class="time-chip">ZADANIE 1</span></p>
+            <h2 class="deck-h2 stagger">Prawo i licencje w praktyce: głosuje cała klasa</h2>
+
+            <div class="tabs-row stagger" role="tablist" aria-label="Przypadki z zadania 1">
+              <button type="button" class="tab-btn case-tab" role="tab" data-case="0" aria-selected="true">Przypadek 1: Zdjęcie w prezentacji</button>
+              <button type="button" class="tab-btn case-tab" role="tab" data-case="1" aria-selected="false">Przypadek 2: Opis z bloga</button>
+              <button type="button" class="tab-btn case-tab" role="tab" data-case="2" aria-selected="false">Przypadek 3: Creative Commons</button>
+            </div>
+
+            <div class="case-panel stagger">
+              <p class="case-text" id="case-text"></p>
+
+              <div class="vote-strip">
+                <strong id="vote-yes-label" style="color:#34d399;">TAK: 0</strong>
+                <div class="vote-bar" aria-hidden="true">
+                  <div class="v-yes" id="v-yes" style="width:50%;"></div>
+                  <div class="v-no" id="v-no" style="width:50%;"></div>
+                </div>
+                <strong id="vote-no-label" style="color:#fb7185;">NIE: 0</strong>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <button type="button" class="btn" id="vote-yes-btn">+1 głos: TAK</button>
+                <button type="button" class="btn" id="vote-no-btn">+1 głos: NIE</button>
+                <button type="button" class="btn" id="vote-reset-btn">Wyzeruj głosy</button>
+                <button type="button" class="btn btn-fire" id="reveal-verdict-btn" style="margin-left:auto;">Odsłoń werdykt</button>
+              </div>
+
+              <div class="verdict" id="verdict-box" hidden aria-live="polite">
+                <strong id="verdict-stamp" style="display:block; font-size:1.15rem; margin-bottom:4px;"></strong>
+                <span id="verdict-reason"></span>
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: fot. seychelles88 | CC BY-NC-SA (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 7: ZADANIE 2 PRAWDZIWY ZUBR -->
+        <section class="slide" data-title="Zadanie 2: Warsztat cytowania" aria-label="Slajd 7 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/6088/6051190062_126a1d2961_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Etap 3: Omówienie na forum klasy <span class="time-chip">ZADANIE 2</span></p>
+            <h2 class="deck-h2 stagger">Warsztat cytowania: <span class="display-grad">złóż podpis pod żubrem</span></h2>
+
+            <div class="citation-grid stagger">
+              <div class="bison-card">
+                <img class="bison-photo" src="https://live.staticflickr.com/6088/6051190062_126a1d2961_b.jpg" alt="Żubr europejski w lesie" width="1024" height="683" loading="lazy">
+                <div class="caption-box" id="caption-preview" aria-live="polite">
+                  Wybierz po prawej stronie 3 właściwe elementy, aby złożyć wzorcowy podpis.
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:800; margin-bottom:5px;">
+                    <span>Kompletność podpisu</span>
+                    <span id="citation-score">0 / 3 wymagane elementy</span>
+                  </div>
+                  <div class="q-track" aria-hidden="true"><div class="q-fill" id="citation-bar"></div></div>
+                </div>
+              </div>
+
+              <div class="chip-stack">
+                <p style="margin:0; font-size:0.94rem; color:var(--muted);">Dane z zadania: zdjęcie żubra w lesie, autor Anna Nowak, portal Lasy i Przyroda (lasyiprzyroda.pl).</p>
+                <button type="button" class="chip-btn" data-chip="desc" data-valid="true"><span>Opis: Zdjęcie żubra w lesie</span><span class="chip-st">Dodaj</span></button>
+                <button type="button" class="chip-btn" data-chip="author" data-valid="true"><span>Autor: fot. Anna Nowak</span><span class="chip-st">Dodaj</span></button>
+                <button type="button" class="chip-btn" data-chip="source" data-valid="true"><span>Źródło: Lasy i Przyroda (lasyiprzyroda.pl)</span><span class="chip-st">Dodaj</span></button>
+                <button type="button" class="chip-btn" data-chip="google" data-valid="false"><span>Źródło: Google Grafika</span><span class="chip-st">Sprawdź</span></button>
+                <button type="button" class="chip-btn" data-chip="none" data-valid="false"><span>Podpis: „Zdjęcie z Internetu”</span><span class="chip-st">Sprawdź</span></button>
+                <div class="feedback-box" id="chip-feedback" aria-live="polite">Zasada: autor + tytuł lub opis + źródło (miejsce publikacji).</div>
+                <div><button type="button" class="btn" id="citation-reset">Wyczyść podpis</button></div>
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Zdjęcie żubra: fot. Frank.Vassen | CC BY (Flickr / Openverse)</span>
+        </section>
+
+        <!-- SLAJD 8: ZADANIE 3 DETEKTYW INFORMACJI -->
+        <section class="slide" data-title="Zadanie 3: Detektyw informacji" aria-label="Slajd 8 z 10">
+          <img class="slide-bg-img" src="https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg5NDMwOTMtaW1hZ2Uta3d2dXR2ZDEuanBn.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim scrim-warm" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+              <div>
+                <p class="slide-eyebrow stagger">Etap 3: Omówienie na forum klasy <span class="time-chip">ZADANIE 3</span></p>
+                <h2 class="deck-h2 stagger">Detektyw informacji: skaner wiarygodności</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-fire" id="run-scanner-btn">Uruchom skaner</button>
+                <button type="button" class="btn" id="reset-scanner-btn">Wyczyść</button>
+              </div>
+            </div>
+
+            <div class="scanner-split stagger">
+              <article class="scan-card bad-side">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800; color:#fb7185;">
+                  <span>PRZEKAZ A | ANONIMOWY POST</span>
+                  <span id="trust-a-label">Niezeskanowany</span>
+                </div>
+                <div class="scan-quote">„Pilne! Od jutra całkowicie zamykają wszystkie szkoły w regionie! Podaj dalej, zanim usuną!”</div>
+                <ul class="clue-ul">
+                  <li><button type="button" class="clue-btn" data-side="a" data-kind="bad"><span>Brak autora i brak instytucji</span><span class="clue-tag">Zbadaj</span></button></li>
+                  <li><button type="button" class="clue-btn" data-side="a" data-kind="bad"><span>Brak daty i oficjalnego komunikatu</span><span class="clue-tag">Zbadaj</span></button></li>
+                  <li><button type="button" class="clue-btn" data-side="a" data-kind="bad"><span>Emocjonalna presja „Podaj dalej!”</span><span class="clue-tag">Zbadaj</span></button></li>
+                </ul>
+              </article>
+
+              <article class="scan-card ok-side">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800; color:#34d399;">
+                  <span>PRZEKAZ B | ARTYKUŁ EDUKACYJNY</span>
+                  <span id="trust-b-label">Niezeskanowany</span>
+                </div>
+                <div class="scan-quote">Artykuł podpisany przez autora, z datą publikacji, linkami do źródeł danych oraz porównaniem z niezależnymi opracowaniami.</div>
+                <ul class="clue-ul">
+                  <li><button type="button" class="clue-btn" data-side="b" data-kind="ok"><span>Wskazany autor i konkretna data</span><span class="clue-tag">Zbadaj</span></button></li>
+                  <li><button type="button" class="clue-btn" data-side="b" data-kind="ok"><span>Odnośniki do źródeł danych</span><span class="clue-tag">Zbadaj</span></button></li>
+                  <li><button type="button" class="clue-btn" data-side="b" data-kind="ok"><span>Potwierdzenie w innych opracowaniach</span><span class="clue-tag">Zbadaj</span></button></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: Rawpixel | CC0 (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 9: ZADANIE 4 FORUM -->
+        <section class="slide" data-title="Zadanie 4: Dyskusja na forum" aria-label="Slajd 9 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/5338/9423201690_c6a8fbbeeb_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim scrim-cool" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Etap 3: Dyskusja na forum klasy <span class="time-chip">ZADANIE 4 | 10 MIN</span></p>
+            <h2 class="deck-h2 stagger">Wspólny wniosek zespołów</h2>
+
+            <div class="big-question stagger">
+              Dlaczego warto poświęcić chwilę na sprawdzenie źródła i licencji, zamiast kopiować pierwszy lepszy wynik z sieci?
+            </div>
+
+            <div class="persp-grid stagger">
+              <div class="persp-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <h3 style="margin:0; color:var(--cyan);">1. Korzyść prawno-etyczna</h3>
+                  <button type="button" class="btn reveal-persp-btn" aria-expanded="false" aria-controls="persp-1">Odsłoń</button>
+                </div>
+                <div class="persp-body" id="persp-1" hidden>
+                  Postępujesz uczciwie wobec autora, szanujesz cudzą pracę twórczą i unikasz naruszenia prawa autorskiego (plagiatu lub złamania warunków licencji).
+                </div>
+              </div>
+
+              <div class="persp-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <h3 style="margin:0; color:var(--amber);">2. Korzyść praktyczna</h3>
+                  <button type="button" class="btn reveal-persp-btn" aria-expanded="false" aria-controls="persp-2">Odsłoń</button>
+                </div>
+                <div class="persp-body" id="persp-2" hidden>
+                  Unikasz błędnych lub zmyślonych informacji w swojej pracy. Wiesz, skąd masz dane, i potrafisz je obronić podczas wystąpienia przed klasą.
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="photo-credit">Tło: fot. clemsonunivlibrary | CC BY-NC (Openverse)</span>
+        </section>
+
+        <!-- SLAJD 10: PODSUMOWANIE 3 ZASADY -->
+        <section class="slide" data-title="Podsumowanie: 3 zasady klasy" aria-label="Slajd 10 z 10">
+          <img class="slide-bg-img" src="https://live.staticflickr.com/3421/3987494832_8449b74a15_b.jpg" alt="" width="1024" height="683" loading="lazy">
+          <div class="slide-scrim" aria-hidden="true"></div>
+          <div class="slide-inner">
+            <p class="slide-eyebrow stagger">Etap 4: Podsumowanie i wnioski <span class="time-chip">7 MIN</span></p>
+            <h2 class="deck-h2 stagger">3 zasady <span class="display-grad">świadomego użytkownika sieci</span></h2>
+
+            <div class="rules-3 stagger">
+              <button type="button" class="rule-tile" aria-pressed="false">
+                <span class="rule-idx">01</span>
+                <div>
+                  <strong style="display:block; font-size:1.06rem; margin-bottom:5px;">Sprawdzam licencję i warunki użycia</strong>
+                  <span style="font-size:0.88rem; color:var(--muted);">Nie kopiuję w ciemno. Wiem, czy mogę użyć materiału i jakie są warunki (np. Creative Commons).</span>
+                </div>
+              </button>
+              <button type="button" class="rule-tile" aria-pressed="false">
+                <span class="rule-idx">02</span>
+                <div>
+                  <strong style="display:block; font-size:1.06rem; margin-bottom:5px;">Podaję autora oraz źródło</strong>
+                  <span style="font-size:0.88rem; color:var(--muted);">Zawsze zapisuję twórcę, opis i miejsce publikacji. Sam link do wyszukiwarki to za mało.</span>
+                </div>
+              </button>
+              <button type="button" class="rule-tile" aria-pressed="false">
+                <span class="rule-idx">03</span>
+                <div>
+                  <strong style="display:block; font-size:1.06rem; margin-bottom:5px;">Weryfikuję rzetelność przed podaniem dalej</strong>
+                  <span style="font-size:0.88rem; color:var(--muted);">Sprawdzam autora, datę i drugie niezależne źródło. Nie ulegam sensacyjnym wpisom.</span>
+                </div>
+              </button>
+            </div>
+
+            <form class="class-form stagger" id="class-rule-form">
+              <div class="field-wrap">
+                <label for="class-rule-input">Zasada nr 4 wymyślona wspólnie przez klasę</label>
+                <input type="text" id="class-rule-input" placeholder="Wpisz hasło klasy, np. Zanim wyślę dalej, sprawdzam dwa źródła">
+              </div>
+              <button type="submit" class="btn btn-fire" style="min-height:44px;">Zapisz na ekranie</button>
+              <button type="button" class="btn" id="class-rule-clear" style="min-height:44px;">Wyczyść</button>
+            </form>
+            <div class="class-banner" id="class-rule-output" hidden aria-live="polite"></div>
+          </div>
+          <span class="photo-credit">Wszystkie zdjęcia w prezentacji pochodzą z zasobów Creative Commons (Openverse)</span>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="bottom-dock">
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn" id="btn-prev" aria-label="Poprzedni slajd">Wstecz</button>
+        <button type="button" class="btn btn-fire" id="btn-next" aria-label="Następny slajd">Dalej</button>
+      </div>
+      <div class="dots-row" id="dots-row" role="navigation" aria-label="Wybór slajdu"></div>
+      <div class="counter" id="slide-counter">1 / 10</div>
+    </footer>
+  </div>
+
+  <!-- NOTATKI NAUCZYCIELA -->
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="Notatki i klucz nauczyciela">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-bottom:10px;">
+      <h2 style="margin:0; font-size:1.08rem; color:var(--amber);">Notatki i klucz nauczyciela</h2>
+      <button type="button" class="btn" id="close-notes-btn">Zamknij</button>
+    </div>
+    <div class="notes-box">
+      <strong id="notes-title">Slajd 1</strong>
+      <p id="notes-body" style="margin:8px 0 0; color:var(--muted);"></p>
+    </div>
+    <div class="notes-box">
+      <strong style="color:var(--cyan);">Klucz z konspektu (klasy 6-8)</strong>
+      <ul style="margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; color:var(--muted);">
+        <li><strong style="color:var(--ink);">Zad. 1:</strong> 1. TAK (podaje autora i źródło); 2. NIE (przywłaszczenie tekstu); 3. TAK (sprawdza warunki CC).</li>
+        <li><strong style="color:var(--ink);">Zad. 2:</strong> Anna Nowak + zdjęcie żubra w lesie + Lasy i Przyroda (lasyiprzyroda.pl).</li>
+        <li><strong style="color:var(--ink);">Zad. 3:</strong> A (brak autora, daty, źródła, emocjonalna presja); B (autor, data, przypisy, inne opracowania).</li>
+        <li><strong style="color:var(--ink);">Zad. 4:</strong> Połączenie uczciwości prawno-etycznej z praktycznym unikaniem błędów.</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- SIATKA SLAJDOW -->
+  <div class="overview-modal" id="overview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <div class="overview-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 id="ov-title" style="margin:0; font-size:1.25rem;">Przegląd wszystkich slajdów (10)</h2>
+        <button type="button" class="btn" id="close-overview-btn">Zamknij (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- KARTA PRACY DO DRUKU A4 -->
+  <section class="print-sheet" aria-label="Karta pracy do druku A4">
+    <h1>Karta pracy: Prawa autorskie, licencje i rzetelność informacji (klasy 6-8)</h1>
+    <p>Imię i nazwisko / Grupa: .................................................... Klasa: ........... Data: ....................</p>
+    <p><strong>Cel karty:</strong> Przećwiczysz rozpoznawanie zasad legalnego korzystania z zasobów sieci, podawania źródła oraz sprawdzania rzetelności informacji.</p>
+
+    <h2>Zadanie 1. Prawo i licencje w praktyce: decyzja zespołu</h2>
+    <div class="p-box">1. Uczeń pobiera zdjęcie z Internetu do szkolnej prezentacji, wpisuje pod nim imię i nazwisko autora oraz adres strony/źródło.<br><strong>Decyzja: [ ] TAK / [ ] NIE</strong><div class="dots"></div></div>
+    <div class="p-box">2. Uczennica kopiuje cały gotowy opis z bloga do swojego wypracowania i podpisuje go jako własny tekst.<br><strong>Decyzja: [ ] TAK / [ ] NIE</strong><div class="dots"></div></div>
+    <div class="p-box">3. Grupa wybiera materiał udostępniony na licencji Creative Commons i sprawdza warunki tej licencji przed użyciem.<br><strong>Decyzja: [ ] TAK / [ ] NIE</strong><div class="dots"></div></div>
+
+    <h2>Zadanie 2. Podaj autora i źródło (warsztat cytowania)</h2>
+    <div class="p-box">Materiał: zdjęcie żubra w lesie, autor: Anna Nowak, portal przyrodniczy Lasy i Przyroda (lasyiprzyroda.pl).<br>Poprawny podpis (autor + opis + źródło):<div class="dots"></div></div>
+
+    <h2>Zadanie 3. Detektyw informacji: oceniamy rzetelność źródła</h2>
+    <div class="p-box"><strong>Przekaz A:</strong> Anonimowy wpis: „Pilne! Od jutra całkowicie zamykają wszystkie szkoły w regionie! Podaj dalej, zanim usuną!” (brak autora, daty i oficjalnego komunikatu). Wpisz 2 znaki ostrzegawcze:<div class="dots"></div><div class="dots"></div></div>
+    <div class="p-box"><strong>Przekaz B:</strong> Artykuł edukacyjny podpisany przez autora, z datą publikacji, odnośnikami do źródeł danych i porównaniem z niezależnymi opracowaniami. Wpisz 2 mocne strony:<div class="dots"></div><div class="dots"></div></div>
+
+    <h2>Zadanie 4. Wspólny wniosek grupy (2-3 zdania)</h2>
+    <div class="p-box">Dlaczego warto poświęcić chwilę na sprawdzenie źródła i licencji, zamiast kopiować pierwszy lepszy wynik z sieci?<div class="dots"></div><div class="dots"></div><div class="dots"></div></div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      let idx = 0;
+
+      const announcer = document.getElementById("announcer");
+      const progress = document.getElementById("top-progress");
+      const counter = document.getElementById("slide-counter");
+      const dotsRow = document.getElementById("dots-row");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const notesDrawer = document.getElementById("notes-drawer");
+      const btnNotes = document.getElementById("btn-notes");
+      const notesTitle = document.getElementById("notes-title");
+      const notesBody = document.getElementById("notes-body");
+      const ovModal = document.getElementById("overview-modal");
+      const ovGrid = document.getElementById("overview-grid");
+      const btnOv = document.getElementById("btn-overview");
+
+      const notes = [
+        "Zapowiedz lekcję bez komputerów. Zwróć uczniom uwagę na podpisy zdjęć w prawym dolnym rogu slajdów: sama prezentacja stosuje zasady Creative Commons.",
+        "Rozgrzewka (8 min). Wybierz 2-3 kafelki z klasą, odwróć je i zbierz pierwsze przykłady z ich doświadczeń.",
+        "Pokaż dwa filary lekcji: Prawo i licencje oraz Rzetelność informacji. Przełącz zakładki celów.",
+        "Dekoder CC (2 min). Kliknij BY + NC, potem BY + ND, a na końcu CC0, żeby klasa zobaczyła, jak działają skróty licencji.",
+        "Podziel klasę na 3-4 osobowe zespoły, rozdaj karty pracy i uruchom minutnik na 20 min.",
+        "Omówienie Zadania 1: zbierz głosy TAK/NIE z klasy, poproś o krótkie uzasadnienie, potem odsłoń werdykt.",
+        "Omówienie Zadania 2: kliknij specjalnie „Źródło: Google Grafika”, aby pokazać uczniom, czemu wyszukiwarka nie jest źródłem.",
+        "Omówienie Zadania 3: poproś zespoły o wskazanie znaków z kart pracy, a potem uruchom skaner.",
+        "Omówienie Zadania 4: odsłoń obie korzyści po wysłuchaniu 2-3 grup.",
+        "Podsumowanie (7 min): odblokuj 3 zasady i wspólnie wpiszcie 4. zasadę Waszej klasy na ekranie."
+      ];
+
+      function buildNav() {
+        dotsRow.innerHTML = "";
+        ovGrid.innerHTML = "";
+        slides.forEach(function (s, i) {
+          const title = s.dataset.title || ("Slajd " + (i + 1));
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot-btn";
+          dot.textContent = String(i + 1);
+          dot.setAttribute("aria-label", "Slajd " + (i + 1) + ": " + title);
+          dot.addEventListener("click", function () { go(i); });
+          dotsRow.appendChild(dot);
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "ov-item";
+          card.innerHTML = "<strong style=\"color:var(--amber); font-size:0.8rem;\">SLAJD " + (i + 1) + "</strong><span style=\"font-weight:800;\">" + title + "</span>";
+          card.addEventListener("click", function () { closeOv(); go(i); });
+          ovGrid.appendChild(card);
+        });
+      }
+
+      function go(nextIdx) {
+        const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+        const back = clamped < idx;
+        idx = clamped;
+        slides.forEach(function (s, i) {
+          s.classList.remove("is-active", "dir-prev");
+          if (i === idx) {
+            if (back) s.classList.add("dir-prev");
+            s.classList.add("is-active");
+          }
+        });
+        dotsRow.querySelectorAll(".dot-btn").forEach(function (d, i) {
+          if (i === idx) d.setAttribute("aria-current", "step");
+          else d.removeAttribute("aria-current");
+        });
+        ovGrid.querySelectorAll(".ov-item").forEach(function (c, i) {
+          c.classList.toggle("is-current", i === idx);
+        });
+        counter.textContent = (idx + 1) + " / " + total;
+        progress.style.width = (((idx + 1) / total) * 100) + "%";
+        btnPrev.disabled = idx === 0;
+        btnNext.disabled = idx === total - 1;
+
+        const t = slides[idx].dataset.title || ("Slajd " + (idx + 1));
+        notesTitle.textContent = "Slajd " + (idx + 1) + ": " + t;
+        notesBody.textContent = notes[idx];
+        announcer.textContent = "Slajd " + (idx + 1) + " z " + total + ": " + t;
+      }
+
+      btnPrev.addEventListener("click", function () { go(idx - 1); });
+      btnNext.addEventListener("click", function () { go(idx + 1); });
+      document.querySelectorAll("[data-jump]").forEach(function (b) {
+        b.addEventListener("click", function () { go(Number(b.dataset.jump) - 1); });
+      });
+
+      /* Toolbar */
+      const btnSpe = document.getElementById("btn-spe");
+      btnSpe.addEventListener("click", function () {
+        const on = document.body.classList.toggle("spe-mode");
+        btnSpe.setAttribute("aria-pressed", String(on));
+      });
+
+      const btnFs = document.getElementById("btn-fullscreen");
+      btnFs.addEventListener("click", function () {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+        else document.exitFullscreen().catch(function () {});
+      });
+      document.addEventListener("fullscreenchange", function () {
+        const on = Boolean(document.fullscreenElement);
+        btnFs.setAttribute("aria-pressed", String(on));
+        btnFs.textContent = on ? "Wyjdź z ekranu" : "Pełny ekran";
+      });
+
+      function doPrint() { window.print(); }
+      document.getElementById("btn-print").addEventListener("click", doPrint);
+      document.getElementById("hero-print-btn").addEventListener("click", doPrint);
+      document.getElementById("s5-print-btn").addEventListener("click", doPrint);
+
+      function toggleNotes(force) {
+        const open = typeof force === "boolean" ? force : notesDrawer.hidden;
+        notesDrawer.hidden = !open;
+        btnNotes.setAttribute("aria-pressed", String(open));
+        if (!open) btnNotes.focus();
+      }
+      btnNotes.addEventListener("click", function () { toggleNotes(); });
+      document.getElementById("close-notes-btn").addEventListener("click", function () { toggleNotes(false); });
+
+      function openOv() { ovModal.hidden = false; document.getElementById("close-overview-btn").focus(); }
+      function closeOv() { if (ovModal.hidden) return; ovModal.hidden = true; btnOv.focus(); }
+      btnOv.addEventListener("click", openOv);
+      document.getElementById("close-overview-btn").addEventListener("click", closeOv);
+      ovModal.addEventListener("click", function (e) { if (e.target === ovModal) closeOv(); });
+
+      document.addEventListener("keydown", function (e) {
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "Escape") {
+          if (!ovModal.hidden) { closeOv(); return; }
+          if (!notesDrawer.hidden) { toggleNotes(false); return; }
+        }
+        if (!ovModal.hidden) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(idx + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(idx - 1); }
+        else if (e.key === "Home") { e.preventDefault(); go(0); }
+        else if (e.key === "End") { e.preventDefault(); go(total - 1); }
+        else if (e.key === "g" || e.key === "G") openOv();
+        else if (e.key === "n" || e.key === "N") toggleNotes();
+        else if (e.key === "f" || e.key === "F") btnFs.click();
+      });
+
+      /* Slide 2: Flip */
+      document.querySelectorAll(".flip-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+        });
+      });
+
+      /* Slide 3: Goals Tabs */
+      const gTabs = Array.from(document.querySelectorAll(".tab-btn:not(.case-tab)"));
+      gTabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          gTabs.forEach(function (x) {
+            const on = x === t;
+            x.setAttribute("aria-selected", String(on));
+            const p = document.getElementById(x.getAttribute("aria-controls"));
+            if (p) p.hidden = !on;
+          });
+        });
+      });
+
+      /* Slide 4: CC Decoder */
+      const ccBtns = Array.from(document.querySelectorAll(".cc-btn"));
+      const ccFormula = document.getElementById("cc-formula");
+      const ccSummary = document.getElementById("cc-summary");
+      const ccList = document.getElementById("cc-rules-list");
+
+      function renderCC() {
+        const active = new Set(ccBtns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).map(function (b) { return b.dataset.cc; }));
+        if (active.has("CC0")) {
+          ccFormula.textContent = "CC0 (Domena publiczna)";
+          ccSummary.textContent = "Twórca zrzekł się ograniczeń prawnych. Możesz użyć i przerabiać materiał w każdym projekcie.";
+          ccList.innerHTML = "<li>W szkole: wolno użyć i dowolnie przerabiać.</li><li>Dobra praktyka: nadal warto zapisać źródło dla rzetelności.</li>";
+          return;
+        }
+        if (active.size === 0) {
+          ccFormula.textContent = "Wszelkie prawa zastrzeżone";
+          ccSummary.textContent = "Gdy brak informacji o licencji, utwór jest chroniony pełnym prawem autorskim.";
+          ccList.innerHTML = "<li>Nie kopiuj bez zgody autora lub wyraźnego prawa cytatu.</li><li>Kliknij symbol po lewej, aby sprawdzić otwarte licencje CC.</li>";
+          return;
+        }
+        const order = ["BY", "NC", "SA", "ND"].filter(function (k) { return active.has(k); });
+        ccFormula.textContent = "CC " + order.join("-");
+        const out = ["W projekcie szkolnym: wolno użyć bez opłat."];
+        if (active.has("BY")) out.push("Obowiązkowo podaj imię i nazwisko autora, opis i źródło.");
+        if (active.has("NC")) out.push("Tylko do celów niekomercyjnych (szkoła i nauka są dozwolone).");
+        if (active.has("SA")) out.push("Przerobiony materiał musisz udostępnić na tej samej licencji.");
+        if (active.has("ND")) out.push("Nie wolno modyfikować ani przerabiać oryginału.");
+        ccSummary.textContent = "Wybrana kombinacja licencji wyznacza jasne reguły:";
+        ccList.innerHTML = out.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      }
+
+      ccBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          const code = b.dataset.cc;
+          const willOn = b.getAttribute("aria-pressed") !== "true";
+          if (code === "CC0") {
+            ccBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? String(willOn) : "false"); });
+          } else {
+            ccBtns.find(function (x) { return x.dataset.cc === "CC0"; }).setAttribute("aria-pressed", "false");
+            if (code === "SA" && willOn) ccBtns.find(function (x) { return x.dataset.cc === "ND"; }).setAttribute("aria-pressed", "false");
+            if (code === "ND" && willOn) ccBtns.find(function (x) { return x.dataset.cc === "SA"; }).setAttribute("aria-pressed", "false");
+            b.setAttribute("aria-pressed", String(willOn));
+          }
+          renderCC();
+        });
+      });
+
+      /* Slide 5: Timer */
+      const RING = 2 * Math.PI * 85;
+      let tTotal = 20 * 60, tLeft = tTotal, tId = null, soundOn = true;
+      const tDisp = document.getElementById("timer-display");
+      const tRing = document.getElementById("timer-ring");
+      const tToggle = document.getElementById("timer-toggle");
+      const tStat = document.getElementById("timer-status");
+
+      function drawTimer() {
+        const m = Math.floor(tLeft / 60), s = tLeft % 60;
+        tDisp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        tRing.style.strokeDashoffset = String(RING * (1 - (tTotal ? tLeft / tTotal : 0)));
+        tRing.classList.toggle("is-low", tLeft <= 60 && tLeft > 0);
+      }
+      function chime() {
+        if (!soundOn) return;
+        try {
+          const c = new (window.AudioContext || window.webkitAudioContext)();
+          [523.25, 659.25, 783.99].forEach(function (f, i) {
+            const o = c.createOscillator(), g = c.createGain();
+            o.frequency.value = f;
+            g.gain.setValueAtTime(0.001, c.currentTime + i * 0.16);
+            g.gain.exponentialRampToValueAtTime(0.14, c.currentTime + i * 0.16 + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + i * 0.16 + 0.35);
+            o.connect(g); g.connect(c.destination);
+            o.start(c.currentTime + i * 0.16); o.stop(c.currentTime + i * 0.16 + 0.38);
+          });
+        } catch (err) {}
+      }
+      function stopT() { if (tId) { clearInterval(tId); tId = null; } tToggle.textContent = "Start"; }
+
+      tToggle.addEventListener("click", function () {
+        if (tId) { stopT(); tStat.textContent = "Minutnik wstrzymany."; return; }
+        if (tLeft <= 0) tLeft = tTotal;
+        tToggle.textContent = "Pauza";
+        tStat.textContent = "Odliczanie w toku.";
+        tId = setInterval(function () {
+          tLeft -= 1; drawTimer();
+          if (tLeft <= 0) { stopT(); tStat.textContent = "Czas minął! Zapraszamy grupy na forum."; chime(); }
+        }, 1000);
+      });
+      document.getElementById("timer-reset").addEventListener("click", function () {
+        stopT(); tLeft = tTotal; drawTimer(); tStat.textContent = "Minutnik wyzerowany.";
+      });
+      const tSound = document.getElementById("timer-sound");
+      tSound.addEventListener("click", function () {
+        soundOn = !soundOn;
+        tSound.setAttribute("aria-pressed", String(soundOn));
+        tSound.textContent = soundOn ? "Dźwięk: wł." : "Dźwięk: wył.";
+      });
+      document.querySelectorAll("[data-minutes]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          stopT(); tTotal = Number(b.dataset.minutes) * 60; tLeft = tTotal; drawTimer();
+          tStat.textContent = "Ustawiono " + b.dataset.minutes + " min.";
+        });
+      });
+
+      /* Slide 6: Cases */
+      const cases = [
+        { t: "1. Uczeń pobiera zdjęcie z Internetu do szkolnej prezentacji, wpisuje pod nim imię i nazwisko autora oraz adres strony/źródło, z którego pochodzi.", ok: true, s: "TAK: ZGODNE Z ZASADAMI", r: "Szanuje własność intelektualną oraz podaje autora i źródło materiału (warto też potwierdzić warunki licencji)." },
+        { t: "2. Uczennica kopiuje cały gotowy opis z bloga do swojego wypracowania i podpisuje go jako własny tekst.", ok: false, s: "NIE: NARUSZENIE ZASAD (PLAGIAT)", r: "To przywłaszczenie cudzego tekstu bez oznaczenia autora i źródła." },
+        { t: "3. Grupa wybiera materiał udostępniony na licencji Creative Commons i sprawdza warunki tej licencji przed użyciem go w projekcie.", ok: true, s: "TAK: ZGODNE Z ZASADAMI", r: "Zespół świadomie korzysta z otwartych zasobów zgodnie z warunkami twórcy." }
+      ];
+      const vState = cases.map(function () { return { y: 0, n: 0, rev: false }; });
+      let cIdx = 0;
+      const cTabs = Array.from(document.querySelectorAll(".case-tab"));
+      function drawCase() {
+        const it = cases[cIdx], st = vState[cIdx];
+        cTabs.forEach(function (b, i) { b.setAttribute("aria-selected", String(i === cIdx)); });
+        document.getElementById("case-text").textContent = it.t;
+        document.getElementById("vote-yes-label").textContent = "TAK: " + st.y;
+        document.getElementById("vote-no-label").textContent = "NIE: " + st.n;
+        const sum = st.y + st.n, yp = sum ? Math.round((st.y / sum) * 100) : 50;
+        document.getElementById("v-yes").style.width = yp + "%";
+        document.getElementById("v-no").style.width = (100 - yp) + "%";
+        const vb = document.getElementById("verdict-box");
+        vb.hidden = !st.rev;
+        vb.classList.toggle("is-bad", !it.ok);
+        document.getElementById("verdict-stamp").textContent = it.s;
+        document.getElementById("verdict-reason").textContent = it.r;
+        document.getElementById("reveal-verdict-btn").textContent = st.rev ? "Ukryj werdykt" : "Odsłoń werdykt";
+      }
+      cTabs.forEach(function (b) { b.addEventListener("click", function () { cIdx = Number(b.dataset.case); drawCase(); }); });
+      document.getElementById("vote-yes-btn").addEventListener("click", function () { vState[cIdx].y += 1; drawCase(); });
+      document.getElementById("vote-no-btn").addEventListener("click", function () { vState[cIdx].n += 1; drawCase(); });
+      document.getElementById("vote-reset-btn").addEventListener("click", function () { vState[cIdx].y = 0; vState[cIdx].n = 0; drawCase(); });
+      document.getElementById("reveal-verdict-btn").addEventListener("click", function () { vState[cIdx].rev = !vState[cIdx].rev; drawCase(); });
+
+      /* Slide 7: Citation Builder */
+      const picked = new Set();
+      const parts = { desc: "Zdjęcie żubra w lesie", author: "fot. Anna Nowak", source: "źródło: Lasy i Przyroda (lasyiprzyroda.pl)" };
+      const cBtns = Array.from(document.querySelectorAll(".chip-btn"));
+      function drawCit() {
+        const ord = ["desc", "author", "source"].filter(function (k) { return picked.has(k); });
+        document.getElementById("citation-score").textContent = ord.length + " / 3 wymagane elementy";
+        document.getElementById("citation-bar").style.width = Math.round((ord.length / 3) * 100) + "%";
+        const box = document.getElementById("caption-preview");
+        box.classList.toggle("is-complete", ord.length === 3);
+        box.textContent = ord.length ? ("„" + ord.map(function (k) { return parts[k]; }).join(", ") + "”") : "Wybierz po prawej stronie 3 właściwe elementy, aby złożyć wzorcowy podpis.";
+      }
+      cBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          const k = b.dataset.chip, ok = b.dataset.valid === "true";
+          const fb = document.getElementById("chip-feedback");
+          if (!ok) {
+            b.classList.add("bad");
+            b.querySelector(".chip-st").textContent = "Błąd";
+            fb.textContent = k === "google"
+              ? "Uwaga: Google Grafika to wyszukiwarka, a nie autor ani źródło zdjęcia. Podaj stronę publikacji (lasyiprzyroda.pl)."
+              : "Uwaga: „Zdjęcie z Internetu” nie wskazuje ani twórcy, ani źródła.";
+            return;
+          }
+          if (picked.has(k)) { picked.delete(k); b.classList.remove("ok"); b.querySelector(".chip-st").textContent = "Dodaj"; }
+          else {
+            picked.add(k); b.classList.add("ok"); b.querySelector(".chip-st").textContent = "Dodano";
+            fb.textContent = picked.size === 3 ? "Świetnie! Kompletny, wzorcowy podpis: opis, autor i konkretne źródło." : "Dobry wybór! Dobierz brakujące składniki podpisu.";
+          }
+          drawCit();
+        });
+      });
+      document.getElementById("citation-reset").addEventListener("click", function () {
+        picked.clear();
+        cBtns.forEach(function (b) { b.classList.remove("ok", "bad"); b.querySelector(".chip-st").textContent = b.dataset.valid === "true" ? "Dodaj" : "Sprawdź"; });
+        document.getElementById("chip-feedback").textContent = "Zasada: autor + tytuł lub opis + źródło (miejsce publikacji).";
+        drawCit();
+      });
+
+      /* Slide 8: Scanner */
+      const clueBtns = Array.from(document.querySelectorAll(".clue-btn"));
+      function updateTrust() {
+        const a = clueBtns.filter(function (b) { return b.dataset.side === "a" && b.classList.contains("hit-bad"); }).length;
+        const b = clueBtns.filter(function (x) { return x.dataset.side === "b" && x.classList.contains("hit-ok"); }).length;
+        document.getElementById("trust-a-label").textContent = a ? ("Ostrzeżenia: " + a + "/3") : "Niezeskanowany";
+        document.getElementById("trust-b-label").textContent = b ? ("Mocne strony: " + b + "/3") : "Niezeskanowany";
+      }
+      function scanOne(b) {
+        if (b.dataset.kind === "bad") { b.classList.add("hit-bad"); b.querySelector(".clue-tag").textContent = "Znak ostrzegawczy"; }
+        else { b.classList.add("hit-ok"); b.querySelector(".clue-tag").textContent = "Mocna strona"; }
+        updateTrust();
+      }
+      clueBtns.forEach(function (b) { b.addEventListener("click", function () { scanOne(b); }); });
+      document.getElementById("run-scanner-btn").addEventListener("click", function () {
+        clueBtns.forEach(function (b, i) { setTimeout(function () { scanOne(b); }, i * 180); });
+      });
+      document.getElementById("reset-scanner-btn").addEventListener("click", function () {
+        clueBtns.forEach(function (b) { b.classList.remove("hit-bad", "hit-ok"); b.querySelector(".clue-tag").textContent = "Zbadaj"; });
+        updateTrust();
+      });
+
+      /* Slide 9: Perspectives */
+      document.querySelectorAll(".reveal-persp-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const t = document.getElementById(b.getAttribute("aria-controls"));
+          const open = t.hidden;
+          t.hidden = !open;
+          b.setAttribute("aria-expanded", String(open));
+          b.textContent = open ? "Ukryj" : "Odsłoń";
+        });
+      });
+
+      /* Slide 10: Rules + Class Input */
+      document.querySelectorAll(".rule-tile").forEach(function (r) {
+        r.addEventListener("click", function () {
+          r.setAttribute("aria-pressed", String(r.getAttribute("aria-pressed") !== "true"));
+        });
+      });
+      const cForm = document.getElementById("class-rule-form");
+      const cInput = document.getElementById("class-rule-input");
+      const cOut = document.getElementById("class-rule-output");
+      cForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const v = cInput.value.trim();
+        cOut.hidden = false;
+        if (!v) { cOut.textContent = "Wpisz najpierw krótką zasadę zaproponowaną przez klasę."; cInput.focus(); return; }
+        cOut.textContent = "Zasada nr 4 naszej klasy: „" + v + "”";
+      });
+      document.getElementById("class-rule-clear").addEventListener("click", function () {
+        cInput.value = ""; cOut.hidden = true; cOut.textContent = "";
+      });
+
+      buildNav();
+      go(0);
+      drawTimer();
+      drawCase();
+      drawCit();
+    })();
+  </script>
+</body>
+</html>

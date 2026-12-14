@@ -40,22 +40,26 @@ export const grade6Notes = {
     ]
   },
   "topic-6-1-3": {
-    "summary": "Cyfrowy Detektyw – szukaj szybko, mądrze i legalnie!",
-    "body": "<p>🚀 Cyfrowy Detektyw – szukaj szybko, mądrze i legalnie!</p><p>Znajdź informację, sprawdź ją i zapisz jej źródło.</p><img src=\"./k6-search.svg\" alt=\"Cyfrowy Detektyw – szukaj szybko, mądrze i legalnie!\"><h2>🧠 Trzy rzeczy, które warto znać</h2><ul><li><strong>Słowa kluczowe:</strong> Wyrazy opisujące to, czego szukasz. Pomagają zawęzić wyniki.</li><li><strong>Wiarygodność:</strong> Ocena, czy można zaufać konkretnej informacji: kto ją podał, kiedy i na jakiej podstawie.</li><li><strong>Licencja:</strong> Warunki korzystania z utworu. Znalezienie zdjęcia w wyszukiwarce nie oznacza pozwolenia na dowolne użycie.</li></ul><h2>🛠️ Wypróbuj krok po kroku</h2><ol><li>Sprecyzuj pytanie. Zamiast „zwierzęta” wpisz np. „jak zimuje jeż”.</li><li>Sprawdź autora, datę i dowody. Porównaj informację z innym niezależnym źródłem, np. instytucją naukową. Pierwszy wynik nie musi być najlepszy.</li><li>Przed użyciem ilustracji odszukaj oryginalną stronę i warunki wykorzystania. W razie wątpliwości wybierz własny rysunek albo materiał wskazany przez nauczyciela.</li><li>Zapisz autora, tytuł, adres źródła i informację o licencji. Przy materiałach CC sprawdź jej dokładne wymagania. Sam podpis autora nie zastępuje potrzebnej zgody.</li></ol><blockquote><strong>💡 Zapamiętaj</strong><p>Nie oceniaj prawdziwości po ładnym wyglądzie strony. Sprawdzaj konkretną informację i źródła, na które się powołuje.</p></blockquote><h2>🎯 Mała misja</h2><p>Znajdź odpowiedź na pytanie o zimowanie jeża w dwóch źródłach. Zapisz ich autorów lub instytucje oraz jedną informację, którą udało się potwierdzić.</p>",
+    "summary": "Prawa autorskie, licencje Creative Commons i rzetelność informacji",
+    "body": "<p>Cyfrowy Detektyw: korzystaj z zasobów sieci legalnie, podawaj autora i sprawdzaj wiarygodność informacji.</p><p><a href=\"./klasa6/prezentacja-prawa-autorskie.html\"><strong>Otwórz interaktywną prezentację z lekcji (10 slajdów, dekoder CC, skaner i karta pracy A4)</strong></a></p><img src=\"./k6-search.svg\" alt=\"Prawa autorskie, licencje i rzetelność informacji w sieci\"><h2>Dwa filary świadomego użytkownika sieci</h2><ul><li><strong>Prawo i licencje (czy wolno użyć i jak oznaczyć):</strong> Szanujesz własność intelektualną. Samo znalezienie zdjęcia lub tekstu w wyszukiwarce nie daje zgody na jego dowolne kopiowanie ani podpisywanie własnym nazwiskiem.</li><li><strong>Rzetelność informacji (czy to prawda i skąd to wiemy):</strong> Oceniasz wiarygodność wpisu przed użyciem w pracy lub podaniem dalej.</li></ul><h2>Licencje Creative Commons (CC) w skrócie</h2><ul><li><strong>BY (Uznanie autorstwa):</strong> Wolno użyć materiału, jeśli podasz autora, opis i źródło.</li><li><strong>NC (Niekomercyjnie):</strong> Tylko bez zarabiania (projekty szkolne są dozwolone).</li><li><strong>SA (Na tych samych warunkach):</strong> Jeśli przerobisz materiał, udostępnij wynik na tej samej licencji.</li><li><strong>ND (Bez utworów zależnych):</strong> Używaj materiału bez przeróbek i modyfikacji.</li><li><strong>CC0 (Domena publiczna):</strong> Brak ograniczeń prawnych, ale w pracy szkolnej nadal warto zapisać źródło.</li></ul><h2>Warsztat cytowania: jak podpisać materiał?</h2><p>Poprawny podpis zawiera trzy elementy: <strong>opis lub tytuł + imię i nazwisko autora + źródło (miejsce publikacji)</strong>.</p><pre><code>Wzór: „Zdjęcie żubra w lesie, fot. Anna Nowak, źródło: Lasy i Przyroda (lasyiprzyroda.pl)”</code></pre><p><strong>Uwaga:</strong> Podpis „Źródło: Google Grafika” albo „Zdjęcie z Internetu” jest błędny. Google to tylko wyszukiwarka, a nie autor ani strona publikacji.</p><h2>Detektyw informacji: jak ocenić wiarygodność?</h2><ol><li><strong>Znaki ostrzegawcze (niska wiarygodność):</strong> brak autora i instytucji, brak daty, brak oficjalnego komunikatu oraz silna presja emocji (np. „Pilne! Podaj dalej, zanim usuną!”).</li><li><strong>Mocne strony (wysoka wiarygodność):</strong> wskazany autor i data publikacji, odnośniki do źródeł danych oraz potwierdzenie w innych niezależnych opracowaniach.</li><li><strong>Słowa kluczowe:</strong> Zamiast ogólnego „zwierzęta” wpisuj precyzyjne pytania, np. „jak zimuje jeż”, i porównuj minimum dwa niezależne źródła.</li></ol><blockquote><strong>Zapamiętaj 3 zasady świadomego użytkownika sieci</strong><p>1. Sprawdzam licencję i warunki użycia. 2. Podaję autora oraz źródło. 3. Weryfikuję rzetelność informacji przed podaniem dalej.</p></blockquote><h2>Mała misja</h2><p>Wybierz jedną ilustrację do szkolnej prezentacji na otwartej licencji (np. Openverse lub Wikimedia Commons). Zapisz pod nią pełny podpis: opis, autora, nazwę portalu i skrót licencji (np. CC BY).</p>",
     "pending": false,
-    "source": "Na podstawie notatek nauczyciela. Autorskie przykłady, ćwiczenia i ilustracje. Klasa 6, działy 1–2.",
+    "source": "Na podstawie konspektu nauczyciela (klasy 6–8, program „Lubię to!”) oraz rozkładu klasy VI, dział 1 (1.3).",
     "quiz": [
       {
-        "q": "Czy możesz podpisać cudze zdjęcie własnym nazwiskiem jako autor?",
-        "a": "Nie. Trzeba szanować autorstwo i warunki wykorzystania."
+        "q": "Czy uczennica może skopiować cały opis z bloga do wypracowania i podpisać go jako własny tekst?",
+        "a": "Nie. To naruszenie zasad (plagiat) i przywłaszczenie cudzej własności intelektualnej."
       },
       {
-        "q": "Jak wyszukasz przepis na pizzę bez sera?",
-        "a": "Na przykład słowami „przepis pizza bez sera”."
+        "q": "Jakie trzy elementy powinien zawierać poprawny podpis pod zdjęciem w pracy szkolnej?",
+        "a": "Opis lub tytuł materiału, imię i nazwisko autora oraz konkretne źródło (stronę publikacji, nie nazwę wyszukiwarki)."
       },
       {
-        "q": "Czy dwa serwisy kopiujące ten sam tekst są niezależnym potwierdzeniem?",
-        "a": "Nie. Lepiej znaleźć inne źródło z własnymi dowodami lub opracowaniem."
+        "q": "Po czym poznasz, że anonimowy post „Pilne! Podaj dalej, zanim usuną!” ma niską wiarygodność?",
+        "a": "Brakuje autora, daty i oficjalnego źródła, a treść wywiera silną presję emocjonalną."
+      },
+      {
+        "q": "Co oznacza warunek BY w licencji Creative Commons (np. CC BY)?",
+        "a": "Uznanie autorstwa: możesz użyć materiału, jeśli podasz jego autora oraz źródło."
       }
     ]
   },
