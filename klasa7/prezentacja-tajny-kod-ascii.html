@@ -505,6 +505,7 @@
 
     /* Slide 9: LIVE Race Leaderboard + Timer */
     .race-layout { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 16px; align-items: start; }
+    .race-layout > * { min-width: 0; }
     .lb-table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--r-md); overflow: hidden; }
     .lb-table th, .lb-table td {
       border: 1px solid var(--line); padding: 6px 8px; text-align: center; font-size: 0.84rem;
@@ -1858,17 +1859,26 @@
           const tr = document.createElement("tr");
           const score = t.s.filter(Boolean).length;
           tr.innerHTML = "<td><strong>" + t.name + "</strong></td>";
+          const tdScore = document.createElement("td");
+          const scoreStrong = document.createElement("strong");
+          scoreStrong.style.color = "var(--amber-bright)";
+          scoreStrong.textContent = score + " / 4";
+          tdScore.appendChild(scoreStrong);
           t.s.forEach(function (val, si) {
             const td = document.createElement("td");
             const btn = document.createElement("button");
             btn.type = "button"; btn.className = "stage-chk";
             btn.setAttribute("aria-pressed", String(val));
             btn.textContent = val ? "OK" : (si === 3 ? "Bonus" : ("E" + (si + 1)));
-            btn.addEventListener("click", function () { teams[ti].s[si] = !teams[ti].s[si]; renderLB(); });
+            btn.addEventListener("click", function () {
+              const next = !teams[ti].s[si];
+              teams[ti].s[si] = next;
+              btn.setAttribute("aria-pressed", String(next));
+              btn.textContent = next ? "OK" : (si === 3 ? "Bonus" : ("E" + (si + 1)));
+              scoreStrong.textContent = teams[ti].s.filter(Boolean).length + " / 4";
+            });
             td.appendChild(btn); tr.appendChild(td);
           });
-          const tdScore = document.createElement("td");
-          tdScore.innerHTML = "<strong style=\"color:var(--amber-bright);\">" + score + " / 4</strong>";
           tr.appendChild(tdScore);
           lbBody.appendChild(tr);
         });
@@ -1923,7 +1933,9 @@
       for (let c = 65; c <= 90; c++) asciiList.push({ ch: String.fromCharCode(c), code: c, g: "letters" });
 
       const cellsWrap = document.getElementById("ascii-cells");
+      let currentAsciiCode = 65;
       function inspectAscii(item) {
+        currentAsciiCode = item.code;
         const bin = item.code.toString(2).padStart(8, "0");
         const weights = [128, 64, 32, 16, 8, 4, 2, 1].filter(function (w) { return (item.code & w) !== 0; });
         document.getElementById("insp-glyph").textContent = item.ch;
@@ -1935,7 +1947,7 @@
         cellsWrap.innerHTML = "";
         asciiList.filter(function (x) { return filter === "all" || x.g === filter; }).forEach(function (item) {
           const b = document.createElement("button");
-          b.type = "button"; b.className = "ascii-cell"; b.setAttribute("aria-pressed", "false");
+          b.type = "button"; b.className = "ascii-cell"; b.setAttribute("aria-pressed", String(item.code === currentAsciiCode));
           b.innerHTML = "<strong>" + item.ch + "</strong><span>" + item.code + "</span>";
           b.addEventListener("click", function () {
             cellsWrap.querySelectorAll(".ascii-cell").forEach(function (el) { el.setAttribute("aria-pressed", "false"); });
