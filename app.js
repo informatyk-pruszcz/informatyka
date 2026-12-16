@@ -116,7 +116,8 @@ const selectedLesson = {
   'karta-7-2-1-pierwsza-strona':'topic-7-2-1', 'karta-7-3-1-gimp':'topic-7-3-1',
   'karta-8-1-kosztorys-balu':'topic-8-1-1', 'karta-8-1-rentownosc-excel':'topic-8-1-2',
   'karta-8-1-tabele-przestawne':'topic-8-1-4', 'karta-8-1-misja-vat':'topic-8-1-4',
-  'karta-8-2-zrzutka-ekipy':'topic-8-2-2'
+  'karta-8-2-zrzutka-ekipy':'topic-8-2-2',
+  'karta-8-4-laboratorium-ai':'topic-8-4-1'
 };
 function materialStudy(item) {
   const card = practicalCards.find(c => c.id === item.id);

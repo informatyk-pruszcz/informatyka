@@ -206,6 +206,7 @@ export function summarizeProgress() {
     ['inf_pruszcz_klasa6_lekcja2_1', 'Klasa VI — Excel: Plan lekcji'],
     ['inf_pruszcz_klasa6_lekcja2_3_turniej', 'Klasa VI — Excel: Turniej szkolny'],
     ['inf_pruszcz_konkurs_kuratoryjny_v1', 'Trener Konkursu Kuratoryjnego'],
+    ['inf_pruszcz_k8_lab_ai_v1', 'Klasa VIII — Laboratorium AI (Klasyfikator opinii)'],
     ['informatyka-ws-extra-v1', 'Karty pracy (Klasy IV–VIII)']
   ];
   for (const [k, label] of namedCards) {

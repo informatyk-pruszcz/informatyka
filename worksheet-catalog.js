@@ -377,6 +377,17 @@ export const extraWorksheets = [
     summary: 'Pierwszy pełnoprawny projekt w Pythonie i VS Code: aplikacja do dzielenia rachunku i rozliczeń BLIK w 4 warstwach (baza w 20 min → menu while → funkcje BLIK → Wersja PRO), żywy symulator terminala, ruchomy wskaźnik kroku, 2-poziomowe podpowiedzi i pliki startowe (.md/.py).',
     body: '',
     source: 'Projekt praktyczny nauczyciela · Klasa VIII · Dział 2: Programowanie w języku Python'
+  },
+  {
+    id: 'karta-8-4-laboratorium-ai',
+    type: 'task',
+    grades: [8],
+    title: '🤖 Laboratorium AI: Klasyfikator opinii (ML) — 3 kroki',
+    section: '4. Projekty',
+    tags: ['AI', 'ML', 'Python', 'GoogleColab', 'Projekt', 'KartaPracy'],
+    summary: 'Lekcja uczenia maszynowego (45 min): przewidź → wytrenuj (Google Colab lub pełna wersja zastępcza offline bez konta) → wyjaśnij błąd modelu AI i zapisz własny raport.',
+    body: '',
+    source: 'Pilotaż nauczyciela · Klasa VIII · Dział 4: Projekty (Uczenie maszynowe)'
   }
 ];
 

@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Laboratorium AI: Klasyfikator opinii (ML) · Klasa VIII</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="description" content="Lekcja uczenia maszynowego (ML) dla klasy 8: przewidź, wytrenuj klasyfikator opinii w Google Colab lub offline bez konta i wyjaśnij błędy modelu AI w 45 minut.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa8/laboratorium-ai.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Laboratorium AI: Klasyfikator opinii (ML) · Klasa VIII">
+  <meta property="og:description" content="Trzy kroki w 45 minut: przewidź → wytrenuj (Google Colab lub symulator offline bez konta) → wyjaśnij błąd modelu uczenia maszynowego.">
+  <meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/klasa8/laboratorium-ai.html">
+  <meta property="og:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
+  <meta property="og:image:alt" content="Uczniowie przy komputerach w szkolnej pracowni informatyki">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laboratorium AI: Klasyfikator opinii (ML) · Klasa VIII">
+  <meta name="twitter:description" content="Lekcja ML dla klasy 8: klasyfikator opinii w Google Colab + pełna wersja zastępcza offline bez konta.">
+  <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Laboratorium AI: Klasyfikator opinii (uczenie maszynowe) – Klasa VIII","url":"https://informatyk-pruszcz.github.io/informatyka/klasa8/laboratorium-ai.html","inLanguage":"pl","isAccessibleForFree":true,"educationalLevel":"Klasa 8 szkoły podstawowej","timeRequired":"PT45M","learningResourceType":["Interactive simulation","Project","Worksheet"],"interactivityType":"active","teaches":["Podstawy uczenia maszynowego (klasyfikacja tekstu Naive Bayes)","Wektoryzacja słów i par słów (n-gramy)","Krytyczna analiza błędów modelu AI (negacje, ironia, braki w danych uczących)"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Informatyka w akcji","item":"https://informatyk-pruszcz.github.io/informatyka/"},{"@type":"ListItem","position":2,"name":"Klasa VIII – Zadania","item":"https://informatyk-pruszcz.github.io/informatyka/#class/8/task"},{"@type":"ListItem","position":3,"name":"Laboratorium AI: Klasyfikator opinii","item":"https://informatyk-pruszcz.github.io/informatyka/klasa8/laboratorium-ai.html"}]}]}</script>
+  <link rel="stylesheet" href="../portal-design.css">
+  <script defer src="../theme.js"></script>
+  <style>
+    :root {
+      --ai-bg: var(--portal-paper, #fcfbf7);
+      --ai-surface: var(--portal-surface, #ffffff);
+      --ai-ink: var(--portal-ink, #101d39);
+      --ai-muted: var(--portal-muted, #495a71);
+      --ai-line: var(--portal-line, #c6cddd);
+      --ai-tint: var(--portal-tint, #ebefff);
+      --ai-blue: var(--portal-blue, #143fd9);
+      --ai-green: #146c43;
+      --ai-green-soft: #e7f6ee;
+      --ai-red: #b42318;
+      --ai-red-soft: #fef2f2;
+      --ai-amber: #9a4a00;
+      --ai-amber-soft: #fff6e5;
+      --ai-radius: 16px;
+      --ai-shadow: 0 10px 28px rgba(16, 29, 57, 0.07);
+    }
+
+    body.dark {
+      --ai-bg: #101625;
+      --ai-surface: #192339;
+      --ai-ink: #eff3ff;
+      --ai-muted: #bcc9de;
+      --ai-line: #465574;
+      --ai-tint: #263654;
+      --ai-blue: #a6bbff;
+      --ai-green: #6ee7b7;
+      --ai-green-soft: #133529;
+      --ai-red: #fca5a5;
+      --ai-red-soft: #3b1921;
+      --ai-amber: #fdba74;
+      --ai-amber-soft: #3a2312;
+      --ai-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ai-bg);
+      color: var(--ai-ink);
+      font-family: var(--portal-font, "Segoe UI", Arial, sans-serif);
+      line-height: 1.6;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ai-blue);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip:focus { left: 12px; top: 12px; }
+
+    header[data-portal-bar] {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--ai-surface);
+      border-bottom: 1px solid var(--ai-line);
+    }
+    .bar-left, .bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ai-line);
+      background: var(--ai-surface);
+      color: var(--ai-ink);
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover, a.btn:hover { background: var(--ai-tint); }
+    .btn.primary, a.btn.primary {
+      background: var(--ai-blue);
+      border-color: var(--ai-blue);
+      color: #ffffff;
+    }
+    body.dark .btn.primary, body.dark a.btn.primary {
+      color: #0b1325;
+    }
+    .btn.primary:hover, a.btn.primary:hover { filter: brightness(1.06); }
+    .btn.quiet { font-weight: 500; }
+    .btn[aria-pressed="true"] {
+      background: var(--ai-blue);
+      border-color: var(--ai-blue);
+      color: #ffffff;
+    }
+    body.dark .btn[aria-pressed="true"] { color: #0b1325; }
+
+    :focus-visible {
+      outline: 3px solid var(--ai-blue);
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .hero {
+      background: var(--ai-surface);
+      border: 1px solid var(--ai-line);
+      border-radius: var(--ai-radius);
+      padding: 24px;
+      box-shadow: var(--ai-shadow);
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ai-blue);
+      background: var(--ai-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      line-height: 1.25;
+    }
+    .hero-lead {
+      margin: 0 0 16px;
+      color: var(--ai-muted);
+      max-width: 68ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .meta-card {
+      background: var(--ai-bg);
+      border: 1px solid var(--ai-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .meta-card strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ai-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ai-line);
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ai-line);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--ai-bg);
+    }
+    .step-pill.is-done {
+      background: var(--ai-green-soft);
+      border-color: var(--ai-green);
+      color: var(--ai-green);
+    }
+
+    .step-section {
+      background: var(--ai-surface);
+      border: 1px solid var(--ai-line);
+      border-radius: var(--ai-radius);
+      padding: 22px;
+      box-shadow: var(--ai-shadow);
+      margin-bottom: 22px;
+    }
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .step-head h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ai-blue);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    body.dark .step-num { color: #0b1325; }
+    .time-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ai-muted);
+      background: var(--ai-bg);
+      border: 1px solid var(--ai-line);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* KROK 1: Przewidź */
+    .predict-list {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .predict-item {
+      background: var(--ai-bg);
+      border: 1px solid var(--ai-line);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .predict-quote {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+    .predict-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .predict-result {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      border: 1px solid var(--ai-line);
+      background: var(--ai-surface);
+    }
+    .predict-result.match { border-color: var(--ai-green); background: var(--ai-green-soft); }
+    .predict-result.mismatch { border-color: var(--ai-amber); background: var(--ai-amber-soft); }
+
+    /* KROK 2: Dwie ścieżki */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .path-box {
+      background: var(--ai-bg);
+      border: 1px solid var(--ai-line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .path-box h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .notice-box {
+      background: var(--ai-amber-soft);
+      border-left: 4px solid var(--ai-amber);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .mini-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .mini-list li { margin-bottom: 6px; }
+
+    /* Symulator offline Naive Bayes */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--ai-line);
+      background: var(--ai-surface);
+      color: var(--ai-ink);
+      font: inherit;
+      font-size: 16px;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .field-row input[type="text"] { flex: 1 1 220px; }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ai-line);
+      background: var(--ai-surface);
+      color: var(--ai-ink);
+      font: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--ai-tint); }
+
+    .sim-output {
+      background: var(--ai-surface);
+      border: 1px solid var(--ai-line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .verdict-pill.pos { background: var(--ai-green-soft); color: var(--ai-green); }
+    .verdict-pill.neg { background: var(--ai-red-soft); color: var(--ai-red); }
+
+    .token-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .token-tag {
+      font-size: 0.84rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--ai-line);
+      background: var(--ai-bg);
+    }
+    .token-tag.pos { border-color: var(--ai-green); color: var(--ai-green); }
+    .token-tag.neg { border-color: var(--ai-red); color: var(--ai-red); }
+
+    /* Wykres wag słów */
+    .chart-wrap {
+      background: var(--ai-surface);
+      border: 1px solid var(--ai-line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .chart-title {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 52px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+    .bar-label {
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bar-track {
+      height: 16px;
+      background: var(--ai-bg);
+      border: 1px solid var(--ai-line);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill.pos { background: var(--ai-green); height: 100%; }
+    .bar-fill.neg { background: var(--ai-red); height: 100%; }
+    .bar-val { font-variant-numeric: tabular-nums; color: var(--ai-muted); font-size: 0.82rem; }
+
+    details.sub-panel {
+      background: var(--ai-surface);
+      border: 1px solid var(--ai-line);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    details.sub-panel summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .dataset-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+    .dataset-list li { margin-bottom: 4px; }
+
+    /* KROK 3: Raport ucznia */
+    .report-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .report-summary {
+      margin-top: 16px;
+      background: var(--ai-green-soft);
+      border: 2px solid var(--ai-green);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .report-summary h3 {
+      margin: 0 0 10px;
+      color: var(--ai-green);
+    }
+    .report-summary dl {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .report-summary dt { font-weight: 700; font-size: 0.9rem; color: var(--ai-muted); }
+    .report-summary dd { margin: 0; }
+
+    /* Blok nauczyciela */
+    details.teacher-panel {
+      background: var(--ai-surface);
+      border: 1px dashed var(--ai-line);
+      border-radius: var(--ai-radius);
+      padding: 16px 20px;
+    }
+    details.teacher-panel summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .teacher-checks {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+      display: grid;
+      gap: 8px;
+    }
+    .teacher-checks li {
+      background: var(--ai-bg);
+      border: 1px solid var(--ai-line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .muted { color: var(--ai-muted); }
+    .small { font-size: 0.88rem; }
+
+    @media (max-width: 850px) {
+      header[data-portal-bar] { position: static; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .paths-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      main { padding: 16px 12px 44px; }
+      .hero, .step-section { padding: 16px; }
+      .bar-row { grid-template-columns: 92px 1fr 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      header[data-portal-bar], .no-print, details.teacher-panel { display: none !important; }
+      body { background: #fff; color: #000; }
+      .hero, .step-section, .report-summary { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="portal-shell">
+  <a class="skip" href="#main">Przejdź do treści lekcji</a>
+
+  <header data-portal-bar>
+    <div class="bar-left">
+      <a class="btn" data-portal-return href="../#class/8/task">← Klasa VIII (Zadania)</a>
+      <a class="btn quiet" href="../#home">Menu główne</a>
+    </div>
+    <div class="bar-right">
+      <button type="button" id="print-report" class="btn quiet no-print">Drukuj A4</button>
+      <button type="button" id="reset-student" class="btn quiet no-print">Nowy uczeń</button>
+      <button type="button" id="theme" class="btn" data-compact title="Przełącz motyw jasny/ciemny" aria-label="Przełącz motyw jasny/ciemny">☾</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">Klasa VIII · Dział 4: Projekty · Uczenie maszynowe (ML)</span>
+      <h1 id="page-title">Laboratorium AI: Jak komputer uczy się rozpoznawać opinie?</h1>
+      <p class="hero-lead">
+        To konkretna lekcja <strong>uczenia maszynowego</strong> (klasyfikator tekstu Naive Bayes), a nie ogólny kurs generatywnej AI.
+        Sprawdzisz, jak program zamienia polskie zdania na liczby, wytrenujesz prosty model i odkryjesz, dlaczego potrafi się pomylić.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Cel lekcji</strong>
+          Zrozumieć, jak klasyfikator uczy się z przykładów i skąd biorą się błędy modelu AI.
+        </div>
+        <div class="meta-card">
+          <strong>Czas pracy</strong>
+          45 minut (1 lekcja): 5 min przewidywanie · 25 min trening · 15 min raport i wnioski.
+        </div>
+        <div class="meta-card">
+          <strong>Efekt pracy ucznia</strong>
+          Własny raport z badania AI: przykład zdania, na którym model się pomylił + wyjaśnienie przyczyny.
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="step-pills" aria-label="Postęp w trzech krokach">
+          <span class="step-pill" id="pill-1">1. Przewidź</span>
+          <span class="step-pill" id="pill-2">2. Wytrenuj</span>
+          <span class="step-pill" id="pill-3">3. Wyjaśnij błąd</span>
+        </div>
+        <span id="progress-status" class="muted small" role="status" aria-live="polite">Ukończono: 0 / 3 kroki</span>
+      </div>
+    </section>
+
+    <!-- KROK 1: PRZEWIDŹ -->
+    <section class="step-section" aria-labelledby="step1-title">
+      <div class="step-head">
+        <h2 id="step1-title"><span class="step-num">1</span> Przewidź, jak oceni to model AI</h2>
+        <span class="time-badge">~5 minut</span>
+      </div>
+      <p>
+        Zanim uruchomisz model, zaznacz własne przewidywanie dla 3 opinii. Pomyśl nie tylko jak człowiek, ale też jak program, który <strong>liczy pojedyncze słowa</strong>.
+      </p>
+
+      <div class="predict-list" id="predict-list"></div>
+
+      <div class="field-row no-print">
+        <button type="button" id="compare-predictions" class="btn primary" disabled>Porównaj moje przewidywania z modelem</button>
+        <span id="predict-hint" class="muted small" role="status" aria-live="polite">Zaznacz odpowiedź przy wszystkich 3 zdaniach.</span>
+      </div>
+    </section>
+
+    <!-- KROK 2: WYTRENUJ -->
+    <section class="step-section" aria-labelledby="step2-title">
+      <div class="step-head">
+        <h2 id="step2-title"><span class="step-num">2</span> Wytrenuj model i sprawdź własne zdania</h2>
+        <span class="time-badge">~25 minut</span>
+      </div>
+      <p>
+        Wybierz ścieżkę, która działa na Twoim komputerze. Obie korzystają z <strong>tych samych 16 zdań uczących</strong> i tej samej zasady działania klasyfikatora Naive Bayes.
+      </p>
+
+      <div class="paths-grid">
+        <!-- ŚCIEŻKA A: GOOGLE COLAB -->
+        <article class="path-box" aria-labelledby="path-colab-title">
+          <h3 id="path-colab-title">Ścieżka A: Google Colab (Python)</h3>
+          <p class="small muted">Prawdziwy kod w Pythonie (<code>pandas</code>, <code>scikit-learn</code>, <code>matplotlib</code>) uruchamiany w chmurze Google.</p>
+          <a class="btn primary" href="https://colab.research.google.com/github/informatyk-pruszcz/informatyka/blob/main/notebooks/laboratorium-ai-klasa8.ipynb" target="_blank" rel="noopener">
+            Otwórz notatnik w Google Colab ↗
+          </a>
+          <div class="notice-box">
+            <strong>Uwaga o koncie szkolnym:</strong> Google Colab wymaga logowania na konto Google. W szkolnym Google Workspace for Education dostęp kontroluje administrator (dla uczniów poniżej 18 lat wymagana jest zgoda rodziców na usługi dodatkowe). Jeśli Colab jest zablokowany — użyj <strong>Ścieżki B</strong> obok.
+          </div>
+          <ol class="mini-list small">
+            <li>Uruchom po kolei komórki 1–4 (przycisk ▶ lub <strong>Shift + Enter</strong>).</li>
+            <li>W KROKU 3 dopisz 2 własne opinie i spróbuj „oszukać” model.</li>
+            <li>Chętnych (PRO): zmień <code>CountVectorizer()</code> na <code>CountVectorizer(ngram_range=(1, 2))</code>.</li>
+          </ol>
+          <button type="button" id="mark-colab-done" class="btn no-print">Pracowałem(-am) w Colabie — zalicz Krok 2</button>
+        </article>
+
+        <!-- ŚCIEŻKA B: WERSJA ZASTĘPCZA OFFLINE -->
+        <article class="path-box" aria-labelledby="path-offline-title">
+          <h3 id="path-offline-title">Ścieżka B: Wersja zastępcza bez konta (100% offline)</h3>
+          <p class="small muted">Ten sam klasyfikator Naive Bayes działający od razu w przeglądarce — zero logowania.</p>
+
+          <div>
+            <span class="small muted"><strong>Tryb analizy tekstu:</strong></span>
+            <div class="mode-switch" role="group" aria-label="Tryb analizy tekstu">
+              <button type="button" id="mode-unigram" class="btn" aria-pressed="true">Pojedyncze słowa (1-gram)</button>
+              <button type="button" id="mode-bigram" class="btn" aria-pressed="false">Pary słów (1–2-gram, PRO)</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="test-sentence" class="small"><strong>Przetestuj własne zdanie:</strong></label>
+            <div class="field-row" style="margin-top:6px;">
+              <input type="text" id="test-sentence" placeholder="Wpisz opinię, np. Wcale nie jest super, tylko ładnie wygląda">
+              <button type="button" id="run-sim" class="btn primary">Sprawdź w modelu</button>
+            </div>
+            <div class="chips-row" style="margin-top:8px;" aria-label="Gotowe zdania do szybkiego testu">
+              <button type="button" class="chip-btn" data-sample="Super gra, bardzo czytelne zasady i świetna grafika">Przykład pozytywny</button>
+              <button type="button" class="chip-btn" data-sample="Ten projekt nie jest dobry, chociaż ma fajny pomysł">Pułapka z negacją</button>
+              <button type="button" class="chip-btn" data-sample="Wcale nie jest super, wszystko się zacina">Ironia / zaprzeczenie</button>
+              <button type="button" class="chip-btn" data-sample="Fajny kolor, ale linki nie działają">Mieszana opinia</button>
+            </div>
+          </div>
+
+          <div class="sim-output" id="sim-output" role="status" aria-live="polite">
+            Wpisz zdanie powyżej albo kliknij jeden z przykładów, aby zobaczyć decyzję modelu i wpływ poszczególnych słów.
+          </div>
+
+          <div class="chart-wrap">
+            <p class="chart-title">Pod maską modelu: słowa najsilniej wpływające na decyzję</p>
+            <div id="weights-chart" aria-label="Wykres wag słów w modelu"></div>
+          </div>
+
+          <details class="sub-panel">
+            <summary>Doucz model nowymi przykładami (<span id="dataset-count">16</span> zdań w bazie)</summary>
+            <div style="margin-top:10px; display:grid; gap:8px;">
+              <label for="new-train-text" class="small">Dodaj własny przykład uczący (np. zdanie z zaprzeczeniem):</label>
+              <input type="text" id="new-train-text" placeholder="Np. Projekt nie jest czytelny i brakuje instrukcji">
+              <div class="field-row">
+                <select id="new-train-label" aria-label="Etykieta przykładu uczącego" style="flex:1 1 150px;">
+                  <option value="negatywna">negatywna</option>
+                  <option value="pozytywna">pozytywna</option>
+                </select>
+                <button type="button" id="add-train-btn" class="btn primary">Dodaj do treningu</button>
+                <button type="button" id="reset-dataset-btn" class="btn quiet">Przywróć 16 bazowych</button>
+              </div>
+              <ol id="dataset-list" class="dataset-list"></ol>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- KROK 3: WYJAŚNIJ BŁĄD MODELU -->
+    <section class="step-section" aria-labelledby="step3-title">
+      <div class="step-head">
+        <h2 id="step3-title"><span class="step-num">3</span> Wyjaśnij błąd modelu — Twój raport</h2>
+        <span class="time-badge">~10 minut</span>
+      </div>
+      <p>
+        Zapisz jedno konkretne zdanie, przy którym model AI się pomylił albo miał niską pewność, i krótko wyjaśnij dlaczego.
+        Po zapisaniu pokaż podsumowanie nauczycielowi (albo kliknij <strong>Drukuj A4</strong>).
+      </p>
+
+      <form id="report-form" class="report-form">
+        <div class="form-group">
+          <label for="err-sentence">1. Zdanie, na którym model się pomylił (lub zawahał):</label>
+          <div class="field-row">
+            <input type="text" id="err-sentence" required maxlength="240" placeholder="Wpisz zdanie z Twojego eksperymentu">
+            <button type="button" id="copy-last-tested" class="btn quiet no-print">Wstaw ostatnie z symulatora</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="err-reason">2. Główna przyczyna błędu modelu:</label>
+          <select id="err-reason" required>
+            <option value="">— Wybierz najbardziej pasujący powód —</option>
+            <option value="Zaprzeczenie (model zliczył osobne słowa zamiast ich połączenia, np. „nie jest dobry”)">Zaprzeczenie (model zliczył osobne słowa zamiast ich połączenia)</option>
+            <option value="Ironia lub sarkazm (słowa brzmią pozytywnie, ale sens zdania jest przeciwny)">Ironia lub sarkazm (słowa brzmią pozytywnie, ale sens jest przeciwny)</option>
+            <option value="Brak podobnych przykładów w małym zbiorze uczącym (model nie znał słów)">Brak podobnych przykładów w zbiorze uczącym (nieznane słowa)</option>
+            <option value="Opinia mieszana (w jednym zdaniu są jednocześnie słowa pozytywne i negatywne)">Opinia mieszana (słowa pozytywne i negatywne w jednym zdaniu)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="err-explain">3. Krótkie wyjaśnienie własnymi słowami (1–2 zdania):</label>
+          <textarea id="err-explain" required maxlength="500" placeholder="Np. Model zobaczył słowa „super” i „fajny”, więc uznał opinię za pozytywną, choć na początku było słowo „wcale nie”."></textarea>
+        </div>
+
+        <div class="field-row no-print">
+          <button type="submit" class="btn primary">Zapisz mój raport (zalicz Krok 3)</button>
+          <span id="report-msg" class="muted small" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="report-summary" class="report-summary" hidden aria-live="polite">
+        <h3>Gotowy raport ucznia — Laboratorium AI (Klasa VIII)</h3>
+        <dl>
+          <dt>Zdanie testowe, które sprawiło trudność modelowi</dt>
+          <dd id="sum-sentence"></dd>
+          <dt>Zidentyfikowana przyczyna błędu</dt>
+          <dd id="sum-reason"></dd>
+          <dt>Wyjaśnienie ucznia</dt>
+          <dd id="sum-explain"></dd>
+          <dt>Ukończone kroki</dt>
+          <dd id="sum-steps"></dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- DLA NAUCZYCIELA: OBSERWACJA PILOTAŻU -->
+    <details class="teacher-panel">
+      <summary>Dla nauczyciela — karta obserwacji 1 lekcji pilotażowej (czy rozwijać dział AI dalej?)</summary>
+      <p class="small muted" style="margin-top:10px;">
+        Po pierwszej lekcji z tą kartą zanotuj w swoim dzienniku (bez danych osobowych uczniów) odpowiedź na trzy pytania kontrolne:
+      </p>
+      <ul class="teacher-checks small">
+        <li><strong>1. Samodzielny start:</strong> Czy uczniowie w ciągu 3–5 minut uruchomili Google Colab albo samodzielnie przełączyli się na wersję zastępczą offline bez blokady lekcji?</li>
+        <li><strong>2. Ukończenie 3 kroków w 45 minut:</strong> Jaka część klasy dotarła do zapisania raportu w Kroku 3 (<em>przewidź → wytrenuj → wyjaśnij błąd</em>)?</li>
+        <li><strong>3. Jakość przykładu błędu modelu:</strong> Czy uczniowie potrafią wskazać konkretne zdanie i połączyć błąd z danymi uczącymi lub zliczaniem słów (a nie „bo AI jest głupie”)?</li>
+      </ul>
+      <p class="small">
+        <strong>Próg decyzji:</strong> Jeśli co najmniej 2/3 klasy samodzielnie kończy 3 kroki i podaje trafny przykład błędu, warto rozbudować dział o kolejną lekcję (np. klasyfikacja cech liczbowych / drzewa decyzyjne). Jeśli większość zatrzymuje się na etapie technicznym — zostawić jedną dopracowaną lekcję w wersji offline + pokaz Colaba na tablicy.
+      </p>
+    </details>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'inf_pruszcz_k8_lab_ai_v1';
+
+      // Dokładnie te same 16 zdań uczących co w notebooks/laboratorium-ai-klasa8.ipynb
+      const BASE_DATASET = [
+        ['Super prezentacja, bardzo czytelne slajdy i ciekawy temat', 'pozytywna'],
+        ['Świetny pomysł, wszystko działa płynnie i szybko', 'pozytywna'],
+        ['Bardzo fajna gra, przejrzyste zasady i ładna grafika', 'pozytywna'],
+        ['Ekstra projekt, łatwo się połapać i dobrze wygląda', 'pozytywna'],
+        ['Dobra robota, świetny kontrast i czytelna czcionka', 'pozytywna'],
+        ['Podoba mi się ten quiz, pomocne wskazówki i jasne polecenia', 'pozytywna'],
+        ['Strona działa bez błędów, wszystko jest logiczne i przejrzyste', 'pozytywna'],
+        ['Ciekawy przykład, łatwo zrozumieć jak działa kod', 'pozytywna'],
+        ['Słaba jakość, tekst jest nieczytelny i wszystko się zacina', 'negatywna'],
+        ['Trudno się połapać, przyciski nie działają i brakuje instrukcji', 'negatywna'],
+        ['Nudne i chaotyczne, za dużo tekstu na jednym slajdzie', 'negatywna'],
+        ['Błąd w programie, aplikacja zawiesza się przy starcie', 'negatywna'],
+        ['Okropny kontrast, nic nie widać na jasnym tle', 'negatywna'],
+        ['Słaby projekt, linki nie działają i strona jest zepsuta', 'negatywna'],
+        ['Zbyt skomplikowane, nie wiadomo od czego zacząć', 'negatywna'],
+        ['Brzydki układ, elementy na siebie nachodzą i źle się czyta', 'negatywna']
+      ];
+
+      const PREDICT_ITEMS = [
+        {
+          id: 'p1',
+          text: 'Super gra, bardzo czytelne zasady i świetna grafika',
+          human: 'pozytywna',
+          note: 'Dużo jednoznacznie pozytywnych słów ze zbioru uczącego — model jest bardzo pewny.'
+        },
+        {
+          id: 'p2',
+          text: 'Ten projekt nie jest dobry, chociaż ma fajny pomysł',
+          human: 'negatywna',
+          note: 'Pułapka z negacją i słowem „fajny” — pojedyncze słowa ciągną model w obie strony, więc pewność mocno spada.'
+        },
+        {
+          id: 'p3',
+          text: 'Wcale nie jest super, tylko ładnie wygląda',
+          human: 'negatywna',
+          note: 'Słowa „super” i „wygląda” występują w pozytywnych przykładach, a „wcale” model w ogóle nie zna — klasyczny błąd worka słów!'
+        }
+      ];
+
+      const defaultState = () => ({
+        predictions: {},
+        compared: false,
+        step2Done: false,
+        useBigrams: false,
+        extraTrain: [],
+        lastTested: '',
+        report: { sentence: '', reason: '', explain: '', saved: false }
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState(),
+            ...parsed,
+            predictions: parsed.predictions && typeof parsed.predictions === 'object' ? parsed.predictions : {},
+            extraTrain: Array.isArray(parsed.extraTrain) ? parsed.extraTrain.slice(0, 30) : [],
+            report: { ...defaultState().report, ...(parsed.report || {}) }
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function tokenize(text, useBigrams) {
+        const words = String(text || '')
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+          .split(/\s+/)
+          .filter(w => w.length >= 2);
+        if (!useBigrams) return words;
+        const out = [...words];
+        for (let i = 0; i < words.length - 1; i++) {
+          out.push(words[i] + ' ' + words[i + 1]);
+        }
+        return out;
+      }
+
+      function trainModel(dataset, useBigrams) {
+        const counts = { pozytywna: Object.create(null), negatywna: Object.create(null) };
+        const totals = { pozytywna: 0, negatywna: 0 };
+        const docs = { pozytywna: 0, negatywna: 0 };
+        const vocab = new Set();
+
+        for (const [text, label] of dataset) {
+          if (label !== 'pozytywna' && label !== 'negatywna') continue;
+          docs[label]++;
+          for (const tok of tokenize(text, useBigrams)) {
+            vocab.add(tok);
+            counts[label][tok] = (counts[label][tok] || 0) + 1;
+            totals[label]++;
+          }
+        }
+        return { counts, totals, docs, vocab, useBigrams };
+      }
+
+      function predict(model, text) {
+        const V = Math.max(1, model.vocab.size);
+        const totalDocs = Math.max(1, model.docs.pozytywna + model.docs.negatywna);
+        const tokens = tokenize(text, model.useBigrams);
+
+        const logProb = {};
+        for (const cls of ['pozytywna', 'negatywna']) {
+          let lp = Math.log((model.docs[cls] + 1) / (totalDocs + 2));
+          for (const tok of tokens) {
+            if (!model.vocab.has(tok)) continue;
+            const c = model.counts[cls][tok] || 0;
+            lp += Math.log((c + 1) / (model.totals[cls] + V));
+          }
+          logProb[cls] = lp;
+        }
+        const maxLp = Math.max(logProb.pozytywna, logProb.negatywna);
+        const pPos = Math.exp(logProb.pozytywna - maxLp);
+        const pNeg = Math.exp(logProb.negatywna - maxLp);
+        const probPos = pPos / (pPos + pNeg);
+        const probNeg = pNeg / (pPos + pNeg);
+        const label = probPos >= probNeg ? 'pozytywna' : 'negatywna';
+        const confidence = Math.max(probPos, probNeg);
+
+        const seen = [];
+        const uniqueTokens = [...new Set(tokens)];
+        for (const tok of uniqueTokens) {
+          if (!model.vocab.has(tok)) continue;
+          const wPos = Math.log(((model.counts.pozytywna[tok] || 0) + 1) / (model.totals.pozytywna + V));
+          const wNeg = Math.log(((model.counts.negatywna[tok] || 0) + 1) / (model.totals.negatywna + V));
+          seen.push({ tok, weight: wPos - wNeg });
+        }
+        seen.sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));
+        return { label, confidence, seen };
+      }
+
+      function currentDataset() {
+        return [...BASE_DATASET, ...state.extraTrain];
+      }
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function renderProgress() {
+        const s1 = Boolean(state.compared);
+        const s2 = Boolean(state.step2Done);
+        const s3 = Boolean(state.report && state.report.saved);
+        const doneCount = [s1, s2, s3].filter(Boolean).length;
+
+        document.getElementById('pill-1').classList.toggle('is-done', s1);
+        document.getElementById('pill-1').textContent = (s1 ? '✓ ' : '') + '1. Przewidź';
+        document.getElementById('pill-2').classList.toggle('is-done', s2);
+        document.getElementById('pill-2').textContent = (s2 ? '✓ ' : '') + '2. Wytrenuj';
+        document.getElementById('pill-3').classList.toggle('is-done', s3);
+        document.getElementById('pill-3').textContent = (s3 ? '✓ ' : '') + '3. Wyjaśnij błąd';
+        document.getElementById('progress-status').textContent = `Ukończono: ${doneCount} / 3 kroki`;
+      }
+
+      function renderPredictions() {
+        const wrap = document.getElementById('predict-list');
+        const baseModel = trainModel(BASE_DATASET, false);
+        wrap.innerHTML = '';
+
+        for (const item of PREDICT_ITEMS) {
+          const picked = state.predictions[item.id] || '';
+          const card = document.createElement('div');
+          card.className = 'predict-item';
+
+          const p = document.createElement('p');
+          p.className = 'predict-quote';
+          p.textContent = `„${item.text}”`;
+          card.appendChild(p);
+
+          const actions = document.createElement('div');
+          actions.className = 'predict-actions';
+          for (const opt of ['pozytywna', 'negatywna']) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn';
+            btn.setAttribute('aria-pressed', String(picked === opt));
+            btn.textContent = opt === 'pozytywna' ? 'Pozytywna' : 'Negatywna';
+            btn.addEventListener('click', () => {
+              state.predictions[item.id] = opt;
+              saveState();
+              renderPredictions();
+            });
+            actions.appendChild(btn);
+          }
+          card.appendChild(actions);
+
+          if (state.compared) {
+            const res = predict(baseModel, item.text);
+            const box = document.createElement('div');
+            const sameAsHuman = res.label === item.human;
+            box.className = 'predict-result ' + (sameAsHuman ? 'match' : 'mismatch');
+            box.innerHTML = `<strong>Decyzja modelu:</strong> ${esc(res.label.toUpperCase())} (pewność ${Math.round(res.confidence * 100)}%) · <strong>Twoje przewidywanie:</strong> ${esc(picked || 'brak')}<br><span class="small">${esc(item.note)}</span>`;
+            card.appendChild(box);
+          }
+
+          wrap.appendChild(card);
+        }
+
+        const allPicked = PREDICT_ITEMS.every(i => Boolean(state.predictions[i.id]));
+        const cmpBtn = document.getElementById('compare-predictions');
+        cmpBtn.disabled = !allPicked;
+        document.getElementById('predict-hint').textContent = state.compared
+          ? 'Porównano z modelem! Przejdź do Kroku 2.'
+          : (allPicked ? 'Wszystkie 3 zaznaczone — kliknij przycisk, aby porównać.' : 'Zaznacz odpowiedź przy wszystkich 3 zdaniach.');
+      }
+
+      function renderChart() {
+        const model = trainModel(currentDataset(), state.useBigrams);
+        const V = Math.max(1, model.vocab.size);
+        const items = [];
+        for (const tok of model.vocab) {
+          const wPos = Math.log(((model.counts.pozytywna[tok] || 0) + 1) / (model.totals.pozytywna + V));
+          const wNeg = Math.log(((model.counts.negatywna[tok] || 0) + 1) / (model.totals.negatywna + V));
+          items.push({ tok, w: wPos - wNeg });
+        }
+        items.sort((a, b) => a.w - b.w);
+        const topNeg = items.slice(0, 5);
+        const topPos = items.slice(-5).reverse();
+        const combined = [...topPos, ...topNeg];
+        const maxAbs = Math.max(0.01, ...combined.map(x => Math.abs(x.w)));
+
+        const chart = document.getElementById('weights-chart');
+        chart.innerHTML = combined.map(item => {
+          const pct = Math.max(8, Math.round((Math.abs(item.w) / maxAbs) * 100));
+          const cls = item.w >= 0 ? 'pos' : 'neg';
+          const sign = item.w >= 0 ? '+' : '';
+          return `<div class="bar-row"><span class="bar-label" title="${esc(item.tok)}">${esc(item.tok)}</span><div class="bar-track" aria-hidden="true"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div><span class="bar-val">${sign}${item.w.toFixed(2)}</span></div>`;
+        }).join('');
+      }
+
+      function renderDatasetList() {
+        const ds = currentDataset();
+        document.getElementById('dataset-count').textContent = String(ds.length);
+        const ol = document.getElementById('dataset-list');
+        ol.innerHTML = ds.map(([txt, lbl]) => `<li><strong>[${esc(lbl)}]</strong> ${esc(txt)}</li>`).join('');
+      }
+
+      function renderModeButtons() {
+        document.getElementById('mode-unigram').setAttribute('aria-pressed', String(!state.useBigrams));
+        document.getElementById('mode-bigram').setAttribute('aria-pressed', String(state.useBigrams));
+      }
+
+      function runSimulation(text) {
+        const clean = String(text || '').trim();
+        const out = document.getElementById('sim-output');
+        if (!clean) {
+          out.textContent = 'Wpisz najpierw zdanie do sprawdzenia.';
+          return;
+        }
+        const model = trainModel(currentDataset(), state.useBigrams);
+        const res = predict(model, clean);
+        state.lastTested = clean;
+        state.step2Done = true;
+        saveState();
+        renderProgress();
+
+        const cls = res.label === 'pozytywna' ? 'pos' : 'neg';
+        const tokensHtml = res.seen.length
+          ? res.seen.slice(0, 8).map(t => `<span class="token-tag ${t.weight >= 0 ? 'pos' : 'neg'}">${esc(t.tok)} (${t.weight >= 0 ? '+' : ''}${t.weight.toFixed(2)})</span>`).join('')
+          : '<span class="small muted">Żadne słowo z tego zdania nie wystąpiło w bazie uczącej — model zgaduje po równo (50%).</span>';
+
+        out.innerHTML = `
+          <div class="verdict-row">
+            <span class="verdict-pill ${cls}">${esc(res.label.toUpperCase())}</span>
+            <strong>Pewność modelu: ${Math.round(res.confidence * 100)}%</strong>
+          </div>
+          <div class="small muted">Rozpoznane cechy w zdaniu (tryb: ${state.useBigrams ? 'pary słów 1–2-gram' : 'pojedyncze słowa 1-gram'}):</div>
+          <div class="token-tags">${tokensHtml}</div>
+        `;
+      }
+
+      function renderReport() {
+        const r = state.report;
+        document.getElementById('err-sentence').value = r.sentence || '';
+        document.getElementById('err-reason').value = r.reason || '';
+        document.getElementById('err-explain').value = r.explain || '';
+
+        const sum = document.getElementById('report-summary');
+        if (r.saved && r.sentence && r.reason && r.explain) {
+          sum.hidden = false;
+          document.getElementById('sum-sentence').textContent = `„${r.sentence}”`;
+          document.getElementById('sum-reason').textContent = r.reason;
+          document.getElementById('sum-explain').textContent = r.explain;
+          const steps = [
+            state.compared ? '1. Przewidź ✓' : '1. Przewidź (nieukończony)',
+            state.step2Done ? '2. Wytrenuj ✓' : '2. Wytrenuj (nieukończony)',
+            '3. Wyjaśnij błąd ✓'
+          ].join(' · ');
+          document.getElementById('sum-steps').textContent = steps;
+        } else {
+          sum.hidden = true;
+        }
+      }
+
+      // Zdarzenia
+      document.getElementById('compare-predictions').addEventListener('click', () => {
+        state.compared = true;
+        saveState();
+        renderPredictions();
+        renderProgress();
+      });
+
+      document.getElementById('mark-colab-done').addEventListener('click', () => {
+        state.step2Done = true;
+        saveState();
+        renderProgress();
+        document.getElementById('sim-output').textContent = 'Krok 2 zaliczony (praca w Google Colab). Przejdź do Kroku 3 i zapisz swój raport błędu modelu.';
+      });
+
+      document.getElementById('mode-unigram').addEventListener('click', () => {
+        state.useBigrams = false;
+        saveState();
+        renderModeButtons();
+        renderChart();
+        if (state.lastTested) runSimulation(state.lastTested);
+      });
+
+      document.getElementById('mode-bigram').addEventListener('click', () => {
+        state.useBigrams = true;
+        saveState();
+        renderModeButtons();
+        renderChart();
+        if (state.lastTested) runSimulation(state.lastTested);
+      });
+
+      document.getElementById('run-sim').addEventListener('click', () => {
+        runSimulation(document.getElementById('test-sentence').value);
+      });
+
+      document.getElementById('test-sentence').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          runSimulation(e.target.value);
+        }
+      });
+
+      document.querySelectorAll('[data-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-sample') || '';
+          document.getElementById('test-sentence').value = val;
+          runSimulation(val);
+        });
+      });
+
+      document.getElementById('add-train-btn').addEventListener('click', () => {
+        const inp = document.getElementById('new-train-text');
+        const lbl = document.getElementById('new-train-label').value;
+        const txt = inp.value.trim();
+        if (!txt) return;
+        state.extraTrain.push([txt.slice(0, 180), lbl]);
+        inp.value = '';
+        state.step2Done = true;
+        saveState();
+        renderDatasetList();
+        renderChart();
+        renderProgress();
+        if (state.lastTested) runSimulation(state.lastTested);
+      });
+
+      document.getElementById('reset-dataset-btn').addEventListener('click', () => {
+        state.extraTrain = [];
+        saveState();
+        renderDatasetList();
+        renderChart();
+        if (state.lastTested) runSimulation(state.lastTested);
+      });
+
+      document.getElementById('copy-last-tested').addEventListener('click', () => {
+        const val = state.lastTested || document.getElementById('test-sentence').value.trim();
+        if (val) document.getElementById('err-sentence').value = val;
+      });
+
+      document.getElementById('report-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const sentence = document.getElementById('err-sentence').value.trim();
+        const reason = document.getElementById('err-reason').value;
+        const explain = document.getElementById('err-explain').value.trim();
+        if (!sentence || !reason || !explain) return;
+        state.report = { sentence, reason, explain, saved: true };
+        saveState();
+        renderReport();
+        renderProgress();
+        document.getElementById('report-msg').textContent = 'Raport zapisany lokalnie na tym urządzeniu.';
+      });
+
+      document.getElementById('print-report').addEventListener('click', () => window.print());
+
+      document.getElementById('reset-student').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        state = defaultState();
+        document.getElementById('test-sentence').value = '';
+        document.getElementById('sim-output').textContent = 'Wpisz zdanie powyżej albo kliknij jeden z przykładów, aby zobaczyć decyzję modelu i wpływ poszczególnych słów.';
+        document.getElementById('report-msg').textContent = '';
+        renderAll();
+      });
+
+      function renderAll() {
+        renderPredictions();
+        renderModeButtons();
+        renderDatasetList();
+        renderChart();
+        renderReport();
+        renderProgress();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

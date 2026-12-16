@@ -1876,6 +1876,9 @@ export function renderExtraWorksheet(id) {
   if (id === 'karta-8-2-zrzutka-ekipy') {
     return '<section class="cloud-box"><h2>🍕 Projekt: Zrzutka Ekipy (VS Code + Python)</h2><p>Zbuduj swoją pierwszą aplikację konsolową w Pythonie i VS Code: podział rachunku, menu w pętli <code>while</code>, rozliczenie BLIK „Kto komu ile wisi?” oraz własna Wersja PRO.</p><p>Karta zawiera żywy symulator terminala i rozliczeń BLIK, interaktywną checklistę 4 warstw z ruchomym znacznikiem <strong>👉 [TERAZ TEN KROK]</strong>, 2-poziomowe podpowiedzi bez gotowca, mapę ocen oraz pliki do pobrania dla VS Code (<code>zrzutka-instrukcja.md</code> i <code>zrzutka.py</code>).</p><a class="btn primary" href="./klasa8/python-zrzutka-ekipy.html">🍕 Otwórz projekt „Zrzutka Ekipy” →</a><p class="muted">Zapis postępu po odświeżeniu, przycisk „Nowy uczeń”, jasny/ciemny motyw, Panel Komfortu SPE oraz wydruk A4.</p></section>';
   }
+  if (id === 'karta-8-4-laboratorium-ai') {
+    return '<section class="cloud-box"><h2>🤖 Laboratorium AI: Klasyfikator opinii (uczenie maszynowe)</h2><p><strong>Cel:</strong> zrozumieć, jak prosty klasyfikator tekstu uczy się z przykładów i skąd biorą się błędy modelu AI. <strong>Czas:</strong> 45 min (1 lekcja). <strong>Efekt:</strong> własny raport z badania błędu modelu.</p><p>Karta prowadzi przez trzy kroki: <strong>1. Przewidź → 2. Wytrenuj → 3. Wyjaśnij błąd modelu</strong>. Zawiera link do notatnika Google Colab oraz pełną <strong>wersję zastępczą 100% offline bez konta</strong> (symulator Naive Bayes + wykres wag słów).</p><a class="btn primary" href="./klasa8/laboratorium-ai.html">🤖 Otwórz kartę „Laboratorium AI” →</a><p class="muted">Zapis lokalny (Mój postęp JSON/PDF), przycisk „Nowy uczeń”, jasny/ciemny motyw, Panel Komfortu SPE oraz wydruk A4.</p></section>';
+  }
   return '';
 }
 
