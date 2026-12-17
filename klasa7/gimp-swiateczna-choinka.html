@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <meta name="description" content="Karta pracy praktycznej dla klasy VII (Dział III, Temat 3.2): stwórz świąteczną animację GIF Migocząca choinka w GIMP 3.2.8 w 20 minut. Interaktywny instruktaż, podgląd klatek i minutnik.">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa7/gimp-swiateczna-choinka.html">
+  <title>Świąteczny GIF: Migocząca choinka w GIMP 3.2.8 · Klasa VII</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/choinka_baza.png" fetchpriority="high">
+  <link rel="stylesheet" href="../portal-design.css">
+  <style>
+    :root {
+      /* 3 kolory rdzeniowe (granat nocy, świerkowa zieleń, neutralny papier) + 1 akcent bursztynowy */
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+
+      --navy: #0f2a4a;
+      --navy-hover: #173c68;
+      --navy-soft: #eaf1f9;
+      --navy-line: #93b4d8;
+
+      --pine: #166534;
+      --pine-hover: #14532d;
+      --pine-soft: #ecfdf3;
+      --pine-line: #86efac;
+
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --gold-line: #f59e0b;
+
+      --gimp-bg: #252930;
+      --gimp-panel: #1c2026;
+      --gimp-border: #3c434f;
+      --gimp-text: #eef2f7;
+
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0 0 56px;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a[href], button, summary, select, label[for], input[type="checkbox"], input[type="radio"] {
+      cursor: pointer;
+    }
+    button:disabled, select:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    :focus-visible {
+      outline: 3px solid var(--gold-line);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 999;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Górny pasek portalu */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 3px solid var(--navy);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      display: inline-flex;
+      align-items: center;
+    }
+    .back-link:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--navy);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--pine-hover);
+      border-color: var(--pine-hover);
+    }
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .btn-navy:hover {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
+      color: #78350f;
+    }
+    .btn-gold:hover {
+      background: #fef3c7;
+      border-color: var(--gold);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 22px 18px 0;
+    }
+
+    /* Nagłówek zadania */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .hero-meta {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pine);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      line-height: 1.22;
+      color: var(--navy);
+    }
+    .hero-goals {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--ink-soft);
+    }
+    .hero-goals li { margin-bottom: 6px; }
+
+    .hero-media {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .hero-thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+      background: #0f2a4a;
+    }
+    .download-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drive-backup {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .drive-backup a {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Pasek postępu i minutnik 20:00 */
+    .status-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .strip-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      border: 1px solid var(--pine-line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pine);
+      transition: width 0.25s ease;
+    }
+    .save-note {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .timer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .timer-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .timer-digits {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #86efac;
+      line-height: 1.1;
+    }
+    .timer-digits.warn { color: #fde68a; }
+    .timer-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .timer-btns .btn {
+      background: #1b3b63;
+      border-color: #466c9c;
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+    .timer-btns .btn:hover {
+      background: #254f82;
+      border-color: #93c5fd;
+    }
+
+    /* Nawigacja sekcji */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .section-nav a {
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 13px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .section-nav a:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+    }
+
+    /* Karty sekcji */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.32rem;
+      color: var(--navy);
+    }
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1.08rem;
+      color: var(--pine);
+    }
+    .card p { margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Interaktywny instruktaż GIMP 3.2.8 PL + Podgląd animacji */
+    .guide-steps-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .guide-tab {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--navy);
+    }
+    .guide-tab[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Makieta okna GIMP 3.2.8 */
+    .gimp-window {
+      background: var(--gimp-bg);
+      color: var(--gimp-text);
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+    .gimp-titlebar {
+      background: #12161c;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--gimp-border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gimp-menubar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 10px;
+      background: var(--gimp-panel);
+      border-bottom: 1px solid var(--gimp-border);
+    }
+    .gimp-menu-item {
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: #dbe3ee;
+      font-weight: 600;
+    }
+    .gimp-body {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 152px;
+      min-height: 258px;
+    }
+    .gimp-toolbox {
+      background: var(--gimp-panel);
+      border-right: 1px solid var(--gimp-border);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gimp-tool {
+      padding: 6px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--gimp-border);
+      background: #2b313a;
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .gimp-canvas-pane {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #181b20;
+    }
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #475569;
+      background: #0f2a4a;
+    }
+    .preview-stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .gimp-layers {
+      background: var(--gimp-panel);
+      border-left: 1px solid var(--gimp-border);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gimp-layers-head {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--gimp-border);
+      padding-bottom: 4px;
+    }
+    .gimp-layer-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: #282e37;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+    .gimp-layer-item.active-layer {
+      background: #1e40af;
+      border-color: #93c5fd;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .gimp-layer-item.dim-layer {
+      opacity: 0.45;
+    }
+    .gimp-eye {
+      display: inline-block;
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .gimp-layer-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--gimp-border);
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .gimp-mini-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 4px;
+      background: #2f3641;
+      border: 1px solid #4d5665;
+      color: #f1f5f9;
+    }
+
+    /* Podświetlenie aktualnego miejsca kliknięcia w GIMP 3.2.8 */
+    .gimp-highlight {
+      outline: 3px solid #facc15 !important;
+      outline-offset: 1px;
+      background: #854d0e !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.25);
+    }
+
+    .click-instruction-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .click-instruction-box h3 {
+      margin: 0 0 8px;
+      color: #78350f;
+      font-size: 1.05rem;
+    }
+    .click-path {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--gold-line);
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+    .click-tip {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--gold-line);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .preview-controls {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-controls select {
+      font: inherit;
+      font-size: 16px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .frame-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .frame-pill {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+    }
+    .frame-pill[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    /* Etapy z checkboxami */
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stage-time {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border: 1px solid var(--navy-line);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .step-label {
+      flex: 1 1 320px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-soft);
+      background: var(--surface-soft);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .step-label:hover { border-color: var(--pine); }
+    .step-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--pine);
+    }
+    .step-row.done .step-label {
+      background: var(--pine-soft);
+      border-color: var(--pine-line);
+    }
+    .step-guide-btn {
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .check-screen {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--navy-soft);
+      border: 1px solid var(--navy-line);
+      color: var(--ink);
+    }
+
+    .plus-card {
+      border-color: var(--gold-line);
+      background: var(--gold-soft);
+    }
+    .plus-card h2 { color: #78350f; }
+    .plus-card .step-label { background: var(--surface); }
+
+    /* Checklista oddania i samoocena */
+    .rubric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .rubric-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+    .rubric-row select {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      min-height: 44px;
+      min-width: 140px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .self-eval {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .self-eval label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-weight: 600;
+    }
+    .self-eval input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pine);
+    }
+
+    /* Ukrywany Panel nauczyciela */
+    details.teacher-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      margin-bottom: 20px;
+    }
+    details.teacher-panel summary {
+      font-weight: 700;
+      color: var(--navy);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .teacher-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+    }
+    .teacher-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+    .teacher-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+    .teacher-box li { margin-bottom: 6px; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+      overflow-wrap: anywhere;
+    }
+
+    dialog.reset-dialog {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      max-width: 450px;
+      width: calc(100vw - 32px);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    dialog.reset-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    dialog.reset-dialog h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--navy); }
+    dialog.reset-dialog .dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    footer.page-footer {
+      max-width: 1080px;
+      margin: 22px auto 0;
+      padding: 14px 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer.page-footer a { color: var(--navy); font-weight: 600; }
+
+    /* Tryb ciemny */
+    body.dark {
+      --bg: #0b1524;
+      --surface: #132238;
+      --surface-soft: #1a2d48;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --line: #324a6e;
+      --line-soft: #243957;
+
+      --navy: #93c5fd;
+      --navy-hover: #bfdbfe;
+      --navy-soft: #1a3354;
+      --navy-line: #3d6394;
+
+      --pine: #22c55e;
+      --pine-hover: #16a34a;
+      --pine-soft: #113323;
+      --pine-line: #2f855a;
+
+      --gold: #fbbf24;
+      --gold-soft: #372810;
+      --gold-line: #d97706;
+    }
+    body.dark .btn-primary {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+    body.dark .btn-primary:hover { background: #166534; }
+    body.dark .btn-navy {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    body.dark .btn-navy:hover { background: #1e40af; }
+    body.dark .btn-gold {
+      background: #42300e;
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    body.dark .guide-tab[aria-pressed="true"] {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    body.dark .frame-pill[aria-pressed="true"] {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+    body.dark .timer-card {
+      background: #0f2036;
+      border-color: #3b5984;
+    }
+    body.dark .click-instruction-box h3,
+    body.dark .plus-card h2 {
+      color: #fde68a;
+    }
+    body.dark .progress-track { background: #0f291e; }
+    body.dark .skip-link { background: #2563eb; color: #ffffff; }
+
+    @media (max-width: 880px) {
+      .topbar { position: static; }
+      .hero, .status-strip, .studio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero, .card { padding: 16px; }
+      .gimp-body { grid-template-columns: 1fr; }
+      .gimp-toolbox {
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid var(--gimp-border);
+      }
+      .gimp-layers {
+        border-left: 0;
+        border-top: 1px solid var(--gimp-border);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      .topbar, .section-nav, .timer-card, .guide-steps-bar, .preview-controls, .frame-pills, .step-guide-btn, .teacher-panel, .skip-link, footer.page-footer, .drive-backup, .btn {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #000000 !important; padding: 0; font-size: 10.5pt; line-height: 1.4; }
+      .container { max-width: none; padding: 0; }
+      .hero { grid-template-columns: 1.6fr 0.7fr; padding: 12px 14px; margin-bottom: 10px; box-shadow: none !important; border: 1px solid #000000 !important; }
+      .status-strip { grid-template-columns: 1fr; margin-bottom: 10px; }
+      .card, .strip-card { box-shadow: none !important; border: 1px solid #64748b !important; padding: 12px 14px; margin-bottom: 10px; background: #ffffff !important; color: #000000 !important; break-inside: avoid; }
+      #gimp-przewodnik { display: none !important; }
+      .step-label { padding: 6px 8px; min-height: 0; background: #ffffff !important; }
+    }
+  </style>
+  <script defer src="../theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header data-portal-bar class="topbar">
+    <div class="topbar-inner">
+      <a data-portal-return class="back-link" href="../#class/7/task">← Zadania klasy VII</a>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
+        <button type="button" class="btn" id="btn-print">Drukuj A4</button>
+        <button type="button" class="btn" id="btn-reset">Nowy uczeń</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main" tabindex="-1">
+    <section class="hero">
+      <div>
+        <p class="hero-meta">Klasa VII · Dział 3: Grafika komputerowa · Temat 3.2 · Program: GIMP 3.2.8 · Czas: max 20 minut</p>
+        <h1>Świąteczny GIF: Migocząca choinka w GIMP-ie</h1>
+        <p><strong>Na tej lekcji wykonam:</strong></p>
+        <ul class="hero-goals">
+          <li>stworzę animację poklatkową migoczących lampek i padającego śniegu na <strong>4 warstwach</strong>,</li>
+          <li>zapiszę plik roboczy z zachowanymi warstwami w formacie <code>.xcf</code>,</li>
+          <li>wyeksportuję działającą, zapętloną animację w formacie <code>.gif</code>.</li>
+        </ul>
+        <p><strong>Jak pracować najszybciej:</strong> ustaw to okno po lewej stronie ekranu, a <strong>GIMP 3.2.8</strong> po prawej. Każdy przycisk „Pokaż w GIMP 3.2.8” wskaże Ci dokładnie miejsce kliknięcia.</p>
+      </div>
+
+      <div class="hero-media">
+        <img class="hero-thumb" id="hero-base-img" src="assets/choinka_baza.png" width="1024" height="768" fetchpriority="high" alt="Zimowa polana nocą z choinką, złotą gwiazdą na czubku i małym stawem u dołu">
+        <div class="download-stack">
+          <a class="btn btn-primary" href="assets/choinka_baza.png" download="choinka_baza.png">Pobierz grafikę bazową (choinka_baza.png)</a>
+          <p class="drive-backup">Kopia zapasowa w chmurze: <a href="https://drive.google.com/drive/folders/19sf9JmpGLFFpF8YfL76By59_E27usCCc?usp=sharing" target="_blank" rel="noopener">Folder GIMP 3.2 na Dysku Google</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <div class="strip-card">
+        <div class="progress-head">
+          <span>Postęp kroków w GIMP 3.2.8</span>
+          <span id="progress-label">0 / 12 kroków (0%)</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-role" aria-label="Postęp wykonania kroków podstawowych" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="save-note" id="save-note" role="status" aria-live="polite">Postęp zapisuje się automatycznie w tej przeglądarce.</p>
+      </div>
+
+      <div class="strip-card timer-card" aria-label="Minutnik lekcji 20 minut">
+        <div>
+          <div class="timer-label">CZAS NA ZADANIE (MAX 20 MIN)</div>
+          <div class="timer-digits" id="timer-display" aria-live="off">20:00</div>
+        </div>
+        <div class="timer-btns">
+          <button type="button" class="btn" id="timer-start">Start</button>
+          <button type="button" class="btn" id="timer-pause">Pauza</button>
+          <button type="button" class="btn" id="timer-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="Szybkie przejście do etapów">
+      <a href="#gimp-przewodnik">Gdzie kliknąć w GIMP 3.2.8</a>
+      <a href="#etap-1">Etap 1: Klatki (3 min)</a>
+      <a href="#etap-2">Etap 2: Lampki i śnieg (10 min)</a>
+      <a href="#etap-3">Etap 3: Zapis i GIF (4 min)</a>
+      <a href="#etap-4">Etap 4: Poziom Plus (3 min)</a>
+      <a href="#oddanie">Checklista oddania</a>
+    </nav>
+
+    <section class="card" id="gimp-przewodnik">
+      <h2>Interaktywny instruktaż: gdzie kliknąć w GIMP 3.2.8</h2>
+      <p>Kliknij wybraną czynność poniżej, aby podświetlić właściwe miejsce w oknie <strong>GIMP 3.2.8</strong> oraz zobaczyć efekt klatek na Twojej grafice bazowej.</p>
+
+      <div class="guide-steps-bar" role="group" aria-label="Wybierz czynność w GIMP 3.2.8">
+        <button type="button" class="guide-tab" data-guide="open" aria-pressed="true">1. Otwórz i zapisz .xcf</button>
+        <button type="button" class="guide-tab" data-guide="dup" aria-pressed="false">2. Powiel i nazwij warstwy</button>
+        <button type="button" class="guide-tab" data-guide="eye" aria-pressed="false">3. Ukryj i wybierz 1 warstwę</button>
+        <button type="button" class="guide-tab" data-guide="brush" aria-pressed="false">4. Pędzel: lampki i śnieg</button>
+        <button type="button" class="guide-tab" data-guide="play" aria-pressed="false">5. Podgląd animacji</button>
+        <button type="button" class="guide-tab" data-guide="export" aria-pressed="false">6. Eksport do .gif</button>
+        <button type="button" class="guide-tab" data-guide="waves" aria-pressed="false">7. Plus: Fale na stawie</button>
+      </div>
+
+      <div class="studio-grid">
+        <div>
+          <div class="gimp-window" aria-label="Makieta polskiego okna GIMP 3.2.8">
+            <div class="gimp-titlebar">
+              <span>choinka_imie.xcf (GIMP 3.2.8)</span>
+              <span id="gimp-frame-badge">Widok: Klatka 1</span>
+            </div>
+            <div class="gimp-menubar">
+              <span class="gimp-menu-item" id="gm-plik">Plik</span>
+              <span class="gimp-menu-item">Edycja</span>
+              <span class="gimp-menu-item">Zaznaczenie</span>
+              <span class="gimp-menu-item">Widok</span>
+              <span class="gimp-menu-item">Obraz</span>
+              <span class="gimp-menu-item" id="gm-warstwa">Warstwa</span>
+              <span class="gimp-menu-item">Kolory</span>
+              <span class="gimp-menu-item" id="gm-filtry">Filtry</span>
+            </div>
+            <div class="gimp-body">
+              <div class="gimp-toolbox">
+                <div class="gimp-tool" id="gt-select">Zazn. prost.</div>
+                <div class="gimp-tool" id="gt-brush">Pędzel</div>
+                <div class="gimp-tool" id="gt-text">Tekst</div>
+              </div>
+              <div class="gimp-canvas-pane">
+                <div class="preview-stage">
+                  <img src="assets/choinka_baza.png" width="1024" height="768" alt="Podgląd animowanej choinki na nocnej polanie">
+                  <svg class="preview-overlay" viewBox="0 0 400 300" aria-hidden="true">
+                    <!-- Klatka 1 -->
+                    <g id="ov-f1">
+                      <circle cx="198" cy="122" r="4.5" fill="#ef4444"></circle>
+                      <circle cx="182" cy="148" r="4.5" fill="#facc15"></circle>
+                      <circle cx="218" cy="154" r="4.5" fill="#ef4444"></circle>
+                      <circle cx="174" cy="182" r="4.5" fill="#facc15"></circle>
+                      <circle cx="226" cy="184" r="4.5" fill="#ef4444"></circle>
+                      <circle cx="195" cy="204" r="4.5" fill="#facc15"></circle>
+                      <circle cx="62" cy="36" r="3" fill="#ffffff"></circle>
+                      <circle cx="145" cy="24" r="2.8" fill="#ffffff"></circle>
+                      <circle cx="288" cy="40" r="3.2" fill="#ffffff"></circle>
+                      <circle cx="348" cy="26" r="2.5" fill="#ffffff"></circle>
+                    </g>
+                    <!-- Klatka 2 -->
+                    <g id="ov-f2" style="display:none">
+                      <circle cx="204" cy="134" r="4.5" fill="#38bdf8"></circle>
+                      <circle cx="188" cy="164" r="4.5" fill="#22c55e"></circle>
+                      <circle cx="214" cy="170" r="4.5" fill="#facc15"></circle>
+                      <circle cx="166" cy="198" r="4.5" fill="#38bdf8"></circle>
+                      <circle cx="234" cy="202" r="4.5" fill="#ef4444"></circle>
+                      <circle cx="206" cy="212" r="4.5" fill="#22c55e"></circle>
+                      <circle cx="66" cy="72" r="3" fill="#ffffff"></circle>
+                      <circle cx="142" cy="58" r="2.8" fill="#ffffff"></circle>
+                      <circle cx="292" cy="76" r="3.2" fill="#ffffff"></circle>
+                      <circle cx="344" cy="64" r="2.5" fill="#ffffff"></circle>
+                    </g>
+                    <!-- Klatka 3 -->
+                    <g id="ov-f3" style="display:none">
+                      <circle cx="194" cy="118" r="4.5" fill="#facc15"></circle>
+                      <circle cx="210" cy="144" r="4.5" fill="#ef4444"></circle>
+                      <circle cx="176" cy="166" r="4.5" fill="#a855f7"></circle>
+                      <circle cx="222" cy="178" r="4.5" fill="#38bdf8"></circle>
+                      <circle cx="184" cy="196" r="4.5" fill="#ef4444"></circle>
+                      <circle cx="216" cy="210" r="4.5" fill="#facc15"></circle>
+                      <circle cx="58" cy="112" r="3" fill="#ffffff"></circle>
+                      <circle cx="148" cy="96" r="2.8" fill="#ffffff"></circle>
+                      <circle cx="284" cy="118" r="3.2" fill="#ffffff"></circle>
+                      <circle cx="350" cy="102" r="2.5" fill="#ffffff"></circle>
+                    </g>
+                    <!-- Klatka 4 -->
+                    <g id="ov-f4" style="display:none">
+                      <circle cx="200" cy="80" r="16" fill="rgba(253,224,71,0.35)"></circle>
+                      <circle cx="200" cy="126" r="5" fill="#22c55e"></circle>
+                      <circle cx="182" cy="152" r="5" fill="#ef4444"></circle>
+                      <circle cx="218" cy="158" r="5" fill="#facc15"></circle>
+                      <circle cx="170" cy="190" r="5" fill="#facc15"></circle>
+                      <circle cx="232" cy="192" r="5" fill="#38bdf8"></circle>
+                      <circle cx="198" cy="208" r="5" fill="#ef4444"></circle>
+                      <circle cx="64" cy="154" r="3" fill="#ffffff"></circle>
+                      <circle cx="140" cy="142" r="2.8" fill="#ffffff"></circle>
+                      <circle cx="290" cy="160" r="3.2" fill="#ffffff"></circle>
+                      <circle cx="342" cy="144" r="2.5" fill="#ffffff"></circle>
+                    </g>
+                    <!-- Opcjonalna Klatka 5 (Plus) -->
+                    <g id="ov-f5" style="display:none">
+                      <circle cx="200" cy="80" r="20" fill="rgba(253,224,71,0.45)"></circle>
+                      <line x1="275" y1="32" x2="325" y2="54" stroke="#fde047" stroke-width="3" stroke-linecap="round"></line>
+                      <circle cx="325" cy="54" r="4" fill="#fef08a"></circle>
+                      <rect x="96" y="18" width="208" height="32" rx="8" fill="rgba(15,42,74,0.82)"></rect>
+                      <text x="200" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#fef08a">Wesołych Świąt!</text>
+                    </g>
+                    <!-- Opcjonalne Fale na stawie -->
+                    <g id="ov-waves" style="display:none">
+                      <rect x="82" y="252" width="205" height="44" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="5 3"></rect>
+                      <path id="wave-path" d="M92 272 Q122 264 152 272 T212 272 T272 272" fill="none" stroke="rgba(186,230,253,0.9)" stroke-width="2.5"></path>
+                      <path id="wave-path-2" d="M104 285 Q134 278 164 285 T224 285 T268 285" fill="none" stroke="rgba(147,197,253,0.85)" stroke-width="2"></path>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="gimp-layers" id="gm-layers-panel">
+                <div class="gimp-layers-head">Okno warstw</div>
+                <div class="gimp-layer-item" id="gl-4"><span class="gimp-eye" id="ge-4">👁</span><span>Klatka 4</span></div>
+                <div class="gimp-layer-item" id="gl-3"><span class="gimp-eye" id="ge-3">👁</span><span>Klatka 3</span></div>
+                <div class="gimp-layer-item" id="gl-2"><span class="gimp-eye" id="ge-2">👁</span><span>Klatka 2</span></div>
+                <div class="gimp-layer-item active-layer" id="gl-1"><span class="gimp-eye" id="ge-1">👁</span><span>Klatka 1</span></div>
+                <div class="gimp-layer-footer">
+                  <span class="gimp-mini-btn" id="gl-dup">Powiel</span>
+                  <span class="gimp-mini-btn">Nowa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-anim-toggle" aria-pressed="false">Odtwórz podgląd GIF</button>
+            <label for="anim-speed" style="font-weight:700; font-size:0.88rem;">Tempo:</label>
+            <select id="anim-speed">
+              <option value="250">250 ms (szybciej)</option>
+              <option value="400" selected>400 ms (płynnie)</option>
+              <option value="650">650 ms (wolniej)</option>
+            </select>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-waves-toggle" aria-pressed="false">Podgląd: Fale na stawie</button>
+          </div>
+          <div class="frame-pills" role="group" aria-label="Ręczny wybór klatki podglądu">
+            <button type="button" class="frame-pill" data-frame="1" aria-pressed="true">Klatka 1</button>
+            <button type="button" class="frame-pill" data-frame="2" aria-pressed="false">Klatka 2</button>
+            <button type="button" class="frame-pill" data-frame="3" aria-pressed="false">Klatka 3</button>
+            <button type="button" class="frame-pill" data-frame="4" aria-pressed="false">Klatka 4</button>
+            <button type="button" class="frame-pill" data-frame="5" aria-pressed="false">Klatka 5 (Plus)</button>
+          </div>
+        </div>
+
+        <div class="click-instruction-box" aria-live="polite">
+          <h3 id="guide-title">1. Otwórz grafikę i zapisz projekt .xcf</h3>
+          <div class="click-path" id="guide-path">Plik → Otwórz… → choinka_baza.png, potem Plik → Zapisz jako… → choinka_imie.xcf</div>
+          <p id="guide-desc">Na górnym pasku menu kliknij <strong>Plik</strong> i wybierz <strong>Otwórz…</strong>, aby wczytać pobraną choinkę. Następnie wybierz <strong>Plik → Zapisz jako…</strong> i zapisz projekt z rozszerzeniem <code>.xcf</code> w swoim folderze.</p>
+          <p class="click-tip" id="guide-tip"><strong>Wskazówka GIMP 3.2.8:</strong> format <code>.xcf</code> zachowuje wszystkie warstwy do dalszej edycji. Do gotowej animacji użyjesz na końcu osobnego polecenia <strong>Wyeksportuj jako</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="etap-1">
+      <div class="stage-head">
+        <h2>Etap 1: Start i przygotowanie klatek</h2>
+        <span class="stage-time">ok. 3 minuty</span>
+      </div>
+      <ul class="step-list">
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s1"><span>Pobierz plik <code>choinka_baza.png</code> i otwórz go w programie GIMP 3.2.8 (menu <strong>Plik → Otwórz…</strong>).</span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="open">Pokaż w GIMP 3.2.8</button>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s2"><span>Zapisz projekt jako <code>choinka_imie.xcf</code> w folderze wskazanym przez nauczyciela (menu <strong>Plik → Zapisz jako…</strong>).</span></label>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s3"><span>W <strong>Oknie warstw</strong> powiel warstwę bazową 3 razy, aby mieć 4 warstwy (kliknij ikonę <strong>Powiel warstwę</strong> u dołu panelu lub prawym przyciskiem na warstwę → <strong>Powiel warstwę</strong>).</span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="dup">Pokaż w GIMP 3.2.8</button>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s4"><span>Kliknij dwukrotnie nazwy warstw w <strong>Oknie warstw</strong> i nazwij je od dołu: <code>Klatka 1</code>, <code>Klatka 2</code>, <code>Klatka 3</code>, <code>Klatka 4</code>.</span></label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="etap-2">
+      <div class="stage-head">
+        <h2>Etap 2: Migoczące lampki i padający śnieg</h2>
+        <span class="stage-time">ok. 10 minut</span>
+      </div>
+      <ul class="step-list">
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s5"><span>W <strong>Oknie warstw</strong> kliknij ikonę <strong>Oka</strong> przy warstwach <code>Klatka 2</code>, <code>Klatka 3</code> i <code>Klatka 4</code>, aby je ukryć. Następnie kliknij <code>Klatka 1</code> i sprawdź, czy tylko ona jest podświetlona.</span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="eye">Pokaż w GIMP 3.2.8</button>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s6"><span>Wybierz narzędzie <strong>Pędzel</strong> w przyborniku po lewej i narysuj na choince pierwszy zestaw kolorowych lampek (np. czerwone i żółte) oraz kilka białych płatków śniegu wysoko na niebie.</span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="brush">Pokaż w GIMP 3.2.8</button>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s7"><span>Odkryj ikoną <strong>Oka</strong> warstwę <code>Klatka 2</code> i kliknij ją na liście (upewnij się, że zaznaczona jest tylko <code>Klatka 2</code>). Narysuj lampki w innych miejscach lub kolorach oraz płatki śniegu nieco niżej.</span></label>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s8"><span>Powtórz to samo dla warstw <code>Klatka 3</code> i <code>Klatka 4</code>, za każdym razem przesuwając śnieg niżej i zmieniając układ świecących lampek (możesz też powiększyć blask gwiazdy na czubku).</span></label>
+        </li>
+      </ul>
+      <div class="check-screen">
+        <strong>Sprawdź na ekranie:</strong> Po włączeniu i wyłączeniu ikon <strong>Oka</strong> przy kolejnych warstwach widzisz zmieniające się lampki i opadający śnieg. Możesz też włączyć podgląd przez <strong>Filtry → Animacja → Odtwarzanie…</strong>
+      </div>
+    </section>
+
+    <section class="card" id="etap-3">
+      <div class="stage-head">
+        <h2>Etap 3: Zapis projektu i eksport do GIF</h2>
+        <span class="stage-time">ok. 4 minuty</span>
+      </div>
+      <ul class="step-list">
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s9"><span>Upewnij się w <strong>Oknie warstw</strong>, że wszystkie 4 warstwy (<code>Klatka 1</code> do <code>Klatka 4</code>) mają włączoną ikonę <strong>Oka</strong>.</span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="play">Pokaż w GIMP 3.2.8</button>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s10"><span>Zapisz gotowy projekt z warstwami w formacie <code>.xcf</code> (menu <strong>Plik → Zapisz</strong>).</span></label>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s11"><span>Kliknij menu <strong>Plik → Wyeksportuj jako…</strong>, wpisz nazwę <code>choinka_imie.gif</code> i kliknij <strong>Wyeksportuj</strong>.</span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="export">Pokaż w GIMP 3.2.8</button>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="s12"><span>W oknie opcji GIF zaznacz <strong>Jako animacja</strong> oraz <strong>Zapętlenie w nieskończoność</strong> (opóźnienie ok. 350–400 ms, <strong>Jedna klatka na warstwę: zastąpienie</strong>), wyeksportuj i otwórz gotowy plik <code>.gif</code> poza GIMP-em, aby sprawdzić ruch.</span></label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card plus-card" id="etap-4">
+      <div class="stage-head">
+        <h2>Etap 4 (Opcjonalny): Poziom Plus dla szybszych</h2>
+        <span class="stage-time">ok. 3 minuty</span>
+      </div>
+      <ul class="step-list">
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="p1" data-bonus="true"><span><strong>Opcja A (na ocenę celującą):</strong> dodaj 5. warstwę (<code>Klatka 5</code>) na samej górze z finałem krótkiej historii, np. spadającą gwiazdą lub napisem <strong>„Wesołych Świąt!”</strong> narzędziem <strong>Tekst</strong>, a potem wyeksportuj nowy GIF.</span></label>
+        </li>
+        <li class="step-row">
+          <label class="step-label"><input type="checkbox" data-step="p2" data-bonus="true"><span><strong>Opcja B (filtr animacji):</strong> otwórz ponownie czysty plik <code>choinka_baza.png</code>, zaznacz narzędziem zaznaczania sam staw u dołu obrazu i zastosuj efekt <strong>Filtry → Animacja → Fale…</strong></span></label>
+          <button type="button" class="btn btn-sm step-guide-btn" data-jump-guide="waves">Pokaż w GIMP 3.2.8</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="oddanie">
+      <h2>Checklista oddania pracy i samoocena</h2>
+      <p>Sprawdź przed oddaniem pracy nauczycielowi, czy masz wszystkie 3 elementy:</p>
+      <div class="rubric-list">
+        <div class="rubric-row">
+          <label for="chk-xcf"><strong>1. Plik projektu <code>choinka_imie.xcf</code>:</strong> ma 4 nazwane warstwy (<code>Klatka 1</code>–<code>Klatka 4</code>).</label>
+          <select id="chk-xcf" data-rubric="xcf">
+            <option value="">Wybierz</option>
+            <option value="tak">Tak</option>
+            <option value="poprawie">Poprawię</option>
+          </select>
+        </div>
+        <div class="rubric-row">
+          <label for="chk-diff"><strong>2. Ruch między klatkami:</strong> na każdej kolejnej warstwie lampki i płatki śniegu są w innym miejscu.</label>
+          <select id="chk-diff" data-rubric="diff">
+            <option value="">Wybierz</option>
+            <option value="tak">Tak</option>
+            <option value="poprawie">Poprawię</option>
+          </select>
+        </div>
+        <div class="rubric-row">
+          <label for="chk-gif"><strong>3. Gotowy plik <code>choinka_imie.gif</code>:</strong> otwiera się poza GIMP-em i migocze w pętli.</label>
+          <select id="chk-gif" data-rubric="gif">
+            <option value="">Wybierz</option>
+            <option value="tak">Tak</option>
+            <option value="poprawie">Poprawię</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Moja samoocena</h3>
+      <div class="self-eval" role="radiogroup" aria-label="Samoocena ucznia">
+        <label><input type="radio" name="self-eval" value="samodzielnie"> Wykonałem/Wykonałam samodzielnie</label>
+        <label><input type="radio" name="self-eval" value="z-pomoca"> Potrzebowałem/Potrzebowałam małej wskazówki</label>
+        <label><input type="radio" name="self-eval" value="pocwicze"> Chcę jeszcze poćwiczyć warstwy w GIMP-ie</label>
+      </div>
+    </section>
+
+    <details class="teacher-panel">
+      <summary>Panel nauczyciela (15-sekundowa checklista, oceny i wskazówki SPE)</summary>
+      <div class="teacher-grid">
+        <div class="teacher-box">
+          <h3>Sprawdzenie przy stanowisku (15 s)</h3>
+          <ul>
+            <li>W pliku <code>.xcf</code> w <strong>Oknie warstw</strong> widać 4 (lub 5) podpisane warstwy.</li>
+            <li>Po kliknięciu ikony <strong>Oka</strong> widać realną różnicę lampek i położenia śniegu między klatkami.</li>
+            <li>Plik <code>.gif</code> otwarty w przeglądarce zdjęć / WWW płynnie zapętla animację.</li>
+          </ul>
+        </div>
+        <div class="teacher-box">
+          <h3>Kryteria oceniania (Temat 3.2)</h3>
+          <ul>
+            <li><strong>Dostateczna:</strong> zastosowanie gotowego filtra animacji (np. <strong>Fale</strong> na stawie) i eksport GIF.</li>
+            <li><strong>Bardzo dobra:</strong> własna animacja poklatkowa na 4 warstwach (lampki + opadający śnieg), zapis <code>.xcf</code> oraz działający eksport <code>.gif</code>.</li>
+            <li><strong>Celująca:</strong> animacja poklatkowa rozbudowana o krótką historię (np. 5. klatka ze spadającą gwiazdą lub napisem świątecznym i świadomy dobór tempa).</li>
+          </ul>
+        </div>
+        <div class="teacher-box">
+          <h3>Wskazówki SPE (GIMP 3.2.8)</h3>
+          <ul>
+            <li><strong>Najpierw kliknij warstwę, potem rysuj:</strong> w GIMP 3.2.8 można zaznaczyć wiele warstw naraz. Zwróć uwagę uczniowi, by podświetlona była zawsze dokładnie jedna warstwa.</li>
+            <li><strong>Zapisz vs Wyeksportuj jako:</strong> <code>Plik → Zapisz</code> zapisuje projekt z warstwami (<code>.xcf</code>), a <code>Plik → Wyeksportuj jako</code> tworzy gotową animację (<code>.gif</code>).</li>
+            <li><strong>Ukryte narzędzia:</strong> jeśli uczeń nie widzi Pędzla lub Zaznaczenia, przypomnij o rozwinięciu grupy narzędzi w Przyborniku prawym przyciskiem myszy.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="page-footer">
+    <span>Informatyka w akcji · Klasa VII · Dział 3 · Temat 3.2 (GIMP 3.2.8)</span>
+    <a href="../prywatnosc.html">Polityka prywatności i dostępność (SPE)</a>
+  </footer>
+
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Wyczyścić kartę dla nowego ucznia?</h2>
+    <p>Zostaną wyzerowane zaznaczone kroki, checklista oddania, samoocena oraz minutnik na tym stanowisku.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" id="confirm-reset">Wyczyść i zacznij od zera</button>
+      <button type="button" class="btn" id="cancel-reset">Anuluj</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'inf_pruszcz_k7_gimp_choinka_v1';
+
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-step]'));
+      const requiredSteps = checkboxes.filter(cb => cb.dataset.bonus !== 'true');
+      const rubricSelects = Array.from(document.querySelectorAll('select[data-rubric]'));
+      const progressLabel = document.getElementById('progress-label');
+      const progressFill = document.getElementById('progress-fill');
+      const progressRole = document.getElementById('progress-role');
+      const saveNote = document.getElementById('save-note');
+
+      // Przewodnik GIMP 3.2.8 PL
+      const GUIDES = {
+        open: {
+          title: '1. Otwórz grafikę i zapisz projekt .xcf',
+          path: 'Plik → Otwórz… (choinka_baza.png)  |  Plik → Zapisz jako… (choinka_imie.xcf)',
+          desc: 'Na górnym pasku menu kliknij <strong>Plik</strong> i wybierz <strong>Otwórz…</strong>, aby wczytać pobrany obraz. Od razu wybierz <strong>Plik → Zapisz jako…</strong> i zapisz projekt jako <code>choinka_imie.xcf</code>.',
+          tip: '<strong>Wskazówka GIMP 3.2.8:</strong> format <code>.xcf</code> zachowuje wszystkie warstwy. Dzięki temu w każdej chwili możesz poprawić pojedynczą klatkę.',
+          highlights: ['gm-plik'],
+          activeLayer: 1,
+          hiddenLayers: [],
+          frame: 1,
+          waves: false
+        },
+        dup: {
+          title: '2. Powiel warstwę 3 razy i nazwij klatki od dołu',
+          path: 'Okno warstw → przycisk Powiel warstwę (3 razy) → dwuklik na nazwie',
+          desc: 'W <strong>Oknie warstw</strong> po prawej stronie kliknij przycisk <strong>Powiel</strong> na dole panelu (albo kliknij prawym przyciskiem myszy na warstwę i wybierz <strong>Powiel warstwę</strong>). Zrób to 3 razy, aby mieć 4 warstwy: <code>Klatka 1</code> (na dole) do <code>Klatka 4</code> (na górze).',
+          tip: '<strong>Dlaczego od dołu?</strong> GIMP odtwarza animację GIF od najniższej warstwy w górę, dlatego <code>Klatka 1</code> musi leżeć na samym dole.',
+          highlights: ['gl-dup', 'gm-warstwa'],
+          activeLayer: 4,
+          hiddenLayers: [],
+          frame: 1,
+          waves: false
+        },
+        eye: {
+          title: '3. Ukryj górne warstwy i zaznacz tylko jedną klatkę',
+          path: 'Okno warstw → ikona Oka (ukryj Klatka 2–4) → kliknij Klatka 1',
+          desc: 'Kliknij ikonę <strong>Oka</strong> przy warstwach <code>Klatka 4</code>, <code>Klatka 3</code> i <code>Klatka 2</code>, aby czasowo je ukryć. Następnie kliknij <code>Klatka 1</code> na liście, aby tylko ona była podświetlona na niebiesko.',
+          tip: '<strong>Pułapka GIMP 3.2.8:</strong> w wersji 3.x można zaznaczyć kilka warstw naraz. Zawsze sprawdź przed rysowaniem, że aktywna jest tylko jedna warstwa.',
+          highlights: ['ge-4', 'ge-3', 'ge-2', 'gl-1'],
+          activeLayer: 1,
+          hiddenLayers: [2, 3, 4],
+          frame: 1,
+          waves: false
+        },
+        brush: {
+          title: '4. Narysuj lampki i opadający śnieg narzędziem Pędzel',
+          path: 'Przybornik (po lewej) → Pędzel → wybierz kolor i rozmiar końcówki',
+          desc: 'Kliknij <strong>Pędzel</strong> w Przyborniku. Na <code>Klatka 1</code> postaw kolorowe kropki lampek na gałęziach oraz płatki śniegu wysoko na niebie. Potem odkryj i zaznacz <code>Klatka 2</code>, narysuj inny układ lampek i śnieg niżej. Powtórz dla <code>Klatka 3</code> i <code>Klatka 4</code>.',
+          tip: '<strong>Jeśli nie widzisz Pędzla:</strong> w GIMP 3.2.8 narzędzia są w grupach. Kliknij prawym przyciskiem ikonę Ołówka lub Aerografu, aby wybrać <strong>Pędzel</strong>.',
+          highlights: ['gt-brush', 'gl-2'],
+          activeLayer: 2,
+          hiddenLayers: [3, 4],
+          frame: 2,
+          waves: false
+        },
+        play: {
+          title: '5. Odkryj wszystkie 4 warstwy i sprawdź podgląd animacji',
+          path: 'Okno warstw (wszystkie Oczy włączone) → Filtry → Animacja → Odtwarzanie…',
+          desc: 'Włącz z powrotem ikony <strong>Oka</strong> przy wszystkich 4 warstwach. Następnie w górnym menu kliknij <strong>Filtry → Animacja → Odtwarzanie…</strong> i naciśnij Odtwórz w nowym oknie podglądu.',
+          tip: '<strong>Sprawdź płynność:</strong> jeśli animacja stoi w miejscu, sprawdź, czy na każdej z 4 warstw lampki i płatki śniegu leżą w innym miejscu.',
+          highlights: ['gm-filtry', 'ge-4', 'ge-3', 'ge-2', 'ge-1'],
+          activeLayer: 4,
+          hiddenLayers: [],
+          frame: 4,
+          waves: false
+        },
+        export: {
+          title: '6. Zapisz .xcf i wyeksportuj animowany plik .gif',
+          path: 'Plik → Zapisz  |  Plik → Wyeksportuj jako… → choinka_imie.gif → Jako animacja',
+          desc: 'Najpierw wybierz <strong>Plik → Zapisz</strong> (aktualizuje <code>choinka_imie.xcf</code>). Potem kliknij <strong>Plik → Wyeksportuj jako…</strong>, wpisz <code>choinka_imie.gif</code>, a w oknie eksportu zaznacz <strong>Jako animacja</strong>, <strong>Zapętlenie w nieskończoność</strong> i opcję zastępowania klatek.',
+          tip: '<strong>Nie pomyl tych dwóch opcji:</strong> samo <strong>Zapisz</strong> zapisuje tylko plik roboczy GIMP (<code>.xcf</code>), nie gotowy <code>.gif</code>.',
+          highlights: ['gm-plik'],
+          activeLayer: 4,
+          hiddenLayers: [],
+          frame: 4,
+          waves: false
+        },
+        waves: {
+          title: '7. Poziom Plus: efekt Fale na tafli stawu',
+          path: 'Przybornik → Zaznaczenie prostokątne (staw) → Filtry → Animacja → Fale…',
+          desc: 'Otwórz czysty plik <code>choinka_baza.png</code>, wybierz narzędzie <strong>Zaznaczenie prostokątne</strong> i obrysuj wyłącznie staw u dołu ilustracji. Następnie kliknij <strong>Filtry → Animacja → Fale…</strong> i zatwierdź.',
+          tip: '<strong>Co powstanie w GIMP 3.2.8:</strong> filtr utworzy osobny obraz z gotowymi klatkami falowania wody, który możesz od razu wyeksportować jako <code>.gif</code>.',
+          highlights: ['gt-select', 'gm-filtry'],
+          activeLayer: 1,
+          hiddenLayers: [],
+          frame: 1,
+          waves: true
+        }
+      };
+
+      let currentFrame = 1;
+      let wavesOn = false;
+      let animTimer = null;
+      let wavePhase = 0;
+
+      const frameOverlays = [1, 2, 3, 4, 5].map(n => document.getElementById(`ov-f${n}`));
+      const wavesOverlay = document.getElementById('ov-waves');
+      const wavePath1 = document.getElementById('wave-path');
+      const wavePath2 = document.getElementById('wave-path-2');
+      const gimpFrameBadge = document.getElementById('gimp-frame-badge');
+      const btnAnimToggle = document.getElementById('btn-anim-toggle');
+      const animSpeed = document.getElementById('anim-speed');
+      const btnWavesToggle = document.getElementById('btn-waves-toggle');
+
+      function setFrame(n) {
+        currentFrame = n;
+        frameOverlays.forEach((el, idx) => {
+          el.style.display = idx + 1 === n ? '' : 'none';
+        });
+        gimpFrameBadge.textContent = n === 5 ? 'Widok: Klatka 5 (Plus)' : `Widok: Klatka ${n}`;
+        document.querySelectorAll('.frame-pill').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(Number(btn.dataset.frame) === n));
+        });
+        if (wavesOn) {
+          wavePhase = (wavePhase + 1) % 2;
+          wavePath1.setAttribute('d', wavePhase ? 'M92 272 Q122 280 152 272 T212 272 T272 272' : 'M92 272 Q122 264 152 272 T212 272 T272 272');
+          wavePath2.setAttribute('d', wavePhase ? 'M104 285 Q134 292 164 285 T224 285 T268 285' : 'M104 285 Q134 278 164 285 T224 285 T268 285');
+        }
+      }
+
+      function setWaves(on) {
+        wavesOn = on;
+        wavesOverlay.style.display = on ? '' : 'none';
+        btnWavesToggle.setAttribute('aria-pressed', String(on));
+        btnWavesToggle.textContent = on ? 'Ukryj: Fale na stawie' : 'Podgląd: Fale na stawie';
+      }
+
+      function stopAnim() {
+        if (animTimer) {
+          clearInterval(animTimer);
+          animTimer = null;
+        }
+        btnAnimToggle.setAttribute('aria-pressed', 'false');
+        btnAnimToggle.textContent = 'Odtwórz podgląd GIF';
+      }
+
+      function startAnim() {
+        stopAnim();
+        const delay = Number(animSpeed.value) || 400;
+        btnAnimToggle.setAttribute('aria-pressed', 'true');
+        btnAnimToggle.textContent = 'Zatrzymaj podgląd';
+        animTimer = setInterval(() => {
+          const next = currentFrame >= 4 ? 1 : currentFrame + 1;
+          setFrame(next);
+        }, delay);
+      }
+
+      btnAnimToggle.addEventListener('click', () => {
+        if (animTimer) stopAnim();
+        else startAnim();
+      });
+      animSpeed.addEventListener('change', () => {
+        if (animTimer) startAnim();
+      });
+      btnWavesToggle.addEventListener('click', () => setWaves(!wavesOn));
+
+      document.querySelectorAll('.frame-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAnim();
+          setFrame(Number(btn.dataset.frame));
+        });
+      });
+
+      function showGuide(key) {
+        const g = GUIDES[key];
+        if (!g) return;
+        document.querySelectorAll('.gimp-highlight').forEach(el => el.classList.remove('gimp-highlight'));
+        g.highlights.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('gimp-highlight');
+        });
+        for (let i = 1; i <= 4; i++) {
+          const row = document.getElementById(`gl-${i}`);
+          const eye = document.getElementById(`ge-${i}`);
+          const hidden = g.hiddenLayers.includes(i);
+          row.classList.toggle('active-layer', i === g.activeLayer);
+          row.classList.toggle('dim-layer', hidden);
+          eye.textContent = hidden ? '○' : '👁';
+        }
+        document.getElementById('guide-title').textContent = g.title;
+        document.getElementById('guide-path').textContent = g.path;
+        document.getElementById('guide-desc').innerHTML = g.desc;
+        document.getElementById('guide-tip').innerHTML = g.tip;
+        document.querySelectorAll('.guide-tab').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.guide === key));
+        });
+        stopAnim();
+        setWaves(Boolean(g.waves));
+        setFrame(g.frame);
+      }
+
+      document.querySelectorAll('.guide-tab').forEach(btn => {
+        btn.addEventListener('click', () => showGuide(btn.dataset.guide));
+      });
+      document.querySelectorAll('[data-jump-guide]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showGuide(btn.dataset.jumpGuide);
+          document.getElementById('gimp-przewodnik').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+
+      // Minutnik 20:00 (nieblokujący)
+      let secondsLeft = 20 * 60;
+      let timerId = null;
+      const timerDisplay = document.getElementById('timer-display');
+
+      function renderTimer() {
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+        timerDisplay.classList.toggle('warn', secondsLeft <= 180);
+      }
+
+      function pauseTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      document.getElementById('timer-start').addEventListener('click', () => {
+        if (timerId || secondsLeft <= 0) return;
+        timerId = setInterval(() => {
+          secondsLeft = Math.max(0, secondsLeft - 1);
+          renderTimer();
+          if (secondsLeft === 0) {
+            pauseTimer();
+            saveNote.textContent = 'Minęło 20 minut! Zapisz plik .xcf i wyeksportuj gotową animację .gif.';
+          }
+        }, 1000);
+      });
+      document.getElementById('timer-pause').addEventListener('click', pauseTimer);
+      document.getElementById('timer-reset').addEventListener('click', () => {
+        pauseTimer();
+        secondsLeft = 20 * 60;
+        renderTimer();
+      });
+
+      // Postęp i localStorage
+      function updateProgress() {
+        let done = 0;
+        checkboxes.forEach(cb => {
+          const row = cb.closest('.step-row');
+          if (row) row.classList.toggle('done', cb.checked);
+        });
+        requiredSteps.forEach(cb => { if (cb.checked) done++; });
+        const total = requiredSteps.length;
+        const pct = Math.round((done / total) * 100);
+        progressLabel.textContent = `${done} / ${total} kroków (${pct}%)`;
+        progressFill.style.width = pct + '%';
+        progressRole.setAttribute('aria-valuenow', String(done));
+      }
+
+      function saveState() {
+        const payload = {
+          steps: Object.fromEntries(checkboxes.map(cb => [cb.dataset.step, cb.checked])),
+          rubric: Object.fromEntries(rubricSelects.map(s => [s.dataset.rubric, s.value])),
+          self: document.querySelector('input[name="self-eval"]:checked')?.value || ''
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          saveNote.textContent = 'Zapisano postęp na tym urządzeniu.';
+        } catch {
+          saveNote.textContent = 'Nie udało się zapisać postępu w tej przeglądarce.';
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return;
+          if (p.steps && typeof p.steps === 'object') {
+            checkboxes.forEach(cb => { cb.checked = p.steps[cb.dataset.step] === true; });
+          }
+          if (p.rubric && typeof p.rubric === 'object') {
+            rubricSelects.forEach(s => { if (typeof p.rubric[s.dataset.rubric] === 'string') s.value = p.rubric[s.dataset.rubric]; });
+          }
+          if (typeof p.self === 'string' && p.self) {
+            const radio = document.querySelector(`input[name="self-eval"][value="${p.self}"]`);
+            if (radio) radio.checked = true;
+          }
+        } catch {}
+      }
+
+      document.getElementById('main').addEventListener('change', () => {
+        updateProgress();
+        saveState();
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // Reset (Nowy uczeń)
+      const resetBtn = document.getElementById('btn-reset');
+      const resetDialog = document.getElementById('reset-dialog');
+      const confirmReset = document.getElementById('confirm-reset');
+      const cancelReset = document.getElementById('cancel-reset');
+
+      function performReset() {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        checkboxes.forEach(cb => { cb.checked = false; });
+        rubricSelects.forEach(s => { s.value = ''; });
+        document.querySelectorAll('input[name="self-eval"]').forEach(r => { r.checked = false; });
+        pauseTimer();
+        secondsLeft = 20 * 60;
+        renderTimer();
+        showGuide('open');
+        updateProgress();
+        saveNote.textContent = 'Karta została wyczyszczona dla nowego ucznia.';
+      }
+
+      resetBtn.addEventListener('click', () => {
+        if (resetDialog && typeof resetDialog.showModal === 'function') {
+          resetDialog.showModal();
+          cancelReset.focus();
+        } else {
+          performReset();
+        }
+      });
+      confirmReset.addEventListener('click', () => {
+        resetDialog.close();
+        performReset();
+        resetBtn.focus();
+      });
+      cancelReset.addEventListener('click', () => {
+        resetDialog.close();
+        resetBtn.focus();
+      });
+      resetDialog.addEventListener('cancel', () => resetBtn.focus());
+
+      loadState();
+      renderTimer();
+      showGuide('open');
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
