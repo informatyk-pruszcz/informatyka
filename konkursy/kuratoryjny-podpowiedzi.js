@@ -1,5 +1,5 @@
 /* 2-stopniowe podpowiedzi oraz uwagi z oficjalnych kluczy komisji
- * dla wszystkich 214 zadań w Trenerze Kuratoryjnym (2021–2026). */
+ * dla wszystkich 379 zadań w Trenerze Kuratoryjnym (2020–2027). */
 (() => {
   'use strict';
   window.KURATORYJNY_HINTS = {
@@ -1188,6 +1188,858 @@
     "hint1": "Zachowaj dokładną kolejność z pytania: najpierw długość ekranu, potem gęstość punktów na cal, następnie częstotliwość zegara, a na końcu przepustowość sieci.",
     "hint2": "Przekątna monitora wyrażana jest w angielskiej jednostce długości, rozdzielczość skanera to liczba punktów na cal, taktowanie procesora podaje się w gigahercach, a przepustowość internetu w megabitach na sekundę.",
     "keyNote": "Baza 2026 (etap wojewódzki — test, zad. 11): właściwa kolejność jednostek to <strong>Cale → dpi → GHz → Mb/s</strong>."
+  },
+  "rej21_2": {
+    "hint1": "Odrzuć zestawy charakterystyczne dla edytorów tekstu, arkuszy kalkulacyjnych oraz pojedynczych obrazów rastrowych.",
+    "hint2": "Szukaj zestawu łączącego format prezentacji LibreOffice Impress, dokument przenośny oraz nowoczesny format PowerPointa.",
+    "keyNote": "Etap rejonowy III 2021, zad. 2 (1 pkt). Klucz wskazuje wyłącznie odpowiedź D (*.odp, *.pdf, *.pptx)."
+  },
+  "rej21_3": {
+    "hint1": "Prześledź rozmiar pisaka w kolejnych powtórzeniach pętli bez zmiany pozycji x i y duszka.",
+    "hint2": "Pierwsze przyłożenie pisaka stawia kropkę o rozmiarze 100, a kolejne stawiają na tym samym środku mniejsze kropki o rozmiarach 75, 50 i 25.",
+    "keyNote": "Etap rejonowy III 2021, zad. 3 (1 pkt). Klucz potwierdza odpowiedź TAK (kolejne mniejsze kropki nakładają się na środek większych)."
+  },
+  "rej21_4": {
+    "hint1": "Zwróć uwagę na dwa szczegóły: kopiowanie formuły w dół zmienia względne numery wierszy oraz czym różni się zapis A1 od napisu \"A1\".",
+    "hint2": "Tabela danych D2:H4 musi pozostać nieruchoma dla wszystkich wierszy B1:B6, natomiast kryterium z kolumny A ma przesuwać się na A2, A3 itd. bez cudzysłowu.",
+    "keyNote": "Etap rejonowy III 2021, zad. 4 (1 pkt). Klucz wskazuje C: bezwzględny zakres $D$2:$H$4 i względne kryterium A1 bez cudzysłowu."
+  },
+  "rej21_6": {
+    "hint1": "Uważaj na wielkość litery „B” i „b”: rozmiar pliku podano w megabajtach, a prędkość łącza w megabitach na sekundę.",
+    "hint2": "Pomnóż 750 MB przez 8, aby otrzymać rozmiar w megabitach, a następnie podziel wynik przez 100 Mb/s.",
+    "keyNote": "Etap rejonowy III 2021, zad. 6 (1 pkt). Klucz wskazuje B (6000 Mb / 100 Mb/s = 60 s = ok. 1 minuty)."
+  },
+  "rej21_7": {
+    "hint1": "Pierwszą brakującą cyfrę X odtworzysz, mnożąc pierwszy wynik div (105) przez 2 i dodając pierwszą resztę (0).",
+    "hint2": "Cyfrę Z policz jako resztę z dzielenia 105 przez 2, a cyfrę Y odczytaj ze spisu reszt w kolejności od dołu do góry.",
+    "keyNote": "Etap rejonowy III 2021, zad. 7 (3 pkt). Klucz: 210_D = 11010010_B oraz w wierszu 52 reszta 1 (po 1 pkt za każdą poprawną cyfrę)."
+  },
+  "rej21_9": {
+    "hint1": "Ustal najpierw, jaką operację matematyczną realizuje pętla mnożąca z przez x dokładnie y razy.",
+    "hint2": "Sprawdź osobno przypadek, w którym pętla ani razu nie zmienia wartości początkowej z = 1 (gdy y = 0 od samego początku).",
+    "keyNote": "Etap rejonowy III 2021, zad. 9 (w oryginale 3 pkt: A=256, B=dwie zaznaczone opcje, C=\"Podnosi liczbę x do potęgi y\"). W B punkt przyznawano za pełne wskazanie obu warunków."
+  },
+  "rej21_11": {
+    "hint1": "Przypomnij sobie, czy w zbiorze liczb rzeczywistych istnieje pierwiastek kwadratowy z liczby ujemnej.",
+    "hint2": "Excel rozróżnia błąd niewłaściwego typu argumentu (#ARG!) od błędu niedozwolonej wartości liczbowej dla danej funkcji matematycznej.",
+    "keyNote": "Etap rejonowy III 2021, zad. 11 (1 pkt). Klucz wskazuje B (ME: #LICZBA!, LOC: BŁĄD:502)."
+  },
+  "rej21_12": {
+    "hint1": "Reszta z dzielenia przez 100 daje dwie ostatnie cyfry liczby, a dzielenie całkowite przez 100 odcina dwie ostatnie cyfry.",
+    "hint2": "Przelicz dwie liczby binarne na dziesiętne (7-bitowa jedynka z przodu to 64, a siedem samych jedynek to 2^7 - 1) i porównaj wszystkie cztery wyniki.",
+    "keyNote": "Etap rejonowy III 2021, zad. 12 (2 pkt). Klucz: MINI = 4321 div 100 (43), MAKS = 1111111_2 (127); wartości 98765 mod 100 i 1000001_2 są sobie równe (65)."
+  },
+  "rej21_14": {
+    "hint1": "Pierwszy warunek wyłapał już lata dzielące się przez 400 (np. 2000), więc w kolejnej linii trzeba wykluczyć pozostałe pełne setki (np. 1900).",
+    "hint2": "Gdy rok przejdzie przez oba warunki dla 400 i 100 i okaże się podzielny przez 4, jest rokiem przestępnym; w przeciwnym razie funkcja kończy się liczbą dni zwykłego lutego.",
+    "keyNote": "Etap rejonowy III 2021, zad. 14 (3 pkt). Klucz: wiersz 3 daje 100, wiersz 4 daje 29, wiersz 5 daje 28 (po 1 pkt za każdą poprawną wartość)."
+  },
+  "rej21_15": {
+    "hint1": "Uważaj na kolejność współrzędnych: w tym zadaniu pierwsza cyfra pary to numer kolumny, a dopiero druga to numer wiersza.",
+    "hint2": "Sprawdź to na przykładzie z treści (H leży w 3. kolumnie i 2. wierszu, stąd 32), a następnie odczytaj osobno każdą z 4 liter słowa DYSK i 4 par kodu 31-23-45-52.",
+    "keyNote": "Etap rejonowy III 2021, zad. 15 (2 pkt). Klucz: DYSK -> 41453452 (1 pkt), 31234552 -> CMYK (1 pkt)."
+  },
+  "rej21_16": {
+    "hint1": "Zamiast dodawać 31 liczb po kolei, pogrupuj pierwszą i ostatnią liczbę (1 + 31), drugą i przedostatnią (2 + 30) itd.",
+    "hint2": "Dla n dni suma 1 + 2 + ... + n wynosi n * (n + 1) / 2. Oblicz dokładnie wartość dla n = 31 oraz oszacuj rząd wielkości dla n = 365.",
+    "keyNote": "Etap rejonowy III 2021, zad. 16 (2 pkt). Klucz: A = 496 (1 pkt), B = odpowiedź C: 5-cyfrowa (1 pkt)."
+  },
+  "rej21_17": {
+    "hint1": "Przypomnij sobie, z jakiej karty w menu Excela wstawia się tabelę przestawną i co dzieje się z nią po zmianie danych źródłowych.",
+    "hint2": "Tabela przestawna służy do podsumowywania i grupowania rekordów w tabeli, natomiast wykres przestawny to osobne narzędzie.",
+    "keyNote": "Etap rejonowy III 2021, zad. 17 (1 pkt). Klucz wskazuje C jako zdanie fałszywe."
+  },
+  "rej21_18": {
+    "hint1": "Poszukaj standardowego atrybutu HTML5 oznaczającego tekst alternatywny dla obrazu.",
+    "hint2": "Nazwa atrybutu pochodzi od angielskiego słowa „alternative” i ma znaczenie również dla czytników ekranu.",
+    "keyNote": "Etap rejonowy III 2021, zad. 18 (1 pkt). Klucz wskazuje A (atrybut alt)."
+  },
+  "rej21_19": {
+    "hint1": "Przeanalizuj po kolei wszystkie trzy znaczniki w sekcji nagłówkowej: meta, title oraz link.",
+    "hint2": "Kodowanie UTF-8 obsługuje polskie znaki diakrytyczne, a skrót CSS oznacza właśnie Cascading Style Sheets.",
+    "keyNote": "Etap rejonowy III 2021, zad. 19 (2 pkt). Klucz: P P P (3 poprawne = 2 pkt, 2 poprawne = 1 pkt)."
+  },
+  "rej21_20": {
+    "hint1": "Adres IPv4 składa się z czterech liczb z zakresu 0-255 oddzielonych kropkami.",
+    "hint2": "W odpowiedzi polecenia ping pojawia się on w nawiasie kwadratowym tuż za nazwą domeny (nie myl go z wartością TTL ani czasem w ms).",
+    "keyNote": "Etap rejonowy III 2021, zad. 20 (1 pkt). Klucz wymaga dokładnego zapisu 185.255.40.28 (0 punktów za dowolny błąd)."
+  },
+  "rej21_23": {
+    "hint1": "Sprawdź, która kolumna jako główna dzieli tabelę na trzy spójne bloki od góry do dołu.",
+    "hint2": "Wewnątrz każdej klasy wyniki maleją od 100% do 80%, a przy takim samym wyniku (np. Adam i Ewa w 8B lub Ewa i Jan w 8C) rozstrzyga kolejność alfabetyczna imion.",
+    "keyNote": "Etap rejonowy III 2021, zad. 23 (2 pkt). Klucz: 1. Klasa - R, 2. Wynik - M, 3. Uczeń - R (1 pkt za kolejność pól + 1 pkt za wszystkie kierunki)."
+  },
+  "rej22_10": {
+    "hint1": "Podziel ciąg rzutów na kolejne pary (Jasiu, Małgosia), pamiętając że na pozycji 1., 3., 5. rzuca Jasiu.",
+    "hint2": "W środkowych czterech parach (4-3, 2-1, 2-3, 4-5) jest remis 2:2. Ostatnia para musi zakończyć grę remisem na kostce, a pierwsza dać Jasiowi prowadzenie.",
+    "keyNote": "Etap rejonowy I 2022, zad. 10 (2 pkt). Klucz dla trzeciej gry („Wygrał Jasiu”): cyfra 6 na początku i cyfra 6 na końcu."
+  },
+  "rej22_15": {
+    "hint1": "Przypomnij sobie, do czego służy połączenie dokumentu wzorcowego ze źródłem rekordów (listą adresatów) w Wordzie.",
+    "hint2": "W każdym egzemplarzu wygenerowanym korespondencją seryjną układ treści wzorca jest taki sam, zmieniają się tylko wstawione pola z bazy.",
+    "keyNote": "Etap rejonowy I 2022, zad. 15 (1 pkt). Klucz wskazuje A jako zdanie fałszywe."
+  },
+  "rej22_21": {
+    "hint1": "Pełny obrót to 360 stopni, a pozycja „do góry nogami” oznacza obrót o połowę kąta pełnego.",
+    "hint2": "Animację chodu daje przełączanie wyglądu duszka, a większy kąt pojedynczego obrotu zmniejsza liczbę potrzebnych kliknięć.",
+    "keyNote": "Etap rejonowy I 2022, zad. 21 (3 pkt). Klucz: następny kostium (1 pkt), 12 (1 pkt), \"... w skrypcie I należy zwiększyć\" (1 pkt)."
+  },
+  "rej23_10": {
+    "hint1": "Sprawdź krok po kroku warunek pętli: jeśli x od razu jest mniejsze od y, pętla nie odejmie ani razu.",
+    "hint2": "Wielokrotne odejmowanie dzielnika y tak długo, aż zostanie liczba mniejsza od y, daje resztę z dzielenia.",
+    "keyNote": "Etap rejonowy I 2023, zad. 10 (5 pkt; brak oficjalnego pliku klucza z 2023, wynik jednoznaczny matematycznie ze schematu)."
+  },
+  "rej23_11": {
+    "hint1": "W zmiennej c gromadzimy iloczyn kolejnych mnożeń, więc jej wartość początkowa musi być elementem neutralnym mnożenia.",
+    "hint2": "Pętla wykonuje się dokładnie b razy: w każdym kroku przemnażasz akumulator c przez podstawę potęgi, a na końcu zwracasz wynik.",
+    "keyNote": "Etap rejonowy I 2023, zad. 11 (3 pkt; brak klucza z 2023, składnia funkcji jednoznaczna w Pythonie i C++)."
+  },
+  "rej23_13": {
+    "hint1": "Przelicz wszystkie wyrażenia w obu kolumnach na zwykłe liczby dziesiętne (pamiętając, że 1 bajt = 8 bitów oraz maks. 6-bitowa to 111111_2).",
+    "hint2": "W lewej kolumnie wartości to 15, 23, 1024 i 8, natomiast w prawej kolejno 111, 45, 33 oraz co najwyżej 63.",
+    "keyNote": "Etap rejonowy I 2023, zad. 13 (2 pkt; brak klucza z 2023, wszystkie wartości jednoznaczne rachunkowo)."
+  },
+  "ark_slask26_27_1": {
+    "hint1": "Podziel zapis ośmiobitowy na dwie grupy po cztery bity, zaczynając od prawej strony.",
+    "hint2": "Zamień każdą czwórkę bitów na wartość od 0 do 15 i pamiętaj, że w systemie szesnastkowym 10 to A, a 11 to B.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 1 (1 pkt). Klucz: B (10110110₂ = B6₁₆)."
+  },
+  "ark_slask26_27_2": {
+    "hint1": "Przelicz najpierw liczbę 10111₂ na system dziesiętny, dodając wagi 16, 8, 4, 2 i 1 dla jedynek.",
+    "hint2": "Dodaj 1 do otrzymanej wartości dziesiętnej albo wykonaj binarne przeniesienie od prawej strony aż do pierwszego zera.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 2 (1 pkt). Klucz: 11000₂."
+  },
+  "ark_slask26_27_3": {
+    "hint1": "Odróżnij kształt służący do obliczeń (prostokąt) oraz do sprawdzania warunku (romb) od bloku komunikacji z użytkownikiem.",
+    "hint2": "Pochylony czworokąt odpowiada za wejście danych do algorytmu oraz wypisanie gotowego rezultatu.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 3 (1 pkt). Klucz: C (równoległobok = wejście/wyjście danych)."
+  },
+  "ark_slask26_27_4": {
+    "hint1": "W każdym kolejnym przejściu pętli sprawdzaj parzystość aktualnej wartości liczby, a nie liczby początkowej.",
+    "hint2": "Startujesz od nieparzystej liczby 13, więc najpierw ją zwiększasz o 1, potem wynik dzielisz przez 2, a w trzecim kroku znów sprawdzasz parzystość.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 4 (2 pkt: 2 p. za 14,7,8, 1 p. za dwie pierwsze wartości 14, 7)."
+  },
+  "ark_slask26_27_5": {
+    "hint1": "Policz, z ilu liczb oddzielonych kropkami składa się klasyczny adres IPv4.",
+    "hint2": "Sprawdź, czy każda z czterech liczb mieści się w zakresie jednego bajtu, czyli od 0 do 255 włącznie.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 5 (1 pkt). Klucz: C (172.16.254.1)."
+  },
+  "ark_slask26_27_6": {
+    "hint1": "Każdy pojedynczy bit może przyjąć dwie różne wartości: 0 albo 1.",
+    "hint2": "Oblicz wartość siódmej potęgi liczby 2, czyli 2 do potęgi 7.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 6 (1 pkt). Klucz: B (2⁷ = 128)."
+  },
+  "ark_slask26_27_7": {
+    "hint1": "Przełącznik (switch) pracuje w warstwie łącza danych i kieruje ramki, kojarząc porty z fizycznymi adresami kart sieciowych.",
+    "hint2": "Zastanów się, czy w gwieździe awaria jednego ramienia odcina pozostałe komputery oraz czy w magistrali sygnał płynie przez wnętrze komputera, czy wzdłuż wspólnego kabla z terminatorami.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 7 (3 pkt: po 1 p. za wskazanie). Klucz: Prawda; Fałsz; Fałsz."
+  },
+  "ark_slask26_27_9": {
+    "hint1": "Ten trzyliterowy atrybut jest skrótem od angielskiego słowa oznaczającego tekst alternatywny.",
+    "hint2": "Nie myl go ze ścieżką do pliku (src) ani z opisem dymka po najechaniu myszą (title).",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 9 (1 pkt). Klucz: alt."
+  },
+  "ark_slask26_27_10": {
+    "hint1": "Rozwiń angielskie skróty: BY oznacza przez kogo utwór powstał, NC to NonCommercial, a SA to ShareAlike.",
+    "hint2": "Zauważ, że jedno z czterech znaczeń (zakaz przeróbek, czyli ND) nie ma swojego skrótu wśród podanych liter A, B i C.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 10 (3 pkt). Klucz: A-2; B-3; C-1."
+  },
+  "ark_slask26_27_11": {
+    "hint1": "Rozdziel cenę programu od dostępu do jego kodu źródłowego: darmowy program nie musi być otwartoźródłowy.",
+    "hint2": "Sprawdź definicję Open Source (otwarty kod i prawo do dalszej dystrybucji, także odpłatnej) oraz wersje próbne programów komercyjnych.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 11 (3 pkt). Klucz: Prawda; Fałsz; Prawda."
+  },
+  "ark_slask26_27_19": {
+    "hint1": "Zwróć uwagę na znak dolara $, który blokuje zmianę symbolu bezpośrednio po nim następującego podczas kopiowania.",
+    "hint2": "Pierwsze odwołanie nie ma żadnego znaku $, więc przesunie się o jeden wiersz w dół, natomiast drugie ma zablokowaną zarówno kolumnę, jak i wiersz.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 19 (1 pkt). Klucz: C (=B3*$E$1)."
+  },
+  "ark_slask26_27_26": {
+    "hint1": "Przyjrzyj się zapisowi po dwukropku przy operatorze określającym typ pliku w każdym z wariantów.",
+    "hint2": "Operator typu pliku przyjmuje samo rozszerzenie dokumentu, bez dodatkowych znaków wieloznacznych i kropki.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 26 (1 pkt). Klucz: C."
+  },
+  "ark_slask26_27_27": {
+    "hint1": "Modele językowe potrafią generować bardzo przekonująco brzmiące, lecz nieistniejące tytuły (tzw. halucynacje), nawet gdy zadasz im to samo pytanie kilka razy.",
+    "hint2": "Wyklucz wszelkie sposoby sprawdzania faktów polegające na pytaniu tego samego modelu o potwierdzenie własnej wypowiedzi.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 27 (2 pkt; w oryginale wielokrotny wybór A, B, E bez C i D; w wersji trenera przekształcono na jednoznaczny wybór 4 zestawów działań)."
+  },
+  "ark_slask26_27_28": {
+    "hint1": "Pierwszy ruch z kierunku 90 prowadzi poziomo w prawo, a następnie obrót przeciwny do ruchu wskazówek zegara (w lewo) kieruje duszka skośnie w górę.",
+    "hint2": "Suma pięciu obrotów po 72° wynosi 360°, więc figura zamknie się dokładnie w punkcie startu (0, 0), stanowiącym lewy koniec pierwszego odcinka.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 28 (1 pkt). UWAGA do oryginalnego klucza PDF: klucz podaje odpowiedź A (pięciokąt pod linią startu, co odpowiada obrotowi w prawo), mimo że klocek na ilustracji arkusza ma strzałkę obrotu w lewo (który daje rysunek C). W trenerze opisano jednoznacznie wariant zgodny z geometrią Scratcha 3.0."
+  },
+  "ark_slask26_27_32": {
+    "hint1": "Prześledź wartość zmiennej ile, gdy pętla trafia na drugą liczbę parzystą na liście (6) zamiast na pierwszą (4).",
+    "hint2": "W linii z przypisaniem licznik jest nadpisywany stałą wartością 1, zamiast zwiększać swoją dotychczasową wartość o 1.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 32.1 i 32.2 (2 pkt: 1 p. za linię 6, 1 p. za ile += 1 / ile = ile + 1 / ile = 1 + ile; klucz zakazuje ile + 1, ile = ile + x, ile += x)."
+  },
+  "ark_slask26_27_33": {
+    "hint1": "W wersji z odejmowaniem od większej liczby odejmuj mniejszą krok po kroku, aż obie zmienne staną się równe.",
+    "hint2": "W wersji z resztą zapisuj kolejne pary (a, b) → (b, a mod b) i policz, ile razy trzeba było wyznaczyć resztę z dzielenia przed osiągnięciem b = 0.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 33.1-33.3 (3 pkt: po 1 p. za 4, 2 i 12)."
+  },
+  "ark_slask26_27_34": {
+    "hint1": "W pierwszym kroku szukasz minimum w całej pięcioelementowej tablicy i zamieniasz je miejscami z elementem na pierwszej pozycji.",
+    "hint2": "W drugim kroku pierwszy element jest już posortowany, więc szukasz najmniejszej liczby w pozostałej czwórce i zamieniasz ją z elementem na drugiej pozycji (nie przesuwając innych liczb).",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 34 (2 pkt). Klucz: C (1, 3, 9, 7, 4)."
+  },
+  "ark_slask26_27_35": {
+    "hint1": "W pierwszym kroku środek przedziału 1..15 wypada na indeksie 8 (ósmej liczbie w tablicy), a po porównaniu z 43 odrzucasz pierwszą ósemkę elementów.",
+    "hint2": "Nowy przedział to indeksy 9..15; dzielisz go całkowicie na pół (9 + 15) div 2, a jeśli wybrany element jest większy od 43, nowy prawy koniec ustawiasz na środek - 1.",
+    "keyNote": "Śląsk 2026/2027, II stopień, zad. 35 (2 pkt za całość, 1 p. za dwa pierwsze elementy 31, 47)."
+  },
+  "rej20_1": {
+    "hint1": "Zastanów się, jak zachowuje się zwykłe odwołanie typu A1, kiedy kopiujesz je o jeden wiersz niżej albo o jedną kolumnę w prawo.",
+    "hint2": "W nazewnictwie arkuszy kalkulacyjnych brak znaku dolara oznacza odwołanie zależne od położenia względem nowej komórki, a więc przeciwne do bezwzględnego.",
+    "keyNote": "Etap rejonowy I 2020, zad. 1 (1 pkt). Klucz: C (względny)."
+  },
+  "rej20_2": {
+    "hint1": "Odrzuć wszystkie zapisy zawierające choć jeden znak dolara ($), bo służą one do blokowania kolumny lub wiersza.",
+    "hint2": "Warianty $A1 oraz A$1 to adresy mieszane, natomiast $A$1 to adres całkowicie zablokowany (bezwzględny) - szukasz najprostszego zapisu.",
+    "keyNote": "Etap rejonowy I 2020, zad. 2 (1 pkt). Klucz: A (A1)."
+  },
+  "rej20_3": {
+    "hint1": "Klawisz Insert nie służy do wstawiania obiektów z dysku (obrazków ani symboli), lecz steruje zachowaniem kursora podczas pisania tekstu.",
+    "hint2": "Gdy ten tryb jest przełączony, wpisywane litery przestają rozsuwać istniejące słowa w prawo i zaczynają zastępować znaki stojące za kursorem.",
+    "keyNote": "Etap rejonowy I 2020, zad. 3 (1 pkt). Klucz: D (przełączenie wstawiania i nadpisywania)."
+  },
+  "rej20_4": {
+    "hint1": "Porównaj zwykły plik edycji prezentacji z wariantem przeznaczonym wyłącznie do natychmiastowego odtwarzania slajdów na pełnym ekranie.",
+    "hint2": "Chodzi o typ zapisu PowerPoint Show (*.ppsx), którego nazwa w polskim oknie \"Zapisz jako\" odpowiada uruchamianiu od razu w trybie wyświetlania.",
+    "keyNote": "Etap rejonowy I 2020, zad. 4 (1 pkt). Klucz: B (pokaz)."
+  },
+  "rej20_5": {
+    "hint1": "Atrament i tusz stosuje się w drukarkach atramentowych, a toner w laserowych - tutaj powstaje trójwymiarowa bryła z topionego tworzywa.",
+    "hint2": "Tworzywo do druku 3D w technologii FDM ma postać nawiniętej na szpulę plastikowej żyłki (np. PLA lub ABS) podawanej do rozgrzanej głowicy.",
+    "keyNote": "Etap rejonowy I 2020, zad. 5 (1 pkt). Klucz: B (filament)."
+  },
+  "rej20_6": {
+    "hint1": "Ustal najpierw podmiot całego zdania (nazwę technologii łączności), a potem środek fizyczny, przez który biegnie sygnał.",
+    "hint2": "Na końcu zdania musi znaleźć się urządzenie wytwarzające wiązkę światła (źródło), a tuż przed nim to, co jest prowadzone wewnątrz włókna szklanego.",
+    "keyNote": "Etap rejonowy I 2020, zad. 6 (2 pkt). Klucz: A D C B."
+  },
+  "rej20_7": {
+    "hint1": "Przelicz najpierw wartość środkowych sześciu bitów (010101), przypisując wagom od lewej odpowiednio 64, 32, 16, 8, 4, 2.",
+    "hint2": "Ponieważ liczba ma być nieparzysta, najmłodszy bit (waga 1) musi być zapalony; najstarszy bit (waga 128) też musi wynosić 1, aby liczba była 3-cyfrowa (≥ 100).",
+    "keyNote": "Etap rejonowy I 2020, zad. 7 (2 pkt: po 1 pkt za każdą cyfrę). Klucz: 1 010101 1 (171 w systemie dziesiętnym).",
+    "acceptedExtra": [
+      "10101011"
+    ]
+  },
+  "rej20_8": {
+    "hint1": "Aby narysować zamknięty wielokąt foremny (np. pięciokąt), duszek obraca się łącznie o 360 stopni; w pięcioramiennej gwieździe wykonuje dwa pełne obroty.",
+    "hint2": "Podziel sumę dwóch pełnych obrotów (720 stopni) przez 5 powtórzeń pętli, pamiętając, że 72 stopnie dałyby zwykły pięciokąt.",
+    "keyNote": "Etap rejonowy I 2020, zad. 8 (1 pkt). Klucz: C (144)."
+  },
+  "rej20_9": {
+    "hint1": "Zwróć uwagę na pierwsze dwa argumenty funkcji range(start, stop, krok): start jest wliczany do wyników, a wartość stop już NIE zostaje wypisana.",
+    "hint2": "Najmniejsza parzysta liczba dwucyfrowa to 10, a największa to 98 - gdyby górna granica wynosiła 101, pętla wypisałaby dodatkowo liczbę trzycyfrową 100.",
+    "keyNote": "Etap rejonowy I 2020, zad. 9 (1 pkt). Klucz: D."
+  },
+  "rej20_10": {
+    "hint1": "Prześledź każdą z liczb 2, 3, 4, 5 przez kolejne kroki I-VII: zwróć uwagę na krok II (specjalny dla x = 2) oraz warunek podzielności x mod i = 0.",
+    "hint2": "Algorytm kończy się z napisem NIE, gdy znajdzie dzielnik mniejszy od x (tak staje się dla x = 4 przy i = 2); liczby pierwsze 2, 3 i 5 przechodzą bez dzielnika.",
+    "keyNote": "Etap rejonowy I 2020, zad. 10 (2 pkt). Klucz: x=2 TAK, x=3 TAK, x=4 NIE, x=5 TAK."
+  },
+  "rej20_11": {
+    "hint1": "Pomyśl o typowej myszy podłączanej przewodem do gniazda komputerowego oraz o bezprzewodowej myszy używanej bez dodatkowego kabla.",
+    "hint2": "Zarówno standard przewodowy (USB), jak i technologia radiowa krótkiego zasięgu (Bluetooth) są powszechnie wykorzystywane do podłączania myszek.",
+    "keyNote": "Etap rejonowy I 2020, zad. 11 (1 pkt). Klucz: B (obie odpowiedzi: Bluetooth i USB)."
+  },
+  "rej20_12": {
+    "hint1": "Zestaw najpierw łatwiejsze programy pakietu Microsoft (Word, Excel, PowerPoint, Access), a potem dopasuj ich odpowiedniki w LibreOffice.",
+    "hint2": "W pakiecie Open/LibreOffice edytor tekstu to Writer, arkusz to Calc (od calculate), prezentacje to Impress, a bazy danych to Base.",
+    "keyNote": "Etap rejonowy I 2020, zad. 12 (2 pkt). Klucz: edytor (Word/Writer), arkusz (Excel/Calc), prezentacja (PowerPoint/Impress), baza (Access/Base)."
+  },
+  "rej20_13_a": {
+    "hint1": "W polskim Excelu rozróżniaj pionowe prostokąty (wykres kolumnowy) od poziomych pasków (wykres słupkowy).",
+    "hint2": "Ponieważ dane chłopców i dziewcząt nie stoją obok siebie w osobnych paskach, lecz są dołożone jedno za drugim w jednym pasku, jest to wersja skumulowana.",
+    "keyNote": "Etap rejonowy I 2020, zad. 13a (1 pkt). Klucz: D (słupkowy skumulowany)."
+  },
+  "rej20_13_b": {
+    "hint1": "Odczytaj z osi pionowej wykresu, które klasy z tabeli znalazły się na rysunku, i sprawdź, skąd pochodzą podpisy w legendzie.",
+    "hint2": "Aby zachować nazwy serii z wiersza 1 (Dziewczęta, Chłopcy) i jednocześnie pominąć klasy 4-6, trzeba zaznaczyć wiersz nagłówka oraz dwa ostatnie wiersze tabeli.",
+    "keyNote": "Etap rejonowy I 2020, zad. 13b (1 pkt). Klucz: A (A1:C1 oraz A5:C6)."
+  },
+  "rej20_14": {
+    "hint1": "Zwykły znacznik <code>&lt;a&gt;</code> bez dodatkowych atrybutów otwiera stronę w tej samej karcie; szukasz poprawnego atrybutu HTML5 określającego okno docelowe.",
+    "hint2": "Prawidłowa składnia HTML5 wykorzystuje atrybut target z wartością rozpoczynającą się od podkreślenia (_blank).",
+    "keyNote": "Etap rejonowy I 2020, zad. 14 (1 pkt). Klucz: C (target=\"_blank\")."
+  },
+  "rej20_15": {
+    "hint1": "Sprawdź osobno trzy elementy widoczne na stronie: numerację rzymską (I, II, III), wcięte punktory oraz same wiersze obu list.",
+    "hint2": "W języku HTML5 listy tworzy się znacznikami <code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code> oraz <code>&lt;li&gt;</code> - czwarty podany znacznik jest nazwą wymyśloną.",
+    "keyNote": "Etap rejonowy I 2020, zad. 15 (1 pkt). Klucz: A (<elem>)."
+  },
+  "rej20_16": {
+    "hint1": "Rozpisz liczbę kart na każdym kolejnym piętrze od góry: 1. poziom to 2 karty, 2. poziom dodaje 2 daszki (4 karty) + 1 kartę podłogi = 5 kart itd.",
+    "hint2": "Kolejne warstwy wymagają 2, 5, 8, 11, 14, 17, 20 i 23 kart - zsumuj osiem kolejnych wyrazów rosnących co 3.",
+    "keyNote": "Etap rejonowy I 2020, zad. 16 (2 pkt; w kluczu akceptowano też 108 z podłogą pod całym domkiem lub 72 bez kart poziomych za 1 pkt). Klucz pełny: 100."
+  },
+  "rej20_17": {
+    "hint1": "Najpierw podziel głębię 24 bity przez 8, aby ustalić, ile bajtów przypada na pojedynczy piksel.",
+    "hint2": "Pomnóż 1000 x 1000 pikseli przez 3 bajty na piksel i zamień wynik w milionach bajtów na megabajty (MB, a nie megabity).",
+    "keyNote": "Etap rejonowy I 2020, zad. 17 (1 pkt). Klucz: C (ok. 3 MB)."
+  },
+  "rej20_18_a": {
+    "hint1": "Przelicz 10 cali na centymetry, pamiętając przybliżoną wartość 1 cala znaną z rozmiarów monitorów i tabletów.",
+    "hint2": "Skoro 1 cal = 2,54 cm, to po pomnożeniu przez 10 otrzymasz ponad 25 cm - porównaj tę wartość z 20 cm.",
+    "keyNote": "Etap rejonowy I 2020, zad. 18a (część zadania za 2 pkt). Klucz: >."
+  },
+  "rej20_18_b": {
+    "hint1": "Ujednolić jednostki częstotliwości: zamień gigaherce (GHz) na megaherce (MHz), korzystając z przelicznika dziesiętnego 1000.",
+    "hint2": "1 GHz to dokładnie 1000 MHz, więc przelicz 4 GHz na MHz i porównaj z liczbą 4000 po lewej stronie.",
+    "keyNote": "Etap rejonowy I 2020, zad. 18b (część zadania za 2 pkt). Klucz: =."
+  },
+  "rej20_18_c": {
+    "hint1": "Zwróć szczególną uwagę na wielkość liter w skrótach jednostek: MB/s to megabajty na sekundę, a Mb/s to megabity na sekundę.",
+    "hint2": "Ponieważ 1 bajt zawiera 8 bitów, pomnóż 100 MB/s przez 8, aby otrzymać prędkość wyrażoną w Mb/s, i porównaj z 300 Mb/s.",
+    "keyNote": "Etap rejonowy I 2020, zad. 18c (część zadania za 2 pkt). Klucz: >."
+  },
+  "rej20_19_a": {
+    "hint1": "Prześledź wartości zmiennych a i b przy wczytywaniu dziesięciu liczb: licznik a rośnie za każdym razem o 1, a b zmienia się tylko wtedy, gdy nowa liczba c jest większa od b.",
+    "hint2": "Po przejściu liczb 1, 2, 3, 4, 5 zmienna b ma wartość 5; sprawdź, czy którakolwiek z pozostałych liczb (5, 4, 3, 2, 1) spełnia warunek c &gt; 5.",
+    "keyNote": "Etap rejonowy I 2020, zad. 19a (1 pkt). Klucz: 5."
+  },
+  "rej20_19_b": {
+    "hint1": "Zastanów się, co zostaje w zmiennej b po sprawdzeniu wszystkich dziesięciu wczytanych liczb z użyciem warunku c &gt; b.",
+    "hint2": "Zmienna b startuje od zera i jest zastępowana przez każdą większą wartość, dlatego na wyjściu daje ekstremum górne podanego ciągu.",
+    "keyNote": "Etap rejonowy I 2020, zad. 19b (1 pkt). Klucz: znajdowanie największej liczby."
+  },
+  "rej20_19_c": {
+    "hint1": "Nie zakładaj od razu, że po odwróceniu znaku na c &lt; b algorytm znajdzie najmniejszą liczbę (czyli 1) - sprawdź, jaka jest początkowa wartość zmiennej b!",
+    "hint2": "Na początku ustawiono b = 0, a każda wczytana liczba w przykładzie jest większa lub równa 1, więc warunek c &lt; 0 nigdy nie będzie prawdziwy.",
+    "keyNote": "Etap rejonowy I 2020, zad. 19c (1 pkt). Klucz: 0 (pułapka inicjalizacji b = 0)."
+  },
+  "rej20_20_a": {
+    "hint1": "Pamiętaj, że używamy 26-literowego alfabetu łacińskiego pokazanego na kole (bez polskich znaków), a po literze Z alfabet zawija się z powrotem na A.",
+    "hint2": "Przesuwaj kolejno każdą literę słowa SZYFR o jej pozycję: 1. literę S o +1, 2. literę Z o +2 (Z → A → B), 3. literę Y o +3 itd.",
+    "keyNote": "Etap rejonowy I 2020, zad. 20a (1 pkt). Klucz: TBBJW."
+  },
+  "rej20_20_b": {
+    "hint1": "Przy odszyfrowywaniu wykonujesz operację odwrotną: każdą literę cofasz w 26-literowym alfabecie o jej numer pozycji w słowie.",
+    "hint2": "Kolejno: D cofnij o 1, G cofnij o 2, C cofnij o 3 (przechodząc przez A z powrotem do Z), E cofnij o 4, W o 5, a G o 6.",
+    "keyNote": "Etap rejonowy I 2020, zad. 20b (1 pkt). Klucz: CEZARA."
+  },
+  "rej20_21": {
+    "hint1": "Przeanalizuj każde z sześciu zdań osobno; szczególną uwagę zwróć na zakres stosowania szyfrowanego protokołu HTTPS oraz maksymalną wartość liczby 8-bitowej.",
+    "hint2": "Na 8 bitach mieści się 256 różnych liczb, ale licząc od zera (00000000 = 0), największa z nich jest o jeden mniejsza od 256.",
+    "keyNote": "Etap rejonowy I 2020, zad. 21 (3 pkt). Klucz: P F P F P P."
+  },
+  "rej20_22": {
+    "hint1": "Obejrzyj dokładnie kształty siedmiu gniazd na boku laptopa i odrzuć gniazdo sieciowe z zatrzaskiem (2), prostokątne porty USB (4 i 6), kratkę chłodzenia (5) oraz szczelinę na karty SD (7).",
+    "hint2": "Szukasz dwóch standardowych gniazd do przesyłania obrazu do projektora: 15-pinowego złącza analogowego po lewej oraz płaskiego cyfrowego gniazda multimedialnego obok portu sieciowego.",
+    "keyNote": "Etap rejonowy I 2020, zad. 22 (2 pkt: +1 za dobry numer, -1 za błędny). Klucz: 1, 3 (D-SUB/VGA oraz HDMI)."
+  },
+  "rej20_23": {
+    "hint1": "Przed porównaniem sprowadź obie liczby zapisane w systemie dwójkowym (C i D) do systemu dziesiętnego, sumując wagi zapalonych bitów od 128 w dół.",
+    "hint2": "Obie liczby binarne mają po 8 bitów (zaczynają się od 128), ale C ma zapalone najstarsze bity (128+64+32+16), a D tylko 128 plus cztery najmłodsze bity.",
+    "keyNote": "Etap rejonowy I 2020, zad. 23 (2 pkt). Klucz: A < D < C < B (123 < 143 < 240 < 321)."
+  },
+  "rej20_24": {
+    "hint1": "Te przyciski rozwijane pozwalają szybko ograniczyć widoczne w tabeli wiersze, np. zostawiając tylko uczniów z jednej klasy.",
+    "hint2": "Narzędzie włączane na karcie Dane (ikona lejka), które dopisuje strzałki w wierszu nagłówkowym, to Autofiltr.",
+    "keyNote": "Etap rejonowy I 2020, zad. 24 (1 pkt). Klucz: A (filtruj)."
+  },
+  "rej20_25": {
+    "hint1": "Sprawdź osobno dwie własności skryptu: kąt obrotu wynosi zawsze 90 stopni, a długość kolejnego ruchu rośnie co obrót o 10 kroków.",
+    "hint2": "Kąt prosty wyklucza ośmiokąt i gwiazdę promieniową, a rosnąca długość boku (10, 20, 30, ...) nie pozwala zamknąć dwóch identycznych kwadratów, lecz rozwija kanciastą spiralę.",
+    "keyNote": "Etap rejonowy I 2020, zad. 25 (1 pkt). Klucz: B."
+  },
+  "rej20_26": {
+    "hint1": "Zapisz sumę długości odcinków po kolejnych obrotach: 10 + 20 + 30 + ... = 10 * (1 + 2 + 3 + ... + n) i sprawdź, kiedy przekroczy 1000.",
+    "hint2": "Dzieląc przez 10, szukasz najmniejszej liczby n, dla której suma 1 + 2 + ... + n jest większa niż 100; sprawdź n = 13 (suma 91) oraz n = 14 (suma 105).",
+    "keyNote": "Etap rejonowy I 2020, zad. 26 (1 pkt). Klucz: B (14 powtórzeń -> 1050 kroków)."
+  },
+  "fin20_1": {
+    "hint1": "Skrót HTTP kończy się na Transfer Protocol, a dopisana na końcu litera S odróżnia odmianę bezpieczną (szyfrowaną) od nieszyfrowanej.",
+    "hint2": "Wśród angielskich przymiotników na literę S chodzi o słowo oznaczające \"bezpieczny\", używane też w nazwach certyfikatów bezpieczeństwa.",
+    "keyNote": "Finał II 2020, zad. 1 (1 pkt). Rozwiązanie zweryfikowane: C (Secure)."
+  },
+  "fin20_2": {
+    "hint1": "W arkuszach kalkulacyjnych symbol % nie oznacza operacji modulo (jak w Pythonie lub C++), lecz zamianę liczby na ułamek procentowy.",
+    "hint2": "Prawidłowa polska nazwa funkcji zwracającej resztę z dzielenia w MS Excel i LibreOffice Calc jest trzyznakowym skrótem od słowa modulo.",
+    "keyNote": "Finał II 2020, zad. 2 (1 pkt). Rozwiązanie zweryfikowane: A (=MOD(A1;B1))."
+  },
+  "fin20_3": {
+    "hint1": "Ułóż pojęcia od największej struktury (całego zbioru danych), przez jeden wiersz danych, aż do najmniejszej komórki z własną definicją zawartości.",
+    "hint2": "Pojedynczy wiersz tabeli nazywamy rekordem, a jego składowe części to pola, z których każde ma określony typ (np. tekstowy lub liczbowy).",
+    "keyNote": "Finał II 2020, zad. 3 (2 pkt). Rozwiązanie zweryfikowane: A, C, B, D."
+  },
+  "fin20_4": {
+    "hint1": "Rozszerzona rzeczywistość (AR) zawsze nakłada cyfrowe informacje na obraz świata rzeczywistego oglądany np. przez kamerę lub okulary.",
+    "hint2": "Trzy opisy mówią wprost o okularach, kamerze i łączeniu świata realnego z grafiką 3D; tylko jeden opisuje zwykłą konfigurację sprzętu przy biurku.",
+    "keyNote": "Finał II 2020, zad. 4 (1 pkt). Rozwiązanie zweryfikowane: D."
+  },
+  "fin20_5": {
+    "hint1": "Przypisz najpierw oczywiste formaty graficzne (JPG, PNG) i archiwa (ZIP, RAR, 7Z), a potem przyjrzyj się uważnie rozszerzeniom HTM, ICO oraz RTF.",
+    "hint2": "ICO to format ikony (grafika), HTM to kod strony internetowej (kod źródłowy), a RTF to format dokumentu tekstowego (Rich Text Format).",
+    "keyNote": "Finał II 2020, zad. 5 (2 pkt). Rozwiązanie zweryfikowane: Archiwa (7Z, RAR, ZIP), Tekstowe (ODT, RTF, TXT), Kody (C++, HTM, PY), Grafika (ICO, JPG, PNG)."
+  },
+  "fin20_6_a": {
+    "hint1": "Rozpisz liczbę 123 w systemie o podstawie 4 według wzoru z przykładu: każda cyfra od prawej jest mnożona przez kolejną potęgę czwórki.",
+    "hint2": "Oblicz kolejno: 1 * 4^2 + 2 * 4^1 + 3 * 4^0, pamiętając, że 4^0 = 1 oraz 4^2 = 16.",
+    "keyNote": "Finał II 2020, zad. 6a (1 pkt). Obliczono: 16 + 8 + 3 = 27."
+  },
+  "fin20_6_b": {
+    "hint1": "Podziel liczbę 56 przez podstawę systemu docelowego (8) i sprawdź wynik dzielenia całkowitego oraz resztę.",
+    "hint2": "Ponieważ 56 dzieli się przez 8 dokładnie bez reszty (7 * 8 = 56), na pozycji jedności pojawi się cyfra 0, a na pozycji ósemek cyfra 7.",
+    "keyNote": "Finał II 2020, zad. 6b (1 pkt). Obliczono: 56 = 7 * 8 + 0 -> 70."
+  },
+  "fin20_7": {
+    "hint1": "Po wyznaczeniu kolejnej sumy c = a + b musisz przesunąć wartości zmiennych o jeden krok naprzód: dawne b staje się nowym a, a obliczone c staje się nowym b.",
+    "hint2": "Zwróć uwagę na linijkę wypisania po zakończeniu pętli: w chwili wyjścia z pętli N-ty wyraz ciągu został właśnie wpisany do zmiennej b (natomiast a pamięta wyraz poprzedni).",
+    "keyNote": "Finał II 2020, zad. 7 (2 pkt). Zweryfikowano dla N=3..10: a = b; print(b)."
+  },
+  "fin20_8": {
+    "hint1": "Oddziel nazwy podzespołów dwóch największych producentów procesorów (AMD oraz Intel) od kart graficznych, pamięci RAM, monitorów i dysków.",
+    "hint2": "GeForce to układ graficzny, GoodRAM to pamięć operacyjna, Samsung SSD to pamięć masowa, a Philips LCD to ekran - pozostają tylko dwie serie układów CPU.",
+    "keyNote": "Finał II 2020, zad. 8 (2 pkt). Rozwiązanie zweryfikowane: AMD Ryzen 7 oraz Intel Core i9."
+  },
+  "fin20_9": {
+    "hint1": "Odróżnij grafikę rastrową (siatkę kolorowych pikseli znaną ze zdjęć aparatów, plików JPG oraz programu GIMP) od grafiki opisywanej wzorami.",
+    "hint2": "W grafice wektorowej każdy obiekt (odcinek, łuk, wielokąt) zapisuje się za pomocą równań figur i brył geometrycznych.",
+    "keyNote": "Finał II 2020, zad. 9 (1 pkt). Rozwiązanie zweryfikowane: A."
+  },
+  "fin20_10_a": {
+    "hint1": "Wykonuj pętlę dla y = 9876 krok po kroku: div 10 odcina ostatnią cyfrę liczby, a x zwiększa się za każdym razem o 1.",
+    "hint2": "Policz, po ilu kolejnych dzieleniach całkowitych przez 10 z liczby 9876 zostanie zero: 987 → 98 → 9 → 0.",
+    "keyNote": "Finał II 2020, zad. 10a (1 pkt). Zweryfikowano: 4 obroty pętli -> wynik 4."
+  },
+  "fin20_10_b": {
+    "hint1": "Zauważ, że zmienna x rośnie zawsze o stałą wartość 1 niezależnie od tego, jakie cyfry znajdują się w zapisie liczby y.",
+    "hint2": "Algorytm nie wyznacza reszt z dzielenia (mod), lecz liczy wyłącznie, ile razy można odrzucić ostatnią cyfrę, zanim liczba zmniejszy się do zera.",
+    "keyNote": "Finał II 2020, zad. 10b (1 pkt). Zweryfikowano: zlicza liczbę cyfr."
+  },
+  "fin20_10_c": {
+    "hint1": "Skoro algorytm wyznacza liczbę cyfr wprowadzonej liczby naturalnej, porównaj długość zapisu liczb 9876 oraz 1234.",
+    "hint2": "Zarówno 9876, jak i 1234 składają się z dokładnie czterech cyfr, więc pętla wykona tyle samo powtórzeń.",
+    "keyNote": "Finał II 2020, zad. 10c (1 pkt). Zweryfikowano: TAK (wynik także wynosi 4)."
+  },
+  "fin20_11_a": {
+    "hint1": "Sprawdź na schemacie klawiatury, na której cyfrze leży każda litera słowa GIGABAJT i ile razy trzeba ją nacisnąć (np. I to trzecia litera na klawiszu 4 → 444).",
+    "hint2": "Pamiętaj o obowiązkowej cyfrze rozdzielającej 1 pomiędzy dwiema sąsiednimi literami z tego samego klawisza: między G i I, I i G, A i B oraz B i A.",
+    "keyNote": "Finał II 2020, zad. 11a (1 pkt). Zweryfikowano programowo: 414441421221258."
+  },
+  "fin20_11_b": {
+    "hint1": "Podziel ciąg cyfr na granicy zmiany cyfry oraz w miejscach wystąpienia cyfry 1 (sama jedynka nie oznacza żadnej litery, tylko rozdziela sąsiednie znaki z jednego klawisza).",
+    "hint2": "Pierwsze dwie grupy przed i po pierwszej jedynce to 55 (K) oraz 555 (L), następne dwie to 2 (A) i 9 (W) - odczytaj do końca wyraz związany z komputerem.",
+    "keyNote": "Finał II 2020, zad. 11b (1 pkt). Zweryfikowano programowo: KLAWIATURA."
+  },
+  "fin20_12": {
+    "hint1": "Sprawdź trzy rodzaje komórek osobno: 4 narożne pola kwadratu 4x4 (mają 3 żywych sąsiadów), wewnętrzne/brzegowe pola 4x4 (mają 5 lub 8 sąsiadów) oraz sąsiednie puste pola na zewnątrz.",
+    "hint2": "Wewnątrz i na środkach boków 4x4 wszystkie pola umierają z zatłoczenia (≥ 5 sąsiadów), przeżywają tylko 4 narożniki, a tuż za każdym bokiem kwadratu rodzą się po 2 nowe komórki.",
+    "keyNote": "Finał II 2020, zad. 12 (2 pkt). Zweryfikowano symulacją Conwaya w Node: 12 żywych komórek (Plansza A)."
+  },
+  "rej21_1": {
+    "hint1": "Wyklucz podzespoły odpowiadające za dźwięk, wyświetlanie obrazu i pamięć krótkotrwałą komputera.",
+    "hint2": "Podzespół odpowiedzialny za transmisję danych w sieci LAN/Wi-Fi może być wbudowany w płytę główną lub występować jako osobny moduł z gniazdem RJ-45.",
+    "keyNote": "Etap rejonowy III 2021, zad. 1 (1 pkt). Klucz: D (sieciowa)."
+  },
+  "rej21_5": {
+    "hint1": "Komentarz pojawia się zwykle w dymku na prawym marginesie, a pole tekstowe to ruchoma ramka; tutaj uwaga ma numer powiązany z konkretnym wyrazem.",
+    "hint2": "Automatyczny numer w indeksie górnym przeniesiony pod poziomą kreskę u dołu strony jest standardową funkcją cytowania i objaśniania w edytorach tekstu.",
+    "keyNote": "Etap rejonowy III 2021, zad. 5 (1 pkt). Klucz: D (przypis dolny)."
+  },
+  "rej21_8": {
+    "hint1": "Rozpoznaj najpierw dwie najłatwiejsze ikony: niebieski symbol z literą W po lewej oraz żółty notes na spirali dokładnie pośrodku.",
+    "hint2": "Czwarta ikona (kartka z wielką literą A) należy do wbudowanego w Windows programu WordPad, natomiast piąta z piórem to edytor Pages na komputery Mac i iPady.",
+    "keyNote": "Etap rejonowy III 2021, zad. 8 (1 pkt). Klucz: 1 Word, 2 Writer, 3 Notatnik, 4 WordPad, 5 Pages."
+  },
+  "rej21_10_a": {
+    "hint1": "Wykorzystaj długości słów widoczne w siatce: hasło 1 ma tylko 3 litery, hasło 2 ma 8 liter, hasło 3 ma 4 litery, a hasło 4 ma 9 liter.",
+    "hint2": "Jednostka długości przekątnych ekranów w informatyce to CAL, a jednostka sterująca i wykonująca rozkazy z pamięci to PROCESOR.",
+    "keyNote": "Etap rejonowy III 2021, zad. 10a (2 pkt z 3 pkt za krzyżówkę). Klucz: CAL, PROCESOR, EDGE, NETYKIETA."
+  },
+  "rej21_10_b": {
+    "hint1": "Hasło 5 przecina trzy pionowe słowa (N z NETYKIETA, S z PROCESOR, A z CAL i E z EDGE), co ułatwia sprawdzenie każdej litery.",
+    "hint2": "Darmowy program grafiki wektorowej (8 liter) to Inkscape, a europejskie rozporządzenie o ochronie danych osobowych z maja 2018 r. nosi czteroliterowy skrót.",
+    "keyNote": "Etap rejonowy III 2021, zad. 10b (1 pkt z 3 pkt za krzyżówkę). Klucz: INKSCAPE, RODO."
+  },
+  "rej21_13": {
+    "hint1": "Przypomnij sobie trzy najpopularniejsze skróty wielkości sieci: lokalnej, miejskiej (MAN) oraz rozległej (WAN).",
+    "hint2": "Pierwsza litera oznacza \"Local\", druga \"Area\", a trzecia \"Network\".",
+    "keyNote": "Etap rejonowy III 2021, zad. 13 (1 pkt). Klucz: LAN."
+  },
+  "rej21_21": {
+    "hint1": "W układzie SI przedrostek \"mili\" oznacza jedną tysięczną (10^-3), więc odwrotnie w jednej pełnej sekundzie mieści się tysiąc milisekund.",
+    "hint2": "Liczbę 1000 zapisuje się w skrócie literą K (kilo), w odróżnieniu od miliona (M - mega) czy miliarda (G - giga).",
+    "keyNote": "Etap rejonowy III 2021, zad. 21 (1 pkt). Klucz: A (1K)."
+  },
+  "rej21_22": {
+    "hint1": "Zwykłe naciśnięcie Delete przenosi plik do Kosza; aby od razu usunąć plik z dysku bez potwierdzenia przenoszenia do Kosza, przytrzymaj klawisz modyfikujący.",
+    "hint2": "Na schemacie klawiatury znajdziesz ten klawisz po obu stronach dolnego rzędu liter (obok Z oraz znaku ?/), oznaczony pustą strzałką skierowaną w górę.",
+    "keyNote": "Etap rejonowy III 2021, zad. 22 (1 pkt). Klucz: Klawisz <Shift>."
+  },
+  "rej21_24": {
+    "hint1": "Zacznij od najbardziej charakterystycznego złącza: niebieskie gniazdo z trzema rzędami po 5 otworków (15 pinów) to najstarsze złącze analogowe z tej trójki.",
+    "hint2": "Wąskie gniazdo B przypomina złącze w telewizorach i laptopach (HDMI), natomiast szerokie złącze C z dużą siatką pinów i poziomą szczeliną po prawej to DVI.",
+    "keyNote": "Etap rejonowy III 2021, zad. 24 (2 pkt). Klucz: D-SUB -> A, DVI -> C, HDMI -> B."
+  },
+  "rej21_25": {
+    "hint1": "Rozróżnij trzy usługi Google po symbolach: błękitna kula to globus 3D do oglądania zdjęć satelitarnych i terenu, żółty ludzik przenosi na poziom chodnika, a kolorowa pinezka pokazuje mapę drogową.",
+    "hint2": "Po angielsku \"Ziemia\" to Earth, \"widok ulicy\" to Street View, a \"mapy\" to Maps - zachowaj kolejność: lewa chmurka, środek, dół.",
+    "keyNote": "Etap rejonowy III 2021, zad. 25 (2 pkt). Klucz: chmurka z lewej Earth, środek Street View, na dole Maps."
+  },
+  "fin21_1": {
+    "hint1": "Wyklucz podział na strony statyczne i dynamiczne (dotyczący sposobu generowania treści na serwerze lub w skrypcie), bo tu chodzi o dopasowanie wyglądu do ekranu.",
+    "hint2": "Strona reagująca (\"odpowiadająca\") na szerokość okna przeglądarki smartfona lub monitora nosi nazwę wywodzącą się z angielskiego słowa responsive.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 1 (1 pkt). Klucz: C (responsywna)."
+  },
+  "fin21_2": {
+    "hint1": "Rozwiń skrót Service Set Identifier - słowo \"identifier\" podpowiada, że nie jest to protokół przydzielania adresów ani narzędzie diagnostyczne.",
+    "hint2": "To właśnie ta nazwa widnieje na liście dostępnych sieci Wi-Fi w Twoim telefonie lub komputerze i pozwala wybrać właściwy router.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 2 (1 pkt). Klucz: A."
+  },
+  "fin21_3": {
+    "hint1": "Wyklucz programy całkowicie darmowe oraz wolne oprogramowanie na licencji GNU GPL (jak GIMP lub Linux) i darmowe sterowniki sprzętowe.",
+    "hint2": "W modelu shareware twórca udostępnia program bezpłatnie na próbę (ograniczony funkcjami lub czasem), oczekując opłaty za dalsze pełne korzystanie.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 3 (2 pkt). Klucz: ostatnie dwie odpowiedzi - wersje demo oraz wersje trial."
+  },
+  "fin21_4": {
+    "hint1": "Przyporządkuj kolejno rolę każdego podzespołu: baza łącząca wszystkie gniazda, układ wykonujący obliczenia, pamięć robocza ulotna oraz trwały nośnik plików.",
+    "hint2": "Kluczowe jest rozróżnienie dwóch ostatnich luk: podczas pracy dane siedzą w szybkiej pamięci RAM, ale po wyłączeniu zasilania przetrwają wyłącznie na dysku SSD.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 4 (2 pkt). Klucz: C D B A."
+  },
+  "fin21_5": {
+    "hint1": "Rozpisz każdą z 12 cyfr szesnastkowych (7, A, 5, E, 7, 7, F, 0, 4, 8, 1, E) na 4 bity w systemie dwójkowym (gdzie A=10, E=14, F=15).",
+    "hint2": "Możesz liczyć od razu jedynki w każdej cyfrze: 0 ma 0 jedynek; 1, 4, 8 to potęgi dwójki (po 1 jedynce); 5 i A mają po 2; 7 i E po 3; a F ma wszystkie 4 jedynki.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 5 (1 pkt). Klucz: 26."
+  },
+  "fin21_6": {
+    "hint1": "Sprawdź pierwszą kolumnę tabeli (A=40, B=24, C=16) pod kątem obu działań arytmetycznych: reszty z dzielenia (mod) oraz dzielenia całkowitego (div).",
+    "hint2": "40 podzielone całkowicie przez 24 daje 1, a nie 16 (16 to reszta z dzielenia!); pozostałe dwa zdania opisują warunek stopu i wynik algorytmu Euklidesa.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 6 (2 pkt). Klucz: F P P."
+  },
+  "fin21_7": {
+    "hint1": "Pamiętaj, że elementem neutralnym mnożenia jest 1 (ustawienie wyniku na 0 wyzerowałoby cały iloczyn), a 0! = 1 powinno zostać zwrócone od razu na początku.",
+    "hint2": "Sprawdź każdą z pięciu luk w Pythonie: wynik=1, if N == 0, range(1, N+1), wynik * i, a na końcu zwróć obliczoną zmienną wynik.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 7 (3 pkt). Klucz: 1, ==, 1, *, wynik."
+  },
+  "fin21_8_a": {
+    "hint1": "Znajdź najmniejszą 11-cyfrową liczbę binarną bez wiodącego zera (jedynka i dziesięć zer, czyli 2^10) i porównaj ją z największą liczbą 3-cyfrową dziesiętną.",
+    "hint2": "2^10 = 1024 jest większe od 999, więc każda taka liczba binarna przewyższa dowolną 3-cyfrową liczbę dziesiętną.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 8a (część zadania za 2 pkt). Klucz: >."
+  },
+  "fin21_8_b": {
+    "hint1": "Porównaj pojemność dwóch optycznych nośników danych: starszego formatu na muzykę i mniejsze pliki oraz nowszego formatu używanego do filmów.",
+    "hint2": "Standardowa płyta CD mieści ok. 700 MB, podczas gdy jednowarstwowa płyta DVD mieści ok. 4,7 GB (prawie 7 razy więcej).",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 8b (część zadania za 2 pkt). Klucz: <."
+  },
+  "fin21_8_c": {
+    "hint1": "Zastanów się, który format fotograficzny jest określany jako \"cyfrowy negatyw\" (bezstratny zapis z matrycy), a który używa kompresji stratnej.",
+    "hint2": "Plik JPG odrzuca część szczegółów niewidocznych dla oka i mocno zmniejsza objętość, natomiast plik RAW zachowuje pełne dane z sensora i jest znacznie cięższy.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 8c (część zadania za 2 pkt). Klucz: >."
+  },
+  "fin21_9": {
+    "hint1": "Odrzuć program do nagrywania dźwięku z mikrofonu (rejestrator głosu) oraz asystenta z systemu Apple (Siri).",
+    "hint2": "W aplikacjach Microsoft 365 (Word, OneNote, Edge) funkcja czytająca tekst na głos i ułatwiająca skupienie na czytaniu nosi nazwę z przymiotnikiem \"immersyjny\".",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 9 (1 pkt). Klucz: A (czytnik immersyjny)."
+  },
+  "fin21_10": {
+    "hint1": "Jest to popularny w korespondencji internetowej i biznesowej czteroliterowy skrót pochodzący z języka angielskiego.",
+    "hint2": "Litery A-S-A-P rozwijają się jako \"As Soon As Possible\", co wyraża prośbę o pilną reakcję.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 10 (1 pkt). Klucz: B (jak najszybciej)."
+  },
+  "fin21_11": {
+    "hint1": "Ta nazwa zainspirowała twórców najpopularniejszej wyszukiwarki internetowej i oznacza skończoną, choć ogromną potęgę dziesiątki.",
+    "hint2": "W systemie dziesiętnym liczba googol zapisuje się jako jedynka i dokładnie sto zer po niej (nie myl jej z potęgą dwójki).",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 11 (1 pkt). Klucz: D (10^100)."
+  },
+  "fin21_12_a": {
+    "hint1": "Śledź wartość zmiennej wynik w trakcie podawania liczb 2, 4, 6, 4, 2, 1, 3, 5, 3, 1, 0: zmienia się wyłącznie wtedy, gdy kolejna liczba jest mniejsza od dotychczasowej.",
+    "hint2": "Najpierw wynik przyjmuje wartość 2, a gdy wchodzi liczba 1, warunek x &lt; wynik zmienia wynik na 1; końcowe zero tylko przerywa pętlę.",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 12a (1 pkt). Klucz: 1."
+  },
+  "fin21_12_b": {
+    "hint1": "Zwróć uwagę na warunek w drugim rombie: x &lt; wynik decyduje o tym, kiedy zapamiętujemy nowo wczytaną liczbę.",
+    "hint2": "Zastępowanie poprzedniej wartości wyłącznie przez mniejsze liczby sprawia, że na koniec zostaje najmniejsza z nich (zero jest tylko znacznikiem końca danych).",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 12b (1 pkt). Klucz: wyświetla najmniejszą liczbę w ciągu zakończonym liczbą 0."
+  },
+  "fin21_12_c": {
+    "hint1": "Sprawdź, czy zmienna wynik jest ustawiana na sztywno na zero przed pętlą, czy otrzymuje pierwszą liczbę podaną przez użytkownika.",
+    "hint2": "Ponieważ wynik startuje od pierwszej wczytanej liczby, porównanie x &lt; wynik zadziała poprawnie nawet wtedy, gdy wszystkie liczby będą ujemne (a 0 nadal zakończy pętlę).",
+    "keyNote": "Finał wojewódzki IV 2021, zad. 12c (1 pkt). Klucz: TAK."
+  },
+  "rej22_6": {
+    "hint1": "Przypomnij sobie numerację systemów Microsoft Windows po wersji 10 z 2015 roku i odrzuć numery odpowiadające rocznikom kalendarzowym.",
+    "hint2": "Najnowsza główna edycja systemu z odświeżonym wyśrodkowanym menu Start zadebiutowała w październiku 2021 roku z kolejnym numerem po dziesiątce.",
+    "keyNote": "Etap rejonowy I 2022, zad. 6 (1 pkt). Klucz wskazuje odpowiedź B (Windows 11)."
+  },
+  "rej22_22": {
+    "hint1": "Najłatwiej zacząć od dwóch ikon zawierających wyraźne litery na środku, a potem odróżnić dwa symbole kamery po kolorach i kształcie.",
+    "hint2": "Ikona z zielonym pierścieniem i kursorem oznacza platformę webinarową, biała kamera na niebieskim tle to ZOOM, a wielokolorowa kamera należy do pakietu Google.",
+    "keyNote": "Etap rejonowy I 2022, zad. 22 (1 pkt). Klucz wymaga poprawnego połączenia wszystkich pięciu ikon z nazwami komunikatorów."
+  },
+  "rej22_23": {
+    "hint1": "Podziel pytanie na dwie części: najpierw rozpoznaj na krawędzi laptopa szerokie gniazdo z zatrzaskiem i symbolem strzałek, potem dobierz tryb dwóch niezależnych ekranów.",
+    "hint2": "Tryb „duplikuj” wyświetla ten sam obraz na obu ekranach (uczniowie widzieliby dziennik), a „tylko projektor” wygasza ekran laptopa.",
+    "keyNote": "Etap rejonowy I 2022, zad. 23 (2 pkt: 1 pkt za wskazanie portu Ethernet oraz 1 pkt za odpowiedź C - rozszerz)."
+  },
+  "fin22_4": {
+    "hint1": "Sprawdź kolejno prawdziwość trzech twierdzeń o grafice wektorowej w Scratchu, zdjęciach HEIC i programie Blender, zanim ocenisz opis drukarki 3D.",
+    "hint2": "Drukarka 3D po przesłaniu pliku G-code wykonuje ruchy mechaniczne niezależnie od mocy obliczeniowej układu graficznego komputera.",
+    "keyNote": "Finał wojewódzki III 2022, test zad. 4 (1 pkt). Klucz wskazuje zdanie D jako fałszywe."
+  },
+  "fin22_7": {
+    "hint1": "Przypomnij sobie kształt wtyczek na końcach przewodów do monitora (HDMI), sieci przewodowej (RJ-45) i starszego portu szeregowego przed wyborem kabla peryferyjnego.",
+    "hint2": "Domowe i biurowe skanery oraz drukarki podłącza się bezpośrednio do komputera przez uniwersalny interfejs szeregowy z prostokątną płaską wtyczką na jednym końcu.",
+    "keyNote": "Finał wojewódzki III 2022, test zad. 7 (1 pkt). Klucz wskazuje czwarte zdjęcie od lewej (przewód USB)."
+  },
+  "fin22_12": {
+    "hint1": "Zwróć uwagę na środowisko zadania: chodzi o polski arkusz kalkulacyjny (Excel/Calc), a nie o składnię języka Python czy wymyśloną angielską nazwę.",
+    "hint2": "Funkcja zwracająca całkowitą część ilorazu ma polską nazwę ze skrótem oznaczającym część całkowitą i przyjmuje dwa argumenty rozdzielone średnikiem.",
+    "keyNote": "Finał wojewódzki III 2022, test zad. 12 (1 pkt). Klucz wskazuje odpowiedź B (=CZ.CAŁK.DZIELENIA(A1;B1))."
+  },
+  "rej23_1": {
+    "hint1": "Spójrz na zrzut ekranu Eksploratora plików w Windows: gałąź z niebieską gwiazdką leży bezpośrednio nad folderem Ten komputer i Dokumenty.",
+    "hint2": "W górnej wstążce okna widoczny jest przycisk „Przypnij do paska Szybki dostęp”, służący do szybkiego otwierania często używanych zasobów dyskowych.",
+    "keyNote": "Etap rejonowy I 2023, zad. 1 (1 pkt). Klucz wskazuje odpowiedź C (plików i folderów)."
+  },
+  "rej23_3": {
+    "hint1": "Porównaj długość pierwszego i ostatniego wiersza wewnątrz ramki oraz szerokość wolnych przestrzeni po ich lewej i prawej stronie.",
+    "hint2": "W tekście wyjustowanym krótki ostatni wiersz zaczynałby się od lewej krawędzi; tutaj ostatni wiersz stoi dokładnie na osi symetrii ramki.",
+    "keyNote": "Etap rejonowy I 2023, zad. 3 (1 pkt). Klucz wskazuje odpowiedź D (wyśrodkowany)."
+  },
+  "rej23_8": {
+    "hint1": "Przeczytaj nazwy z listy Elementy (Quadro RTX 4000) oraz etykiety w kolumnie Szczegóły dotyczące pamięci GDDR6 i gniazda PCI Express x16.",
+    "hint2": "Firma NVIDIA produkuje układy GPU i akceleratory obrazu, a wpis o systemie Windows w górnej części informuje jedynie, na jakim systemie pracuje to urządzenie.",
+    "keyNote": "Etap rejonowy I 2023, zad. 8 (1 pkt). Klucz wskazuje odpowiedź B (karta graficzna)."
+  },
+  "rej23_14": {
+    "hint1": "Zwróć szczególną uwagę na liczbę liter podaną w każdym haśle: np. 4-literowa jednostka informacji (8 bitów) wyklucza 3-literowy „bit”.",
+    "hint2": "Sprawdź, która z przeglądarek w wariantach została stworzona przez firmę Apple (6 liter) oraz jakim skrótem określamy tryb braku połączenia z siecią.",
+    "keyNote": "Etap rejonowy I 2023, zad. 14 (4 pkt). Klucz: pionowo BAJT, TAB, SAFARI; poziomo OFF, INSTAGRAM, PROCESOR (w siatce PDF dla SAFARI brakowało dwóch kratek)."
+  },
+  "rej23_15": {
+    "hint1": "Zanim wybierzesz jedną nazwę, sprawdź wszystkie trzy aplikacje z opcji B, C i D: czy któraś z nich należy do innego producenta niż Microsoft?",
+    "hint2": "Movie Maker działał w starszych wersjach Windows, Edytor wideo był częścią aplikacji Zdjęcia w Windows 10, a Clipchamp to obecny edytor Microsoftu w Windows 11.",
+    "keyNote": "Etap rejonowy I 2023, zad. 15 (1 pkt). Klucz wskazuje odpowiedź A (każda wymieniona obok)."
+  },
+  "rej23_18": {
+    "hint1": "Policz osobno dwie wielkości z rysunku: ile jednakowych trójkątów tworzy całą figurę (A) oraz ile boków ma pojedynczy trójkąt (B).",
+    "hint2": "Kąt obrotu C to kąt zewnętrzny trójkąta równobocznego (suma trzech obrotów w wewnętrznej pętli zamyka figurę i daje pełny kąt 360 stopni).",
+    "keyNote": "Etap rejonowy I 2023, zad. 18 (2 pkt: 1 pkt za A=2 i B=3 oraz 1 pkt za C=120).",
+    "acceptedExtra": [
+      "A=2, B=3, C=120",
+      "A=2 B=3 C=120",
+      "2; 3; 120"
+    ]
+  },
+  "rej23_20_5g": {
+    "hint1": "Ułóż chronologicznie skróty standardów sieci komórkowej: od trzeciej generacji (HSPA+/H+), przez czwartą (LTE), aż do piątej generacji.",
+    "hint2": "Nazwa tej technologii zaczyna się od cyfry oznaczającej piątą generację (5) i litery G (Generation).",
+    "keyNote": "Etap rejonowy I 2023, zad. 20 (1 pkt). Klucz wskazuje odpowiedź C (5G). Użyto bezpiecznego ID rej23_20_5g, bo rej23_20 zajmuje zad. 19."
+  },
+  "fin23_2_alfa": {
+    "hint1": "Przypomnij sobie różnicę między formatami rastrowymi: jeden z nich powstał dla sieci Web jako bezstratny następca GIF z obsługą przezroczystego tła.",
+    "hint2": "Spójrz też na ikonkę pierwszego formatu w menu Painta: za kwiatkiem widać szaro-białą szachownicę symbolizującą przezroczystość.",
+    "keyNote": "Finał wojewódzki III 2023, test zad. 2 (1 pkt). Klucz wskazuje format PNG."
+  },
+  "fin23_4_porty": {
+    "hint1": "Rozpoznaj najbardziej charakterystyczne złącza na panelu: potrójny blok kolorowych gniazd okrągłych po prawej służy do dźwięku, a wysokie gniazdo z zatrzaskiem nr 5 to sieć.",
+    "hint2": "Płaskie prostokątne gniazda USB oznaczone numerem 4 obsługują urządzenia peryferyjne takie jak drukarka, a porty 2 (niebieski) i 3 (biały) przesyłają obraz.",
+    "keyNote": "Finał wojewódzki III 2023, test zad. 4 (2 pkt). Klucz: 1=klawiatura/mysz, 2 lub 3=monitor/projektor, 4=drukarka, 5=sieć, 6=głośniki i mikrofon."
+  },
+  "fin23_9": {
+    "hint1": "Pamiętaj o zasadzie z treści: z każdego iloczynu cyfry i wagi bierzesz do sumy wyłącznie cyfrę jedności, a 10. cyfra (przedostatnia) decyduje o płci.",
+    "hint2": "W drugim numerze PESEL sprawdź sumę dziewięciu znanych składników (44) i dobierz dziewiątą cyfrę (o wadze 1) tak, aby 10 minus cyfra jedności sumy dało 3.",
+    "keyNote": "Finał wojewódzki III 2023, test zad. 9 (2 pkt). Klucz: (1) 1 M, (2) 3 K.",
+    "acceptedExtra": [
+      "1M, 3K",
+      "1M 3K",
+      "1 m, 3 k"
+    ]
+  },
+  "fin23_12": {
+    "hint1": "Pierwszy blok wejścia ma wczytać początkowego kandydata na maksimum, aby później w pętli porównywać z nim kolejne i - 1 liczb.",
+    "hint2": "Sprawdź przykład dla i = 5: po wczytaniu pierwszej liczby z pięciu pozostają jeszcze 4 przejścia pętli, więc licznik i zatrzymuje się w momencie osiągnięcia 1.",
+    "keyNote": "Finał wojewódzki III 2023, test zad. 12 (3 pkt). Klucz: Wprowadź m, i == 1, x > m (lub x >= m).",
+    "acceptedExtra": [
+      "Wprowadź m, 1, >",
+      "Wprowadź m, 1, >="
+    ]
+  },
+  "ark_szkolny24_4": {
+    "hint1": "Zauważ, że wszystkie komórki przechowują tę samą wartość 0,25, a zmienia się wyłącznie sposób jej wyświetlania.",
+    "hint2": "Rozpoznaj po kolei: zapis z ukośnikiem (1/4), zapis ze znakiem % oraz zapis godzinowy odpowiadający ćwiartce doby.",
+    "keyNote": "Etap szkolny XI 2024, zad. 4 (2 pkt za połączenie A4, A5, A6 z formatami). W Excelu 0,25 doby to dokładnie 6 godzin (06:00:00)."
+  },
+  "ark_szkolny24_11": {
+    "hint1": "Zwróć uwagę na charakterystyczne symbole: zieloną kwadratową twarz oraz koło z mechanizmem korbowym.",
+    "hint2": "Pierwsza ikona z przeplatającą się pętlą należy do twórców modelu GPT, środkowy zielony pikselowy motyw to gra o otwartym świecie, a ostatnia to platforma z grami.",
+    "keyNote": "Etap szkolny XI 2024, zad. 11 (2 pkt za połączenie trzech ikon z ich opisami)."
+  },
+  "ark_szkolny24_12": {
+    "hint1": "Przypomnij sobie rok oficjalnej premiery systemu Windows 11 i porównaj go z datą tego arkusza (listopad 2024 r.).",
+    "hint2": "Windows 11 zadebiutował jesienią 2021 roku, więc od tamtej daty do listopada 2024 roku minęły dokładnie trzy lata.",
+    "keyNote": "Etap szkolny XI 2024, zad. 12 (1 pkt). Premiera Windows 11 odbyła się 5 października 2021 r., co w listopadzie 2024 r. dawało odpowiedź B (3 lata temu)."
+  },
+  "ark_rejonowy24_4": {
+    "hint1": "Przyjrzyj się uważnie literze oraz kopercie widocznej na niebieskiej ikonie z arkusza.",
+    "hint2": "Ikona Microsoft OneNote ma fioletowy kolor i literę N, natomiast pokazany znak z literą O i kopertą należy do innego programu pakietu Microsoft.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 4, 1 pkt): poprawna odpowiedź B. Niebieska ikona z literą O należy do programu Microsoft Outlook, a nie OneNote."
+  },
+  "ark_rejonowy24_12_a": {
+    "hint1": "Podziel kąt pełny (360 stopni) przez wprowadzony kąt obrotu, aby ustalić, po ilu odcinkach kierunek duszka robi pełne okrążenie.",
+    "hint2": "Obrót o 60° daje sześć boków na obieg (sześciokątna spirala), 90° daje cztery boki (kąty proste), a 120° daje trzy boki (spirala trójkątna).",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 12 cz. 1, 2 pkt za 3 dopasowania): 60° -> spirala sześciokątna (I), 90° -> spirala prostokątna (III), 120° -> spirala trójkątna (II)."
+  },
+  "ark_rejonowy24_12_b": {
+    "hint1": "Zwróć uwagę na kolejność bloków w pętli: najpierw duszek przesuwa się o aktualną wartość zmiennej długość, a dopiero potem zwiększa ją o 10.",
+    "hint2": "Kolejne 12 odcinków ma długości 10, 20, 30, ..., 120 kroków. Dodaj pierwszy z ostatnim (10 + 120) i pomnóż przez połowę liczby składników.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 12 cz. 2, 1 pkt): 780 kroków.",
+    "acceptedExtra": [
+      "780 krokow"
+    ]
+  },
+  "ark_rejonowy24_13_a": {
+    "hint1": "Sprawdź urządzenia U położone bezpośrednio przy krawędziach kwadratów K sąsiadujących z przełącznikiem P.",
+    "hint2": "Najbliżej przełącznika P leżą cztery urządzenia oddalone od niego dokładnie o jeden bok kwadratu K.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 13 cz. 1, 1 pkt z 3 pkt): najkrótszy kabel ma długość 3 metry.",
+    "acceptedExtra": [
+      "3m"
+    ]
+  },
+  "ark_rejonowy24_13_b": {
+    "hint1": "Porównaj trasę do skrajnych narożnych urządzeń U idącą po krawędziach prostokąta z trasą wykorzystującą przeciwprostokątną trójkąta T.",
+    "hint2": "Z przełącznika P do skrajnego rogu najpierw przechodzisz bok kwadratu K (3 m), a potem zamiast dwóch przyprostokątnych (3 + 4 = 7 m) idziesz skrótem po przeciwprostokątnej (5 m).",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 13 cz. 2, 1 pkt z 3 pkt): najdłuższy kabel ma długość 8 metrów.",
+    "acceptedExtra": [
+      "8m",
+      "8 metrow"
+    ]
+  },
+  "ark_rejonowy24_13_c": {
+    "hint1": "Pogrupuj 14 urządzeń według odległości od P: 4 najbliższe, 4 narożniki kwadratów K, 2 środkowe po bokach oraz 4 skrajne narożniki sali.",
+    "hint2": "Policz sumę długości: 4 × 3 m (najbliższe) + 4 × 6 m (narożniki K) + 2 × 7 m (środkowe na bokach) + 4 × 8 m (narożne na skrajach).",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 13 cz. 3, 1 pkt z 3 pkt): D (80-100 metrów; dokładna suma to 82 m)."
+  },
+  "ark_rejonowy24_17": {
+    "hint1": "Zwróć uwagę na czarną ikonę z nutą pośrodku oraz fioletowo-różową dymkową ikonę z piorunem po prawej stronie.",
+    "hint2": "Pierwsza po lewej to aparat fotograficzny, druga to biała litera f, trzecia to nuta muzyczna, czwarta to dymek z błyskawicą, a piąta to zielona słuchawka.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 17, 1 pkt): od lewej Instagram, Facebook, TikTok, Messenger, WhatsApp."
+  },
+  "ark_rejonowy24_21": {
+    "hint1": "Porównaj wielkość liter nagłówka „Rejonowe Komisje Konkursowe:” (znacznik h2) z wielkością liter pozycji listy poniżej oraz sprawdź, czy lista ma kropki czy numery.",
+    "hint2": "Pozycje listy są mniejsze od nagłówka h2 (większy numer poziomu nagłówka oznacza mniejszą czcionkę), a liczby 1-6 oznaczają listę uporządkowaną.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 21, 2 pkt - po 1 pkt za każdy znacznik): <h3> oraz <ol>."
+  },
+  "ark_rejonowy24_24": {
+    "hint1": "Zwróć uwagę na nazwy widoczne na opakowaniach (Core i9 oraz Ryzen 9) i mały kwadratowy układ widoczny przez okienko prawego pudełka.",
+    "hint2": "Serie Intel Core oraz AMD Ryzen to najpopularniejsze rodziny głównych układów obliczeniowych komputerów stacjonarnych.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2024, zad. 24, 1 pkt): B (procesorami)."
+  },
+  "ark_final24_3": {
+    "hint1": "Sprawdź uważnie nie tylko liczbę w kolumnie „Rozmiar”, ale także jednostkę (KB, MB czy GB).",
+    "hint2": "Program o rozmiarze przekraczającym 1 GB (ponad 1000 MB) zajmuje więcej miejsca niż pozycje mające 971 MB, 818 MB czy 746 MB.",
+    "keyNote": "Oficjalny klucz (Finał III 2024, zad. 3, 1 pkt): GIMP 2.10.32-1 (rozmiar 1,19 GB)."
+  },
+  "ark_final24_8_c": {
+    "hint1": "Zwróć uwagę na długość każdego wyrazu w kratkach krzyżówki oraz na litery z pionowego hasła KONKURS, przez które muszą przechodzić wyrazy.",
+    "hint2": "Liczba kratek i litery hasła narzucają dokładnie: 4-literowe pojęcie B z drugą literą O, 5-literową firmę C z drugą literą N, 4-literowy model D kończący się na K oraz 4-literową jednostkę F z trzecią literą R.",
+    "keyNote": "Oficjalny klucz (Finał III 2024, zad. 8, 4 pkt za 7 haseł): A. NETYKIETA, B. FOMO, C. INTEL, D. CMYK, E. BACKUP, F. HERC, G. RASTROWA."
+  },
+  "ark_rejonowy24xii_1_u": {
+    "hint1": "Zastanów się, czy standardowy plik PDF działa jak dynamiczny pokaz slajdów, czy utrwala nieruchomy wygląd kolejnych stron.",
+    "hint2": "Zwykły eksport do PDF zamienia każdy slajd w statyczną stronę, więc efekty ruchu i przejść nie są zachowywane.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 1 cz. 1, 1 pkt z 2 pkt): odpowiedź A."
+  },
+  "ark_rejonowy24xii_2": {
+    "hint1": "Sprawdź dokładnie każdy szczegół wyglądu tekstu na białej kartce: pochylenie liter, położenie małych cyfr oraz linię przechodzącą przez jeden z wyrazów.",
+    "hint2": "Cały zapis jest pochylony (kursywa), cyfry 1 i 2 występują raz u dołu, raz u góry symbolu x, a wyraz „nie” został przekreślony poziomą kreską.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 2, 1 pkt): zakreślone przyciski to Kursywa (I), Przekreślenie (abc), Indeks dolny (x₂) oraz Indeks górny (x²)."
+  },
+  "ark_rejonowy24xii_4_a": {
+    "hint1": "Funkcje LEWY(tekst) i PRAWY(tekst) bez drugiego argumentu zwracają odpowiednio pierwszy oraz ostatni znak tekstu.",
+    "hint2": "W komórce A2 znajduje się napis „MA”: porównaj pierwszą literę (M) z ostatnią literą (A) i sprawdź drugą gałąź funkcji JEŻELI.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 4 cz. 1, 1 pkt z 2 pkt): komórka B2 = 0."
+  },
+  "ark_rejonowy24xii_4_b": {
+    "hint1": "Porównaj pierwszą i ostatnią literę wyrazu wpisanego w komórce A3.",
+    "hint2": "Wyraz „ALA” zaczyna się i kończy literą A, więc warunek równości funkcji LEWY i PRAWY jest spełniony.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 4 cz. 2, 1 pkt z 2 pkt): komórka B3 = 1."
+  },
+  "ark_rejonowy24xii_7_u": {
+    "hint1": "Sprawdź poprawne brzmienie polskiej ustawy o własności intelektualnej z 1994 r. oraz skrót europejskiego rozporządzenia o ochronie danych.",
+    "hint2": "Druga litera słowa poziomego u góry to U (z UDW), szósta litera w środku krzyżuje się z czwartą literą pionowego skrótu o ochronie danych osobowych.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 7, 2 pkt za 4 hasła): AUTORSKIM, WINDOWS, RODO, UDW."
+  },
+  "ark_rejonowy24xii_16": {
+    "hint1": "Zwróć uwagę na kolejność charakterystycznych kształtów: gwiazdka AI na początku, ozdobny znak &amp;, aparat fotograficzny, kamera wideo, uśmiechnięty duszek na kółkach i biret akademicki na końcu.",
+    "hint2": "Pierwsza po lewej to gwiazdka czatu AI, trzecia przypomina obiektyw aparatu, czwarta to kamera do wideorozmów, piąta to nawigacja drogowa, a szósta symbolizuje wyszukiwarkę naukową.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 16, 2 pkt): od lewej Gemini, Arts & Culture, Lens, Meet, Waze, Scholar."
+  },
+  "ark_rejonowy24xii_17_u": {
+    "hint1": "Sprawdź osobno każde zdanie: czym różni się fotografia rastrowa od grafiki wektorowej oraz czy światłowód korzysta z przewodu.",
+    "hint2": "Duplex i definicja fake news są prawdziwe; natomiast zdjęcia smartfonów to grafika rastrowa, światłowód jest kablem, a silne hasło powinno być długie i złożone.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy XII 2024, zad. 17, 3 pkt za A-F): A. P, B. P, C. F, D. F, E. F (zdanie F znajduje się w osobnym pytaniu)."
+  },
+  "ark_final25_2_u": {
+    "hint1": "Przyjrzyj się pierwszemu oznaczeniu 5G ze strzałkami transmisji oraz wachlarzowi fal radiowych pośrodku.",
+    "hint2": "Ikona 5G oznacza transmisję danych przez sieć komórkową, łuki ułożone w wachlarz oznaczają Wi-Fi, a koncentryczne okręgi na końcu symbolizują udostępnianie internetu.",
+    "keyNote": "Oficjalny klucz (Finał I 2025, zad. 2, 2 pkt): kolejno B, A, C."
+  },
+  "ark_final25_5_u": {
+    "hint1": "Pętla ma wykonywać kolejne przekształcenia tak długo, aż zmienna C osiągnie wartość końcową równą 1.",
+    "hint2": "Skoro zaczynamy od C &gt; 1 i zatrzymujemy się dokładnie przy C = 1, pętla musi trwać dopóki C jest różne od 1 (albo większe od 1).",
+    "keyNote": "Oficjalny klucz (Finał I 2025, zad. 5, 1 pkt z 4 pkt za warunek pętli): while C != 1 lub while C > 1."
+  },
+  "ark_szkolny25_3": {
+    "hint1": "Jedna z czterech nazw na liście jest podchwytliwa, ponieważ Microsoft nigdy nie wydał systemu o tym numerze.",
+    "hint2": "Po wersji Windows 8.1 firma Microsoft przeszła od razu do numeru 10 (którego wsparcie zakończono 14 października 2025 r.).",
+    "keyNote": "Etap szkolny XI 2025, zad. 3 (1 pkt). Microsoft pominął numer Windows 9, a wsparcie Windows 10 zakończyło się 14 października 2025 r."
+  },
+  "ark_szkolny25_8": {
+    "hint1": "Odróżnij funkcję samej aplikacji do wiadomości (obok pola wpisywania SMS) od funkcji klawiatury ekranowej.",
+    "hint2": "Ikona fali dźwiękowej przy polu wiadomości nagrywa plik głosowy do wysłania, natomiast mikrofon na pasku klawiatury zamienia mowę na wpisane litery.",
+    "keyNote": "Etap szkolny XI 2025, zad. 8 (1 pkt). Górna ikona fali w aplikacji Wiadomości służy do nagrania głosówki (A), a dolny mikrofon klawiatury do dyktowania tekstu (B)."
+  },
+  "ark_szkolny25_14_u": {
+    "hint1": "Policz, jaką wartość ma zmienna licznik po pierwszym, drugim i dziesiątym wczytaniu liczby.",
+    "hint2": "Startując od zera i zwiększając licznik o 1 po każdej z 10 liczb, po ostatniej liczbie osiągnie on wartość równą liczbie wszystkich danych.",
+    "keyNote": "Etap szkolny XI 2025, zad. 14 cz. A (1 pkt za warunek licznik == 10, osobny punkt za iloczyn = 1)."
+  },
+  "ark_rejonowy26_8_d": {
+    "hint1": "Oddziel skróty opisujące składniki koloru (na ekranie oraz w druku) od jednostek informacji i częstotliwości.",
+    "hint2": "RGB (Red-Green-Blue) oraz CMYK (Cyan-Magenta-Yellow-blacK) opisują kolory; pozostałe dwa słowa oznaczają jednostkę ilości informacji i jednostkę częstotliwości (herc).",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2026, zad. 8 cz. D, 1 pkt z 4 pkt): jednostki miary BIT, HERZ; modele barw CMYK, RGB."
+  },
+  "ark_rejonowy26_18": {
+    "hint1": "Zwróć uwagę na kształt bloków w obrysie: najwyższy element to pętla obejmująca resztę, a wewnątrz niej znajduje się drugi blok obejmujący dwa mniejsze polecenia.",
+    "hint2": "Zewnętrzną pętlą jest blok E (zawsze), wewnątrz niego duszek najpierw się przesuwa (D), potem sprawdza warunek krawędzi (A), a po dotknięciu zmienia zmienną kierunek (C) i ustawia kierunek duszka (B).",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2026, zad. 18, 2 pkt): od góry E, D, A, C, B (klucz dopuszcza również zamianę B z C)."
+  },
+  "ark_rejonowy26_19_u": {
+    "hint1": "Sprawdź nazwę usługi rządowej kojarzonej z podpisem zaufanym oraz angielski znacznik HTML umieszczany w sekcji head.",
+    "hint2": "Znacznik tytułu strony to 5-literowe słowo angielskie, a trzecia litera T krzyżuje się z ośmioliterową nazwą globalnej sieci.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2026, zad. 19, 2 pkt za 4 hasła): PROFIL, TITLE, FOMO, INTERNET."
+  },
+  "ark_rejonowy26_21_u": {
+    "hint1": "Rozwiń angielski skrót CAD i przypomnij sobie, czy archiwa lub dokumenty wysyłane e-mailem można zaszyfrować hasłem.",
+    "hint2": "CAD oznacza projektowanie wspomagane komputerowo (np. rysunki techniczne i modele 3D), natomiast np. plik ZIP lub PDF wysłany jako załącznik można zabezpieczyć hasłem.",
+    "keyNote": "Oficjalny klucz (Etap rejonowy I 2026, zad. 21, 2 pkt za A-D): A. Fałsz, B. Prawda, C. Prawda, D. Prawda."
+  },
+  "ark_final26_2": {
+    "hint1": "Odrzuć zbiór niepisanych zasad grzeczności w sieci oraz akt ustrojowy państwa i sprawdź, która ustawa reguluje ochronę wizerunku.",
+    "hint2": "Przepisy o ochronie wizerunku (art. 81) znajdują się w polskiej ustawie regulującej także prawa twórców utworów.",
+    "keyNote": "Finał II 2026, zad. 2 (1 pkt). Przypis w arkuszu odsyła do Dz.U. 1994 nr 24 poz. 83 (Ustawa o prawie autorskim i prawach pokrewnych)."
+  },
+  "ark_final26_5_d": {
+    "hint1": "Prześledź wyjścia N obu rombów: z rombu II gałąź N kończy algorytm wypisaniem wyniku, natomiast z rombu III gałąź N kieruje do dodania wagi x.",
+    "hint2": "Pętla kończy się, gdy nie ma już cyfr w liczbie (gałąź N z bloku II). Jeśli cyfra z prawej to 0 (gałąź T z III), pomijamy dodawanie do wyniku, a gdy nie jest zerem (gałąź N z III), dodajemy x.",
+    "keyNote": "Finał II 2026, zad. 5 cz. B (1 pkt z 3 pkt za zadanie 5): II = „Czy liczba składa się z cyfr?”, III = „Czy ostatnia cyfra liczby (z prawej strony) to 0?”."
+  },
+  "ark_final26_5_e": {
+    "hint1": "Zobacz, który blok wykonuje się tylko w jednej gałęzi rombu III (dla bitu różnego od zera), a który po zejściu obu gałęzi przed powrotem na początek pętli.",
+    "hint2": "Dodawanie wagi x do wyniku wykonuje się wyłącznie wtedy, gdy ostatnia cyfra wynosi 1 (blok IV na gałęzi N), natomiast obcięcie obsłużonej cyfry (blok I) wykonuje się po każdej iteracji.",
+    "keyNote": "Finał II 2026, zad. 5 cz. C (1 pkt z 3 pkt za zadanie 5): I = „Usuń ostatnią cyfrę z liczby (z prawej strony)”, IV = „wynik = wynik + x”."
+  },
+  "ark_final26_8": {
+    "hint1": "Zastanów się, jak uniwersalnym standardem jest współczesne złącze USB-C w tabletach i laptopach.",
+    "hint2": "Port USB-C w iPadzie obsługuje zasilanie (Power Delivery), przesyłanie obrazu do zewnętrznego ekranu oraz transfer danych z pamięci masowych USB.",
+    "keyNote": "Finał II 2026, zad. 8 (1 pkt). Przypis w arkuszu odsyła do specyfikacji Apple iPad (USB-C z ładowaniem, obsługą DisplayPort i pamięci zewnętrznych)."
   }
 };
 })();

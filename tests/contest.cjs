@@ -8,8 +8,10 @@ const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-zadania-2024-2026.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-zadania-rozszerzone.js'), 'utf8'), context);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-podpowiedzi.js'), 'utf8'), context);
 const { tasks, stages } = context.window.KURATORYJNY_2024_2026;
+const { tasks: extraTasks, stages: extraStages } = context.window.KURATORYJNY_EXTRA;
 const hintsMap = context.window.KURATORYJNY_HINTS;
 const html = fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-trener.html'), 'utf8');
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -17,13 +19,28 @@ new vm.Script(inline);
 vm.runInNewContext(inline.split('// --- STAN APLIKACJI')[0] + ';window.testBank = BANK;', context);
 const all = context.window.testBank;
 assert.equal(tasks.length, 152);
-assert.equal(all.length, 214);
+assert.equal(extraTasks.length, 165, 'Wymagane dokładnie 165 zadań w KURATORYJNY_EXTRA');
+assert.equal(extraTasks.filter(q => q.stage === 'rejonowy20').length, 32);
+assert.equal(extraTasks.filter(q => q.stage === 'final20').length, 16);
+assert.equal(extraTasks.filter(q => q.stage === 'rejonowy21').length, 26);
+assert.equal(extraTasks.filter(q => q.stage === 'final21').length, 16);
+assert.equal(extraTasks.filter(q => ['rejonowy22', 'final22', 'rejonowy23', 'final23'].includes(q.stage)).length, 23);
+assert.equal(extraTasks.filter(q => q.stage === 'slask26_27').length, 18);
+assert.equal(all.length, 379);
 assert.equal(new Set(all.map(q => q.id)).size, all.length, 'Unikalne ID, także wobec starszej bazy');
-for (const [stage, source] of Object.entries(stages)) {
-  assert.ok(tasks.filter(q => q.stage === stage).length >= 10);
+const allPdfStages = {
+  ...stages,
+  ...Object.fromEntries(Object.entries(extraStages).filter(([, source]) => source && source.file))
+};
+assert.equal(Object.keys(allPdfStages).length, 16, 'Wymagane 16 pomorskich arkuszy PDF (8 historycznych + 8 z 2024-2026)');
+for (const [stage, source] of Object.entries(allPdfStages)) {
+  assert.ok(all.filter(q => q.stage === stage).length >= 10, `Zbyt mało zadań dla etapu ${stage}`);
   const pdf = fs.readFileSync(path.join(root, 'konkursy/arkusze', source.file));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 }
+assert.equal(extraStages.slask26_27?.file, undefined, 'slask26_27 nie może mieć lokalnego pliku PDF');
+assert.ok(extraStages.slask26_27?.sourceNote, 'slask26_27 musi mieć sourceNote');
+const legacyNoteIds = new Set(['rej22_10', 'rej22_15', 'rej22_21', 'rej23_10', 'rej23_11', 'rej23_13']);
 for (const q of tasks) {
   assert.ok(q.hint && q.explain && q.source.page >= 2);
   assert.ok(['bin','algo','excel','hw','app','logic'].includes(q.cat));
@@ -33,9 +50,32 @@ for (const q of tasks) {
     assert.equal(new Set(q.options).size, q.options.length, q.id);
   } else assert.ok(q.accepted.length && q.accepted.every(a => a.length));
 }
+for (const q of extraTasks) {
+  assert.ok(q.hint && q.explain, `${q.id}: brak hint lub explain`);
+  assert.ok(['bin','algo','excel','hw','app','logic'].includes(q.cat), `${q.id}: nieznana kategoria`);
+  if (q.stage === 'slask26_27') {
+    assert.equal(q.source, undefined, `${q.id}: etap bez PDF nie może mieć item.source`);
+    assert.ok(typeof q.sourceNote === 'string' && q.sourceNote.includes('WOM Rybnik II st.'), `${q.id}: brak etykiety WOM Rybnik II st.`);
+  } else if (legacyNoteIds.has(q.id)) {
+    assert.ok(typeof q.sourceNote === 'string' && q.sourceNote.length > 0, `${q.id}: brak sourceNote`);
+  } else {
+    assert.equal(q.source?.file, allPdfStages[q.stage]?.file, `${q.id}: błędny source.file`);
+    assert.ok(Number.isInteger(q.source?.page) && q.source.page >= 1 && q.source.page <= 12, `${q.id}: niepoprawna strona PDF`);
+  }
+  if (q.options) {
+    assert.ok(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length, `${q.id}: błędny indeks correct`);
+    assert.equal(new Set(q.options).size, q.options.length, q.id);
+  } else {
+    assert.ok(Array.isArray(q.accepted) && q.accepted.length && q.accepted.every(a => String(a).length > 0), `${q.id}: puste accepted`);
+  }
+  assert.ok(!/\u2014/.test(q.q + q.explain + q.hint + (q.sourceNote || '')), `${q.id}: niedozwolony znak em-dash`);
+}
+for (const reqVisId of ['rej20_8', 'fin20_12', 'rej21_8', 'rej21_9', 'fin21_5', 'rej22_22', 'rej23_10', 'rej23_18', 'fin23_12', 'ark_rejonowy24_12_a', 'ark_rejonowy26_18', 'ark_slask26_27_4', 'rej21_3', 'rej22_21', 'ark_slask26_27_28', 'rej21_4', 'ark_slask26_27_19']) {
+  assert.ok(all.find(q => q.id === reqVisId)?.visual, `${reqVisId}: wymagane pole visual`);
+}
 
-// Walidacja statyczna 2-stopniowych podpowiedzi dla wszystkich 214 zadań
-assert.equal(Object.keys(hintsMap).length, 214, 'Wymagane dokładnie 214 wpisów w KURATORYJNY_HINTS');
+// Walidacja statyczna 2-stopniowych podpowiedzi dla wszystkich 379 zadań
+assert.equal(Object.keys(hintsMap).length, 379, 'Wymagane dokładnie 379 wpisów w KURATORYJNY_HINTS');
 for (const q of all) {
   const h = hintsMap[q.id];
   assert.ok(h, `Brak wpisu podpowiedzi dla ${q.id}`);
@@ -168,7 +208,67 @@ assert.equal(distances.filter(d=>d===64).length,4);
 expected('rejonowy26_14_a', (45).toString(2));
 expected('final26_4_a', Math.floor(0xFE/0xD).toString(2));
 expected('final26_4_b', (0xCB%0xA).toString(2));
-console.log(`Dane: 152 nowe zadania, 8 PDF-ów, 214 unikalnych ID, ${visualTasks.length} zadań z visual; obliczenia poprawne.`);
+// Walidacja matematyczna nowych zadań (rejonowy21, 2022-2023, slask26_27)
+const extraById = id => extraTasks.find(q => q.id === id);
+assert.equal((210).toString(2), '11010010');
+assert.equal(105 % 2, 1);
+assert.ok(extraById('rej21_7').accepted.includes('2, 0, 1'));
+assert.equal(Math.min(98765 % 100, Math.floor(4321 / 100), 0b1000001, 0b1111111), 43);
+assert.equal(Math.max(98765 % 100, Math.floor(4321 / 100), 0b1000001, 0b1111111), 127);
+assert.equal(31 * 32 / 2, 496);
+assert.equal(String(365 * 366 / 2).length, 5);
+assert.ok(extraById('rej21_16').accepted.includes('496, 5-cyfrowa'));
+assert.deepEqual([1 % 2, 4 % 4, 9 % 8], [1, 0, 1]);
+assert.ok(extraById('rej23_10').accepted.includes('1, 0, 1, x mod y'));
+assert.equal((0b10110110).toString(16).toUpperCase(), 'B6');
+assert.equal((0b10111 + 1).toString(2), '11000');
+assert.ok(extraById('ark_slask26_27_2').accepted.includes('11000'));
+{
+  let v = 13; const seq = [];
+  for (let i = 0; i < 3; i++) { v = (v % 2 === 0) ? (v / 2) : (v + 1); seq.push(v); }
+  assert.deepEqual(seq, [14, 7, 8]);
+  assert.ok(extraById('ark_slask26_27_4').accepted.includes('14, 7, 8'));
+}
+{
+  let a = 84, b = 36, subOps = 0;
+  while (a !== b) { if (a > b) a -= b; else b -= a; subOps++; }
+  let x = 84, y = 36, modOps = 0;
+  while (y !== 0) { const r = x % y; x = y; y = r; modOps++; }
+  assert.equal(`${subOps}, ${modOps}, ${a}`, '4, 2, 12');
+  assert.ok(extraById('ark_slask26_27_33').accepted.includes('4, 2, 12'));
+}
+{
+  const arr = [3,7,11,15,19,23,27,31,35,39,43,47,51,55,59];
+  let l = 1, r = 15; const comps = [];
+  while (l <= r) {
+    const mid = Math.floor((l + r) / 2);
+    const val = arr[mid - 1];
+    comps.push(val);
+    if (val === 43) break;
+    if (val < 43) l = mid + 1; else r = mid - 1;
+  }
+  assert.equal(comps.join(', '), '31, 47, 39, 43');
+  assert.ok(extraById('ark_slask26_27_35').accepted.includes('31, 47, 39, 43'));
+}
+// Walidacja matematyczna uzupełnień 2020-2026
+assert.equal(8 * (3 * 8 + 1) / 2, 100);
+assert.ok(extraById('rej20_16').accepted.includes('100'));
+assert.equal(parseInt('11011', 2), 27);
+assert.ok(extraById('fin20_6_a').accepted.includes('27'));
+assert.equal(parseInt('38', 16).toString(8), '70');
+assert.ok(extraById('fin20_6_b').accepted.includes('70'));
+{
+  const macBits = '7A5E77F0481E'.split('').map(ch => parseInt(ch, 16).toString(2).padStart(4, '0')).join('');
+  assert.equal([...macBits].filter(c => c === '1').length, 26);
+  assert.ok(extraById('fin21_5').accepted.includes('26'));
+}
+assert.ok(extraById('rej23_18').accepted.includes('2, 3, 120'));
+assert.ok(extraById('fin23_9').accepted.includes('1, M, 3, K'));
+assert.equal((40 - 1) * 20, 780);
+assert.ok(extraById('ark_rejonowy24_12_b').accepted.includes('780'));
+assert.ok(extraById('ark_rejonowy24_13_a').accepted.includes('3'));
+assert.ok(extraById('ark_rejonowy24_13_b').accepted.includes('8'));
+console.log(`Dane: 152 + ${extraTasks.length} nowych zadań, ${Object.keys(allPdfStages).length} PDF-ów, ${all.length} unikalnych ID, ${visualTasks.length} zadań z visual; obliczenia poprawne.`);
 
 async function resolveBaseUrl() {
   if (process.env.BASE_URL) {
@@ -239,7 +339,8 @@ function resolveBrowserExe() {
     assert.equal(await page.locator('#scratchpad-text').inputValue(),'','Brudnopis nie może być widoczny przed decyzją ucznia');
     assert.equal(await page.locator('#stat-pts').textContent(),'0');
     await page.locator('#btn-session-resume').click();
-    assert.equal(await page.locator('#bank-list .question-card').count(),214);
+    assert.equal(await page.locator('#bank-list .question-card').count(),379);
+    assert.equal(await page.locator('a[href*="arkusze/undefined"]').count(), 0, 'Brak uszkodzonych linków arkusze/undefined');
     assert.equal(await page.locator('#stat-pts').textContent(),'7');
     assert.equal(await page.locator('#scratchpad-text').inputValue(),'Mój wcześniejszy brudnopis');
     // Przełącznik czytelnej czcionki SPE (theme.js) oraz poprawność naprawionych zadań HTML
@@ -247,15 +348,21 @@ function resolveBrowserExe() {
     assert.equal(await page.locator('[data-qid="rej23_9"] img').count(),0,'rej23_9 nie może renderować surowego <img>');
     assert.match(await page.locator('[data-qid="rej23_9"]').textContent(),/<link rel="icon"/);
     assert.match(await page.locator('[data-qid="rej23_7"]').textContent(),/1000₂ \+ 12₁₀/);
-    for(const [stage, source] of Object.entries(stages)) {
+    for(const [stage, source] of Object.entries(allPdfStages)) {
       await page.locator(`[data-stage="${stage}"]`).click();
-      assert.equal(await page.locator('#bank-list .question-card').count(),tasks.filter(q=>q.stage===stage).length);
+      const stageCount = all.filter(q => q.stage === stage).length;
+      assert.equal(await page.locator('#bank-list .question-card').count(), stageCount, `Nieprawidłowa liczba kart dla etapu ${stage}`);
       // Na hostingu wystarczy sygnatura i rozmiar; unikamy pobierania kilkunastu MB.
       const response=await page.request.get(base+'/konkursy/arkusze/'+source.file,{headers:{Range:'bytes=0-4'}});
       assert.ok([200,206].includes(response.status()));
       assert.equal((await response.body()).subarray(0,5).toString(),'%PDF-');
       if(response.status()===206) assert.equal(Number(response.headers()['content-range'].split('/')[1]),fs.statSync(path.join(root,'konkursy/arkusze',source.file)).size);
     }
+    await page.locator('[data-stage="slask26_27"]').click();
+    assert.equal(await page.locator('#bank-list .question-card').count(), 18);
+    assert.equal(await page.locator('#bank-list a[href*="arkusze/"]').count(), 0, 'slask26_27 nie może mieć linków do arkusze/');
+    assert.match(await page.locator('[data-qid="ark_slask26_27_1"] .q-source').textContent(), /WOM Rybnik II st\./);
+    await page.locator('[data-stage="final26"]').click();
     await page.locator('[data-cat="bin"]').click();
     assert.equal(await page.locator('#bank-list .question-card').count(),tasks.filter(q=>q.stage==='final26'&&q.cat==='bin').length);
     await page.locator('[data-cat="all"]').click();
@@ -458,6 +565,33 @@ function resolveBrowserExe() {
     await page.reload();
     assert.equal(await page.locator('#stat-solved').textContent(),'153');
     assert.equal(await page.locator('.solved-ok').count(),153);
+    // Weryfikacja wszystkich 40 nowych zadań w przeglądarce
+    const extraPtsSum = extraTasks.reduce((sum, q) => sum + q.pts, 0);
+    const checkExtra = await page.evaluate(({extraTasks,key,hintsMap})=>{
+      const strip = s => String(s || '').replace(/<[^>]+>/g, '');
+      for(const q of extraTasks) {
+        const card=document.querySelector(`[data-qid="${q.id}"]`);
+        const fb=card.querySelector('.feedback-box');
+        const fail=message=>{throw new Error(q.id+': '+message)};
+        const beforePoints=(JSON.parse(localStorage.getItem(key) || '{"points":0}')).points;
+        if(q.options) card.querySelector(`[data-opt="${(q.correct+1)%q.options.length}"]`).click();
+        else {card.querySelector('input').value='błędna odpowiedź';card.querySelector('.btn-check-text').click();}
+        const expectedHint = hintsMap[q.id]?.hint1 || q.hint;
+        if(!strip(fb.innerHTML).includes(strip(expectedHint))) fail('brak właściwej wskazówki 1/2');
+        if(!card.querySelector('.btn-hint-next')) fail('brak przycisku wskazówki 2/2');
+        card.querySelector('.btn-show-explain').click();
+        if(!fb.innerHTML.includes(q.explain)) fail('brak rozwiązania');
+        if(hintsMap[q.id]?.keyNote && !card.querySelector('.key-note')) fail('brak uwagi z klucza (.key-note)');
+        if(JSON.parse(localStorage.getItem(key) || '{"points":0}').points!==beforePoints) fail('punkty za podgląd');
+        if(q.options) card.querySelector(`[data-opt="${q.correct}"]`).click();
+        else {card.querySelector('input').value=q.accepted[0];card.querySelector('.btn-check-text').click();}
+        if(!card.classList.contains('solved-ok')) fail('niezaliczone');
+        if(JSON.parse(localStorage.getItem(key)).points!==beforePoints+q.pts) fail('błąd punktacji');
+      }
+      return JSON.parse(localStorage.getItem(key));
+    },{extraTasks,key,hintsMap});
+    assert.equal(checkExtra.solvedIds.length, 318);
+    assert.equal(checkExtra.points, 159 + extraPtsSum);
     // Wąski ekran i długi wzór Excela nie mogą poszerzać całej strony.
     await page.locator('[data-stage="final26"]').click();
     await page.setViewportSize({width:390,height:844});
@@ -519,16 +653,16 @@ function resolveBrowserExe() {
     await page.goto(base+'/#contest');
     const portalCard = page.locator('a.material-card[href*="kuratoryjny-trener.html"]');
     await portalCard.waitFor();
-    assert.match(await portalCard.textContent(),/214 ćwiczeń/);
+    assert.match(await portalCard.textContent(),/379 ćwiczeń/);
     await portalCard.click();
-    await page.waitForFunction(()=>document.getElementById('bank-description')?.textContent.includes('214 ćwiczeń'));
-    assert.match(await page.locator('#bank-description').textContent(),/214 ćwiczeń/);
+    await page.waitForFunction(()=>document.getElementById('bank-description')?.textContent.includes('379 ćwiczeń'));
+    assert.match(await page.locator('#bank-description').textContent(),/379 ćwiczeń/);
     await page.locator('.back-link').click();
     await portalCard.waitFor();
     assert.deepEqual(pageErrors, [], `Błędy JS (pageerror): ${pageErrors.join(' | ')}`);
     assert.deepEqual(consoleErrors, [], `Błędy konsoli: ${consoleErrors.join(' | ')}`);
     assert.deepEqual(failedRequests, [], `Nieudane żądania sieciowe: ${failedRequests.join(' | ')}`);
-    console.log(`Przeglądarka: filtry, PDF-y, ${visualIdsToVerify.length} grafik/tabel/SVG, 152 odpowiedzi i wskazówki, punkty, F5, stary postęp, generator, trening, 1366/390 px, dark i SPE — OK.`);
+    console.log(`Przeglądarka: filtry, ${Object.keys(allPdfStages).length} PDF-ów, ${visualIdsToVerify.length} grafik/tabel/SVG, ${152 + extraTasks.length} odpowiedzi i wskazówki, punkty, F5, stary postęp, generator, trening, 1366/390 px, dark i SPE — OK.`);
   } finally {
     await browser.close();
     if (server) await server.close();

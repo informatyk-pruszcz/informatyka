@@ -70,8 +70,8 @@ const KURATORYJNY_TRENER = {
   id: 'konkurs-kuratoryjny-trener', type: 'contest', grades: [6, 7, 8],
   title: 'Trener i Generator Zadań — Kuratoryjny Konkurs Informatyczny (Klasy 6–8)', section: 'Konkursy',
   tags: ['konkurs kuratoryjny', 'generator zadań', 'algorytmy', 'Excel', 'Python', 'systemy liczbowe'],
-  summary: '214 ćwiczeń na podstawie 13 arkuszy, w tym 152 nowe z lat 2024–2026. Wskazówki, rozwiązania, źródłowe PDF-y, 8 generatorów i trening na czas z brudnopisem.',
-  body: '<p>Interaktywne centrum przygotowawcze do Kuratoryjnego Konkursu Informatycznego dla klas 6–8: 214 ćwiczeń na podstawie 13 arkuszy. Nowe zestawy z lat 2024–2026 zawierają wskazówki, rozwiązania krok po kroku i odsyłacze do oryginalnych PDF-ów. Dostępne są też 8 generatorów, trening na czas (20 lub 60 minut) i brudnopis. Punkty w trenerze służą nauce i nie zastępują oficjalnego klucza.</p><p><a class="btn primary" href="./konkursy/kuratoryjny-trener.html">Uruchom Trener i Generator Zadań Konkursowych →</a></p>',
+  summary: '379 ćwiczeń na podstawie 17 arkuszy pomorskich (2020–2026) i rozszerzenia Śląsk II st. Wskazówki, rozwiązania, źródłowe PDF-y, 8 generatorów i trening na czas z brudnopisem.',
+  body: '<p>Interaktywne centrum przygotowawcze do Kuratoryjnego Konkursu Informatycznego dla klas 6–8: 379 ćwiczeń na podstawie arkuszy pomorskich z lat 2020–2026 oraz rozszerzenia Śląsk II st. Zestawy zawierają dwustopniowe wskazówki, rozwiązania krok po kroku i odsyłacze do oryginalnych PDF-ów. Dostępne są też 8 generatorów, trening na czas (20 lub 60 minut) i brudnopis. Punkty w trenerze służą nauce i nie zastępują oficjalnego klucza.</p><p><a class="btn primary" href="./konkursy/kuratoryjny-trener.html">Uruchom Trener i Generator Zadań Konkursowych →</a></p>',
   prep: './konkursy/kuratoryjny-trener.html',
   start: '2026-09-01',
   end: '2027-06-30'

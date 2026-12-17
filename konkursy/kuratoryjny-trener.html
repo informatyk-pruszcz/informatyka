@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
-  <meta name="description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 214 zadań z arkuszy 2021–2026, 8 generatorów, symulator 20/60 min i brudnopis.">
+  <meta name="description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 379 zadań z arkuszy 2020–2027, 8 generatorów, symulator 20/60 min i brudnopis.">
   <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/konkursy/kuratoryjny-trener.html">
   <link rel="preload" as="script" href="kuratoryjny-zadania-2024-2026.js?v=20261112-1">
-  <link rel="preload" as="script" href="kuratoryjny-podpowiedzi.js?v=20261212-1">
+  <link rel="preload" as="script" href="kuratoryjny-zadania-rozszerzone.js?v=20261216-2">
+  <link rel="preload" as="script" href="kuratoryjny-podpowiedzi.js?v=20261216-2">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)">
-  <meta property="og:description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 214 zadań z arkuszy 2021–2026, 8 generatorów, symulator 20/60 min i brudnopis.">
+  <meta property="og:description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 379 zadań z arkuszy 2020–2027, 8 generatorów, symulator 20/60 min i brudnopis.">
   <meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/konkursy/kuratoryjny-trener.html">
   <meta property="og:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <meta property="og:image:alt" content="Uczniowie przy komputerach w szkolnej pracowni informatyki">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)">
-  <meta name="twitter:description" content="214 zadań z arkuszy 2021–2026, 8 generatorów i symulator 20/60 min do Pomorskiego Konkursu Informatycznego (kl. 6–8).">
+  <meta name="twitter:description" content="379 zadań z arkuszy 2020–2027, 8 generatorów i symulator 20/60 min do Pomorskiego Konkursu Informatycznego (kl. 6–8).">
   <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <title>Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)</title>
   <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -342,7 +343,7 @@
     .excel-formula-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-family: 'Consolas', monospace; font-size: 0.84rem; color: #0f172a; }
     .excel-name-box { border: 1px solid #cbd5e1; background: #f8fafc; padding: 3px 8px; border-radius: 4px; font-weight: 700; min-width: 52px; text-align: center; flex-shrink: 0; }
     .excel-fx-label { font-style: italic; font-weight: 700; color: #475569; padding: 0 2px; flex-shrink: 0; }
-    .excel-fx-box { flex: 1; min-width: 0; border: 1px solid #cbd5e1; background: #ffffff; padding: 3px 8px; border-radius: 4px; overflow-x: auto; white-space: nowrap; text-align: left; }
+    .excel-fx-box { flex: 1; min-width: 0; border: 1px solid #cbd5e1; background: #ffffff; padding: 3px 8px; border-radius: 4px; white-space: normal; overflow-wrap: anywhere; text-align: left; }
     .excel-grid { border-collapse: collapse; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.88rem; color: #0f172a; background: #ffffff; margin: 0 auto; min-width: max-content; }
     .excel-grid th, .excel-grid td { border: 1px solid #cbd5e1; padding: 5px 10px; text-align: center; white-space: nowrap; }
     .excel-grid thead th, .excel-grid tbody th { background: #f1f5f9; color: #334155; font-weight: 700; font-size: 0.8rem; }
@@ -894,7 +895,7 @@
     <section class="hero-card">
       <span class="hero-eyebrow">Pomorski Kuratoryjny Konkurs Informatyczny · Klasy 6–8 · Pruszcz Gdański / woj. pomorskie</span>
       <h1>🎯 Pomorski Kuratoryjny Konkurs Informatyczny – Trener i Generator Zadań</h1>
-      <p>Bezpłatne centrum przygotowań do Wojewódzkiego Konkursu z Informatyki (Kuratorium Oświaty w Gdańsku) dla klas 6–8: 214 zadań na podstawie arkuszy szkolnych, rejonowych i finałowych z lat <strong>2021–2026</strong>, 8 generatorów nieskończonych zadań, symulator 20/60 min i brudnopis bez kalkulatora i logowania.</p>
+      <p>Bezpłatne centrum przygotowań do Wojewódzkiego Konkursu z Informatyki (Kuratorium Oświaty w Gdańsku) dla klas 6–8: 379 zadań na podstawie arkuszy szkolnych, rejonowych, finałowych oraz rozszerzenia ze Śląska z lat <strong>2020–2027</strong>, 8 generatorów nieskończonych zadań, symulator 20/60 min i brudnopis bez kalkulatora i logowania.</p>
       <nav class="hero-cross-links" aria-label="Powiązane pracownie praktyczne">
         <span>Poćwicz praktykę:</span>
         <a href="../python-lab/">Pracownia Python (kl. 7–8)</a>
@@ -982,10 +983,13 @@
   </dialog>
 
   <script src="kuratoryjny-zadania-2024-2026.js?v=20261112-1"></script>
-  <script src="kuratoryjny-podpowiedzi.js?v=20261212-1"></script>
+  <script src="kuratoryjny-zadania-rozszerzone.js?v=20261216-2"></script>
+  <script src="kuratoryjny-podpowiedzi.js?v=20261216-2"></script>
   <script>
     const STORAGE_KEY = 'inf_pruszcz_konkurs_kuratoryjny_v1';
     const EXTRA_BANK = window.KURATORYJNY_2024_2026 || { stages: {}, tasks: [] };
+    const EXTENDED_BANK = window.KURATORYJNY_EXTRA || { stages: {}, tasks: [] };
+    const EXTENDED_STAGES = EXTENDED_BANK.stages || {};
 
     const CATEGORIES = {
       all: 'Wszystkie działy',
@@ -999,12 +1003,17 @@
 
     const STAGES = {
       all: 'Wszystkie etapy',
+      ...(EXTENDED_STAGES.rejonowy20 ? { rejonowy20: EXTENDED_STAGES.rejonowy20.label } : {}),
+      ...(EXTENDED_STAGES.final20 ? { final20: EXTENDED_STAGES.final20.label } : {}),
+      ...(EXTENDED_STAGES.rejonowy21 ? { rejonowy21: EXTENDED_STAGES.rejonowy21.label } : {}),
+      ...(EXTENDED_STAGES.final21 ? { final21: EXTENDED_STAGES.final21.label } : {}),
       szkolny: 'Etap szkolny (XI 2021)',
-      rejonowy22: 'Etap rejonowy (I 2022)',
-      final22: 'Finał wojewódzki (III 2022)',
-      rejonowy23: 'Etap rejonowy (I 2023)',
-      final23: 'Finał wojewódzki (III 2023)',
-      ...Object.fromEntries(Object.entries(EXTRA_BANK.stages).map(([id, source]) => [id, source.label]))
+      rejonowy22: EXTENDED_STAGES.rejonowy22?.label || 'Etap rejonowy (I 2022)',
+      final22: EXTENDED_STAGES.final22?.label || 'Finał wojewódzki (III 2022)',
+      rejonowy23: EXTENDED_STAGES.rejonowy23?.label || 'Etap rejonowy (I 2023)',
+      final23: EXTENDED_STAGES.final23?.label || 'Finał wojewódzki (III 2023)',
+      ...Object.fromEntries(Object.entries(EXTRA_BANK.stages).map(([id, source]) => [id, source.label])),
+      ...(EXTENDED_STAGES.slask26_27 ? { slask26_27: EXTENDED_STAGES.slask26_27.label } : {})
     };
 
     const BANK = [
@@ -1778,27 +1787,30 @@
       }
     ];
 
-    BANK.push(...EXTRA_BANK.tasks);
+    BANK.push(...EXTRA_BANK.tasks, ...(EXTENDED_BANK.tasks || []));
 
     const HINTS_MAP = window.KURATORYJNY_HINTS || {};
-    for (const item of BANK) {
-      const h = HINTS_MAP[item.id];
-      if (h) {
-        item.hints = [h.hint1, h.hint2].filter(Boolean);
-        if (h.hint1) item.hint = h.hint1;
-        if (h.keyNote) item.keyNote = h.keyNote;
-        if (Array.isArray(h.acceptedExtra) && Array.isArray(item.accepted)) {
-          const seen = new Set(item.accepted.map(a => String(a).trim().toLowerCase()));
-          for (const extra of h.acceptedExtra) {
-            const key = String(extra).trim().toLowerCase();
-            if (key && !seen.has(key)) {
-              item.accepted.push(String(extra));
-              seen.add(key);
+    function mergeTaskHints(items) {
+      for (const item of items) {
+        const h = HINTS_MAP[item.id];
+        if (h) {
+          item.hints = [h.hint1, h.hint2].filter(Boolean);
+          if (h.hint1) item.hint = h.hint1;
+          if (h.keyNote) item.keyNote = h.keyNote;
+          if (Array.isArray(h.acceptedExtra) && Array.isArray(item.accepted)) {
+            const seen = new Set(item.accepted.map(a => String(a).trim().toLowerCase()));
+            for (const extra of h.acceptedExtra) {
+              const key = String(extra).trim().toLowerCase();
+              if (key && !seen.has(key)) {
+                item.accepted.push(String(extra));
+                seen.add(key);
+              }
             }
           }
         }
       }
     }
+    mergeTaskHints(BANK);
 
     // --- STAN APLIKACJI (LOCALSTORAGE) ---
     const SESSION_KEY = 'inf_pruszcz_konkurs_session_active_v1';
@@ -2385,20 +2397,22 @@
         (state.catFilter === 'all' || item.cat === state.catFilter)
       );
 
+      const pdfCount = Object.keys(STAGES).filter(id => id !== 'all' && ((EXTRA_BANK.stages[id] && EXTRA_BANK.stages[id].file) || (EXTENDED_STAGES[id] && EXTENDED_STAGES[id].file))).length;
+
       let html = `
         <div class="panel">
           <h2>📚 Baza zadań z konkursów kuratoryjnych</h2>
           <p class="panel-sub">Wybierz etap i dział. W nowych zadaniach najpierw spróbuj samodzielnie, potem skorzystaj ze wskazówki. Pełne rozwiązanie możesz odkryć osobnym przyciskiem.</p>
           ${!EXTRA_BANK.tasks.length ? '<p role="alert">Nie udało się wczytać zestawów 2024–2026. Odśwież stronę, aby spróbować ponownie. Starsze zadania są dostępne poniżej.</p>' : `
           <details class="source-library">
-            <summary>Baza: ${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} arkuszy (2021–2026) · Źródła PDF</summary>
-            <p>Kompletna baza adaptacji do samodzielnej nauki z lat <strong>2021–2026</strong> (${Object.keys(STAGES).length - 1} arkuszy, w tym 67 zadań ze schematami blokowymi, blokami Scratch, tabelami i wycinkami z arkuszy). Zadania wieloczęściowe rozbito na krótsze pytania, a wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Dla 8 arkuszy z lat 2024–2026 poniżej dostępne są oryginalne pliki PDF.</p>
+            <summary>Baza: ${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} zestawów (2020–2027) · Źródła PDF</summary>
+            <p>Kompletna baza adaptacji do samodzielnej nauki z lat <strong>2020–2027</strong> (${Object.keys(STAGES).length - 1} zestawów, w tym zadania ze schematami blokowymi, blokami Scratch, tabelami i wycinkami z arkuszy). Zadania wieloczęściowe rozbito na krótsze pytania, a wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Dla ${pdfCount} arkuszy pomorskich (2020–2026) poniżej dostępne są oryginalne pliki PDF.</p>
             <ul>${Object.entries(STAGES).filter(([id]) => id !== 'all').map(([id, label]) => {
               const count = BANK.filter(q => q.stage === id).length;
-              const pdf = EXTRA_BANK.stages[id];
-              return pdf
-                ? `<li><a href="arkusze/${pdf.file}" target="_blank" rel="noopener">${label} — oryginalny PDF</a> · ${count} ćwiczeń</li>`
-                : `<li><strong>${label}</strong> · ${count} ćwiczeń</li>`;
+              const stageMeta = EXTRA_BANK.stages[id] || EXTENDED_STAGES[id];
+              return (stageMeta && stageMeta.file)
+                ? `<li><a href="arkusze/${esc(stageMeta.file)}" target="_blank" rel="noopener">${esc(label)} — oryginalny PDF</a> · ${count} ćwiczeń</li>`
+                : `<li><strong>${esc(label)}</strong>${stageMeta && stageMeta.sourceNote ? ` (${esc(stageMeta.sourceNote)})` : ''} · ${count} ćwiczeń</li>`;
             }).join('')}</ul>
           </details>`}
 
@@ -2444,7 +2458,11 @@
             <span class="q-pill">⭐ ${item.pts} pkt</span>
             ${solved ? '<span class="q-pill stage-gen solved-label">✓ Rozwiązane</span>' : ''}
           </div>
-          ${item.source ? `<p class="q-source">Adaptacja · zadanie ${item.source.number} · strona ${item.source.page} · <a href="arkusze/${item.source.file}#page=${item.source.page}" target="_blank" rel="noopener">Zobacz oryginał (PDF)</a></p>` : ''}
+          ${item.source && item.source.file
+            ? `<p class="q-source">Adaptacja · zadanie ${esc(item.source.number)} · strona ${esc(item.source.page)} · <a href="arkusze/${esc(item.source.file)}#page=${esc(item.source.page)}" target="_blank" rel="noopener">Zobacz oryginał (PDF)</a></p>`
+            : item.sourceNote
+              ? `<p class="q-source">Źródło: ${esc(item.sourceNote)}</p>`
+              : ''}
           <div class="q-title">${item.q.replace(/\n/g, '<br>')}</div>
           ${renderVisual(item.visual)}
           ${item.options ? `
@@ -2712,7 +2730,7 @@
       mainView.innerHTML = `
         <div class="panel">
           <h2>⏱️ Symulator konkursu — trening na czas</h2>
-          <p class="panel-sub">Wylosuj zadania z całej bazy (${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} arkuszy 2021–2026). To trening z dostępnymi podpowiedziami: wybierz <strong>20 lub 60 minut</strong>. Oficjalny czas i punktację sprawdzisz w odpowiednim PDF-ie.</p>
+          <p class="panel-sub">Wylosuj zadania z całej bazy (${BANK.length} ćwiczeń z ${Object.keys(STAGES).length - 1} zestawów 2020–2027). To trening z dostępnymi podpowiedziami: wybierz <strong>20 lub 60 minut</strong>. Oficjalny czas i punktację sprawdzisz w odpowiednim PDF-ie.</p>
 
           <div class="timer-banner">
             <div>
