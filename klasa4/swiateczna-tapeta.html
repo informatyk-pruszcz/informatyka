@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <meta name="description" content="Interaktywna karta pracy dla klasy IV (Dział III: Grafika komputerowa): świąteczna tapeta na pulpit 1280×720 na 3 warstwach, szybka powtórka, symulator warstw i kreator promptu AI.">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa4/swiateczna-tapeta.html">
+  <title>Świąteczna tapeta na pulpit · Podsumowanie działu III · Klasa IV</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../portal-design.css">
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f0;
+      --ink: #111827;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+
+      /* 3 kolory rdzeniowe (zieleń świerkowa, zimowy granat, neutralny papier) + 1 akcent świąteczny */
+      --pine: #166534;
+      --pine-hover: #14532d;
+      --pine-soft: #ecfdf3;
+      --pine-line: #86efac;
+
+      --navy: #1e3a5f;
+      --navy-soft: #eef4fb;
+      --navy-line: #93c5fd;
+
+      --berry: #b91c1c;
+      --berry-soft: #fef2f2;
+      --berry-line: #fca5a5;
+
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0 0 56px;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a[href], button, summary, select, label[for], input[type="checkbox"], input[type="radio"] {
+      cursor: pointer;
+    }
+    button:disabled, input:disabled, select:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    :focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 999;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Górny pasek portalu */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 3px solid var(--pine);
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+    .back-link:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--navy);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--pine-hover);
+      border-color: var(--pine-hover);
+    }
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .btn-navy:hover {
+      background: #152b47;
+      border-color: #152b47;
+    }
+    .btn-danger {
+      background: var(--berry-soft);
+      border-color: var(--berry-line);
+      color: var(--berry);
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+      border-color: var(--berry);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+
+    /* Nagłówek lekcji */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--pine);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+    .hero-meta {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pine);
+      margin: 0 0 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+      line-height: 1.22;
+      color: var(--navy);
+    }
+    .hero-lead {
+      margin: 0 0 18px;
+      color: var(--ink-soft);
+      max-width: 72ch;
+    }
+
+    .student-meta {
+      display: grid;
+      grid-template-columns: minmax(200px, 2fr) minmax(110px, 1fr) minmax(150px, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .field input, .field select {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .progress-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-line);
+    }
+    .progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      overflow: hidden;
+      border: 1px solid var(--pine-line);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pine);
+      transition: width 0.25s ease;
+    }
+    .save-status {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* Szybka nawigacja po sekcjach */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .section-nav a {
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .section-nav a:hover {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+    }
+
+    /* Sekcje merytoryczne */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+    .card h3 {
+      margin: 20px 0 10px;
+      font-size: 1.12rem;
+      color: var(--pine);
+    }
+    .card p { margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Układ 2-kolumnowy: Po co + Cele */
+    .intro-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .intro-split .card { margin-bottom: 0; }
+    .why-list, .goals-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .why-list li, .goals-list li {
+      margin-bottom: 8px;
+    }
+    .tools-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--navy-soft);
+      border: 1px solid var(--navy-line);
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+    }
+
+    /* Listy kroków z checkboxami */
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-soft);
+      background: var(--surface-soft);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .step-item label:hover {
+      border-color: var(--pine);
+    }
+    .step-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--pine);
+    }
+    .step-item.done label {
+      background: var(--pine-soft);
+      border-color: var(--pine-line);
+    }
+    .step-item.done .step-text {
+      color: var(--ink-soft);
+    }
+
+    .callout-3z {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--navy-soft);
+      border: 1px solid var(--navy-line);
+    }
+    .callout-3z strong.callout-title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .callout-3z ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .callout-3z li { margin-bottom: 4px; }
+
+    /* Część I: zadania interaktywne */
+    .quiz-block {
+      padding: 18px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      margin-bottom: 18px;
+    }
+    .quiz-block:last-child { margin-bottom: 0; }
+    .quiz-block h3 { margin-top: 0; }
+
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin: 12px 0;
+    }
+    .match-table th, .match-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .match-table th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+    .match-table select {
+      font: inherit;
+      font-size: 16px;
+      min-height: 44px;
+      min-width: 78px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .match-legend {
+      margin: 10px 0 14px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      list-style: none;
+    }
+    .match-legend li { margin-bottom: 6px; }
+    .match-legend li:last-child { margin-bottom: 0; }
+
+    /* Bank słów (Zadanie 2) */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .word-chip {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .word-chip:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .gap-list {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gap-select {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      margin: 2px 4px;
+    }
+
+    /* Prawda / Fałsz (Zadanie 3) */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .tf-text { flex: 1 1 320px; }
+    .tf-choices {
+      display: inline-flex;
+      gap: 8px;
+    }
+    .tf-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+    .tf-choices input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pine);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok {
+      background: var(--ok-bg);
+      color: #14532d;
+      border: 1px solid var(--pine-line);
+    }
+    .feedback.err {
+      background: var(--err-bg);
+      color: #7f1d1d;
+      border: 1px solid var(--berry-line);
+    }
+
+    /* Symulator tapety 1280x720 na 3 warstwach */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-top: 14px;
+    }
+    .sim-stage-wrap {
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(-45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d1d5db 75%),
+        linear-gradient(-45deg, transparent 75%, #d1d5db 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .sim-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .sim-caption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .layer-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .layer-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .layer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .layer-row.hidden-layer {
+      opacity: 0.6;
+      border-style: dashed;
+    }
+    .layer-eye {
+      min-height: 44px;
+      min-width: 88px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+    .sim-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      min-height: 2.6em;
+    }
+
+    /* Kreator promptu AI */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .prompt-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .prompt-output-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-line);
+      margin: 12px 0;
+    }
+    .prompt-output-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pine);
+      margin-bottom: 4px;
+    }
+    .prompt-preview {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .bonus-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--berry-soft);
+      border: 1px solid var(--berry-line);
+    }
+    .bonus-box h3 {
+      margin: 0 0 10px;
+      color: var(--berry);
+    }
+
+    /* Samoocena i karta nauczyciela */
+    .self-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .self-grid label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-weight: 600;
+    }
+    .self-grid input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pine);
+    }
+
+    details.teacher-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+    details.teacher-card summary {
+      font-weight: 700;
+      color: var(--navy);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.teacher-card ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    details.teacher-card li { margin-bottom: 6px; }
+
+    /* Dialog resetu */
+    dialog.reset-dialog {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      max-width: 460px;
+      width: calc(100vw - 32px);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    dialog.reset-dialog::backdrop {
+      background: rgba(17, 24, 39, 0.55);
+    }
+    dialog.reset-dialog h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+    dialog.reset-dialog .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+      overflow-wrap: anywhere;
+    }
+
+    footer.page-footer {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 16px 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer.page-footer a {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Tryb ciemny */
+    body.dark {
+      --bg: #0e1726;
+      --surface: #162235;
+      --surface-soft: #1d2c44;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --line: #334a6b;
+      --line-soft: #263954;
+
+      --pine: #22c55e;
+      --pine-hover: #16a34a;
+      --pine-soft: #113224;
+      --pine-line: #2e7d52;
+
+      --navy: #93c5fd;
+      --navy-soft: #19304d;
+      --navy-line: #3b6394;
+
+      --berry: #fca5a5;
+      --berry-soft: #3a1820;
+      --berry-line: #991b1b;
+
+      --ok-bg: #113224;
+      --err-bg: #3a1820;
+    }
+    body.dark .btn-primary {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+    body.dark .btn-primary:hover {
+      background: #166534;
+    }
+    body.dark .btn-navy {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    body.dark .btn-navy:hover {
+      background: #1e40af;
+    }
+    body.dark .feedback.ok { color: #dcfce7; }
+    body.dark .feedback.err { color: #fecaca; }
+    body.dark .progress-track { background: #0f291e; }
+    body.dark .word-chip:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    body.dark .skip-link {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    @media (max-width: 850px) {
+      .topbar { position: static; }
+      .intro-split, .sim-layout { grid-template-columns: 1fr; }
+      .student-meta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero, .card { padding: 18px 16px; }
+      .match-table th, .match-table td { padding: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      .topbar, .section-nav, .quiz-actions, .prompt-presets, .layer-panel button, .teacher-card, .skip-link, footer.page-footer {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #000000 !important; padding: 0; font-size: 11pt; }
+      .container { max-width: none; padding: 0; }
+      .hero, .card { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+    }
+  </style>
+  <script defer src="../theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header data-portal-bar class="topbar">
+    <div class="topbar-inner">
+      <a data-portal-return class="back-link" href="../#class/4/task">← Zadania klasy IV</a>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="theme" aria-pressed="false">Ciemny motyw</button>
+        <button type="button" class="btn" id="btn-print">Drukuj A4</button>
+        <button type="button" class="btn btn-danger" id="btn-reset">Nowy uczeń</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main" tabindex="-1">
+    <section class="hero">
+      <p class="hero-meta">Klasa IV · Dział III: Grafika komputerowa · MS Paint / Paint 3D + proste narzędzie AI</p>
+      <h1>Świąteczna tapeta na pulpit: podsumowanie działu III</h1>
+      <p class="hero-lead">Zamiast pobierać gotową tapetę z internetu, zaprojektujesz własną świąteczną tapetę panoramiczną <strong>1280 × 720 pikseli</strong>. Połączysz wszystkie umiejętności z działu III: piksele, kształty, odbicie lustrzane, 3 warstwy oraz prompt dla prostego narzędzia AI.</p>
+
+      <div class="student-meta">
+        <label class="field">Imię i nazwisko
+          <input type="text" id="student-name" maxlength="80" autocomplete="off" placeholder="Wpisz swoje imię">
+        </label>
+        <label class="field">Klasa
+          <input type="text" id="student-class" maxlength="12" value="IV">
+        </label>
+        <label class="field">Data
+          <input type="date" id="student-date">
+        </label>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span>Postęp wykonania karty pracy</span>
+          <span id="progress-label">0 / 20 kroków (0%)</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-bar-role" aria-label="Postęp wykonania kroków" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="save-status" id="save-status" role="status" aria-live="polite">Postęp zapisuje się automatycznie w tej przeglądarce.</p>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="Spis części karty pracy">
+      <a href="#dokowanie">Przygotowanie</a>
+      <a href="#czesc-1">Część I: Powtórka</a>
+      <a href="#symulator">Podgląd 3 warstw</a>
+      <a href="#czesc-2">Część II: Misja Finałowa</a>
+      <a href="#kreator-promptu">Kreator promptu AI</a>
+      <a href="#checkpoint">Punkt Kontrolny</a>
+    </nav>
+
+    <div class="intro-split">
+      <section class="card">
+        <h2>Po co to robisz?</h2>
+        <ol class="why-list">
+          <li><strong>Własna tapeta do szkoły i domu:</strong> gotowy obraz w proporcjach ekranu panoramicznego (<code>1280 × 720</code> pikseli) ustawisz na swoim pulpicie jeszcze przed świętami.</li>
+          <li><strong>Dobre rozmieszczenie na ekranie:</strong> ikony na pulpicie stoją zazwyczaj po <strong>lewej stronie</strong>. Zostawisz tam spokojniejsze tło, a główny obiekt ustawisz po <strong>prawej stronie</strong>.</li>
+          <li><strong>Skuteczny prompt dla AI:</strong> napiszesz krótki opis z dopiskiem o jednolitym białym tle, aby szybko usunąć tło wokół wygenerowanej postaci.</li>
+          <li><strong>Bezpieczne zapisywanie pracy:</strong> zachowasz tapetę i przezroczystą naklejkę na komputerze oraz w szkolnej chmurze.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Po tej lekcji potrafię</h2>
+        <ul class="goals-list">
+          <li>wyjaśnić pojęcia: <strong>piksel</strong>, <strong>rozmiar obrazu</strong>, <strong>warstwa</strong> oraz <strong>prompt</strong>,</li>
+          <li>ustawić dokładny rozmiar obrazu <code>1280 × 720</code> pikseli,</li>
+          <li>używać narzędzi <strong>Ołówek</strong>, <strong>Pędzel</strong> oraz kształtów <strong>Linia</strong> (z klawiszem <strong>Shift</strong>), <strong>Prostokąt</strong>, <strong>Owal</strong> i <strong>Krzywa</strong>,</li>
+          <li>zaznaczać, kopiować, obracać, skalować i odbijać lustrzanie fragmenty rysunku,</li>
+          <li>budować obraz na 3 warstwach i zmieniać ich kolejność,</li>
+          <li>ułożyć prompt dla AI, usunąć tło i zapisać pracę lokalnie oraz w chmurze.</li>
+        </ul>
+        <div class="tools-bar">
+          <strong>Potrzebne narzędzia:</strong> Paint lub Paint 3D (z panelem Warstwy), proste narzędzie AI wskazane przez nauczyciela (lub folder klasowy), Twój folder i szkolna chmura.
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="dokowanie">
+      <h2>Przygotowanie stanowiska (Układ Dwóch Okien)</h2>
+      <p>Wykonaj po kolei poniższe kroki przed rozpoczęciem zadań:</p>
+      <ul class="step-list">
+        <li class="step-item"><label><input type="checkbox" data-step="dock-1"><span class="step-text"><strong>Krok 1:</strong> Ustaw okno przeglądarki z tą kartą pracy na <strong>lewej połowie ekranu</strong>.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="dock-2"><span class="step-text"><strong>Krok 2:</strong> Uruchom program <strong>Paint</strong> (lub <strong>Paint 3D</strong>) i ustaw go na <strong>prawej połowie ekranu</strong>.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="dock-3"><span class="step-text"><strong>Krok 3:</strong> Ustaw <strong>rozmiar obrazu</strong> (lub Kanwy): <strong>1280</strong> pikseli szerokości i <strong>720</strong> pikseli wysokości.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="dock-4"><span class="step-text"><strong>Krok 4:</strong> Otwórz panel <strong>Warstwy</strong> (jeśli Twój program go posiada).</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="dock-5"><span class="step-text"><strong>Krok 5:</strong> Zapisz pusty plik w swoim folderze na komputerze jako <code>tapeta_swiateczna_imie.png</code>.</span></label></li>
+      </ul>
+
+      <aside class="callout-3z">
+        <strong class="callout-title">Zasada 3Z podczas pracy przy komputerze</strong>
+        <ol>
+          <li><strong>Zatrzymaj się i przeczytaj:</strong> wskaż kursorem aktualny krok na stronie i przeczytaj go jeszcze raz.</li>
+          <li><strong>Zrób krok wstecz:</strong> jeśli popełnisz błąd, naciśnij <code>Ctrl + Z</code> (Cofnij) i sprawdź, która warstwa jest zaznaczona.</li>
+          <li><strong>Zapytaj sąsiada:</strong> poproś kolegę lub koleżankę z ławki o podpowiedź słowną. Nie przejmuj cudzej myszki.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="card" id="czesc-1">
+      <h2>Część I: Szybka powtórka przed projektem</h2>
+
+      <div class="quiz-block" id="zadanie-1">
+        <h3>Zadanie 1: Pojęcia i narzędzia (Dopasowanie)</h3>
+        <p>Połącz każde pojęcie (1–5) z jego opisem (A–E). Wybierz jedną literę przy każdym wierszu.</p>
+
+        <ul class="match-legend" aria-label="Opisy liter A do E">
+          <li><strong>A.</strong> Przezroczysta plansza w programie graficznym. Kilka takich plansz ułożonych na sobie tworzy jeden obraz.</li>
+          <li><strong>B.</strong> Pozwala narysować prosty odcinek, a potem wygiąć go myszką w łuk.</li>
+          <li><strong>C.</strong> Najmniejszy kwadracik w jednym kolorze, z którego składa się obraz na ekranie.</li>
+          <li><strong>D.</strong> Szerokość i wysokość rysunku podana w pikselach (na przykład 1280 × 720).</li>
+          <li><strong>E.</strong> Odwraca zaznaczony rysunek jak w lustrze, aby łatwo zrobić drugą równą połowę choinki lub gwiazdy.</li>
+        </ul>
+
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th scope="col">Pojęcie lub narzędzie</th>
+              <th scope="col">Twoja litera (A–E)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><label for="m1"><strong>1. Piksel</strong></label></td>
+              <td>
+                <select id="m1" data-match="C">
+                  <option value="">Wybierz</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="m2"><strong>2. Rozmiar obrazu</strong></label></td>
+              <td>
+                <select id="m2" data-match="D">
+                  <option value="">Wybierz</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="m3"><strong>3. Krzywa</strong></label></td>
+              <td>
+                <select id="m3" data-match="B">
+                  <option value="">Wybierz</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="m4"><strong>4. Odbicie lustrzane</strong></label></td>
+              <td>
+                <select id="m4" data-match="E">
+                  <option value="">Wybierz</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="m5"><strong>5. Warstwa</strong></label></td>
+              <td>
+                <select id="m5" data-match="A">
+                  <option value="">Wybierz</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="check-q1">Sprawdź Zadanie 1</button>
+        </div>
+        <div class="feedback" id="fb-q1" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-block" id="zadanie-2">
+        <h3>Zadanie 2: Prompt dla AI, skróty i zapis (Bank słów)</h3>
+        <p>Uzupełnij zdania wyrazami z Banku słów. Możesz wybrać słowo z listy w zdaniu albo kliknąć przycisk w Banku słów, aby wstawić je w kolejną pustą lukę.</p>
+
+        <div class="word-bank" role="group" aria-label="Bank słów do wstawienia w luki">
+          <button type="button" class="word-chip" data-word="prompt">prompt</button>
+          <button type="button" class="word-chip" data-word="białym">białym</button>
+          <button type="button" class="word-chip" data-word="Ctrl + Z">Ctrl + Z</button>
+          <button type="button" class="word-chip" data-word="przezroczyste">przezroczyste</button>
+          <button type="button" class="word-chip" data-word="chmurze">chmurze</button>
+        </div>
+
+        <ol class="gap-list">
+          <li>
+            Krótki opis tekstowy dla narzędzia sztucznej inteligencji (AI), który mówi, jaki obrazek ma powstać, to
+            <select class="gap-select" id="g1" data-gap="prompt" aria-label="Luka 1">
+              <option value="">Wybierz słowo</option>
+              <option value="prompt">prompt</option>
+              <option value="białym">białym</option>
+              <option value="Ctrl + Z">Ctrl + Z</option>
+              <option value="przezroczyste">przezroczyste</option>
+              <option value="chmurze">chmurze</option>
+            </select>.
+          </li>
+          <li>
+            W opisie dla AI warto dopisać, że obiekt ma stać na jednolitym
+            <select class="gap-select" id="g2" data-gap="białym" aria-label="Luka 2">
+              <option value="">Wybierz słowo</option>
+              <option value="prompt">prompt</option>
+              <option value="białym">białym</option>
+              <option value="Ctrl + Z">Ctrl + Z</option>
+              <option value="przezroczyste">przezroczyste</option>
+              <option value="chmurze">chmurze</option>
+            </select>
+            tle, aby łatwiej usunąć to tło w edytorze grafiki.
+          </li>
+          <li>
+            Gdy pomylisz się podczas rysowania, naciśnij skrót klawiszowy
+            <select class="gap-select" id="g3" data-gap="Ctrl + Z" aria-label="Luka 3">
+              <option value="">Wybierz słowo</option>
+              <option value="prompt">prompt</option>
+              <option value="białym">białym</option>
+              <option value="Ctrl + Z">Ctrl + Z</option>
+              <option value="przezroczyste">przezroczyste</option>
+              <option value="chmurze">chmurze</option>
+            </select>, aby cofnąć ostatnią czynność.
+          </li>
+          <li>
+            Aby tło wokół wklejonej świątecznej postaci pozostało
+            <select class="gap-select" id="g4" data-gap="przezroczyste" aria-label="Luka 4">
+              <option value="">Wybierz słowo</option>
+              <option value="prompt">prompt</option>
+              <option value="białym">białym</option>
+              <option value="Ctrl + Z">Ctrl + Z</option>
+              <option value="przezroczyste">przezroczyste</option>
+              <option value="chmurze">chmurze</option>
+            </select>, zapisz obrazek w formacie <code>.png</code>.
+          </li>
+          <li>
+            Gotową tapetę zapisujesz lokalnie na komputerze oraz w
+            <select class="gap-select" id="g5" data-gap="chmurze" aria-label="Luka 5">
+              <option value="">Wybierz słowo</option>
+              <option value="prompt">prompt</option>
+              <option value="białym">białym</option>
+              <option value="Ctrl + Z">Ctrl + Z</option>
+              <option value="przezroczyste">przezroczyste</option>
+              <option value="chmurze">chmurze</option>
+            </select>, aby otworzyć ją także w domu.
+          </li>
+        </ol>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="check-q2">Sprawdź Zadanie 2</button>
+        </div>
+        <div class="feedback" id="fb-q2" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-block" id="zadanie-3">
+        <h3>Zadanie 3: Prawda czy Fałsz?</h3>
+        <p>Przeczytaj każde zdanie i zaznacz <strong>P</strong> (prawda) albo <strong>F</strong> (fałsz).</p>
+
+        <div class="tf-list">
+          <div class="tf-row" data-tf="P">
+            <span class="tf-text">1. Rozmiar obrazu <code>1280 × 720</code> określa szerokość i wysokość wyrażoną w pikselach.</span>
+            <div class="tf-choices" role="radiogroup" aria-label="Zdanie 1">
+              <label><input type="radio" name="tf1" value="P"> P</label>
+              <label><input type="radio" name="tf1" value="F"> F</label>
+            </div>
+          </div>
+          <div class="tf-row" data-tf="F">
+            <span class="tf-text">2. Opcje <strong>Zapisz</strong> oraz <strong>Zapisz jako</strong> działają tak samo i zawsze tworzą nowy plik.</span>
+            <div class="tf-choices" role="radiogroup" aria-label="Zdanie 2">
+              <label><input type="radio" name="tf2" value="P"> P</label>
+              <label><input type="radio" name="tf2" value="F"> F</label>
+            </div>
+          </div>
+          <div class="tf-row" data-tf="P">
+            <span class="tf-text">3. Warstwa położona wyżej na liście przykrywa elementy z warstwy położonej niżej.</span>
+            <div class="tf-choices" role="radiogroup" aria-label="Zdanie 3">
+              <label><input type="radio" name="tf3" value="P"> P</label>
+              <label><input type="radio" name="tf3" value="F"> F</label>
+            </div>
+          </div>
+          <div class="tf-row" data-tf="F">
+            <span class="tf-text">4. Na tapecie pulpitu główną postać najlepiej ustawić przy lewej krawędzi ekranu, pod ikonami pulpitu.</span>
+            <div class="tf-choices" role="radiogroup" aria-label="Zdanie 4">
+              <label><input type="radio" name="tf4" value="P"> P</label>
+              <label><input type="radio" name="tf4" value="F"> F</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="check-q3">Sprawdź Zadanie 3</button>
+        </div>
+        <div class="feedback" id="fb-q3" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card" id="symulator">
+      <h2>Podgląd kompozycji 1280 × 720 na 3 warstwach</h2>
+      <p>Sprawdź przed rysowaniem, dlaczego lewą stronę zostawiamy spokojną na ikony pulpitu oraz jak działa ukrywanie warstwy tła (kratka przezroczystości dla naklejki <code>.png</code>) i zamiana kolejności warstw.</p>
+
+      <div class="sim-layout">
+        <div>
+          <div class="sim-stage-wrap">
+            <svg class="sim-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Podgląd świątecznej tapety 1280 na 720 z ikonami pulpitu po lewej stronie oraz choinką i bałwanem po prawej stronie">
+              <g id="sim-layer-bg">
+                <rect x="0" y="0" width="640" height="360" fill="#173459"></rect>
+                <rect x="0" y="270" width="640" height="90" fill="#eef6ff"></rect>
+                <line x1="0" y1="270" x2="640" y2="270" stroke="#93c5fd" stroke-width="4"></line>
+                <circle cx="90" cy="70" r="6" fill="#dbeafe"></circle>
+                <circle cx="210" cy="52" r="4" fill="#dbeafe"></circle>
+                <circle cx="310" cy="96" r="5" fill="#dbeafe"></circle>
+                <circle cx="570" cy="60" r="6" fill="#dbeafe"></circle>
+                <rect x="295" y="246" width="38" height="30" rx="3" fill="#b91c1c"></rect>
+                <rect x="311" y="246" width="6" height="30" fill="#fde047"></rect>
+                <rect x="295" y="258" width="38" height="6" fill="#fde047"></rect>
+              </g>
+              <g id="sim-layer-tree">
+                <rect x="404" y="232" width="24" height="44" fill="#78350f"></rect>
+                <polygon points="416,80 342,238 490,238" fill="#166534"></polygon>
+                <polygon points="416,118 358,204 474,204" fill="#15803d"></polygon>
+                <circle cx="394" cy="172" r="7" fill="#dc2626"></circle>
+                <circle cx="438" cy="196" r="7" fill="#facc15"></circle>
+                <circle cx="416" cy="218" r="7" fill="#dc2626"></circle>
+                <rect x="411" y="64" width="10" height="10" fill="#facc15"></rect>
+                <rect x="406" y="69" width="20" height="5" fill="#facc15"></rect>
+              </g>
+              <g id="sim-layer-hero">
+                <circle cx="545" cy="242" r="34" fill="#ffffff" stroke="#1e3a5f" stroke-width="3"></circle>
+                <circle cx="545" cy="192" r="24" fill="#ffffff" stroke="#1e3a5f" stroke-width="3"></circle>
+                <circle cx="538" cy="186" r="3" fill="#111827"></circle>
+                <circle cx="552" cy="186" r="3" fill="#111827"></circle>
+                <polygon points="545,193 564,197 545,200" fill="#ea580c"></polygon>
+                <rect x="524" y="211" width="42" height="9" rx="4" fill="#b91c1c"></rect>
+                <rect x="526" y="154" width="38" height="16" rx="4" fill="#b91c1c"></rect>
+                <text x="372" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#1e3a5f">Wesołych Świąt!</text>
+              </g>
+              <g id="sim-desktop-icons" aria-hidden="true">
+                <rect x="20" y="22" width="110" height="225" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-dasharray="5 4"></rect>
+                <rect x="34" y="38" width="28" height="24" rx="4" fill="#fbbf24"></rect>
+                <rect x="34" y="88" width="28" height="24" rx="4" fill="#93c5fd"></rect>
+                <rect x="34" y="138" width="28" height="24" rx="4" fill="#86efac"></rect>
+                <text x="34" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Strefa ikon</text>
+                <text x="34" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e2e8f0">pulpitu</text>
+              </g>
+            </svg>
+          </div>
+          <p class="sim-caption">Proporcje 16:9 (<code>1280 × 720</code>). Po lewej stronie zostaje miejsce na ikony pulpitu, a choinka i postać stoją po prawej.</p>
+        </div>
+
+        <div class="layer-panel">
+          <h3>Panel warstw (próbny)</h3>
+          <div class="layer-list" id="sim-layer-list">
+            <div class="layer-row" data-layer-row="hero">
+              <span>Warstwa 3: Bohater AI</span>
+              <button type="button" class="btn layer-eye" data-toggle-layer="hero" aria-pressed="true">Oko: wid.</button>
+            </div>
+            <div class="layer-row" data-layer-row="tree">
+              <span>Warstwa 2: Choinka</span>
+              <button type="button" class="btn layer-eye" data-toggle-layer="tree" aria-pressed="true">Oko: wid.</button>
+            </div>
+            <div class="layer-row" data-layer-row="bg">
+              <span>Warstwa 1: Zimowe tło</span>
+              <button type="button" class="btn layer-eye" data-toggle-layer="bg" aria-pressed="true">Oko: wid.</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-navy" id="btn-swap-bg" style="width:100%;">Przenieś tło na górę listy</button>
+          <p class="sim-status" id="sim-status" role="status" aria-live="polite">Tło leży na samym dole: widać choinkę i bohatera.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="czesc-2">
+      <h2>Część II: Misja Finałowa (Świąteczna tapeta na pulpit)</h2>
+      <p>Wykonuj kolejne etapy w programie Paint lub Paint 3D. Po każdym kroku zaznacz pole i zapisz plik skrótem <code>Ctrl + S</code>.</p>
+
+      <h3>Etap A: Warstwa 1 (Zimowe tło i powtarzalne elementy)</h3>
+      <ul class="step-list">
+        <li class="step-item"><label><input type="checkbox" data-step="m-1"><span class="step-text"><strong>Krok 1:</strong> Kliknij <strong>dolną warstwę (Warstwa 1)</strong>. Przytrzymaj klawisz <strong>Shift</strong> i narzędziem <strong>Linia</strong> narysuj poziomą linię śniegu w dolnej części ekranu.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-2"><span class="step-text"><strong>Krok 2:</strong> Użyj kształtu <strong>Prostokąt</strong> (na przykład jako paczki z prezentem lub ramki) oraz <strong>minimum 2 różnych rodzajów i grubości</strong> narzędzia <strong>Pędzel</strong> (na przykład spray do płatków śniegu i zwykły pędzel do zasp). Lewą stronę zostaw spokojną dla ikon pulpitu.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-3"><span class="step-text"><strong>Krok 3:</strong> Narysuj narzędziem <strong>Owal</strong> jedną bombkę lub płatek śniegu. Zaznacz go, skopiuj (<code>Ctrl + C</code>) i wklej (<code>Ctrl + V</code>) <strong>minimum 3 razy</strong> w różnych miejscach. Zmień rozmiar jednego elementu i <strong>obróć</strong> go.</span></label></li>
+      </ul>
+
+      <h3>Etap B: Warstwa 2 (Symetryczna choinka lub ozdoba + pixel art)</h3>
+      <ul class="step-list">
+        <li class="step-item"><label><input type="checkbox" data-step="m-4"><span class="step-text"><strong>Krok 4:</strong> Kliknij przycisk <strong>+</strong> w panelu <strong>Warstwy</strong>, aby dodać <strong>drugą warstwę</strong> powyżej tła.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-5"><span class="step-text"><strong>Krok 5:</strong> Użyj kształtów <strong>Linia</strong> oraz <strong>Krzywa</strong>, aby narysować <strong>lewą połowę</strong> świątecznej choinki (lub dużej bombki) po prawej stronie ekranu.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-6"><span class="step-text"><strong>Krok 6:</strong> Zaznacz narysowaną połówkę (lub zduplikuj warstwę), zastosuj <strong>Odbicie lustrzane w poziomie</strong> i połącz obie połówki w równy, symetryczny rysunek.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-7"><span class="step-text"><strong>Krok 7:</strong> Przybliż widok narzędziem <strong>Lupa</strong> i narzędziem <strong>Ołówek</strong> (w Paint 3D: Pióro pikseli) dorysuj z pojedynczych pikseli mały detal na ozdobie lub gwiazdę na czubku choinki.</span></label></li>
+      </ul>
+
+      <h3 id="kreator-promptu">Etap C: Kreator promptu dla AI i Warstwa 3 (Bohater bez tła)</h3>
+      <p>Ułóż swój prompt (opis dla narzędzia AI). Możesz kliknąć gotowy pomysł startowy albo wpisać własne słowa:</p>
+
+      <div class="prompt-presets" role="group" aria-label="Gotowe pomysły startowe">
+        <button type="button" class="btn" data-preset="uśmiechnięty bałwan|w czerwonym szaliku i czapce|prosty rysunek z wyraźnym konturem">Przykład: Bałwan</button>
+        <button type="button" class="btn" data-preset="wesoły renifer|ze złotym dzwonkiem na szyi|kolorowa ilustracja jak z bajki">Przykład: Renifer</button>
+        <button type="button" class="btn" data-preset="piernikowy ludzik|z białym lukrem i guzikami|prosty rysunek z wyraźnym konturem">Przykład: Piernik</button>
+      </div>
+
+      <div class="prompt-grid">
+        <label class="field">1. Kto lub co?
+          <input type="text" id="p-who" maxlength="60" placeholder="np. uśmiechnięty bałwan">
+        </label>
+        <label class="field">2. Kolor lub dodatek
+          <input type="text" id="p-detail" maxlength="60" placeholder="np. w czerwonym szaliku i czapce">
+        </label>
+        <label class="field">3. Styl obrazka
+          <input type="text" id="p-style" maxlength="60" placeholder="np. prosty rysunek z wyraźnym konturem">
+        </label>
+        <label class="field">4. Tło (stały dopisek)
+          <input type="text" value="na jednolitym białym tle" readonly aria-readonly="true">
+        </label>
+      </div>
+
+      <div class="prompt-output-box">
+        <div class="prompt-output-label">Twój gotowy prompt do skopiowania:</div>
+        <p class="prompt-preview" id="prompt-preview">uśmiechnięty bałwan, w czerwonym szaliku i czapce, prosty rysunek z wyraźnym konturem, na jednolitym białym tle</p>
+      </div>
+
+      <div class="quiz-actions" style="margin-bottom:16px;">
+        <button type="button" class="btn btn-primary" id="btn-copy-prompt">Kopiuj mój prompt</button>
+        <span id="copy-status" role="status" aria-live="polite" style="font-weight:600; color:var(--pine);"></span>
+      </div>
+
+      <ul class="step-list">
+        <li class="step-item"><label><input type="checkbox" data-step="m-8"><span class="step-text"><strong>Krok 8:</strong> Kliknij przycisk <strong>+</strong>, aby utworzyć <strong>trzecią warstwę</strong> na samej górze listy.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-9"><span class="step-text"><strong>Krok 9:</strong> Wklej swój prompt w prostym narzędziu <strong>AI</strong> wskazanym przez nauczyciela (albo zaimportuj gotową grafikę świąteczną z folderu klasowego) i wstaw obrazek na trzecią warstwę.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-10"><span class="step-text"><strong>Krok 10:</strong> Kliknij przycisk <strong>Usuń tło</strong> (ustaw tło wokół postaci jako <strong>przezroczyste</strong>). Dopasuj rozmiar postaci, ustaw ją po <strong>prawej stronie</strong> ekranu obok choinki i dodaj napis: <strong>Wesołych Świąt!</strong></span></label></li>
+      </ul>
+
+      <h3>Wyzwanie na koniec Misji: „Sprawdź, co się stanie, gdy…”</h3>
+      <ul class="step-list">
+        <li class="step-item"><label><input type="checkbox" data-step="m-11"><span class="step-text"><strong>Test kolejności warstw:</strong> Przeciągnij na chwilę <strong>warstwę z tłem</strong> na samą górę listy. Zobacz, co stanie się z choinką i postacią, a potem przeciągnij tło z powrotem na sam dół.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="m-12"><span class="step-text"><strong>Zapisz przezroczystą naklejkę:</strong> Ukryj ikoną <strong>Oka</strong> warstwę z tłem, aby wokół postaci było widać kratkę przezroczystości. Przez <strong>Zapisz jako</strong> zapisz samą postać jako <code>naklejka_swiateczna_imie.png</code>, a potem odkryj warstwę z tłem.</span></label></li>
+      </ul>
+
+      <div class="bonus-box">
+        <h3>Zadanie dodatkowe (Dla chętnych: na ocenę bardzo dobrą i celującą)</h3>
+        <ul class="step-list">
+          <li class="step-item"><label><input type="checkbox" data-step="m-bonus" data-bonus="true"><span class="step-text">Dodaj nową warstwę i narysuj na niej staranny, symetryczny <strong>świąteczny dzwonek lub dużą gwiazdę</strong>, używając wyłącznie kształtów <strong>Linia</strong> oraz <strong>Krzywa</strong> (wykorzystaj klawisz <strong>Shift</strong> i <strong>odbicie lustrzane</strong>).</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="checkpoint">
+      <h2>Punkt Kontrolny: zapis, oddanie pracy i samoocena</h2>
+      <ul class="step-list" style="margin-bottom:16px;">
+        <li class="step-item"><label><input type="checkbox" data-step="chk-1"><span class="step-text"><strong>Zapis lokalny:</strong> zapisałem/zapisałam pracę z widocznym tłem przez <strong>Zapisz jako</strong> pod nazwą <code>tapeta_swiateczna_imie.png</code> w swoim folderze na komputerze.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="chk-2"><span class="step-text"><strong>Kopia w chmurze:</strong> przesłałem/przesłałam pliki <code>tapeta_swiateczna_imie.png</code> oraz <code>naklejka_swiateczna_imie.png</code> do szkolnej chmury.</span></label></li>
+        <li class="step-item"><label><input type="checkbox" data-step="chk-3"><span class="step-text"><strong>Jeden trik na finał:</strong> sprawdziłem/sprawdziłam, że lewa strona tapety jest spokojna dla ikon pulpitu, a plik ma rozmiar <code>1280 × 720</code> pikseli.</span></label></li>
+      </ul>
+
+      <h3>Samoocena ucznia</h3>
+      <p>Zaznacz, jak poszła Ci dzisiejsza praca:</p>
+      <div class="self-grid" role="radiogroup" aria-label="Samoocena ucznia">
+        <label><input type="radio" name="self-eval" value="samodzielnie"> Wykonałem/Wykonałam samodzielnie</label>
+        <label><input type="radio" name="self-eval" value="z-pomoca"> Potrzebowałem/Potrzebowałam małej pomocy</label>
+        <label><input type="radio" name="self-eval" value="pocwicze"> Chcę jeszcze poćwiczyć warstwy</label>
+      </div>
+    </section>
+
+    <details class="teacher-card">
+      <summary>Karta szybkiego sprawdzania dla nauczyciela (15 sekund przy stanowisku)</summary>
+      <ul>
+        <li><strong>Wymiary i kompozycja:</strong> plik <code>tapeta_swiateczna_imie.png</code> ma rozmiar <code>1280 × 720</code> px; lewa strona tła jest spokojna (miejsce na ikony pulpitu), a choinka i postać stoją po prawej.</li>
+        <li><strong>Narzędzia z Działu III:</strong> widoczna pozioma linia śniegu (Shift + Linia), 2 różne pędzle, skopiowane/obrócone elementy (Owal), symetryczna choinka lub ozdoba (Linia + Krzywa + odbicie lustrzane) oraz detal pikselowy (Ołówek/Lupa).</li>
+        <li><strong>Warstwy i AI:</strong> minimum 3 warstwy w odpowiedniej kolejności, usunięte tło wokół postaci, osobny plik <code>naklejka_swiateczna_imie.png</code> z przezroczystością oraz kopia w szkolnej chmurze.</li>
+        <li><strong>Klucz Części I:</strong> Zad. 1: 1-C, 2-D, 3-B, 4-E, 5-A; Zad. 2: prompt, białym, Ctrl + Z, przezroczyste, chmurze; Zad. 3: 1-P, 2-F, 3-P, 4-F.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="page-footer">
+    <span>Informatyka w akcji · Klasa IV · Dział III</span>
+    <a href="../prywatnosc.html">Polityka prywatności i dostępność (SPE)</a>
+  </footer>
+
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Rozpocząć pracę dla nowego ucznia?</h2>
+    <p>Wyczyścisz wpisane imię, zaznaczone kroki, odpowiedzi z Części I oraz tekst z kreatora promptu na tym urządzeniu.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-danger" id="confirm-reset">Wyczyść kartę</button>
+      <button type="button" class="btn" id="cancel-reset">Anuluj</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'inf_pruszcz_k4_swiateczna_tapeta_v1';
+
+      const stepCheckboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-step]'));
+      const requiredSteps = stepCheckboxes.filter(cb => cb.dataset.bonus !== 'true');
+      const matchSelects = Array.from(document.querySelectorAll('select[data-match]'));
+      const gapSelects = Array.from(document.querySelectorAll('select[data-gap]'));
+      const tfRows = Array.from(document.querySelectorAll('.tf-row[data-tf]'));
+
+      const studentName = document.getElementById('student-name');
+      const studentClass = document.getElementById('student-class');
+      const studentDate = document.getElementById('student-date');
+      const pWho = document.getElementById('p-who');
+      const pDetail = document.getElementById('p-detail');
+      const pStyle = document.getElementById('p-style');
+      const promptPreview = document.getElementById('prompt-preview');
+      const copyStatus = document.getElementById('copy-status');
+      const saveStatus = document.getElementById('save-status');
+
+      const progressLabel = document.getElementById('progress-label');
+      const progressFill = document.getElementById('progress-fill');
+      const progressBarRole = document.getElementById('progress-bar-role');
+
+      // Symulator 3 warstw
+      const simState = {
+        visible: { bg: true, tree: true, hero: true },
+        bgOnTop: false
+      };
+      const simSvg = document.querySelector('.sim-svg');
+      const simLayers = {
+        bg: document.getElementById('sim-layer-bg'),
+        tree: document.getElementById('sim-layer-tree'),
+        hero: document.getElementById('sim-layer-hero'),
+        icons: document.getElementById('sim-desktop-icons')
+      };
+      const simStatus = document.getElementById('sim-status');
+      const btnSwapBg = document.getElementById('btn-swap-bg');
+
+      function renderSim() {
+        const order = simState.bgOnTop ? ['tree', 'hero', 'bg'] : ['bg', 'tree', 'hero'];
+        order.forEach(key => {
+          simSvg.insertBefore(simLayers[key], simLayers.icons);
+          simLayers[key].style.display = simState.visible[key] ? '' : 'none';
+        });
+        document.querySelectorAll('[data-toggle-layer]').forEach(btn => {
+          const key = btn.dataset.toggleLayer;
+          const isVis = simState.visible[key];
+          btn.setAttribute('aria-pressed', String(isVis));
+          btn.textContent = isVis ? 'Oko: wid.' : 'Oko: ukryta';
+          const row = btn.closest('.layer-row');
+          if (row) row.classList.toggle('hidden-layer', !isVis);
+        });
+        btnSwapBg.textContent = simState.bgOnTop ? 'Przenieś tło z powrotem na dół' : 'Przenieś tło na górę listy';
+        if (!simState.visible.bg) {
+          simStatus.textContent = 'Warstwa tła jest ukryta: widzisz kratkę przezroczystości (tak zapiszesz naklejkę .png).';
+        } else if (simState.bgOnTop) {
+          simStatus.textContent = 'Tło jest na górze listy, więc przykrywa choinkę i bohatera. Przenieś tło z powrotem na dół.';
+        } else {
+          simStatus.textContent = 'Tło leży na samym dole: widać choinkę i bohatera po prawej stronie.';
+        }
+      }
+
+      document.querySelectorAll('[data-toggle-layer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleLayer;
+          simState.visible[key] = !simState.visible[key];
+          renderSim();
+        });
+      });
+
+      btnSwapBg.addEventListener('click', () => {
+        simState.bgOnTop = !simState.bgOnTop;
+        renderSim();
+      });
+
+      // Kreator promptu AI
+      function buildPromptText() {
+        const who = pWho.value.trim() || 'uśmiechnięty bałwan';
+        const detail = pDetail.value.trim() || 'w czerwonym szaliku i czapce';
+        const style = pStyle.value.trim() || 'prosty rysunek z wyraźnym konturem';
+        return `${who}, ${detail}, ${style}, na jednolitym białym tle`;
+      }
+
+      function updatePromptPreview() {
+        promptPreview.textContent = buildPromptText();
+      }
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [who, detail, style] = btn.dataset.preset.split('|');
+          pWho.value = who;
+          pDetail.value = detail;
+          pStyle.value = style;
+          updatePromptPreview();
+          saveAll();
+          copyStatus.textContent = 'Wstawiono przykład. Możesz go zmienić albo skopiować.';
+        });
+      });
+
+      document.getElementById('btn-copy-prompt').addEventListener('click', async () => {
+        const text = buildPromptText();
+        let ok = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch {}
+        }
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand('copy'); } catch {}
+          ta.remove();
+        }
+        copyStatus.textContent = ok
+          ? 'Skopiowano prompt do schowka. Wklej go w narzędziu AI (Ctrl + V).'
+          : 'Zaznacz tekst w ramce powyżej i skopiuj go skrótem Ctrl + C.';
+      });
+
+      // Bank słów (Zadanie 2)
+      document.querySelectorAll('.word-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const word = btn.dataset.word;
+          const emptyGap = gapSelects.find(s => !s.value) || gapSelects[0];
+          if (emptyGap) {
+            emptyGap.value = word;
+            emptyGap.focus();
+            saveAll();
+          }
+        });
+      });
+
+      // Sprawdzanie Części I
+      function showFeedback(el, ok, text) {
+        el.className = 'feedback show ' + (ok ? 'ok' : 'err');
+        el.textContent = text;
+      }
+
+      document.getElementById('check-q1').addEventListener('click', () => {
+        const fb = document.getElementById('fb-q1');
+        const filled = matchSelects.filter(s => s.value).length;
+        if (filled < matchSelects.length) {
+          showFeedback(fb, false, `Wybierz literę przy wszystkich 5 pojęciach (uzupełniono ${filled} z 5).`);
+          return;
+        }
+        const wrong = matchSelects.filter(s => s.value !== s.dataset.match);
+        if (wrong.length === 0) {
+          showFeedback(fb, true, 'Świetnie! Wszystkie 5 pojęć są połączone poprawnie.');
+        } else {
+          const nums = wrong.map(s => s.id.replace('m', '')).join(', ');
+          showFeedback(fb, false, `Sprawdź jeszcze raz pozycje nr: ${nums}. Zwróć uwagę na słowa kluczowe w opisach A–E.`);
+        }
+        saveAll();
+      });
+
+      document.getElementById('check-q2').addEventListener('click', () => {
+        const fb = document.getElementById('fb-q2');
+        const filled = gapSelects.filter(s => s.value).length;
+        if (filled < gapSelects.length) {
+          showFeedback(fb, false, `Uzupełnij wszystkie 5 luk (wybrano ${filled} z 5).`);
+          return;
+        }
+        const wrong = gapSelects.filter(s => s.value !== s.dataset.gap);
+        if (wrong.length === 0) {
+          showFeedback(fb, true, 'Brawo! Wszystkie 5 luk z Banku słów są poprawne.');
+        } else {
+          const nums = wrong.map(s => s.id.replace('g', '')).join(', ');
+          showFeedback(fb, false, `Popraw zdania nr: ${nums}. Każde słowo z Banku słów pasuje dokładnie raz.`);
+        }
+        saveAll();
+      });
+
+      document.getElementById('check-q3').addEventListener('click', () => {
+        const fb = document.getElementById('fb-q3');
+        let answered = 0;
+        const wrongNums = [];
+        tfRows.forEach((row, idx) => {
+          const checked = row.querySelector('input[type="radio"]:checked');
+          if (checked) {
+            answered++;
+            if (checked.value !== row.dataset.tf) wrongNums.push(idx + 1);
+          }
+        });
+        if (answered < tfRows.length) {
+          showFeedback(fb, false, `Zaznacz P lub F przy wszystkich 4 zdaniach (zaznaczono ${answered} z 4).`);
+          return;
+        }
+        if (wrongNums.length === 0) {
+          showFeedback(fb, true, 'Znakomicie! Wszystkie 4 odpowiedzi Prawda / Fałsz są poprawne.');
+        } else {
+          showFeedback(fb, false, `Zastanów się jeszcze raz nad zdaniami nr: ${wrongNums.join(', ')}.`);
+        }
+        saveAll();
+      });
+
+      // Postęp i zapis lokalny
+      function updateProgress() {
+        let done = 0;
+        stepCheckboxes.forEach(cb => {
+          const li = cb.closest('.step-item');
+          if (li) li.classList.toggle('done', cb.checked);
+        });
+        requiredSteps.forEach(cb => { if (cb.checked) done++; });
+        const total = requiredSteps.length;
+        const pct = Math.round((done / total) * 100);
+        progressLabel.textContent = `${done} / ${total} kroków (${pct}%)`;
+        progressFill.style.width = pct + '%';
+        progressBarRole.setAttribute('aria-valuemax', String(total));
+        progressBarRole.setAttribute('aria-valuenow', String(done));
+      }
+
+      function saveAll() {
+        const payload = {
+          name: studentName.value,
+          cls: studentClass.value,
+          date: studentDate.value,
+          steps: Object.fromEntries(stepCheckboxes.map(cb => [cb.dataset.step, cb.checked])),
+          match: Object.fromEntries(matchSelects.map(s => [s.id, s.value])),
+          gaps: Object.fromEntries(gapSelects.map(s => [s.id, s.value])),
+          tf: tfRows.map((_, i) => document.querySelector(`input[name="tf${i + 1}"]:checked`)?.value || ''),
+          prompt: { who: pWho.value, detail: pDetail.value, style: pStyle.value },
+          self: document.querySelector('input[name="self-eval"]:checked')?.value || ''
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          saveStatus.textContent = 'Zapisano postęp na tym urządzeniu.';
+        } catch {
+          saveStatus.textContent = 'Nie udało się zapisać w pamięci przeglądarki.';
+        }
+      }
+
+      function loadAll() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return;
+          if (typeof p.name === 'string') studentName.value = p.name;
+          if (typeof p.cls === 'string') studentClass.value = p.cls;
+          if (typeof p.date === 'string') studentDate.value = p.date;
+          if (p.steps && typeof p.steps === 'object') {
+            stepCheckboxes.forEach(cb => { cb.checked = p.steps[cb.dataset.step] === true; });
+          }
+          if (p.match && typeof p.match === 'object') {
+            matchSelects.forEach(s => { if (typeof p.match[s.id] === 'string') s.value = p.match[s.id]; });
+          }
+          if (p.gaps && typeof p.gaps === 'object') {
+            gapSelects.forEach(s => { if (typeof p.gaps[s.id] === 'string') s.value = p.gaps[s.id]; });
+          }
+          if (Array.isArray(p.tf)) {
+            p.tf.forEach((val, i) => {
+              if (!val) return;
+              const radio = document.querySelector(`input[name="tf${i + 1}"][value="${val}"]`);
+              if (radio) radio.checked = true;
+            });
+          }
+          if (p.prompt && typeof p.prompt === 'object') {
+            if (typeof p.prompt.who === 'string') pWho.value = p.prompt.who;
+            if (typeof p.prompt.detail === 'string') pDetail.value = p.prompt.detail;
+            if (typeof p.prompt.style === 'string') pStyle.value = p.prompt.style;
+          }
+          if (typeof p.self === 'string' && p.self) {
+            const selfRadio = document.querySelector(`input[name="self-eval"][value="${p.self}"]`);
+            if (selfRadio) selfRadio.checked = true;
+          }
+        } catch {}
+      }
+
+      document.getElementById('main').addEventListener('change', () => {
+        updateProgress();
+        updatePromptPreview();
+        saveAll();
+      });
+      [studentName, studentClass, studentDate, pWho, pDetail, pStyle].forEach(el => {
+        el.addEventListener('input', () => {
+          updatePromptPreview();
+          saveAll();
+        });
+      });
+
+      // Drukuj A4
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // Reset (Nowy uczeń)
+      const resetBtn = document.getElementById('btn-reset');
+      const resetDialog = document.getElementById('reset-dialog');
+      const confirmReset = document.getElementById('confirm-reset');
+      const cancelReset = document.getElementById('cancel-reset');
+
+      function performReset() {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        studentName.value = '';
+        studentClass.value = 'IV';
+        studentDate.value = '';
+        stepCheckboxes.forEach(cb => { cb.checked = false; });
+        matchSelects.forEach(s => { s.value = ''; });
+        gapSelects.forEach(s => { s.value = ''; });
+        document.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+        pWho.value = '';
+        pDetail.value = '';
+        pStyle.value = '';
+        copyStatus.textContent = '';
+        document.querySelectorAll('.feedback').forEach(fb => { fb.className = 'feedback'; fb.textContent = ''; });
+        simState.visible = { bg: true, tree: true, hero: true };
+        simState.bgOnTop = false;
+        renderSim();
+        updatePromptPreview();
+        updateProgress();
+        saveStatus.textContent = 'Karta została wyczyszczona dla nowego ucznia.';
+      }
+
+      resetBtn.addEventListener('click', () => {
+        if (resetDialog && typeof resetDialog.showModal === 'function') {
+          resetDialog.showModal();
+          cancelReset.focus();
+        } else {
+          performReset();
+        }
+      });
+      confirmReset.addEventListener('click', () => {
+        resetDialog.close();
+        performReset();
+        resetBtn.focus();
+      });
+      cancelReset.addEventListener('click', () => {
+        resetDialog.close();
+        resetBtn.focus();
+      });
+      resetDialog.addEventListener('cancel', () => {
+        resetBtn.focus();
+      });
+
+      loadAll();
+      renderSim();
+      updatePromptPreview();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

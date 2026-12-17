@@ -105,7 +105,7 @@ const selectedLesson = {
   'builtin-html-lab':'topic-7-2-1', 'builtin-python-lab':'topic-8-2-1', 'builtin-typing-lab':'topic-4-4-1',
   'karta-4-1-urzadzenia-pliki':'topic-4-1-3', 'karta-4-2-korzystanie-z-internetu':'topic-4-2-5',
   'powtorzenie-4-2-cyber-detektywi':'topic-4-2-5', 'karta-4-3-1-grafika':'topic-4-3-1',
-  'karta-4-3-3-warstwy':'topic-4-3-3', 'powtorzenie-4-3-grafika':'topic-4-3-4',
+  'karta-4-3-3-warstwy':'topic-4-3-3', 'powtorzenie-4-3-grafika':'topic-4-3-4', 'karta-4-3-4-swiateczna-tapeta':'topic-4-3-4',
   'karta-5-1-2-zupa':'topic-5-1-2', 'karta-5-1-2-tosty':'topic-5-1-2', 'karta-5-1-3-planer':'topic-5-1-3',
   'karta-5-misja-grafika':'topic-5-1-4', 'karta-5-atlas-odkrywcy':'topic-5-1-5',
   'powtorzenie-5-1-edytor-tekstu':'topic-5-1-1', 'karta-5-2-1-prezentacja':'topic-5-2-1',
