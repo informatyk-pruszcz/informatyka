@@ -9,10 +9,34 @@ const root = path.join(__dirname, '..');
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-zadania-2024-2026.js'), 'utf8'), context);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-zadania-rozszerzone.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-zadania-zpe.js'), 'utf8'), context);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-podpowiedzi.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-algorytmy-python.js'), 'utf8'), context);
 const { tasks, stages } = context.window.KURATORYJNY_2024_2026;
 const { tasks: extraTasks, stages: extraStages } = context.window.KURATORYJNY_EXTRA;
+const { tasks: zpeTasks, stages: zpeStages } = context.window.KURATORYJNY_ZPE;
 const hintsMap = context.window.KURATORYJNY_HINTS;
+const pythonAlgo = context.window.KURATORYJNY_PYTHON_ALGO;
+// Walidacja 19 algorytmów Pythona i notatnika Google Colab
+assert.ok(pythonAlgo && Array.isArray(pythonAlgo.algorithms), 'Brak KURATORYJNY_PYTHON_ALGO.algorithms');
+assert.equal(pythonAlgo.algorithms.length, 19, 'Wymagane dokładnie 19 algorytmów Pythona');
+assert.equal(new Set(pythonAlgo.algorithms.map(a => a.id)).size, 19, 'Unikalne ID algorytmów Pythona');
+for (const a of pythonAlgo.algorithms) {
+  assert.ok(a.id && a.title && a.summary && a.complexity, `${a.id}: brak metadanych`);
+  assert.ok(Array.isArray(a.howToRun) && a.howToRun.length >= 2, `${a.id}: brak instrukcji howToRun`);
+  assert.ok(Array.isArray(a.inputs) && a.inputs.length >= 1, `${a.id}: brak pól wejściowych inputs`);
+  assert.ok(Array.isArray(a.presets) && a.presets.length >= 2, `${a.id}: brak zestawów testowych presets`);
+  assert.ok(/\bdef\s+[a-z0-9_]+\s*\(/i.test(a.code) && /input\(/.test(a.code) && /#/.test(a.code), `${a.id}: kod musi zawierać def, input() i komentarze #`);
+  assert.ok(!/^\s*(import|from)\s+/m.test(a.code), `${a.id}: niedozwolony import w kodzie początkującego`);
+  assert.ok(!/\u2014/.test(a.title + a.summary + a.code + a.howToRun.join('')), `${a.id}: niedozwolony em-dash`);
+}
+const nbPath = path.join(root, 'notebooks/algorytmy-konkursowe.ipynb');
+const nbJson = JSON.parse(fs.readFileSync(nbPath, 'utf8'));
+assert.equal(nbJson.nbformat, 4);
+assert.equal(nbJson.cells.length, 39, 'Notatnik .ipynb powinien mieć 1 wstęp + 19*2 komórek');
+for (const a of pythonAlgo.algorithms) {
+  assert.ok(nbJson.cells.some(c => c.cell_type === 'code' && c.source.join('').includes(a.code.split('\n')[0])), `${a.id}: brak komórki kodu w .ipynb`);
+}
 const html = fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-trener.html'), 'utf8');
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(inline);
@@ -26,7 +50,11 @@ assert.equal(extraTasks.filter(q => q.stage === 'rejonowy21').length, 26);
 assert.equal(extraTasks.filter(q => q.stage === 'final21').length, 16);
 assert.equal(extraTasks.filter(q => ['rejonowy22', 'final22', 'rejonowy23', 'final23'].includes(q.stage)).length, 23);
 assert.equal(extraTasks.filter(q => q.stage === 'slask26_27').length, 18);
-assert.equal(all.length, 379);
+assert.equal(zpeTasks.length, 26, 'Wymagane dokładnie 26 zadań w KURATORYJNY_ZPE');
+assert.equal(zpeTasks.filter(q => q.stage === 'szkolny_zpe').length, 8);
+assert.equal(zpeTasks.filter(q => q.stage === 'rejonowy_zpe').length, 10);
+assert.equal(zpeTasks.filter(q => q.stage === 'final_zpe').length, 8);
+assert.equal(all.length, 405);
 assert.equal(new Set(all.map(q => q.id)).size, all.length, 'Unikalne ID, także wobec starszej bazy');
 const allPdfStages = {
   ...stages,
@@ -70,12 +98,26 @@ for (const q of extraTasks) {
   }
   assert.ok(!/\u2014/.test(q.q + q.explain + q.hint + (q.sourceNote || '')), `${q.id}: niedozwolony znak em-dash`);
 }
-for (const reqVisId of ['rej20_8', 'fin20_12', 'rej21_8', 'rej21_9', 'fin21_5', 'rej22_22', 'rej23_10', 'rej23_18', 'fin23_12', 'ark_rejonowy24_12_a', 'ark_rejonowy26_18', 'ark_slask26_27_4', 'rej21_3', 'rej22_21', 'ark_slask26_27_28', 'rej21_4', 'ark_slask26_27_19']) {
+for (const q of zpeTasks) {
+  assert.ok(q.hint && q.explain, `${q.id}: brak hint lub explain`);
+  assert.ok(['bin','algo','excel','hw','app','logic'].includes(q.cat), `${q.id}: nieznana kategoria`);
+  assert.ok(Boolean(zpeStages[q.stage]), `${q.id}: nieznany etap ZPE`);
+  assert.equal(q.source, undefined, `${q.id}: zadanie ZPE nie może mieć item.source (PDF)`);
+  assert.ok(typeof q.sourceNote === 'string' && q.sourceNote.includes('ZPE'), `${q.id}: brak etykiety ZPE w sourceNote`);
+  if (q.options) {
+    assert.ok(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length, `${q.id}: błędny indeks correct`);
+    assert.equal(new Set(q.options).size, q.options.length, q.id);
+  } else {
+    assert.ok(Array.isArray(q.accepted) && q.accepted.length && q.accepted.every(a => String(a).length > 0), `${q.id}: puste accepted`);
+  }
+  assert.ok(!/\u2014/.test(q.q + q.explain + q.hint + (q.sourceNote || '')), `${q.id}: niedozwolony znak em-dash`);
+}
+for (const reqVisId of ['rej20_8', 'fin20_12', 'rej21_8', 'rej21_9', 'fin21_5', 'rej22_22', 'rej23_10', 'rej23_18', 'fin23_12', 'ark_rejonowy24_12_a', 'ark_rejonowy26_18', 'ark_slask26_27_4', 'rej21_3', 'rej22_21', 'ark_slask26_27_28', 'rej21_4', 'ark_slask26_27_19', 'zpe_szk_7', 'zpe_szk_8', 'zpe_rej_3', 'zpe_rej_4', 'zpe_rej_7', 'zpe_rej_9', 'zpe_rej_10', 'zpe_fin_2', 'zpe_fin_3', 'zpe_fin_5', 'zpe_fin_6', 'zpe_fin_7']) {
   assert.ok(all.find(q => q.id === reqVisId)?.visual, `${reqVisId}: wymagane pole visual`);
 }
 
-// Walidacja statyczna 2-stopniowych podpowiedzi dla wszystkich 379 zadań
-assert.equal(Object.keys(hintsMap).length, 379, 'Wymagane dokładnie 379 wpisów w KURATORYJNY_HINTS');
+// Walidacja statyczna 2-stopniowych podpowiedzi dla wszystkich 405 zadań
+assert.equal(Object.keys(hintsMap).length, 405, 'Wymagane dokładnie 405 wpisów w KURATORYJNY_HINTS');
 for (const q of all) {
   const h = hintsMap[q.id];
   assert.ok(h, `Brak wpisu podpowiedzi dla ${q.id}`);
@@ -268,7 +310,35 @@ assert.equal((40 - 1) * 20, 780);
 assert.ok(extraById('ark_rejonowy24_12_b').accepted.includes('780'));
 assert.ok(extraById('ark_rejonowy24_13_a').accepted.includes('3'));
 assert.ok(extraById('ark_rejonowy24_13_b').accepted.includes('8'));
-console.log(`Dane: 152 + ${extraTasks.length} nowych zadań, ${Object.keys(allPdfStages).length} PDF-ów, ${all.length} unikalnych ID, ${visualTasks.length} zadań z visual; obliczenia poprawne.`);
+// Walidacja matematyczna zadań otwartych ZPE
+const zpeById = id => zpeTasks.find(q => q.id === id);
+assert.equal(-40 + 90, 50);
+assert.equal(30 - 50, -20);
+assert.ok(zpeById('zpe_szk_7').accepted.includes('50, -20'));
+{
+  let x = -120;
+  for (let i = 0; i < 5; i++) { x += 40; if (x > 0) x -= 10; }
+  assert.equal(x, 60);
+  assert.ok(zpeById('zpe_rej_10').accepted.includes('60'));
+}
+{
+  let rem = 88, coins = 0;
+  for (const nom of [50, 20, 10, 5, 2, 1]) { const c = Math.floor(rem / nom); coins += c; rem -= c * nom; }
+  assert.equal(rem, 0);
+  assert.equal(coins, 6);
+  assert.ok(zpeById('zpe_fin_3').accepted.includes('6'));
+}
+assert.equal(Math.ceil(Math.log2(1000)), 10);
+assert.ok(zpeById('zpe_fin_4').accepted.includes('10'));
+{
+  const rows = [
+    { klasa: '8A', pts: 92 }, { klasa: '8B', pts: 88 }, { klasa: '8A', pts: 79 },
+    { klasa: '8A', pts: 80 }, { klasa: '8B', pts: 95 }, { klasa: '7A', pts: 84 }
+  ];
+  assert.equal(rows.filter(r => r.klasa === '8A' && r.pts >= 80).length, 2);
+  assert.ok(zpeById('zpe_fin_6').accepted.includes('2'));
+}
+console.log(`Dane: 152 + ${extraTasks.length} + ${zpeTasks.length} ZPE zadań, ${Object.keys(allPdfStages).length} PDF-ów, ${all.length} unikalnych ID, ${visualTasks.length} zadań z visual; obliczenia poprawne.`);
 
 async function resolveBaseUrl() {
   if (process.env.BASE_URL) {
@@ -339,7 +409,7 @@ function resolveBrowserExe() {
     assert.equal(await page.locator('#scratchpad-text').inputValue(),'','Brudnopis nie może być widoczny przed decyzją ucznia');
     assert.equal(await page.locator('#stat-pts').textContent(),'0');
     await page.locator('#btn-session-resume').click();
-    assert.equal(await page.locator('#bank-list .question-card').count(),379);
+    assert.equal(await page.locator('#bank-list .question-card').count(),405);
     assert.equal(await page.locator('a[href*="arkusze/undefined"]').count(), 0, 'Brak uszkodzonych linków arkusze/undefined');
     assert.equal(await page.locator('#stat-pts').textContent(),'7');
     assert.equal(await page.locator('#scratchpad-text').inputValue(),'Mój wcześniejszy brudnopis');
@@ -362,6 +432,12 @@ function resolveBrowserExe() {
     assert.equal(await page.locator('#bank-list .question-card').count(), 18);
     assert.equal(await page.locator('#bank-list a[href*="arkusze/"]').count(), 0, 'slask26_27 nie może mieć linków do arkusze/');
     assert.match(await page.locator('[data-qid="ark_slask26_27_1"] .q-source').textContent(), /WOM Rybnik II st\./);
+    for (const [zStage, expectedCount] of [['szkolny_zpe', 8], ['rejonowy_zpe', 10], ['final_zpe', 8]]) {
+      await page.locator(`[data-stage="${zStage}"]`).click();
+      assert.equal(await page.locator('#bank-list .question-card').count(), expectedCount, `Nieprawidłowa liczba kart dla ${zStage}`);
+      assert.equal(await page.locator('#bank-list a[href*="arkusze/"]').count(), 0, `${zStage} nie może mieć linków do arkusze/`);
+    }
+    assert.match(await page.locator('[data-qid="zpe_fin_1"] .q-source').textContent(), /ZPE/);
     await page.locator('[data-stage="final26"]').click();
     await page.locator('[data-cat="bin"]').click();
     assert.equal(await page.locator('#bank-list .question-card').count(),tasks.filter(q=>q.stage==='final26'&&q.cat==='bin').length);
@@ -468,6 +544,9 @@ function resolveBrowserExe() {
     ]));
     const assertAxeClean = async label => {
       await waitTransitions();
+      if (!await page.evaluate(() => Boolean(window.axe))) {
+        await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+      }
       const violations = await page.evaluate(async () => {
         const res = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
         return res.violations
@@ -592,6 +671,37 @@ function resolveBrowserExe() {
     },{extraTasks,key,hintsMap});
     assert.equal(checkExtra.solvedIds.length, 318);
     assert.equal(checkExtra.points, 159 + extraPtsSum);
+    // Weryfikacja wszystkich 26 nowych zadań ZPE w przeglądarce
+    const zpePtsSum = zpeTasks.reduce((sum, q) => sum + q.pts, 0);
+    const checkZpe = await page.evaluate(({zpeTasks,key,hintsMap})=>{
+      const strip = s => String(s || '').replace(/<[^>]+>/g, '');
+      for(const q of zpeTasks) {
+        const card=document.querySelector(`[data-qid="${q.id}"]`);
+        const fb=card.querySelector('.feedback-box');
+        const fail=message=>{throw new Error(q.id+': '+message)};
+        const beforePoints=(JSON.parse(localStorage.getItem(key) || '{"points":0}')).points;
+        if(q.options) card.querySelector(`[data-opt="${(q.correct+1)%q.options.length}"]`).click();
+        else {card.querySelector('input').value='błędna odpowiedź';card.querySelector('.btn-check-text').click();}
+        const expectedHint = hintsMap[q.id]?.hint1 || q.hint;
+        if(!strip(fb.innerHTML).includes(strip(expectedHint))) fail('brak właściwej wskazówki 1/2');
+        if(!card.querySelector('.btn-hint-next')) fail('brak przycisku wskazówki 2/2');
+        card.querySelector('.btn-show-explain').click();
+        if(!fb.innerHTML.includes(q.explain)) fail('brak rozwiązania');
+        if(hintsMap[q.id]?.keyNote && !card.querySelector('.key-note')) fail('brak uwagi z klucza (.key-note)');
+        if(JSON.parse(localStorage.getItem(key) || '{"points":0}').points!==beforePoints) fail('punkty za podgląd');
+        if(q.options) card.querySelector(`[data-opt="${q.correct}"]`).click();
+        else {card.querySelector('input').value=q.accepted[0];card.querySelector('.btn-check-text').click();}
+        if(!card.classList.contains('solved-ok')) fail('niezaliczone');
+        if(JSON.parse(localStorage.getItem(key)).points!==beforePoints+q.pts) fail('błąd punktacji');
+      }
+      return JSON.parse(localStorage.getItem(key));
+    },{zpeTasks,key,hintsMap});
+    assert.equal(checkZpe.solvedIds.length, 344);
+    assert.equal(checkZpe.points, 159 + extraPtsSum + zpePtsSum);
+    // Przejście z Kompendium do zadania ZPE
+    await page.locator('[data-mode="compendium"]').click();
+    await page.locator('[data-jump-task="zpe_rej_3"]').click();
+    await page.locator('[data-qid="zpe_rej_3"]').waitFor({ state: 'visible' });
     // Wąski ekran i długi wzór Excela nie mogą poszerzać całej strony.
     await page.locator('[data-stage="final26"]').click();
     await page.setViewportSize({width:390,height:844});
@@ -649,20 +759,103 @@ function resolveBrowserExe() {
     await freshTab.locator('[data-qid="ark_rejonowy26_16"] .btn-check-text').click();
     await freshTab.locator('[data-qid="ark_rejonowy26_16"].solved-ok').waitFor();
     await freshTab.close();
-    // Powrót do portalu
+    // 5. zakładka: Konsola Python (19 algorytmów + Colab + responsywność + WCAG)
+    await page.locator('[data-mode="python"]').click();
+    assert.equal(await page.locator('.py-algo-btn').count(), 19, 'W zakładce Python powinno być 19 algorytmów');
+    await page.locator('[data-pycat="teksty"]').click();
+    assert.equal(await page.locator('.py-algo-btn').count(), 3, 'Kategoria Teksty powinna mieć 3 algorytmy');
+    await page.locator('[data-pycat="all"]').click();
+    await page.locator('[data-algoid="nwd-modulo"]').click();
+    assert.match(await page.locator('.py-workbench h3').textContent(), /NWD w Pythonie/);
+    await page.locator('[data-pypreset="1"]').click();
+    assert.equal(await page.locator('#py-in-0').inputValue(), '1000');
+    await page.locator('#py-code-editor').fill('print("TEST")');
+    await page.locator('#btn-py-reset').click();
+    assert.match(await page.locator('#py-code-editor').inputValue(), /def nwd_modulo/);
+    const colabHref = await page.locator('.py-colab-bar a[href*="colab.research.google.com"]').getAttribute('href');
+    assert.ok(colabHref && colabHref.includes('algorytmy-konkursowe.ipynb'), 'Brak linku do Google Colab');
+    assert.equal((await page.request.get(base + '/notebooks/algorytmy-konkursowe.ipynb')).status(), 200);
+    await assertNoOverflow('Python tab 1366x900');
+    await page.locator('#theme').click();
+    await assertAxeClean('Python tab 1366x900 dark');
+    await page.locator('#theme').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await assertNoOverflow('Python tab 390x844');
+    await page.setViewportSize({ width: 1366, height: 900 });
+
+    // Dwie nowe podstrony: Prezentacja i Mini-podręcznik
+    for (const subPath of ['konkursy/prezentacja-etap-rejonowy.html', 'konkursy/mini-podrecznik-etap-rejonowy.html']) {
+      const subPage = await context.newPage();
+      await subPage.goto(base + '/' + subPath);
+      await subPage.locator('#theme').waitFor();
+      await subPage.locator('#spe-comfort-toggle').waitFor();
+      await subPage.locator('a[data-portal-return][href*="kuratoryjny-trener.html"]').waitFor();
+      const headChecks = await subPage.evaluate(() => ({
+        referrer: document.querySelector('meta[name="referrer"]')?.getAttribute('content') || '',
+        csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content') || '',
+        canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
+      }));
+      assert.equal(headChecks.referrer, 'strict-origin-when-cross-origin', `${subPath}: brak meta referrer`);
+      assert.match(headChecks.csp, /base-uri 'self'/, `${subPath}: brak CSP`);
+      assert.ok(headChecks.canonical.startsWith('https://'), `${subPath}: brak canonical`);
+      await subPage.evaluate(async () => {
+        for (const img of document.querySelectorAll('img')) {
+          if (!img.complete) {
+            await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error(img.src)); });
+          }
+          if (img.naturalWidth <= 0) throw new Error('Broken image: ' + img.src);
+        }
+      });
+      if (subPath.includes('mini-podrecznik')) {
+        const keyToggle = subPage.locator('details.answer-key-toggle');
+        await keyToggle.scrollIntoViewIfNeeded();
+        assert.equal(await keyToggle.getAttribute('open'), null, 'Klucz odpowiedzi w podręczniku musi być domyślnie zwinięty');
+        await keyToggle.locator('summary').click();
+        assert.notEqual(await keyToggle.getAttribute('open'), null, 'Klucz odpowiedzi powinien się rozwinąć po kliknięciu');
+      }
+      await subPage.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+      const checkSub = async label => {
+        await subPage.evaluate(() => Promise.race([
+          Promise.all(document.getAnimations().filter(a => a.playState === 'running').map(a => a.finished.catch(() => {}))),
+          new Promise(r => setTimeout(r, 400))
+        ]));
+        const m = await subPage.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+        assert.ok(m.sw <= m.iw + 1, `${label}: overflow (${m.sw} > ${m.iw})`);
+        const v = await subPage.evaluate(async () => {
+          const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+          return r.violations.filter(x => x.impact === 'critical' || x.impact === 'serious').map(x => `${x.id}: ${x.nodes.map(n => n.target.join(' ')).join(', ')}`);
+        });
+        assert.deepEqual(v, [], `${label}: axe violations`);
+      };
+      await checkSub(`${subPath} 1366 light`);
+      await subPage.locator('#theme').click();
+      assert.equal(await subPage.evaluate(() => document.body.classList.contains('dark')), true);
+      await checkSub(`${subPath} 1366 dark`);
+      await subPage.locator('#theme').click();
+      await subPage.setViewportSize({ width: 390, height: 844 });
+      await checkSub(`${subPath} 390 light`);
+      await subPage.close();
+    }
+
+    // Powrót do portalu oraz weryfikacja linków w szczegółach pozycji i w nagłówku trenera
+    await page.goto(base+'/#item/konkurs-kuratoryjny-trener');
+    await page.locator('#main a[href*="prezentacja-etap-rejonowy.html"]').waitFor();
+    await page.locator('#main a[href*="mini-podrecznik-etap-rejonowy.html"]').waitFor();
     await page.goto(base+'/#contest');
     const portalCard = page.locator('a.material-card[href*="kuratoryjny-trener.html"]');
     await portalCard.waitFor();
-    assert.match(await portalCard.textContent(),/379 ćwiczeń/);
+    assert.match(await portalCard.textContent(),/405 ćwiczeń/);
     await portalCard.click();
-    await page.waitForFunction(()=>document.getElementById('bank-description')?.textContent.includes('379 ćwiczeń'));
-    assert.match(await page.locator('#bank-description').textContent(),/379 ćwiczeń/);
+    await page.waitForFunction(()=>document.getElementById('bank-description')?.textContent.includes('405 ćwiczeń'));
+    assert.match(await page.locator('#bank-description').textContent(),/405 ćwiczeń/);
+    await page.locator('.hero-cross-links a[href*="prezentacja-etap-rejonowy.html"]').waitFor();
+    await page.locator('.hero-cross-links a[href*="mini-podrecznik-etap-rejonowy.html"]').waitFor();
     await page.locator('.back-link').click();
     await portalCard.waitFor();
     assert.deepEqual(pageErrors, [], `Błędy JS (pageerror): ${pageErrors.join(' | ')}`);
     assert.deepEqual(consoleErrors, [], `Błędy konsoli: ${consoleErrors.join(' | ')}`);
     assert.deepEqual(failedRequests, [], `Nieudane żądania sieciowe: ${failedRequests.join(' | ')}`);
-    console.log(`Przeglądarka: filtry, ${Object.keys(allPdfStages).length} PDF-ów, ${visualIdsToVerify.length} grafik/tabel/SVG, ${152 + extraTasks.length} odpowiedzi i wskazówki, punkty, F5, stary postęp, generator, trening, 1366/390 px, dark i SPE — OK.`);
+    console.log(`Przeglądarka: filtry, ${Object.keys(allPdfStages).length} PDF-ów, ${visualIdsToVerify.length} grafik/tabel/SVG, ${152 + extraTasks.length} odpowiedzi, 19 algorytmów Pythona, 2 podstrony, 1366/390 px, dark i SPE — OK.`);
   } finally {
     await browser.close();
     if (server) await server.close();

@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
-  <meta name="description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 379 zadań z arkuszy 2020–2027, 8 generatorów, symulator 20/60 min i brudnopis.">
+  <meta name="description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), 8 generatorów, symulator 20/60 min, konsola Python (19 algorytmów) i brudnopis.">
   <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/konkursy/kuratoryjny-trener.html">
   <link rel="preload" as="script" href="kuratoryjny-zadania-2024-2026.js?v=20261112-1">
   <link rel="preload" as="script" href="kuratoryjny-zadania-rozszerzone.js?v=20261216-2">
-  <link rel="preload" as="script" href="kuratoryjny-podpowiedzi.js?v=20261216-2">
+  <link rel="preload" as="script" href="kuratoryjny-zadania-zpe.js?v=20261218-1">
+  <link rel="preload" as="script" href="kuratoryjny-podpowiedzi.js?v=20261218-1">
+  <link rel="preload" as="script" href="kuratoryjny-algorytmy-python.js?v=20261218-1">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)">
-  <meta property="og:description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 379 zadań z arkuszy 2020–2027, 8 generatorów, symulator 20/60 min i brudnopis.">
+  <meta property="og:description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), 8 generatorów, symulator 20/60 min, konsola Python (19 algorytmów) i brudnopis.">
   <meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/konkursy/kuratoryjny-trener.html">
   <meta property="og:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <meta property="og:image:alt" content="Uczniowie przy komputerach w szkolnej pracowni informatyki">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)">
-  <meta name="twitter:description" content="379 zadań z arkuszy 2020–2027, 8 generatorów i symulator 20/60 min do Pomorskiego Konkursu Informatycznego (kl. 6–8).">
+  <meta name="twitter:description" content="405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), konsola Pythona (19 algorytmów), 8 generatorów i symulator 20/60 min do Pomorskiego Konkursu Informatycznego.">
   <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <title>Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)</title>
   <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -218,7 +220,7 @@
     }
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -858,12 +860,258 @@
     body.dark .comp-task-link:hover, body.dark .comp-task-link:focus-visible { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
     body.dark .comp-search { background: var(--surface); color: var(--ink); border-color: var(--border); }
     body.dark .session-dialog { background: var(--surface); color: var(--ink); border-color: var(--border); }
+
+    /* Konsola Python (19 algorytmów konkursowych) */
+    .py-algo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .py-algo-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--ink);
+    }
+    .py-algo-btn:hover, .py-algo-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .py-algo-btn-num {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .py-algo-btn strong {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+    .py-workbench {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--surface-alt);
+    }
+    .py-workbench h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .py-complexity {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .py-howto-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .py-howto-box strong { display: block; margin-bottom: 6px; }
+    .py-howto-box ol, .py-howto-box ul { padding-left: 20px; margin: 0; }
+    .py-howto-box li { margin-bottom: 3px; }
+    .py-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .py-input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .py-input-field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .py-input-field input, .py-extra-stdin textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Consolas', monospace;
+      font-size: 16px;
+    }
+    .py-extra-stdin {
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .py-extra-stdin summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .py-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .py-presets-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .py-code-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .py-code-editor {
+      width: 100%;
+      min-height: 290px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Consolas', 'Cascadia Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      resize: vertical;
+      tab-size: 4;
+      margin-bottom: 12px;
+    }
+    html[data-spe-scale] .py-code-editor, body.spe-font .py-code-editor {
+      font-size: 0.98rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .py-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .py-status-pill {
+      margin-left: auto;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .py-console {
+      background: #0b1322;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .py-console-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .py-io-echo {
+      background: #162236;
+      border: 1px solid #2c4160;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      color: #fde68a;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .py-output-pre {
+      font-family: 'Consolas', monospace;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+      color: #f8fafc;
+    }
+    .py-error-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #451a1a;
+      border: 1px solid #f87171;
+      color: #fecaca;
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .py-vars-row {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #334155;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .py-var-chip {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: 'Consolas', monospace;
+    }
+    .py-colab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      font-size: 0.87rem;
+    }
+    .py-colab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    body.dark .py-algo-btn { background: var(--surface); color: var(--ink); }
+    body.dark .py-algo-btn:hover, body.dark .py-algo-btn.active { background: var(--primary-soft); border-color: var(--primary); }
+    body.dark .py-algo-btn-num { color: #93c5fd; }
+    body.dark .py-workbench { background: var(--surface); }
+    body.dark .py-howto-box { background: var(--surface-alt); }
+    body.dark .py-input-field input, body.dark .py-extra-stdin textarea { background: var(--surface); color: var(--ink); }
+    body.dark .py-colab-bar { background: #1a3554; border-color: #60a5fa; color: #ecf3fa; }
+    body.dark .py-status-pill { background: var(--surface-alt); color: var(--muted); }
     @media (max-width: 900px) {
       .topbar { position: static; }
     }
     @media (max-width: 600px) {
-      .compendium-grid { grid-template-columns: 1fr; }
+      .compendium-grid, .py-algo-grid, .py-inputs-grid { grid-template-columns: 1fr; }
       .comp-search { width: 100%; min-width: 0; }
+      .py-status-pill { margin-left: 0; }
     }
     @media print {
       .topbar, .hero-card, .mode-tabs, .scratchpad-wrap, .comp-toolbar, .comp-status, .comp-card-foot, .skip-link { display: none !important; }
@@ -895,9 +1143,13 @@
     <section class="hero-card">
       <span class="hero-eyebrow">Pomorski Kuratoryjny Konkurs Informatyczny · Klasy 6–8 · Pruszcz Gdański / woj. pomorskie</span>
       <h1>🎯 Pomorski Kuratoryjny Konkurs Informatyczny – Trener i Generator Zadań</h1>
-      <p>Bezpłatne centrum przygotowań do Wojewódzkiego Konkursu z Informatyki (Kuratorium Oświaty w Gdańsku) dla klas 6–8: 379 zadań na podstawie arkuszy szkolnych, rejonowych, finałowych oraz rozszerzenia ze Śląska z lat <strong>2020–2027</strong>, 8 generatorów nieskończonych zadań, symulator 20/60 min i brudnopis bez kalkulatora i logowania.</p>
-      <nav class="hero-cross-links" aria-label="Powiązane pracownie praktyczne">
-        <span>Poćwicz praktykę:</span>
+      <p>Bezpłatne centrum przygotowań do Wojewódzkiego Konkursu z Informatyki (Kuratorium Oświaty w Gdańsku) dla klas 6–8: 405 zadań na podstawie arkuszy szkolnych, rejonowych, finałowych, rozszerzenia ze Śląska (<strong>2020–2027</strong>) oraz uzupełnienia ZPE, konsola Python z 19 algorytmami, 8 generatorów nieskończonych zadań, symulator 20/60 min i brudnopis bez kalkulatora.</p>
+      <nav class="hero-cross-links" aria-label="Powiązane pracownie praktyczne i materiały rejonowe">
+        <span>Poćwicz i powtórz:</span>
+        <a href="./prezentacja-etap-rejonowy.html">Prezentacja: Etap rejonowy (19 slajdów)</a>
+        <span aria-hidden="true">·</span>
+        <a href="./mini-podrecznik-etap-rejonowy.html">Mini-podręcznik A4 (32 str.)</a>
+        <span aria-hidden="true">·</span>
         <a href="../python-lab/">Pracownia Python (kl. 7–8)</a>
         <span aria-hidden="true">·</span>
         <a href="../arkusz-viii.html">Arkusz Excel (kl. 8)</a>
@@ -929,6 +1181,10 @@
       <button class="mode-tab" data-mode="compendium" type="button">
         <span class="mode-tab-title">🧠 4. Pewniaki i Ściągawka</span>
         <span class="mode-tab-sub">Wszystkie wzory, potęgi dwójki, wagi PESEL, funkcje Excela i pułapki, które powtarzają się co roku</span>
+      </button>
+      <button class="mode-tab" data-mode="python" type="button">
+        <span class="mode-tab-title">🐍 5. Konsola Python (19 algorytmów)</span>
+        <span class="mode-tab-sub">Uruchamiaj 19 klasycznych algorytmów w Pythonie z własnymi danymi lub otwórz w Google Colab</span>
       </button>
     </nav>
 
@@ -984,12 +1240,17 @@
 
   <script src="kuratoryjny-zadania-2024-2026.js?v=20261112-1"></script>
   <script src="kuratoryjny-zadania-rozszerzone.js?v=20261216-2"></script>
-  <script src="kuratoryjny-podpowiedzi.js?v=20261216-2"></script>
+  <script src="kuratoryjny-zadania-zpe.js?v=20261218-1"></script>
+  <script src="kuratoryjny-podpowiedzi.js?v=20261218-1"></script>
+  <script src="kuratoryjny-algorytmy-python.js?v=20261218-1"></script>
   <script>
     const STORAGE_KEY = 'inf_pruszcz_konkurs_kuratoryjny_v1';
     const EXTRA_BANK = window.KURATORYJNY_2024_2026 || { stages: {}, tasks: [] };
     const EXTENDED_BANK = window.KURATORYJNY_EXTRA || { stages: {}, tasks: [] };
     const EXTENDED_STAGES = EXTENDED_BANK.stages || {};
+    const ZPE_BANK = window.KURATORYJNY_ZPE || { stages: {}, tasks: [] };
+    const ZPE_STAGES = ZPE_BANK.stages || {};
+    const PYTHON_BANK = window.KURATORYJNY_PYTHON_ALGO || { categories: {}, algorithms: [] };
 
     const CATEGORIES = {
       all: 'Wszystkie działy',
@@ -1013,7 +1274,8 @@
       rejonowy23: EXTENDED_STAGES.rejonowy23?.label || 'Etap rejonowy (I 2023)',
       final23: EXTENDED_STAGES.final23?.label || 'Finał wojewódzki (III 2023)',
       ...Object.fromEntries(Object.entries(EXTRA_BANK.stages).map(([id, source]) => [id, source.label])),
-      ...(EXTENDED_STAGES.slask26_27 ? { slask26_27: EXTENDED_STAGES.slask26_27.label } : {})
+      ...(EXTENDED_STAGES.slask26_27 ? { slask26_27: EXTENDED_STAGES.slask26_27.label } : {}),
+      ...Object.fromEntries(Object.entries(ZPE_STAGES).map(([id, source]) => [id, source.label]))
     };
 
     const BANK = [
@@ -1787,7 +2049,7 @@
       }
     ];
 
-    BANK.push(...EXTRA_BANK.tasks, ...(EXTENDED_BANK.tasks || []));
+    BANK.push(...EXTRA_BANK.tasks, ...(EXTENDED_BANK.tasks || []), ...(ZPE_BANK.tasks || []));
 
     const HINTS_MAP = window.KURATORYJNY_HINTS || {};
     function mergeTaskHints(items) {
@@ -1825,14 +2087,16 @@
         points: 0,
         scratchpad: '',
         activeGenType: 'bin',
-        currentGenTask: null
+        currentGenTask: null,
+        algoCatFilter: 'all',
+        activeAlgoId: (PYTHON_BANK.algorithms[0] && PYTHON_BANK.algorithms[0].id) || 'dec-to-base'
       };
     }
 
     function validateState(parsed) {
       const base = defaultState();
       if (!parsed || typeof parsed !== 'object') return base;
-      const validModes = ['bank', 'generator', 'exam', 'compendium'];
+      const validModes = ['bank', 'generator', 'exam', 'compendium', 'python'];
       return {
         mode: validModes.includes(parsed.mode) ? parsed.mode : base.mode,
         stageFilter: typeof parsed.stageFilter === 'string' ? parsed.stageFilter : base.stageFilter,
@@ -1844,7 +2108,9 @@
         points: Number.isFinite(Number(parsed.points)) && Number(parsed.points) >= 0 ? Math.floor(Number(parsed.points)) : 0,
         scratchpad: typeof parsed.scratchpad === 'string' ? parsed.scratchpad : '',
         activeGenType: typeof parsed.activeGenType === 'string' ? parsed.activeGenType : base.activeGenType,
-        currentGenTask: parsed.currentGenTask && typeof parsed.currentGenTask === 'object' ? parsed.currentGenTask : null
+        currentGenTask: parsed.currentGenTask && typeof parsed.currentGenTask === 'object' ? parsed.currentGenTask : null,
+        algoCatFilter: typeof parsed.algoCatFilter === 'string' ? parsed.algoCatFilter : base.algoCatFilter,
+        activeAlgoId: typeof parsed.activeAlgoId === 'string' ? parsed.activeAlgoId : base.activeAlgoId
       };
     }
 
@@ -2409,7 +2675,7 @@
             <p>Kompletna baza adaptacji do samodzielnej nauki z lat <strong>2020–2027</strong> (${Object.keys(STAGES).length - 1} zestawów, w tym zadania ze schematami blokowymi, blokami Scratch, tabelami i wycinkami z arkuszy). Zadania wieloczęściowe rozbito na krótsze pytania, a wyjaśnienia są opracowaniem dydaktycznym, nie oficjalnym kluczem organizatora. Dla ${pdfCount} arkuszy pomorskich (2020–2026) poniżej dostępne są oryginalne pliki PDF.</p>
             <ul>${Object.entries(STAGES).filter(([id]) => id !== 'all').map(([id, label]) => {
               const count = BANK.filter(q => q.stage === id).length;
-              const stageMeta = EXTRA_BANK.stages[id] || EXTENDED_STAGES[id];
+              const stageMeta = EXTRA_BANK.stages[id] || EXTENDED_STAGES[id] || ZPE_STAGES[id];
               return (stageMeta && stageMeta.file)
                 ? `<li><a href="arkusze/${esc(stageMeta.file)}" target="_blank" rel="noopener">${esc(label)} — oryginalny PDF</a> · ${count} ćwiczeń</li>`
                 : `<li><strong>${esc(label)}</strong>${stageMeta && stageMeta.sourceNote ? ` (${esc(stageMeta.sourceNote)})` : ''} · ${count} ćwiczeń</li>`;
@@ -2786,7 +3052,8 @@
           '<strong>Warunki i zliczanie:</strong> dla samych 0 i 1 równoważne są <code>=SUMA(...)</code>, <code>=LICZ.JEŻELI(...;1)</code> i <code>=SUMA.JEŻELI(...;1)</code>. Zagnieżdżone <code>=JEŻELI(A1&gt;=90;"Laureat";JEŻELI(A1&gt;=50;"Finalista";"Uczestnik"))</code> buduj <strong>od najwyższego progu</strong>!',
           '<strong>Numeracja kolumn (system 26-kowy):</strong> A=1 … Z=26, AA=27, <strong>CV=100</strong> (<code>3×26+22</code>), ostatnia kolumna <strong>XFD = 16 384</strong>, ostatni wiersz <code>1 048 576</code>.',
           '<strong>Interfejs i praca z tabelą:</strong> <strong>Pole nazwy</strong> (na lewo od paska formuły) pokazuje adres aktywnej komórki; <strong>Zawijaj tekst</strong> łamie nagłówek na 2 wiersze; <strong>Formatowanie warunkowe</strong> wyróżnia komórki regułą; <strong>Tabela przestawna</strong> podsumowuje grupy danych; <strong>Filtry tekstu</strong> np. <em>Zaczyna się od: 8</em>.',
-          '<strong>Sortowanie, zaznaczanie i wykresy:</strong> sortowanie wielopoziomowe od największej grupy (<code>Powiat → Gmina → Szkoła</code>); rozłączne zakresy z <kbd>Ctrl</kbd>; punkty <code>(x, y)</code> → zawsze wykres <strong>Punktowy (XY)</strong>; udziały z dziurką w środku → <strong>Pierścieniowy</strong>.'
+          '<strong>Sortowanie, zaznaczanie i wykresy:</strong> sortowanie wielopoziomowe od największej grupy (<code>Powiat → Gmina → Szkoła</code>); rozłączne zakresy z <kbd>Ctrl</kbd>; punkty <code>(x, y)</code> → zawsze wykres <strong>Punktowy (XY)</strong>; udziały z dziurką w środku → <strong>Pierścieniowy</strong>.',
+          '<strong>Adresowanie mieszane, serie i ochrona (ZPE):</strong> znak <code>$</code> blokuje tylko sąsiedni składnik (<code>$A2</code> = kolumna, <code>B$1</code> = wiersz); zaznaczenie dwóch kolejnych liczb + przeciągnięcie tworzy serię arytmetyczną; blokowanie komórek działa dopiero po <em>Recenzja → Chroń arkusz</em>. <span class="comp-task-links"><a class="comp-task-link" href="#zad-zpe_rej_3" data-jump-task="zpe_rej_3">ZPE · adresy mieszane</a><a class="comp-task-link" href="#zad-zpe_rej_4" data-jump-task="zpe_rej_4">ZPE · serie</a><a class="comp-task-link" href="#zad-zpe_rej_5" data-jump-task="zpe_rej_5">ZPE · ochrona</a></span>'
         ]
       },
       {
@@ -2800,7 +3067,8 @@
           '<strong>Gwiazda pięcioramienna:</strong> <code>powtórz 5 razy</code> + <code>przesuń o 100</code> + <strong><code>obróć o 144°</code></strong> (bo 2 × 72° = 144°).',
           '<strong>Promienie ze środka:</strong> sekwencja <code>przesuń o 100</code> → <code>przesuń o −100</code> → <code>obróć o 72°</code> wraca do punktu startowego i rysuje 5 promieni.',
           '<strong>Spirala ze zmienną (Finał 2025):</strong> gdy <code>długość</code> rośnie o 20 w 15 powtórzeniach, ostatni odcinek ma <code>15 × 20 = 300</code>, a <strong>cała droga</strong> to <code>20 × (15 × 16 / 2) = 2400</code> kroków.',
-          '<strong>Kolejność bloków pisaka:</strong> najpierw <code>wyczyść wszystko</code> i <code>idź do x: 0 y: 0</code>, dopiero potem <code>przyłóż pisak</code> (inaczej duszek narysuje kreskę z poprzedniego miejsca).'
+          '<strong>Kolejność bloków pisaka:</strong> najpierw <code>wyczyść wszystko</code> i <code>idź do x: 0 y: 0</code>, dopiero potem <code>przyłóż pisak</code> (inaczej duszek narysuje kreskę z poprzedniego miejsca).',
+          '<strong>Układ współrzędnych i czujniki (ZPE):</strong> scena Scratcha ma środek <code>(0, 0)</code> oraz zakres <code>x: -240..240</code>, <code>y: -180..180</code>; kolizję ze ścianą obsługuje czujnik <code>dotyka koloru?</code> z natychmiastowym cofnięciem ruchu. <span class="comp-task-links"><a class="comp-task-link" href="#zad-zpe_szk_7" data-jump-task="zpe_szk_7">ZPE · współrzędne</a><a class="comp-task-link" href="#zad-zpe_rej_9" data-jump-task="zpe_rej_9">ZPE · czujnik koloru</a><a class="comp-task-link" href="#zad-zpe_rej_10" data-jump-task="zpe_rej_10">ZPE · pętla x</a></span>'
         ]
       },
       {
@@ -2827,7 +3095,8 @@
           '<strong>Euklides (NWD) i NWW:</strong> od większej odejmuj mniejszą aż będą równe (gdy od razu <code>x == y</code>, liczba odejmowań = <strong>0</strong>!). <code>NWW(x, y) = (x · y) / NWD(x, y)</code>.',
           '<strong>Rok przestępny:</strong> dzieli się przez <code>400</code> <strong>lub</strong> (dzieli się przez <code>4</code> i <strong>nie</strong> dzieli przez <code>100</code>) → <code>2000</code> <strong>TAK</strong>, <code>2100</code> <strong>NIE</strong>.',
           '<strong>Reguła Collatza:</strong> parzyste <code>n / 2</code>, nieparzyste <code>3n + 1</code>. Start od <code>2ᵏ</code> wymaga dokładnie <code>k</code> dzieleń do 1 (dla <code>2²⁰²⁵</code> → <strong>2025 kroków</strong>).',
-          '<strong>Fraktale i ciągi:</strong> trójkątne <code>Tₙ = n·(n+1)/2</code>; <strong>Krzywa Kocha</strong> w kroku <code>k</code>: <code>4ᵏ</code> odcinków, długość <code>(4/3)ᵏ</code>; <strong>Dywan Sierpińskiego</strong>: co krok zostaje <code>8/9</code> pola (<code>81 → 72 → 64</code>); <strong>Drzewo Pitagorasa</strong>: poziom <code>k</code> dodaje <code>2ᵏ⁻¹</code> kwadratów; <strong>Liczba wesoła</strong>: suma kwadratów cyfr prowadzi do 1 (np. 19).'
+          '<strong>Fraktale i ciągi:</strong> trójkątne <code>Tₙ = n·(n+1)/2</code>; <strong>Krzywa Kocha</strong> w kroku <code>k</code>: <code>4ᵏ</code> odcinków, długość <code>(4/3)ᵏ</code>; <strong>Dywan Sierpińskiego</strong>: co krok zostaje <code>8/9</code> pola (<code>81 → 72 → 64</code>); <strong>Drzewo Pitagorasa</strong>: poziom <code>k</code> dodaje <code>2ᵏ⁻¹</code> kwadratów; <strong>Liczba wesoła</strong>: suma kwadratów cyfr prowadzi do 1 (np. 19).',
+          '<strong>Algorytm zachłanny i wyszukiwanie binarne (ZPE):</strong> wydawanie reszty bierze zawsze największy możliwy nominał; w posortowanej tablicy <code>N</code> elementów metoda połowienia wykonuje maks. <code>⌈log₂(N)⌉</code> porównań (dla 1000 elementów → <strong>10 porównań</strong>, bo <code>2¹⁰ = 1024</code>). <span class="comp-task-links"><a class="comp-task-link" href="#zad-zpe_fin_3" data-jump-task="zpe_fin_3">ZPE · wydawanie reszty</a><a class="comp-task-link" href="#zad-zpe_fin_4" data-jump-task="zpe_fin_4">ZPE · wyszukiwanie binarne</a></span>'
         ]
       },
       {
@@ -2837,8 +3106,9 @@
         title: '🛡️ 6. Sieci, Sprzęt i Cyberbezpieczeństwo',
         items: [
           '<strong>Adresy IP i pula:</strong> IPv4 = <strong>4 bajty</strong> (32 bity), IPv6 = <strong>16 bajtów</strong> (128 bitów). Liczba adresów od <code>a</code> do <code>b</code> włącznie to <strong><code>b − a + 1</code></strong> (np. 10–30 to 21 adresów; minus drukarka = 20).',
+          '<strong>Zasięg sieci, pule prywatne, maska i poczta (ZPE):</strong> rosnąco <code>PAN → LAN → MAN → WAN</code>; pule prywatne IPv4: <code>10.0.0.0/8</code>, <code>172.16.0.0–172.31.255.255</code>, <code>192.168.0.0/16</code>; maska <code>255.255.255.0</code> wyznacza wspólną podsieć po 3 pierwszych oktetach; poczta: <strong>SMTP</strong> (wysyłanie), <strong>IMAP</strong> (synchronizacja na serwerze), <strong>POP3</strong> (pobieranie lokalne). <span class="comp-task-links"><a class="comp-task-link" href="#zad-zpe_szk_1" data-jump-task="zpe_szk_1">ZPE · PAN–WAN</a><a class="comp-task-link" href="#zad-zpe_rej_1" data-jump-task="zpe_rej_1">ZPE · IMAP/POP3</a><a class="comp-task-link" href="#zad-zpe_fin_1" data-jump-task="zpe_fin_1">ZPE · pule IPv4</a><a class="comp-task-link" href="#zad-zpe_fin_2" data-jump-task="zpe_fin_2">ZPE · maska</a></span>',
           '<strong>Złącza i sieci:</strong> LAN przewodowy = <strong>Ethernet RJ-45 (8P8C)</strong>, radiowy = <strong>Wi-Fi</strong>; obraz + dźwięk = <strong>HDMI</strong>; tylko obraz = VGA/DVI; nośniki = <strong>USB</strong>; krótki dystans = <strong>Bluetooth</strong>, <strong>NFC</strong> (do 20 cm); <strong>Hotspot</strong> udostępnia sieć z telefonu; centralny switch = <strong>topologia gwiazdy</strong>; <strong>CPU_FAN</strong> = wentylator procesora.',
-          '<strong>Urządzenia We/Wy i ekran:</strong> wejściowe (klawiatura, kamera, mikrofon, tablet graficzny bez ekranu), wyjściowe (monitor, drukarka, głośnik), <strong>wejściowo-wyjściowe</strong> (ekran dotykowy). Proporcje <strong>16:9</strong>: 1920×1080, 2560×1440, 3840×2160 (2560×1080 to 64:27!).',
+          '<strong>Urządzenia We/Wy, ekran, magistrale i OS (ZPE):</strong> wejściowe (klawiatura, kamera, mikrofon, tablet graficzny), wyjściowe (monitor, drukarka, <strong>ploter</strong>, głośnik), we/wy (ekran dotykowy). Proporcje <strong>16:9</strong>: 1920×1080, 2560×1440, 3840×2160; odświeżanie w <strong>Hz</strong> = klatki/s; <strong>magistrala adresowa</strong> wskazuje komórkę RAM; <strong>Tryb awaryjny</strong> ładuje minimum sterowników. <span class="comp-task-links"><a class="comp-task-link" href="#zad-zpe_szk_5" data-jump-task="zpe_szk_5">ZPE · Hz</a><a class="comp-task-link" href="#zad-zpe_fin_7" data-jump-task="zpe_fin_7">ZPE · magistrale</a><a class="comp-task-link" href="#zad-zpe_fin_8" data-jump-task="zpe_fin_8">ZPE · tryb awaryjny</a></span>',
           '<strong>Ochrona i uwierzytelnianie:</strong> <strong>HTTPS</strong> szyfruje transmisję, ale <strong>nie gwarantuje uczciwości</strong> strony; <strong>2FA</strong> = drugi składnik tożsamości; <strong>CAPTCHA</strong> odróżnia człowieka od bota; <strong>Windows Hello</strong> = PIN, twarz lub odcisk palca; <strong>IoT</strong> = Internet rzeczy; <strong>backup</strong> = kopia zapasowa.',
           '<strong>Zagrożenia i higiena cyfrowa:</strong> <strong>Phishing</strong> (podszywanie się), <strong>Pharming</strong> (fałszywe przekierowanie/DNS), <strong>Vishing</strong> (rozmowa telefoniczna), <strong>Skimming</strong> (kopiowanie karty w bankomacie), <strong>Sharenting</strong> (zdjęcia dzieci wrzucane przez rodziców), <strong>FOMO</strong> (lęk przed ominięciem), <strong>Phubbing</strong> (telefon zamiast rozmówcy), <strong>Netykieta</strong>.'
         ]
@@ -2867,7 +3137,8 @@
           '<strong>Formaty plików i modele koloru:</strong> wektorowy = <strong>SVG</strong> (Inkscape); warstwy GIMP = <strong>XCF</strong>; rastrowy bezstratny z przezroczystością = <strong>PNG</strong>; dźwięk = <strong>M4A</strong>; dokument = <strong>PDF</strong> (zachowuje klikalne linki, <strong>usuwa animacje przejść</strong> slajdów). Modele koloru: <strong>RGB, CMYK, HSV</strong>.',
           '<strong>Edytory, prezentacje i Windows:</strong> <code>¶</code> = znaki niedrukowane; <kbd>Ctrl+B/I/U</kbd>; <kbd>Ctrl+Enter</kbd> = podział strony; <strong>przypis dolny</strong> (konkretny fragment) ≠ <strong>stopka</strong> (dół każdej strony); korespondencja seryjna = Word/Writer; pokaz od bieżącego slajdu = <kbd>Shift+F5</kbd>; film jako łącze trzeba przenieść osobno, osadzony jest w pliku; przeciąganie na tym samym dysku przenosi (<kbd>Ctrl</kbd> kopiuje, <kbd>Shift</kbd> przenosi); ZIP → <em>Wyodrębnij wszystkie</em>; <kbd>Shift+F10</kbd> = menu kontekstowe.',
           '<strong>HTML5 i Poczta:</strong> favicon <code>&lt;link rel="icon" href="..."&gt;</code> w <code>&lt;head&gt;</code>; link w nowej karcie <code>&lt;a href="..." target="_blank"&gt;</code>; lista numerowana <code>&lt;ol&gt;</code>, punktowana <code>&lt;ul&gt;</code>; scalanie kolumn <code>colspan</code> (wierszy <code>rowspan</code>); <strong>radio</strong> (1 wybór) vs <strong>checkbox</strong> (wiele); pole <strong>UDW (BCC)</strong> ukrywa odbiorców.',
-          '<strong>Prawo, chmura i AI:</strong> <code>©</code> prawo autorskie, <code>®</code> zarejestrowany znak towarowy, <code>™</code> znak handlowy; <strong>Creative Commons</strong> = warunki korzystania z utworu; <strong>Prompt</strong> = polecenie dla AI; chmura: dostęp <em>Ograniczony</em> + rola <em>Edytor</em> / <em>Komentujący</em> / <em>Przeglądający</em>.'
+          '<strong>Prawo, chmura i AI:</strong> <code>©</code> prawo autorskie, <code>®</code> zarejestrowany znak towarowy, <code>™</code> znak handlowy; <strong>Creative Commons</strong> = warunki korzystania z utworu; <strong>Prompt</strong> = polecenie dla AI; chmura: dostęp <em>Ograniczony</em> + rola <em>Edytor</em> / <em>Komentujący</em> / <em>Przeglądający</em>.',
+          '<strong>Wyszukiwanie, Word, Wektory i Bazy SQL (ZPE):</strong> Google <code>"dokładna fraza"</code>, <code>-wykluczenie</code>, <code>site:</code>, <code>filetype:</code> (bez spacji po dwukropku); tryb prywatny nie ukrywa ruchu w sieci; formatowanie <strong>akapitowe</strong> (interlinia, justowanie, wcięcie, tabulator dziesiętny) ≠ znakowe; <strong>SVG / krzywe Béziera</strong> skalują się bez pikseli (bitmapa → wektor = <strong>wektoryzacja/trasowanie</strong>); w bazie wiersz = <strong>rekord</strong>, kolumna = <strong>pole</strong>, unikalny ID = <strong>klucz podstawowy</strong>, filtrowanie <code>SELECT ... WHERE ... AND ...</code>. <span class="comp-task-links"><a class="comp-task-link" href="#zad-zpe_rej_2" data-jump-task="zpe_rej_2">ZPE · operatory</a><a class="comp-task-link" href="#zad-zpe_szk_8" data-jump-task="zpe_szk_8">ZPE · akapit</a><a class="comp-task-link" href="#zad-zpe_rej_7" data-jump-task="zpe_rej_7">ZPE · Bézier</a><a class="comp-task-link" href="#zad-zpe_fin_5" data-jump-task="zpe_fin_5">ZPE · bazy</a><a class="comp-task-link" href="#zad-zpe_fin_6" data-jump-task="zpe_fin_6">ZPE · SQL</a></span>'
         ]
       },
       {
@@ -2933,7 +3204,7 @@
       mainView.innerHTML = `
         <div class="panel">
           <h2>🧠 Kompendium „Pewniaki Kuratoryjne” (Klasy 6–8)</h2>
-          <p class="panel-sub">Kompletne zestawienie najważniejszych wzorów, funkcji i pułapek ze wszystkich oficjalnych arkuszy Pomorskiego Kuratoryjnego Konkursu Informatycznego (2021–2026).</p>
+          <p class="panel-sub">Kompletne zestawienie najważniejszych wzorów, funkcji i pułapek ze wszystkich oficjalnych arkuszy Pomorskiego Kuratoryjnego Konkursu Informatycznego (2020–2026) oraz uzupełnień ZPE.</p>
 
           <div class="comp-toolbar">
             <div class="comp-filters" role="group" aria-label="Filtruj działy kompendium">
@@ -3020,6 +3291,351 @@
       }
     }
 
+    // --- KONSOLA PYTHON (19 ALGORYTMÓW KONKURSOWYCH) ---
+    class ContestPythonRuntime {
+      constructor(onStatus) {
+        this.onStatus = onStatus;
+        this.frame = null;
+        this.pending = null;
+        this.ready = null;
+        this.serial = 0;
+        this.generation = 0;
+        this.timer = null;
+        this.listener = null;
+      }
+      stop() {
+        this.generation++;
+        clearTimeout(this.timer);
+        if (this.listener) window.removeEventListener('message', this.listener);
+        this.frame?.remove();
+        this.frame = null;
+        const pending = this.pending;
+        this.pending = null;
+        this.ready = null;
+        if (pending) pending.reject(new Error('STOP'));
+      }
+      async load() {
+        if (this.ready) return this.ready;
+        const generation = this.generation;
+        this.onStatus('Pobieranie środowiska Python 3 (pierwsze uruchomienie może potrwać kilkadziesiąt sekund)...');
+        this.ready = new Promise(async (resolve, reject) => {
+          this.pending = { reject };
+          this.timer = setTimeout(() => this.fail('LOAD'), 120000);
+          try {
+            const response = await fetch('../python-lab/worker.js?v=python-input-echo-20261208');
+            if (!response.ok) throw new Error('LOAD');
+            const source = await response.text();
+            if (!this.pending || generation !== this.generation) return;
+            const frame = document.createElement('iframe');
+            frame.hidden = true;
+            frame.title = 'Izolowane środowisko Python';
+            frame.sandbox = 'allow-scripts';
+            this.frame = frame;
+            this.listener = event => {
+              if (!this.frame || event.source !== this.frame.contentWindow) return;
+              const data = event.data;
+              if (data?.type === 'status') this.onStatus(data.message);
+              if (data?.type === 'bridge') this.frame.contentWindow.postMessage({ type: 'init', source }, '*');
+              if (data?.type === 'ready') {
+                clearTimeout(this.timer);
+                this.pending = null;
+                this.onStatus('Python 3 gotowy');
+                resolve();
+              }
+              if (data?.type === 'failure') {
+                if (data.id && this.pending?.id === data.id) {
+                  clearTimeout(this.timer);
+                  const p = this.pending;
+                  this.pending = null;
+                  this.onStatus('Python 3 gotowy');
+                  p.reject(new Error(data.message || 'RUN'));
+                } else {
+                  this.fail('LOAD');
+                }
+              }
+              if (data?.type === 'result' && this.pending?.id === data.id) {
+                clearTimeout(this.timer);
+                const p = this.pending;
+                this.pending = null;
+                this.onStatus('Wykonano');
+                p.resolve(data.results);
+              }
+            };
+            window.addEventListener('message', this.listener);
+            frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'wasm-unsafe-eval\' blob: https://unpkg.com; worker-src blob:; connect-src https://unpkg.com;"><script>'
+              + 'let worker;addEventListener("message",e=>{if(e.source!==parent)return;'
+              + 'if(e.data.type==="init"&&!worker){const url=URL.createObjectURL(new Blob([e.data.source],{type:"text/javascript"}));'
+              + 'try{worker=new Worker(url);worker.onmessage=m=>parent.postMessage(m.data,"*");worker.onerror=err=>parent.postMessage({type:"failure",message:err.message},"*");}catch(err){parent.postMessage({type:"failure",message:String(err)},"*");}}'
+              + 'else if(e.data.type==="run")worker?.postMessage(e.data);});parent.postMessage({type:"bridge"},"*");<\/script>';
+            document.body.append(frame);
+          } catch {
+            if (generation === this.generation) this.fail('LOAD');
+          }
+        });
+        return this.ready;
+      }
+      fail(reason) {
+        const pending = this.pending;
+        this.pending = null;
+        this.stop();
+        this.onStatus(reason === 'TIMEOUT' ? 'Przerwano: przekroczono limit czasu 6 s (sprawdź pętlę while).' : 'Nie udało się połączyć ze środowiskiem Python.');
+        if (pending) pending.reject(new Error(reason));
+      }
+      async run(code, inputLines) {
+        await this.load();
+        return new Promise((resolve, reject) => {
+          const id = ++this.serial;
+          this.pending = { id, resolve, reject };
+          this.timer = setTimeout(() => this.fail('TIMEOUT'), 6000);
+          this.frame.contentWindow.postMessage({ type: 'run', id, payload: { code, cases: [{ input: inputLines }] } }, '*');
+        });
+      }
+    }
+
+    const pythonDrafts = {};
+    let pythonLastStatus = 'Gotowy (uruchom klikając ▶)';
+    const contestPython = new ContestPythonRuntime(msg => {
+      pythonLastStatus = msg;
+      const el = document.getElementById('py-status');
+      if (el) el.textContent = msg;
+    });
+
+    function getAlgoSession(algo) {
+      if (!pythonDrafts[algo.id]) {
+        pythonDrafts[algo.id] = {
+          code: algo.code,
+          values: algo.inputs.map(inp => inp.defaultValue),
+          extraStdin: '',
+          lastResult: null,
+          lastError: ''
+        };
+      }
+      return pythonDrafts[algo.id];
+    }
+
+    function renderPythonMode() {
+      const algos = PYTHON_BANK.algorithms || [];
+      const cats = PYTHON_BANK.categories || { all: 'Wszystkie (19)' };
+      const filtered = algos.filter(a => state.algoCatFilter === 'all' || a.cat === state.algoCatFilter);
+      let active = algos.find(a => a.id === state.activeAlgoId) || filtered[0] || algos[0];
+      if (filtered.length && !filtered.some(a => a.id === active.id)) {
+        active = filtered[0];
+        state.activeAlgoId = active.id;
+      }
+      if (!active) {
+        mainView.innerHTML = '<div class="panel"><p>Nie udało się załadować listy algorytmów Pythona.</p></div>';
+        return;
+      }
+      const session = getAlgoSession(active);
+      const colabUrl = 'https://colab.research.google.com/github/informatyk-pruszcz/informatyka/blob/main/notebooks/algorytmy-konkursowe.ipynb';
+
+      const formatResultHtml = () => {
+        if (session.lastError) {
+          return `<div class="py-error-box">${esc(session.lastError)}</div>`;
+        }
+        const r = session.lastResult;
+        if (!r) {
+          return `<p class="py-output-pre" style="color:#94a3b8;">Kliknij <strong>▶ Uruchom w Pythonie</strong>, aby wywołać funkcję dla podanych wyżej danych.</p>`;
+        }
+        const echoHtml = Array.isArray(r.interactions) && r.interactions.length
+          ? `<div class="py-io-echo"><strong>Dane podane do input():</strong>\n${r.interactions.map(it => `${esc(it.prompt)} ${esc(it.answer)}`).join('\n')}</div>`
+          : '';
+        const errHtml = r.error
+          ? `<div class="py-error-box">Błąd ${esc(r.error.type)}${r.error.line ? ` (linia ${esc(r.error.line)})` : ''}: ${esc(r.error.message)}</div>`
+          : '';
+        const outText = r.output && r.output.trim().length ? r.output : '(Program zakończył się bez wypisania tekstu przez print)';
+        const varsEntries = Object.entries(r.variables || {});
+        const varsHtml = varsEntries.length
+          ? `<div class="py-vars-row"><span>Zmienne po wykonaniu:</span>${varsEntries.map(([k, v]) => `<span class="py-var-chip">${esc(k)} = ${esc(v)}</span>`).join('')}</div>`
+          : '';
+        return `${echoHtml}<pre class="py-output-pre">${esc(outText)}</pre>${errHtml}${varsHtml}`;
+      };
+
+      mainView.innerHTML = `
+        <div class="panel">
+          <h2>🐍 Konsola Python: 19 klasycznych algorytmów konkursowych</h2>
+          <p class="panel-sub">Czysty Python 3 na poziomie klasy 8 i liceum (zero zewnętrznych bibliotek, komentarze linia po linii). Wybierz algorytm, wpisz własne dane do <code>input()</code> albo sprawdź gotowe zestawy i uruchom kod prosto w przeglądarce.</p>
+
+          <div class="filter-row" role="group" aria-label="Kategoria algorytmów Python">
+            ${Object.entries(cats).map(([k, label]) =>
+              `<button type="button" class="chip ${state.algoCatFilter === k ? 'active' : ''}" aria-pressed="${state.algoCatFilter === k}" data-pycat="${k}">${esc(label)}</button>`
+            ).join('')}
+          </div>
+
+          <div class="py-algo-grid" role="group" aria-label="Lista 19 algorytmów">
+            ${filtered.map(a => `
+              <button type="button" class="py-algo-btn ${a.id === active.id ? 'active' : ''}" data-algoid="${esc(a.id)}" aria-pressed="${a.id === active.id}">
+                <span class="py-algo-btn-num">#${a.num} · ${esc(cats[a.cat] ? cats[a.cat].replace(/^\d+\.\s*/, '') : a.cat)}</span>
+                <strong>${esc(a.title)}</strong>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="py-workbench">
+            <h3>#${active.num}. ${esc(active.title)}</h3>
+            <p style="margin-bottom:6px;">${esc(active.summary)}</p>
+            <p class="py-complexity">${esc(active.complexity)}</p>
+
+            <div class="py-howto-box">
+              <strong>Jak wywołać ten program i podać własne dane:</strong>
+              <ol>${active.howToRun.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+            </div>
+
+            <div class="py-inputs-grid">
+              ${active.inputs.map((inp, idx) => `
+                <div class="py-input-field">
+                  <label for="py-in-${idx}">${esc(inp.label)}</label>
+                  <input id="py-in-${idx}" type="text" data-pyinput="${idx}" value="${esc(session.values[idx] ?? inp.defaultValue)}" placeholder="${esc(inp.placeholder || '')}">
+                </div>
+              `).join('')}
+            </div>
+
+            <details class="py-extra-stdin">
+              <summary>Dodatkowe wiersze do input() (gdy rozbudujesz kod o własne pytania)</summary>
+              <textarea id="py-extra-stdin" rows="2" placeholder="Każdy kolejny wiersz to następne wywołanie input()...">${esc(session.extraStdin)}</textarea>
+            </details>
+
+            <div class="py-presets-row">
+              <span class="py-presets-label">Przykłady testowe:</span>
+              ${active.presets.map((p, idx) =>
+                `<button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.8rem;" data-pypreset="${idx}">${esc(p.label)}</button>`
+              ).join('')}
+            </div>
+
+            <label class="py-code-label" for="py-code-editor">Kod źródłowy Python 3 (możesz go swobodnie edytować):</label>
+            <textarea id="py-code-editor" class="py-code-editor" spellcheck="false">${esc(session.code)}</textarea>
+
+            <div class="py-actions-row">
+              <button type="button" class="btn btn-emerald" id="btn-py-run">▶ Uruchom w Pythonie</button>
+              <button type="button" class="btn btn-outline" id="btn-py-stop">■ Zatrzymaj</button>
+              <button type="button" class="btn btn-outline" id="btn-py-reset">↺ Przywróć wzorzec</button>
+              <button type="button" class="btn btn-outline" id="btn-py-copy">📋 Kopiuj kod</button>
+              <span class="py-status-pill" id="py-status" role="status" aria-live="polite">${esc(pythonLastStatus)}</span>
+            </div>
+
+            <div class="py-console" id="py-console" aria-live="polite">
+              <div class="py-console-title">Konsola wyjściowa Pythona</div>
+              <div id="py-console-body">${formatResultHtml()}</div>
+            </div>
+
+            <div class="py-colab-bar">
+              <div>
+                <strong>Chcesz ćwiczyć w Google Colab?</strong>
+                <span>Wszystkie 19 programów z komentarzami masz też w jednym notatniku Jupyter (na tej stronie konsola działa od razu, bez logowania).</span>
+              </div>
+              <div class="py-colab-actions">
+                <a class="btn btn-primary" href="${colabUrl}" target="_blank" rel="noopener">Otwórz w Google Colab ↗</a>
+                <a class="btn btn-outline" href="../notebooks/algorytmy-konkursowe.ipynb" download="algorytmy-konkursowe.ipynb">Pobierz .ipynb</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mainView.querySelectorAll('[data-pycat]').forEach(btn => {
+        btn.onclick = () => {
+          state.algoCatFilter = btn.dataset.pycat;
+          saveState();
+          renderPythonMode();
+        };
+      });
+
+      mainView.querySelectorAll('[data-algoid]').forEach(btn => {
+        btn.onclick = () => {
+          state.activeAlgoId = btn.dataset.algoid;
+          saveState();
+          renderPythonMode();
+        };
+      });
+
+      mainView.querySelectorAll('[data-pyinput]').forEach(inputEl => {
+        inputEl.addEventListener('input', () => {
+          const idx = Number(inputEl.dataset.pyinput);
+          session.values[idx] = inputEl.value;
+        });
+      });
+
+      const extraEl = document.getElementById('py-extra-stdin');
+      if (extraEl) {
+        extraEl.addEventListener('input', () => {
+          session.extraStdin = extraEl.value;
+        });
+      }
+
+      mainView.querySelectorAll('[data-pypreset]').forEach(btn => {
+        btn.onclick = () => {
+          const preset = active.presets[Number(btn.dataset.pypreset)];
+          if (!preset) return;
+          session.values = [...preset.values];
+          session.lastError = '';
+          mainView.querySelectorAll('[data-pyinput]').forEach(inputEl => {
+            const idx = Number(inputEl.dataset.pyinput);
+            inputEl.value = session.values[idx] ?? '';
+          });
+        };
+      });
+
+      const editorEl = document.getElementById('py-code-editor');
+      editorEl.addEventListener('input', () => {
+        session.code = editorEl.value;
+      });
+      editorEl.addEventListener('keydown', e => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = editorEl.selectionStart;
+          const end = editorEl.selectionEnd;
+          editorEl.value = editorEl.value.slice(0, start) + '    ' + editorEl.value.slice(end);
+          editorEl.selectionStart = editorEl.selectionEnd = start + 4;
+          session.code = editorEl.value;
+        }
+      });
+
+      document.getElementById('btn-py-reset').onclick = () => {
+        delete pythonDrafts[active.id];
+        pythonLastStatus = 'Przywrócono kod wzorcowy';
+        renderPythonMode();
+      };
+
+      document.getElementById('btn-py-copy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(editorEl.value);
+          pythonLastStatus = 'Skopiowano kod do schowka';
+          document.getElementById('py-status').textContent = pythonLastStatus;
+        } catch {
+          editorEl.select();
+          pythonLastStatus = 'Zaznaczono kod (użyj Ctrl+C)';
+          document.getElementById('py-status').textContent = pythonLastStatus;
+        }
+      };
+
+      document.getElementById('btn-py-stop').onclick = () => {
+        contestPython.stop();
+      };
+
+      document.getElementById('btn-py-run').onclick = async () => {
+        const lines = [...session.values];
+        if (session.extraStdin.trim()) {
+          lines.push(...session.extraStdin.split(/\r?\n/));
+        }
+        session.lastError = '';
+        session.lastResult = null;
+        const bodyEl = document.getElementById('py-console-body');
+        bodyEl.innerHTML = '<p class="py-output-pre" style="color:#93c5fd;">Uruchamianie programu w Pythonie...</p>';
+        try {
+          const results = await contestPython.run(session.code, lines);
+          session.lastResult = results && results[0] ? results[0] : null;
+        } catch (err) {
+          if (err && err.message === 'STOP') {
+            session.lastError = 'Wykonanie przerwane przez użytkownika lub po przekroczeniu czasu.';
+          } else {
+            session.lastError = 'Nie udało się uruchomić Pythona w przeglądarce. Jeśli pracujesz bez internetu, otwórz lub pobierz notatnik .ipynb powyżej.';
+          }
+        }
+        const currentBody = document.getElementById('py-console-body');
+        if (currentBody) currentBody.innerHTML = formatResultHtml();
+      };
+    }
+
     function render() {
       document.querySelectorAll('.mode-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === state.mode);
@@ -3029,6 +3645,7 @@
       else if (state.mode === 'generator') renderGeneratorMode();
       else if (state.mode === 'exam') renderExamMode();
       else if (state.mode === 'compendium') renderCompendiumMode();
+      else if (state.mode === 'python') renderPythonMode();
     }
 
     // --- INICJALIZACJA ---

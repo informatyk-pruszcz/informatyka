@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+<meta name="description" content="Interaktywna prezentacja do etapu rejonowego Pomorskiego Konkursu Informatycznego (kl. 6–8): badania arkuszy 2020–2026, schematy blokowe, div i mod, Python, Excel PL i Scratch.">
+<link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/konkursy/prezentacja-etap-rejonowy.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Etap rejonowy konkursu z informatyki (2020-2027) - Zeszyt Olimpijski">
+<meta property="og:description" content="19 slajdów z badaniami arkuszy 2020-2026 i 4 interaktywnymi laboratoriami: div/mod, systemy BIN/HEX, NWD i symulator Excel/Scratch.">
+<meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/konkursy/prezentacja-etap-rejonowy.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon-konkursy.svg">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Etap rejonowy konkursu z informatyki (2020-2027) - Zeszyt Olimpijski</title>
+<link rel="stylesheet" href="../portal-design.css">
+<script defer src="../theme.js"></script>
+<style>
+  :root {
+    --paper: #FAF8F4;
+    --card: #FFFFFF;
+    --panel: #F2ECE1;
+    --code-bg: #F4F1EA;
+    --border: #C9C0B1;
+    --border-strong: #8C8272;
+    --ink: #141923;
+    --muted: #4A5362;
+    --cobalt: #1B3B6F;
+    --on-cobalt: #FFFFFF;
+    --cobalt-soft: #EBF1FA;
+    --copper: #B44312;
+    --on-copper: #FFFFFF;
+    --copper-soft: #FBF2EC;
+    --success: #0F6244;
+    --on-success: #FFFFFF;
+    --success-soft: #EEF7F2;
+    --focus-ring: #B44312;
+    --font-serif: Georgia, "Cambria", "Times New Roman", serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+  }
+
+  html[data-theme="dark"], body.dark {
+    --paper: #11161F;
+    --card: #18202D;
+    --panel: #1F2938;
+    --code-bg: #131A24;
+    --border: #324056;
+    --border-strong: #5E7394;
+    --ink: #F3EFE6;
+    --muted: #B8C2D1;
+    --cobalt: #7FB2F0;
+    --on-cobalt: #11161F;
+    --cobalt-soft: #1B293D;
+    --copper: #F08A55;
+    --on-copper: #11161F;
+    --copper-soft: #2B1F1B;
+    --success: #5CE0A8;
+    --on-success: #11161F;
+    --success-soft: #122922;
+    --focus-ring: #F08A55;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  a[href], button, summary, select, label[for], input[type="radio"], input[type="checkbox"], [role="button"], [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    z-index: 2000;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 5.26%;
+    background: var(--copper);
+    z-index: 1200;
+    transition: width 0.25s ease;
+  }
+
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    min-height: 56px;
+  }
+
+  .brand-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-index {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--copper);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cobalt);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--panel);
+    border-color: var(--cobalt);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    border-color: var(--cobalt);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+    background: var(--cobalt);
+  }
+
+  .btn-accent {
+    background: var(--copper);
+    color: var(--on-copper);
+    border-color: var(--copper);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    opacity: 0.92;
+    background: var(--copper);
+  }
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 0.88rem;
+  }
+
+  .btn[aria-pressed="true"],
+  .btn[aria-pressed="true"]:hover:not(:disabled),
+  .tab-btn[aria-selected="true"],
+  .tab-btn[aria-selected="true"]:hover:not(:disabled) {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    border-color: var(--cobalt);
+  }
+
+  .deck-stage {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px 20px 92px;
+  }
+
+  .slide {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px 34px;
+    min-height: 580px;
+    max-width: 100%;
+  }
+
+  svg {
+    color: var(--ink);
+    max-width: 100%;
+    height: auto;
+  }
+
+  .slide.active {
+    display: block;
+    animation: slideFade 0.2s ease-out;
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 3px double var(--cobalt);
+  }
+
+  .slide-head-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .slide-num {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--copper);
+    flex-shrink: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    color: var(--cobalt);
+    margin: 0;
+    line-height: 1.22;
+  }
+
+  h1 {
+    font-size: clamp(1.7rem, 3vw, 2.45rem);
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.68rem);
+  }
+
+  h3 {
+    font-size: 1.06rem;
+    margin-bottom: 8px;
+  }
+
+  .slide-tag {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .lead {
+    font-size: 1.04rem;
+    color: var(--muted);
+    margin: 10px 0 0;
+    max-width: 68ch;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .grid-weighted {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .grid-2 > *, .grid-3 > *, .grid-weighted > * {
+    min-width: 0;
+  }
+
+  .box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .box-copper {
+    background: var(--copper-soft);
+    border: 1px solid var(--copper);
+    border-left: 4px solid var(--copper);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+  }
+
+  .box-cobalt {
+    background: var(--cobalt-soft);
+    border: 1px solid var(--cobalt);
+    border-left: 4px solid var(--cobalt);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+  }
+
+  .box-success {
+    background: var(--success-soft);
+    border: 1px solid var(--success);
+    border-left: 4px solid var(--success);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+  }
+
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+
+  pre {
+    margin: 8px 0 0;
+    padding: 12px 14px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cobalt);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    color: var(--ink);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--panel);
+    color: var(--cobalt);
+    font-weight: 700;
+  }
+
+  .trace-table th, .trace-table td {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .trace-table tr.stop-row td {
+    background: var(--copper-soft);
+    color: var(--copper);
+    font-weight: 700;
+  }
+
+  .trace-table tr.ok-row td {
+    background: var(--success-soft);
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  ul, ol {
+    margin: 6px 0 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .cover-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 26px;
+    align-items: center;
+    min-height: 490px;
+  }
+
+  .cover-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--copper);
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .cover-rules {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cover-rules li {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cobalt);
+    background: var(--paper);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    margin: 0;
+    font-size: 0.94rem;
+  }
+
+  .cover-rules li.warn {
+    border-left-color: var(--copper);
+    background: var(--copper-soft);
+  }
+
+  .cover-rules strong {
+    display: block;
+    color: var(--cobalt);
+    margin-bottom: 2px;
+  }
+
+  .cover-rules li.warn strong {
+    color: var(--copper);
+  }
+
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+  }
+
+  .field label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--cobalt);
+  }
+
+  .field input, .field select {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 16px;
+    font-family: var(--font-mono);
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .error-banner {
+    display: none;
+    background: var(--copper-soft);
+    border: 1px solid var(--copper);
+    border-left: 4px solid var(--copper);
+    color: var(--copper);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .error-banner.show {
+    display: block;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .kpi {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+  }
+
+  .kpi-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cobalt);
+    margin-top: 2px;
+    word-break: break-word;
+  }
+
+  .kpi-val.accent {
+    color: var(--copper);
+  }
+
+  .bit-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  .bit-cell {
+    min-width: 50px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 4px;
+    text-align: center;
+    background: var(--paper);
+    font-family: var(--font-mono);
+  }
+
+  .bit-cell.on {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    border-color: var(--cobalt);
+    font-weight: 700;
+  }
+
+  .bit-cell.changed {
+    outline: 2px solid var(--copper);
+    outline-offset: 1px;
+  }
+
+  .bit-cell .pow {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+
+  .bit-cell .dig {
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  .index-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .idx-char {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    text-align: center;
+    background: var(--paper);
+    font-family: var(--font-mono);
+  }
+
+  .idx-char.pair-a {
+    border-color: var(--cobalt);
+    background: var(--cobalt-soft);
+  }
+
+  .idx-char.pair-b {
+    border-color: var(--copper);
+    background: var(--copper-soft);
+  }
+
+  .idx-char small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .idx-char strong {
+    font-size: 1.12rem;
+  }
+
+  .hex-mini {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .hex-mini div {
+    border: 1px solid var(--border);
+    background: var(--paper);
+    padding: 5px 7px;
+    border-radius: 3px;
+  }
+
+  .trap-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+    padding-left: 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Klikalne schematy blokowe */
+  .flow-wrap {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .flow-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .flow-node {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .flow-node:focus-visible {
+    outline: 3px solid var(--copper);
+    outline-offset: 2px;
+  }
+
+  .flow-node .node-shape {
+    fill: var(--card);
+    stroke: var(--cobalt);
+    stroke-width: 2;
+  }
+
+  .flow-node.node-term .node-shape {
+    fill: var(--cobalt-soft);
+  }
+
+  .flow-node.node-io .node-shape {
+    fill: var(--copper-soft);
+    stroke: var(--copper);
+  }
+
+  .flow-node.node-cond .node-shape {
+    fill: var(--panel);
+  }
+
+  .flow-node.is-selected .node-shape {
+    stroke: var(--copper);
+    stroke-width: 3.5;
+    fill: var(--copper-soft);
+  }
+
+  .flow-node text {
+    fill: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  .flow-edge {
+    stroke: var(--border-strong);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  .flow-arrow {
+    fill: var(--border-strong);
+  }
+
+  .flow-edge-label {
+    fill: var(--copper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .flow-explain {
+    margin-top: 10px;
+    text-align: left;
+  }
+
+  /* Zakladki Lab 4 */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .tab-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tab-panel[hidden] {
+    display: none;
+  }
+
+  .excel-sim-grid td, .excel-sim-grid th {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+  }
+
+  .excel-sim-grid td.cell-out {
+    background: var(--cobalt-soft);
+  }
+
+  .excel-sim-grid td.cell-origin {
+    background: var(--copper-soft);
+    border: 2px solid var(--copper);
+  }
+
+  .excel-cell-formula {
+    display: block;
+    font-weight: 700;
+    color: var(--cobalt);
+  }
+
+  .excel-cell-val {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--success);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .slide-img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    margin: 8px auto;
+  }
+
+  .mini-quiz {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .mini-quiz input {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 16px;
+    font-family: var(--font-mono);
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    width: 160px;
+  }
+
+  .app-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 8px 20px;
+    z-index: 1000;
+  }
+
+  .nav-bar {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Drawer spisu slajdow */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 30, 0.55);
+    z-index: 1500;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .drawer-backdrop.open {
+    display: flex;
+  }
+
+  .drawer {
+    width: 100%;
+    max-width: 780px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--cobalt);
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+    padding: 9px 12px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  .toc-item:hover {
+    border-color: var(--cobalt);
+    background: var(--cobalt-soft);
+  }
+
+  .toc-item[aria-current="true"] {
+    border-color: var(--copper);
+    background: var(--copper-soft);
+    font-weight: 700;
+  }
+
+  .toc-item .num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--copper);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 899px) {
+    .app-header {
+      padding: 8px 12px;
+      flex-wrap: wrap;
+    }
+    .brand-line {
+      flex: 1 1 100%;
+    }
+    .brand-title {
+      font-size: 0.9rem;
+    }
+    .header-actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+    .deck-stage {
+      padding: 12px 10px 88px;
+    }
+    .slide {
+      padding: 16px 14px;
+      min-height: 0;
+      overflow-x: hidden;
+    }
+    .field {
+      min-width: 0;
+      width: 100%;
+    }
+    .field input, .field select {
+      width: 100%;
+      max-width: 100%;
+    }
+    .slide-head {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cover-layout,
+    .grid-2,
+    .grid-3,
+    .grid-weighted,
+    .kpi-row,
+    .toc-grid,
+    .trap-list {
+      grid-template-columns: 1fr;
+    }
+    .hex-mini {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .app-footer {
+      padding: 8px 10px;
+    }
+    .app-footer .slide-tag {
+      display: none;
+    }
+    .slide-counter {
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+    .btn {
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  .app-header { flex-wrap: wrap; }
+  .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  body.dark { background: var(--paper); color: var(--ink); }
+  body.dark .btn,
+  body.dark .spe-font-toggle,
+  body.dark .spe-comfort-toggle {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  body.dark .btn-primary {
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    border-color: var(--cobalt);
+  }
+  body.dark svg[viewBox] { background: #FAF8F4; border-radius: 6px; }
+  @media (max-width: 760px) {
+    .brand-title { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+  <a href="#main-stage" class="skip-link">Przejdź do treści slajdu</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header data-portal-bar class="app-header">
+    <div class="brand-line">
+      <span class="brand-index">ZESZYT OLIMPIJSKI</span>
+      <span class="brand-title">Konkurs kuratoryjny z informatyki: etap rejonowy (2020-2027)</span>
+    </div>
+    <div class="header-actions">
+      <a data-portal-return class="btn btn-sm" href="./kuratoryjny-trener.html">← Trener konkursu</a>
+      <button type="button" class="btn btn-sm" id="tocBtn" aria-haspopup="dialog" aria-expanded="false">Spis slajdów (T)</button>
+      <button type="button" class="btn btn-sm" id="theme" aria-pressed="false">Ciemny motyw</button>
+    </div>
+  </header>
+
+  <main class="deck-stage" id="main-stage" tabindex="-1">
+
+    <!-- SLAJD 01 -->
+    <section class="slide active" data-title="Okładka i taktyka (punkty ujemne i progi)" aria-label="Slajd 1: Okładka i taktyka">
+      <div class="cover-layout">
+        <div>
+          <div class="cover-kicker">KLASA 8 · LEKCJA 45/60 MIN · 7 REJONÓW POMORZA + ROZSZERZENIE ŚLĄSK</div>
+          <h1>Etap rejonowy konkursu z informatyki: lekcja i pracownia</h1>
+          <p class="lead">Zestaw na jedną lekcję dla 2 uczniów i samodzielną powtórkę przed konkursem: analiza 159 zadań z 7 pomorskich arkuszy (2020-2026), zadania z WOM Rybnik 26/27 oraz 4 laboratoria interaktywne.</p>
+          <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-primary" data-goto="1">Badania 2020-2026 (Slajd 2)</button>
+            <button type="button" class="btn" data-goto="5">Lab 1: div i mod</button>
+            <button type="button" class="btn" data-goto="17">Lab 4: Excel i Scratch</button>
+          </div>
+          <div class="box-cobalt" style="margin-top: 16px;">
+            <strong>Format etapu rejonowego na Pomorzu:</strong> 40 punktów do zdobycia w 60 minut, bez kalkulatora i bez dostępu do komputera. Próg awansu do finału wojewódzkiego: <strong>70% (28 pkt)</strong>.
+          </div>
+        </div>
+        <div>
+          <h3>Taktyka punktowania według oficjalnych kluczy (2020-2026)</h3>
+          <ul class="cover-rules">
+            <li class="warn">
+              <strong>01. Punkty ujemne w wielokrotnym wyborze (-1 pkt)</strong>
+              W pytaniach wielokrotnego wyboru (np. I 2020 zad. 22, IV 2021 zad. 3) za dobrą opcję dostajesz <code>+1</code>, a za błędną <code>-1</code> (min. <code>0 pkt</code>). Nie zaznaczaj na ślepo.
+            </li>
+            <li class="warn">
+              <strong>02. Progi minimalne w P/F i krzyżówkach</strong>
+              W P/F z 6 zdaniami i w krzyżówce 6-słownej: <code>6/6 = 3 pkt</code>, <code>5/6 = 2 pkt</code>, <code>4/6 = 1 pkt</code>, ale <code>3/6</code> lub mniej daje <strong>0 pkt</strong>!
+            </li>
+            <li>
+              <strong>03. Zero tolerancji w odczytach dokładnych</strong>
+              Przy zapisie adresu IP (<code>185.255.40.28</code>) albo składni HTML nawet jedna literówka daje <code>0 pkt</code>. Sprawdzaj znaki znak po znaku.
+            </li>
+            <li>
+              <strong>04. Zbieraj pewne punkty i pisz potęgi dwójki</strong>
+              Zacznij od szybkich pytań pamięciowych, a na brudnopisie zapisz <code>1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024</code>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 02 -->
+    <section class="slide" data-title="Badania 2020-2026: 159 zadań i porównanie ze Śląskiem" aria-label="Slajd 2: Badania 2020-2026">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">02</span>
+          <h2>Pełne badania 2020-2026: 7 rejonów Pomorza i WOM Rybnik</h2>
+        </div>
+        <span class="slide-tag">159 zadań głównych + porównanie</span>
+      </div>
+      <div class="grid-weighted">
+        <div class="box">
+          <h3>Rozkład 159 zadań głównych z 7 pomorskich etapów rejonowych (I 2020 - I 2026)</h3>
+          <svg viewBox="0 0 560 280" width="100%" height="265" role="img" aria-label="Wykres słupkowy 159 zadań z 7 pomorskich etapów rejonowych: Edytory, grafika i HTML 49 zadań (30,8%), Sprzęt i sieci 35 zadań (22,0%), Algorytmika 25 zadań (15,7%), Excel 22 zadania (13,8%), Systemy liczbowe 17 zadań (10,7%), Logika i szyfry 11 zadań (6,9%)">
+            <rect x="0" y="0" width="560" height="280" fill="transparent"/>
+            <line x1="165" y1="18" x2="165" y2="244" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+            <line x1="285" y1="18" x2="285" y2="244" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/>
+            <line x1="405" y1="18" x2="405" y2="244" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/>
+            <line x1="525" y1="18" x2="525" y2="244" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/>
+            <text x="165" y="264" font-size="11" fill="currentColor" text-anchor="middle">0</text>
+            <text x="285" y="264" font-size="11" fill="currentColor" text-anchor="middle">20</text>
+            <text x="405" y="264" font-size="11" fill="currentColor" text-anchor="middle">40</text>
+            <text x="525" y="264" font-size="11" fill="currentColor" text-anchor="middle">60</text>
+
+            <text x="158" y="40" font-size="12" fill="currentColor" text-anchor="end">App (Edytory, HTML)</text>
+            <rect x="166" y="24" width="294" height="24" rx="3" fill="var(--cobalt)" opacity="0.72"/>
+            <text x="467" y="41" font-size="12" font-weight="700" fill="currentColor">49 (30,8%)</text>
+
+            <text x="158" y="77" font-size="12" fill="currentColor" text-anchor="end">HW (Sprzęt, sieci)</text>
+            <rect x="166" y="61" width="210" height="24" rx="3" fill="var(--cobalt)" opacity="0.86"/>
+            <text x="383" y="78" font-size="12" font-weight="700" fill="currentColor">35 (22,0%)</text>
+
+            <text x="158" y="114" font-size="12" fill="var(--copper)" font-weight="700" text-anchor="end">Algo (Schematy, kod)</text>
+            <rect x="166" y="98" width="150" height="24" rx="3" fill="var(--copper)"/>
+            <text x="323" y="115" font-size="12" font-weight="700" fill="var(--copper)">25 (15,7%, po 2-5 pkt)</text>
+
+            <text x="158" y="151" font-size="12" fill="var(--copper)" font-weight="700" text-anchor="end">Excel PL</text>
+            <rect x="166" y="135" width="132" height="24" rx="3" fill="var(--copper)"/>
+            <text x="305" y="152" font-size="12" font-weight="700" fill="var(--copper)">22 (13,8%)</text>
+
+            <text x="158" y="188" font-size="12" fill="currentColor" text-anchor="end">Bin (Systemy, B/b)</text>
+            <rect x="166" y="172" width="102" height="24" rx="3" fill="var(--cobalt)"/>
+            <text x="275" y="189" font-size="12" font-weight="700" fill="currentColor">17 (10,7%)</text>
+
+            <text x="158" y="225" font-size="12" fill="currentColor" text-anchor="end">Logic (Szyfry, PESEL)</text>
+            <rect x="166" y="209" width="66" height="24" rx="3" fill="var(--success)"/>
+            <text x="239" y="226" font-size="12" font-weight="700" fill="var(--success)">11 (6,9%)</text>
+          </svg>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="box-copper">
+            <h3>Liczba zadań vs waga punktowa</h3>
+            <p style="margin:0; font-size:0.92rem;">Pytania pamięciowe (<code>App</code> + <code>HW</code>) to ponad połowa pozycji, ale zwykle po 1 pkt. Jedno zadanie ze schematu blokowego (<code>x mod y</code> 2023 = 5 pkt) lub szyfru daje tyle punktów co 3-5 pytań zamkniętych.</p>
+          </div>
+          <div class="box">
+            <h3>Pomorze vs Śląsk (WOM Rybnik 26/27)</h3>
+            <ul style="font-size:0.88rem; margin-top:4px;">
+              <li><strong>Wspólny rdzeń:</strong> BIN/HEX, Euklides, Scratch (<code>72°</code>), adresowanie <code>=B2*$E$1</code>, IPv4, licencje CC.</li>
+              <li><strong>Nowości WOM 26/27 (90 min, 60 pkt, próg 51 pkt):</strong> wyszukiwanie binarne, sortowanie przez wybieranie, debugowanie Pythona, switch/MAC, <code>filetype:pdf</code>, weryfikacja halucynacji LLM.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 03 -->
+    <section class="slide" data-title="Elementarz schematów blokowych (klikalny SVG)" aria-label="Slajd 3: Elementarz schematów blokowych">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">03</span>
+          <h2>Elementarz schematów blokowych (kliknij kształt)</h2>
+        </div>
+        <span class="slide-tag">Podstawa zadań za 3-5 pkt</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Cztery obowiązkowe kształty</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kształt</th><th>Nazwa</th><th>Rola w algorytmie</th></tr></thead>
+              <tbody>
+                <tr><td>Zaokrąglony prostokąt / owal</td><td><strong>START / STOP</strong></td><td>Punkt rozpoczęcia lub zakończenia działania algorytmu.</td></tr>
+                <tr><td>Pochylony równoległobok</td><td><strong>Wejście / Wyjście</strong></td><td>Wczytanie danych od użytkownika (<code>Podaj x</code>) lub wypisanie wyniku (<code>Wypisz w</code>).</td></tr>
+                <tr><td>Prostokąt</td><td><strong>Operacja / Przypisanie</strong></td><td>Obliczenia i zmiana zmiennych (np. <code>w = x + 1</code>).</td></tr>
+                <tr><td>Romb</td><td><strong>Warunek (Decyzja)</strong></td><td>Pytanie logiczne z dwoma wyjściami: <strong>T</strong> (Tak/Prawda) i <strong>N</strong> (Nie/Fałsz).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-copper" style="margin-top:10px;">
+            <strong>Częste pytanie na konkursie (Śląsk 26/27, zad. 3):</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Równoległobok <strong>zawsze</strong> oznacza wprowadzenie danych lub wyprowadzenie wyników, nigdy samych obliczeń.</p>
+          </div>
+        </div>
+        <div class="flow-wrap">
+          <h3 style="text-align:left;">Klikalny schemat blokowy (wybierz blok myszą lub Tab + Enter)</h3>
+          <svg class="flow-svg" viewBox="0 0 380 330" width="360" height="310" role="group" aria-label="Interaktywny schemat blokowy z pięcioma klikalnymi kształtami">
+            <line x1="190" y1="42" x2="190" y2="62" class="flow-edge"/>
+            <polygon points="190,64 185,55 195,55" class="flow-arrow"/>
+            <line x1="190" y1="100" x2="190" y2="120" class="flow-edge"/>
+            <polygon points="190,122 185,113 195,113" class="flow-arrow"/>
+            <line x1="190" y1="160" x2="190" y2="180" class="flow-edge"/>
+            <polygon points="190,182 185,173 195,173" class="flow-arrow"/>
+            <polyline points="118,210 66,210 66,246" class="flow-edge"/>
+            <polygon points="66,248 61,239 71,239" class="flow-arrow"/>
+            <text x="88" y="203" class="flow-edge-label">N</text>
+            <polyline points="262,210 302,210 302,246" class="flow-edge"/>
+            <polygon points="302,248 297,239 307,239" class="flow-arrow"/>
+            <text x="275" y="203" class="flow-edge-label">T</text>
+            <polyline points="66,284 66,306 135,306" class="flow-edge"/>
+            <polyline points="302,284 302,306 245,306" class="flow-edge"/>
+
+            <g class="flow-node node-term is-selected" data-flow-a="start" role="button" tabindex="0" aria-pressed="true" aria-label="Blok START, owal">
+              <rect class="node-shape" x="130" y="8" width="120" height="34" rx="17"/>
+              <text x="190" y="30" text-anchor="middle" font-size="13">START</text>
+            </g>
+            <g class="flow-node node-io" data-flow-a="io" role="button" tabindex="0" aria-pressed="false" aria-label="Blok Wprowadź x, równoległobok">
+              <polygon class="node-shape" points="122,64 268,64 256,100 110,100"/>
+              <text x="189" y="87" text-anchor="middle" font-size="13">Wprowadź x</text>
+            </g>
+            <g class="flow-node" data-flow-a="proc" role="button" tabindex="0" aria-pressed="false" aria-label="Blok w = x + 1, prostokąt">
+              <rect class="node-shape" x="118" y="122" width="144" height="38" rx="4"/>
+              <text x="190" y="146" text-anchor="middle" font-size="13">w = x + 1</text>
+            </g>
+            <g class="flow-node node-cond" data-flow-a="cond" role="button" tabindex="0" aria-pressed="false" aria-label="Blok warunku w większe od 10, romb">
+              <polygon class="node-shape" points="190,182 262,210 190,238 118,210"/>
+              <text x="190" y="215" text-anchor="middle" font-size="13">w &gt; 10?</text>
+            </g>
+            <g class="flow-node node-io" data-flow-a="out" role="button" tabindex="0" aria-pressed="false" aria-label="Blok Wypisz wynik, równoległobok">
+              <polygon class="node-shape" points="16,248 124,248 114,284 6,284"/>
+              <text x="65" y="271" text-anchor="middle" font-size="11.5">Wypisz "Mało"</text>
+            </g>
+            <g class="flow-node node-io" data-flow-a="out2" role="button" tabindex="0" aria-pressed="false" aria-label="Blok Wypisz Dużo, równoległobok">
+              <polygon class="node-shape" points="252,248 360,248 350,284 242,284"/>
+              <text x="301" y="271" text-anchor="middle" font-size="11.5">Wypisz "Dużo"</text>
+            </g>
+            <g class="flow-node node-term" data-flow-a="stop" role="button" tabindex="0" aria-pressed="false" aria-label="Blok STOP, owal">
+              <rect class="node-shape" x="135" y="290" width="110" height="32" rx="16"/>
+              <text x="190" y="311" text-anchor="middle" font-size="13">STOP</text>
+            </g>
+          </svg>
+          <div class="box-cobalt flow-explain" id="flowAExplain" aria-live="polite">
+            <strong>START (owal / zaokrąglony prostokąt):</strong> oznacza początek wykonywania algorytmu. Każdy poprawny schemat ma dokładnie jeden blok START i co najmniej jeden STOP.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 04 -->
+    <section class="slide" data-title="Od listy kroków przez pseudokod do Pythona" aria-label="Slajd 4: Od listy kroków do Pythona">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">04</span>
+          <h2>Od listy kroków przez pseudokod do Pythona</h2>
+        </div>
+        <span class="slide-tag">Ten sam algorytm w 4 formach</span>
+      </div>
+      <p style="margin:0 0 10px;">Zadanie: <strong>Oblicz sumę liczb parzystych od 2 do N</strong> (np. dla <code>N = 6</code> wynik wynosi <code>2 + 4 + 6 = 12</code>).</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Lista kroków (język naturalny)</h3>
+          <ol style="font-size:0.9rem;">
+            <li>Wczytaj liczbę naturalną <code>N</code>.</li>
+            <li>Ustaw <code>suma = 0</code> oraz <code>i = 1</code>.</li>
+            <li>Dopóki <code>i &lt;= N</code>: jeśli <code>i</code> dzieli się przez 2 bez reszty, dodaj <code>i</code> do <code>suma</code>; zwiększ <code>i</code> o 1.</li>
+            <li>Wypisz wartość <code>suma</code>.</li>
+          </ol>
+          <h3 style="margin-top:12px;">2. Pseudokod konkursowy</h3>
+          <pre>wczytaj N
+suma := 0
+dla i := 1 do N wykonuj:
+    jeżeli i mod 2 = 0 to suma := suma + i
+wypisz suma</pre>
+        </div>
+        <div>
+          <div class="box">
+            <h3>3. Python 3 (kod z lukami w arkuszach)</h3>
+            <pre>N = int(input())
+suma = 0
+for i in range(1, N + 1):
+    if i % 2 == 0:
+        suma = suma + i
+print(suma)</pre>
+          </div>
+          <div class="box-copper" style="margin-top:10px;">
+            <h3>4. Kluczowe różnice składni (pułapki)</h3>
+            <div class="table-wrap" style="margin:4px 0 0;">
+              <table>
+                <thead><tr><th>Zapis</th><th>Znaczenie w Pythonie 3</th></tr></thead>
+                <tbody>
+                  <tr><td><code>=</code> vs <code>==</code></td><td><code>x = 5</code> przypisuje wartość; <code>x == 5</code> sprawdza warunek (w pseudokodzie czasem jedno <code>=</code>!).</td></tr>
+                  <tr><td><code>/</code> vs <code>//</code></td><td><code>5 / 2 = 2.5</code> (ułamek!); <code>5 // 2 = 2</code> (całkowite <code>div</code>).</td></tr>
+                  <tr><td><code>range(1, N + 1)</code></td><td>Prawa granica nie wchodzi! Aby dojść do <code>N</code>, wpisz <code>N + 1</code>.</td></tr>
+                  <tr><td>Indeks <code>0</code></td><td>Pierwszy znak napisu lub element listy ma indeks <code>0</code>, ostatni <code>len(s) - 1</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 05 -->
+    <section class="slide" data-title="div i mod: intuicja, 3 środowiska i PESEL" aria-label="Slajd 5: div i mod">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">05</span>
+          <h2>Operacje div i mod: intuicja, 3 środowiska i PESEL</h2>
+        </div>
+        <span class="slide-tag">Podstawa algorytmów i Excela</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="margin-top:0;">Dzielenie całkowite to rozdzielenie <code>a</code> przedmiotów po równo do pudełek o pojemności <code>b</code>. Liczba pełnych pudełek to <code>div</code>, a to, co zostaje poza pudełkami, to <code>mod</code>.</p>
+          <div class="formula">a = (a div b) · b + (a mod b) &nbsp;&nbsp;(dla b &gt; 0, 0 &le; reszta &lt; b)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Środowisko</th><th>Część całkowita (div)</th><th>Reszta (mod)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pseudokod / konkurs</td><td><code>127 div 26 = 4</code></td><td><code>127 mod 26 = 23</code></td></tr>
+                <tr><td>Python 3</td><td><code>127 // 26</code></td><td><code>127 % 26</code></td></tr>
+                <tr><td>Excel 2016 PL</td><td><code>=CZ.CAŁK.DZIELENIA(127;26)</code></td><td><code>=MOD(127;26)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="box">
+          <h3>5 konkursowych zastosowań div i mod</h3>
+          <ul>
+            <li><strong>Parzystość:</strong> <code>x mod 2 == 0</code> oznacza liczbę parzystą (w Excelu <code>=MOD(A2;2)</code> daje <code>0</code> lub <code>1</code>).</li>
+            <li><strong>Ostatnia cyfra i dwie ostatnie:</strong> <code>n mod 10</code> daje ostatnią cyfrę, a <code>98765 mod 100 = 65</code> (Rejon 2021).</li>
+            <li><strong>Odcięcie końcówki:</strong> <code>4321 div 100 = 43</code> ucina 2 ostatnie cyfry; <code>div 10^k</code> ucina <code>k</code> cyfr od końca.</li>
+            <li><strong>Dzień z PESEL (<code>RRMMDDPPPPC</code>):</strong> <code>(PESEL div 100000) mod 100</code>. Najpierw ucinasz 5 cyfr <code>PPPPC</code>, potem bierzesz dwie ostatnie z <code>RRMMDD</code>.</li>
+            <li><strong>Zawijanie alfabetu (26 liter):</strong> <code>wynik mod 26</code> wraca na początek po przekroczeniu litery Z.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 06 -->
+    <section class="slide" data-title="Laboratorium 1: kalkulator div i mod" aria-label="Slajd 6: Laboratorium div i mod">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">06</span>
+          <h2>Laboratorium 1: przetestuj div i mod na zadaniach z arkuszy</h2>
+        </div>
+        <span class="slide-tag">Interaktywne narzędzie</span>
+      </div>
+      <div class="preset-row" role="group" aria-label="Gotowe przykłady z arkuszy">
+        <button type="button" class="btn btn-sm" data-divmod="127,26">Rejon I 2024 (10.d): 127 i 26</button>
+        <button type="button" class="btn btn-sm" data-divmod="987,65">Rejon XII 2024 (8.b): 987 i 65</button>
+        <button type="button" class="btn btn-sm" data-divmod="4321,100">Rejon III 2021 (12): 4321 i 100</button>
+        <button type="button" class="btn btn-sm" data-divmod="9241512345,100000">Rejon I 2026 (6): PESEL div 100000</button>
+      </div>
+      <div class="lab-controls">
+        <div class="field">
+          <label for="dm-a">Dzielna (a, całkowita &ge; 0)</label>
+          <input type="number" id="dm-a" value="127" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="dm-b">Dzielnik (b, całkowita &gt; 0)</label>
+          <input type="number" id="dm-b" value="26" min="1" step="1">
+        </div>
+        <button type="button" class="btn btn-primary" id="dm-calc">Oblicz div i mod</button>
+      </div>
+      <div class="error-banner" id="dm-error" role="alert"></div>
+      <div id="dm-results">
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">Iloraz całkowity (a div b)</div>
+            <div class="kpi-val" id="dm-q">4</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Reszta z dzielenia (a mod b)</div>
+            <div class="kpi-val accent" id="dm-r">23</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Reszta w zapisie binarnym</div>
+            <div class="kpi-val" id="dm-r-bin">10111</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Sprawdzenie tożsamości</h3>
+            <div class="formula" id="dm-eq">127 = 4 · 26 + 23</div>
+            <p style="margin:0; font-size:0.88rem; color:var(--muted);" id="dm-note"></p>
+          </div>
+          <div class="box">
+            <h3>Zapis w Pythonie 3 i Excelu 2016 PL</h3>
+            <pre id="dm-code"></pre>
+          </div>
+        </div>
+      </div>
+      <div class="box-cobalt" style="margin-top:12px;">
+        <strong>Zadanie próbne z arkusza (Rejon III 2021, zad. 12):</strong>
+        <div class="mini-quiz">
+          <label for="dm-quiz-in" style="font-size:0.88rem; font-weight:700;">Oblicz w pamięci: <code>98765 mod 100</code> =</label>
+          <input type="text" id="dm-quiz-in" placeholder="np. 65">
+          <button type="button" class="btn btn-sm btn-accent" id="dm-quiz-btn">Sprawdź</button>
+        </div>
+        <p id="dm-quiz-fb" aria-live="polite" style="margin:6px 0 0; font-size:0.88rem; font-weight:600;"></p>
+      </div>
+    </section>
+
+    <!-- SLAJD 07 -->
+    <section class="slide" data-title="Systemy DEC/BIN/HEX i dodawanie binarne" aria-label="Slajd 7: Systemy liczbowe">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">07</span>
+          <h2>Systemy DEC / BIN / HEX i dodawanie z przeniesieniem</h2>
+        </div>
+        <span class="slide-tag">Zadania pewne na każdym etapie</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Zamiana DEC na BIN i liczby z samymi jedynkami</h3>
+          <div class="box" style="margin-bottom:10px;">
+            <strong>Odejmowanie potęg 2 (<code>45₁₀</code>, Rejon I 2026):</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;"><code>45 - 32 = 13</code> (32) &rarr; <code>13 - 8 = 5</code> (8) &rarr; <code>5 - 4 = 1</code> (4) &rarr; <code>1 - 1 = 0</code> (1) daje <strong><code>101101₂</code></strong>.</p>
+          </div>
+          <div class="box-cobalt" style="margin-bottom:10px;">
+            <strong>Dodawanie binarne z przeniesieniem (WOM 26/27, zad. 2):</strong>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Liczba o 1 większa od <code>10111₂</code> (= 23): od prawej <code>1+1=10</code> (pisz 0, przenieś 1) aż do pierwszego zera na pozycji 8: <strong><code>10111₂ + 1₂ = 11000₂</code></strong> (= 24).</p>
+          </div>
+          <div class="box-copper">
+            <strong>Same jedynki (2ⁿ - 1):</strong> <code>15</code> (1111₂), <code>31</code> (11111₂), <code>63</code> (111111₂), <code>255</code> (11111111₂). Dla <code>N</code> kodów potrzeba najmniejszego <code>n</code>, gdzie <code>2ⁿ &ge; N</code>.
+          </div>
+        </div>
+        <div>
+          <h3>System HEX (podstawa 16): każda cyfra to 4 bity</h3>
+          <div class="hex-mini">
+            <div>0 = 0000</div><div>1 = 0001</div><div>2 = 0010</div><div><b>3 = 0011</b></div>
+            <div>4 = 0100</div><div>5 = 0101</div><div>6 = 0110</div><div><b>7 = 0111</b></div>
+            <div>8 = 1000</div><div>9 = 1001</div><div>A(10)=1010</div><div><b>B(11)=1011</b></div>
+            <div>C(12)=1100</div><div>D(13)=1101</div><div>E(14)=1110</div><div><b>F(15)=1111</b></div>
+          </div>
+          <div class="box" style="margin-top:10px;">
+            <strong>Dwie pułapki z arkuszy:</strong>
+            <ul style="margin-top:4px; font-size:0.9rem;">
+              <li>Cyfry HEX kończące się binarnie na <code>11₂</code> to <strong>3, 7, B, F</strong>.</li>
+              <li><code>10110110₂</code> dzielimy po 4 bity od prawej: <code>1011</code> (11=B) i <code>0110</code> (6) &rarr; <strong>B6₁₆</strong> (WOM 26/27).</li>
+              <li>Zapis BIN liczby dodatniej bez zer wiodących nigdy nie jest krótszy od zapisu HEX.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 08 -->
+    <section class="slide" data-title="Laboratorium 2: przelicznik DEC/BIN/HEX i +1" aria-label="Slajd 8: Laboratorium DEC/BIN/HEX">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">08</span>
+          <h2>Laboratorium 2: przelicznik DEC / BIN / HEX z wagami potęg 2 i +1</h2>
+        </div>
+        <span class="slide-tag">Weryfikacja na żywo</span>
+      </div>
+      <div class="preset-row" role="group" aria-label="Przykłady z konkursów">
+        <button type="button" class="btn btn-sm" data-dec="23">23 (10111₂ z WOM 26/27)</button>
+        <button type="button" class="btn btn-sm" data-dec="45">45 (Rejon I 2026)</button>
+        <button type="button" class="btn btn-sm" data-dec="182">182 (B6₁₆ z WOM 26/27)</button>
+        <button type="button" class="btn btn-sm" data-dec="210">210 (Rejon III 2021)</button>
+        <button type="button" class="btn btn-sm" data-dec="255">255 (Rejon I 2024)</button>
+      </div>
+      <div class="lab-controls">
+        <div class="field" style="min-width: 240px;">
+          <label for="conv-dec">Liczba dziesiętna (0 do 65535)</label>
+          <input type="number" id="conv-dec" value="23" min="0" max="65535" step="1">
+        </div>
+        <button type="button" class="btn btn-primary" id="conv-btn">Przelicz</button>
+        <button type="button" class="btn btn-accent" id="conv-plus1">+1 (zobacz przeniesienie)</button>
+      </div>
+      <div class="error-banner" id="conv-error" role="alert"></div>
+      <div id="conv-results">
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">Zapis dwójkowy (BIN)</div>
+            <div class="kpi-val" id="conv-bin">10111</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Zapis szesnastkowy (HEX)</div>
+            <div class="kpi-val accent" id="conv-hex">17</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Liczba jedynek w zapisie BIN</div>
+            <div class="kpi-val" id="conv-ones">4</div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Aktywne wagi (potęgi dwójki)</h3>
+          <div class="bit-strip" id="conv-bits"></div>
+          <p style="margin:6px 0 0; font-family:var(--font-mono); font-size:0.9rem;" id="conv-sum"></p>
+          <p style="margin:6px 0 0; font-family:var(--font-mono); font-size:0.9rem; color:var(--muted);" id="conv-groups"></p>
+          <p style="margin:6px 0 0; font-family:var(--font-mono); font-size:0.88rem; color:var(--copper);" id="conv-carry" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 09 -->
+    <section class="slide" data-title="Jednostki, zdjęcia RGB, skany DPI i kolumny Excela" aria-label="Slajd 9: Jednostki i przeliczenia">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">09</span>
+          <h2>Przeliczenia: bajty/bity, zdjęcia RGB, skany DPI i kolumny Excela</h2>
+        </div>
+        <span class="slide-tag">3 schematy rachunkowe</span>
+      </div>
+      <div class="grid-3">
+        <div class="box-copper">
+          <h3>1. Transfer i pułapka B kontra b</h3>
+          <p style="margin:0 0 8px;"><strong>1 bajt (B) = 8 bitów (b)</strong>. Rozmiar pliku podajemy w MB, a sieć w Mb/s.</p>
+          <div class="formula" style="font-size:0.86rem;">t = (rozmiar_MB · 8) / Mb/s</div>
+          <p style="margin:6px 0 0; font-size:0.88rem;"><strong>Rejon III 2021:</strong> 750 MB na łączu 100 Mb/s:<br><code>750 · 8 = 6000 Mb</code> &rarr; <code>6000 / 100 = <strong>60 s</strong></code> (ok. 1 min).</p>
+          <p style="margin:6px 0 0; font-size:0.88rem;"><strong>Porównanie:</strong> <code>200 Mb/s &lt; 100 MB/s</code>, bo <code>100 MB/s = 800 Mb/s</code>.</p>
+        </div>
+        <div class="box">
+          <h3>2. Zdjęcia RGB i skany DPI</h3>
+          <p style="margin:0 0 8px;">24-bitowy kolor RGB bez kompresji zajmuje <strong>3 bajty na każdy piksel</strong> (R, G, B).</p>
+          <p style="margin:6px 0 0; font-size:0.88rem;"><strong>100 zdjęć 3000 &times; 4000 px:</strong><br><code>3000 · 4000 · 3 · 100 = 3 600 000 000 B = 3,6 GB</code>.</p>
+          <p style="margin:8px 0 0; font-size:0.88rem;"><strong>Skan w DPI:</strong> najpierw zamień cale na piksele (<code>cale · dpi</code>), potem pomnóż <code>szer_px · wys_px · 3 B</code>.</p>
+        </div>
+        <div class="box-cobalt">
+          <h3>3. Kolumny Excela (system 26-kowy)</h3>
+          <p style="margin:0 0 8px;">Wagi liter: <code>A=1 .. Z=26</code> (nie ma cyfry zero).</p>
+          <p style="margin:6px 0 0; font-size:0.88rem;"><strong>Kolumna nr 100 (Rejon I 2026):</strong><br><code>100 = 3 · 26 + 22</code> &rarr; 3=<b>C</b>, 22=<b>V</b> &rarr; <strong>CV1</strong>.</p>
+          <p style="margin:8px 0 0; font-size:0.88rem;"><strong>Ostatnia kolumna XFD:</strong><br><code>24·26² + 6·26 + 4 = 16 384</code>.<br>Gdy reszta to 0, pożycz 1 od 26 i wpisz Z (<code>52 = 1·26 + 26 = AZ</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 10 -->
+    <section class="slide" data-title="NWD: Euklides (odejmowanie vs modulo) i klikalny schemat" aria-label="Slajd 10: NWD Euklidesa">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">10</span>
+          <h2>NWD (algorytm Euklidesa): odejmowanie vs modulo</h2>
+        </div>
+        <span class="slide-tag">Kliknij blok schematu</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Dwa warianty na danych z WOM 26/27: <code>a = 84, b = 36</code></h3>
+          <div class="box" style="margin-bottom:10px;">
+            <strong>1. Odejmowanie (<code>while a != b</code>):</strong>
+            <p style="margin:4px 0 0; font-family:var(--font-mono); font-size:0.84rem;">(84,36) &rarr; (48,36) &rarr; (12,36) &rarr; (12,24) &rarr; (12,12)<br>Wykonano <strong>4 odejmowania</strong>. Wynik: <code>NWD = 12</code>.</p>
+          </div>
+          <div class="box-cobalt" style="margin-bottom:10px;">
+            <strong>2. Reszta z dzielenia / modulo (<code>while b != 0</code>):</strong>
+            <p style="margin:4px 0 0; font-family:var(--font-mono); font-size:0.84rem;">(84,36) &rarr; 84%36=12 &rarr; (36,12) &rarr; 36%12=0 &rarr; (12,0)<br>Wykonano <strong>2 dzielenia</strong>. Wynik: <code>NWD = 12</code>.</p>
+          </div>
+          <div class="box-copper">
+            <strong>Pułapka (<code>a = 16, b = 16</code>, Rejon XII 2024):</strong>
+            <p style="margin:4px 0 0; font-size:0.88rem;">Gdy <code>a == b</code> na starcie, wariant z odejmowaniem wykonuje <strong>0 odejmowań</strong> i od razu wypisuje 16.</p>
+          </div>
+        </div>
+        <div class="flow-wrap">
+          <h3 style="text-align:left;">Klikalny schemat Euklidesa (odejmowanie)</h3>
+          <svg class="flow-svg" viewBox="0 0 415 340" width="390" height="315" role="group" aria-label="Klikalny schemat blokowy algorytmu Euklidesa">
+            <line x1="190" y1="38" x2="190" y2="54" class="flow-edge"/>
+            <polygon points="190,56 185,48 195,48" class="flow-arrow"/>
+            <line x1="190" y1="90" x2="190" y2="112" class="flow-edge"/>
+            <polygon points="190,114 185,106 195,106" class="flow-arrow"/>
+            <polyline points="256,140 344,140 344,180" class="flow-edge"/>
+            <polygon points="344,182 339,174 349,174" class="flow-arrow"/>
+            <text x="285" y="133" class="flow-edge-label">T</text>
+            <line x1="190" y1="168" x2="190" y2="188" class="flow-edge"/>
+            <polygon points="190,190 185,182 195,182" class="flow-arrow"/>
+            <text x="200" y="182" class="flow-edge-label">N</text>
+            <polyline points="122,216 70,216 70,252" class="flow-edge"/>
+            <polygon points="70,254 65,246 75,246" class="flow-arrow"/>
+            <text x="92" y="209" class="flow-edge-label">T</text>
+            <polyline points="258,216 300,216 300,252" class="flow-edge"/>
+            <polygon points="300,254 295,246 305,246" class="flow-arrow"/>
+            <text x="272" y="209" class="flow-edge-label">N</text>
+            <polyline points="70,288 70,316 300,316 300,288" class="flow-edge"/>
+            <polyline points="70,316 14,316 14,102 190,102" class="flow-edge"/>
+            <polygon points="190,102 182,97 182,107" class="flow-arrow"/>
+
+            <g class="flow-node node-term is-selected" data-flow-b="start" role="button" tabindex="0" aria-pressed="true" aria-label="START Euklidesa">
+              <rect class="node-shape" x="135" y="6" width="110" height="32" rx="16"/>
+              <text x="190" y="27" text-anchor="middle" font-size="13">START</text>
+            </g>
+            <g class="flow-node node-io" data-flow-b="input" role="button" tabindex="0" aria-pressed="false" aria-label="Podaj a, b">
+              <polygon class="node-shape" points="128,56 262,56 250,90 116,90"/>
+              <text x="189" y="78" text-anchor="middle" font-size="13">Podaj a, b</text>
+            </g>
+            <g class="flow-node node-cond" data-flow-b="eq" role="button" tabindex="0" aria-pressed="false" aria-label="Warunek a == b">
+              <polygon class="node-shape" points="190,114 256,140 190,168 124,140"/>
+              <text x="190" y="145" text-anchor="middle" font-size="13">a == b?</text>
+            </g>
+            <g class="flow-node node-io" data-flow-b="out" role="button" tabindex="0" aria-pressed="false" aria-label="Wypisz a i STOP">
+              <polygon class="node-shape" points="292,182 406,182 396,216 282,216"/>
+              <text x="344" y="204" text-anchor="middle" font-size="11.5">Wypisz a (STOP)</text>
+            </g>
+            <g class="flow-node node-cond" data-flow-b="gt" role="button" tabindex="0" aria-pressed="false" aria-label="Warunek a większe od b">
+              <polygon class="node-shape" points="190,190 258,216 190,242 122,216"/>
+              <text x="190" y="221" text-anchor="middle" font-size="13">a &gt; b?</text>
+            </g>
+            <g class="flow-node" data-flow-b="subA" role="button" tabindex="0" aria-pressed="false" aria-label="Operacja a = a - b">
+              <rect class="node-shape" x="20" y="254" width="100" height="34" rx="4"/>
+              <text x="70" y="276" text-anchor="middle" font-size="13">a = a - b</text>
+            </g>
+            <g class="flow-node" data-flow-b="subB" role="button" tabindex="0" aria-pressed="false" aria-label="Operacja b = b - a">
+              <rect class="node-shape" x="250" y="254" width="100" height="34" rx="4"/>
+              <text x="300" y="276" text-anchor="middle" font-size="13">b = b - a</text>
+            </g>
+          </svg>
+          <div class="box-cobalt flow-explain" id="flowBExplain" aria-live="polite">
+            <strong>START (Euklides):</strong> dla dwóch liczb całkowitych dodatnich <code>a</code> i <code>b</code> algorytm zachowuje ich największy wspólny dzielnik, zmniejszając większą z nich.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 11 -->
+    <section class="slide" data-title="NWW: autobusy i wzór (a*b)//NWD(a,b)" aria-label="Slajd 11: NWW">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">11</span>
+          <h2>NWW (Najmniejsza Wspólna Wielokrotność): autobusy i wzór</h2>
+        </div>
+        <span class="slide-tag">Finał 2022, zad. 5</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Kiedy spotkają się dwa autobusy?</h3>
+          <p style="margin:0 0 8px;">Linia A odjeżdża z przystanku co <strong>12 minut</strong>, a linia B co <strong>18 minut</strong>. Oba startują o 8:00. Po ilu minutach znów odjadą jednocześnie?</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Linia</th><th colspan="4">Kolejne odjazdy (minuty po 8:00)</th></tr></thead>
+              <tbody>
+                <tr><td>Autobus A (co 12)</td><td>12</td><td>24</td><td><strong>36</strong></td><td>48</td></tr>
+                <tr><td>Autobus B (co 18)</td><td>18</td><td><strong>36</strong></td><td>54</td><td>72</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-success" style="margin-top:10px;">
+            <strong>Wynik:</strong> Najmniejsza wspólna wielokrotność to <strong>36 minut</strong> (spotkają się o 8:36).
+          </div>
+        </div>
+        <div>
+          <h3>Jak policzyć NWW dużych liczb w kodzie i na kartce?</h3>
+          <div class="formula">NWW(a, b) = (a * b) // NWD(a, b)</div>
+          <pre>def nwd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def nww(a, b):
+    return (a * b) // nwd(a, b)</pre>
+          <div class="box-cobalt" style="margin-top:10px;">
+            <strong>3 kroki na przykładzie z Finału 2022 (<code>21</code> i <code>35</code>):</strong>
+            <ol style="margin-top:4px; font-size:0.9rem;">
+              <li>Zapamiętaj iloczyn na starcie: <code>wynik = 21 * 35 = 735</code> (w schemacie przed pętlą Euklidesa!).</li>
+              <li>Oblicz <code>NWD(21, 35) = 7</code>.</li>
+              <li>Podziel całkowicie: <code>735 // 7 = <strong>105</strong></code> (lub prościej: <code>(21 // 7) * 35 = 3 * 35 = 105</code>).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 12 -->
+    <section class="slide" data-title="Laboratorium 3: Symulator NWD i NWW krok po kroku" aria-label="Slajd 12: Symulator NWD i NWW">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">12</span>
+          <h2>Laboratorium 3: Symulator NWD i NWW krok po kroku</h2>
+        </div>
+        <span class="slide-tag">Odkrywaj iteracje na lekcji</span>
+      </div>
+      <div class="preset-row" role="group" aria-label="Przykłady NWD">
+        <button type="button" class="btn btn-sm" data-nwd="84,36">84 i 36 (WOM 26/27, zad. 33)</button>
+        <button type="button" class="btn btn-sm" data-nwd="16,16">16 i 16 (pułapka 0 kroków)</button>
+        <button type="button" class="btn btn-sm" data-nwd="24,40">24 i 40 (Rejon XII 2024)</button>
+        <button type="button" class="btn btn-sm" data-nwd="21,35">21 i 35 (Finał 2022)</button>
+      </div>
+      <div class="lab-controls">
+        <div class="field">
+          <label for="nwd-a">Liczba a (&ge; 1)</label>
+          <input type="number" id="nwd-a" value="84" min="1" step="1">
+        </div>
+        <div class="field">
+          <label for="nwd-b">Liczba b (&ge; 1)</label>
+          <input type="number" id="nwd-b" value="36" min="1" step="1">
+        </div>
+        <div class="field">
+          <label for="nwd-mode">Metoda algorytmu</label>
+          <select id="nwd-mode">
+            <option value="sub">Odejmowanie (a - b)</option>
+            <option value="mod">Modulo (a % b)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="nwd-step">Następny krok</button>
+        <button type="button" class="btn" id="nwd-all">Pokaż wszystkie kroki</button>
+      </div>
+      <div class="error-banner" id="nwd-error" role="alert"></div>
+      <div id="nwd-results">
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">NWD(a, b)</div>
+            <div class="kpi-val" id="nwd-res">12</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">NWW(a, b)</div>
+            <div class="kpi-val accent" id="nww-res">252</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Liczba wykonanych operacji</div>
+            <div class="kpi-val" id="nwd-ops">4</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="trace-table" id="nwd-table">
+            <thead><tr><th>Krok</th><th>a</th><th>b</th><th>Sprawdzenie i operacja</th></tr></thead>
+            <tbody id="nwd-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 13 -->
+    <section class="slide" data-title="Palindrom, cyfry liczby i liczba pierwsza (komentarze)" aria-label="Slajd 13: Palindrom, cyfry i liczba pierwsza">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">13</span>
+          <h2>Palindrom, cyfry liczby i liczba pierwsza (linia po linii)</h2>
+        </div>
+        <span class="slide-tag">Każda linia skomentowana</span>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <h3>1. Palindrom (Rejon I 2026)</h3>
+          <pre>def palindrom(x):         # funkcja dla napisu x
+    n = len(x)            # długość słowa (np. 5)
+    for i in range(n // 2): # idziemy do połowy (// = int!)
+        if x[i] != x[n - i - 1]: # porównaj lustrzane znaki
+            return False  # pierwsza różnica = nie palindrom
+    return True           # dopiero PO pętli = prawda!</pre>
+          <p style="margin:6px 0 0; font-size:0.84rem; color:var(--copper);"><strong>Uwaga:</strong> <code>return True</code> wewnątrz <code>else</code> zakończyłoby pętlę na pierwszej parze (błąd dla <code>KOREK</code>).</p>
+        </div>
+        <div class="box">
+          <h3>2. Cyfry liczby (mod 10, div 10)</h3>
+          <pre>n = 472           # liczba początkowa
+suma = 0          # akumulator sumy cyfr
+ile = 0           # licznik cyfr liczby
+while n &gt; 0:      # powtarzaj, póki są cyfry
+    c = n % 10    # odetnij ostatnią cyfrę (2, 7, 4)
+    suma = suma + c # dodaj cyfrę do sumy (2+7+4=13)
+    ile = ile + 1 # zwiększ licznik o 1 (wynik 3)
+    n = n // 10   # skróć liczbę o końcówkę (47, 4, 0)</pre>
+          <p style="margin:6px 0 0; font-size:0.84rem; color:var(--muted);">Zamiana DEC na BIN używa tego samego wzoru: <code>n % 2</code> i <code>n // 2</code>, dopisując bity z lewej.</p>
+        </div>
+        <div class="box">
+          <h3>3. Liczba pierwsza (n &gt; 1)</h3>
+          <pre>def pierwsza(n):      # test dla liczby n
+    if n &lt; 2:         # 0 i 1 nie są pierwsze
+        return False  # zwróć fałsz od razu
+    i = 2             # zaczynamy od dzielnika 2
+    while i * i &lt;= n: # wystarczy do pierwiastka z n
+        if n % i == 0:# znaleziono dzielnik właściwy
+            return False # liczba jest złożona
+        i = i + 1     # sprawdź kolejny kandydat
+    return True       # brak dzielników = pierwsza</pre>
+          <p style="margin:6px 0 0; font-size:0.84rem; color:var(--muted);">Wersja z licznikiem od <code>1</code> do <code>n</code> sprawdza warunek <code>licznik == 2</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 14 -->
+    <section class="slide" data-title="Akumulatory, rok przestępny i reguła Collatza" aria-label="Slajd 14: Akumulatory, rok przestępny i Collatz">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">14</span>
+          <h2>Akumulatory, rok przestępny (2000 vs 2100) i Collatz</h2>
+        </div>
+        <span class="slide-tag">Logika i warunki brzegowe</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Akumulatory i wartownik <code>0</code></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cel pętli</th><th>Start</th><th>Pułapka z arkusza</th></tr></thead>
+              <tbody>
+                <tr><td>Suma liczb</td><td><code>suma = 0</code></td><td><code>range(1, N + 1)</code> daje <code>1..N</code>.</td></tr>
+                <tr><td>Iloczyn / silnia</td><td><code>iloczyn = 1</code></td><td>Start od <code>0</code> zeruje wynik; iloczyn cyfr <code>0..9</code> = <code>0</code>.</td></tr>
+                <tr><td>Maksimum (wartownik 0)</td><td>pierwsza dodatnia</td><td>Zero kończy dane i nie bierze udziału w porównaniu.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box-cobalt" style="margin-top:10px;">
+            <h3>Reguła Collatza i pętla parzystości</h3>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Parzyste: <code>n // 2</code>, nieparzyste: <code>3n + 1</code>. Start od <code>2^k</code> wymaga dokładnie <code>k</code> dzieleń (np. <code>2^2025</code> &rarr; <strong>2025 kroków</strong>).<br>Wariant WOM 26/27 (nieparzyste: <code>n + 1</code>, start <code>13</code>, 3 kroki): <code>13 &rarr; 14 &rarr; 7 &rarr; 8</code>.</p>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Drzewo decyzyjne: rok przestępny (Rejon 2021, Finał 2024)</h3>
+          <svg viewBox="0 0 420 230" width="100%" height="220" role="img" aria-label="Drzewo decyzyjne roku przestępnego: rok podzielny przez 400 daje TAK (2000), w przeciwnym razie podzielny przez 100 daje NIE (2100), w przeciwnym razie podzielny przez 4 daje TAK (2020), w przeciwnym razie NIE">
+            <rect x="135" y="6" width="150" height="32" rx="4" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <text x="210" y="27" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="currentColor">rok % 400 == 0 ?</text>
+            <line x1="135" y1="22" x2="72" y2="22" stroke="var(--success)" stroke-width="2"/>
+            <line x1="72" y1="22" x2="72" y2="54" stroke="var(--success)" stroke-width="2"/>
+            <text x="105" y="16" font-size="11" font-weight="700" fill="var(--success)">TAK</text>
+            <rect x="16" y="54" width="112" height="34" rx="4" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.8"/>
+            <text x="72" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">29 dni (np. 2000)</text>
+
+            <line x1="210" y1="38" x2="210" y2="66" stroke="var(--border-strong)" stroke-width="2"/>
+            <text x="220" y="56" font-size="11" font-weight="700" fill="var(--copper)">NIE</text>
+            <rect x="135" y="66" width="150" height="32" rx="4" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <text x="210" y="87" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="currentColor">rok % 100 == 0 ?</text>
+            <line x1="285" y1="82" x2="348" y2="82" stroke="var(--copper)" stroke-width="2"/>
+            <line x1="348" y1="82" x2="348" y2="112" stroke="var(--copper)" stroke-width="2"/>
+            <text x="312" y="76" font-size="11" font-weight="700" fill="var(--copper)">TAK</text>
+            <rect x="290" y="112" width="116" height="34" rx="4" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.8"/>
+            <text x="348" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--copper)">28 dni (np. 2100)</text>
+
+            <line x1="210" y1="98" x2="210" y2="128" stroke="var(--border-strong)" stroke-width="2"/>
+            <text x="220" y="118" font-size="11" font-weight="700" fill="var(--success)">NIE</text>
+            <rect x="135" y="128" width="150" height="32" rx="4" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <text x="210" y="149" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="currentColor">rok % 4 == 0 ?</text>
+            <line x1="135" y1="144" x2="72" y2="144" stroke="var(--success)" stroke-width="2"/>
+            <line x1="72" y1="144" x2="72" y2="178" stroke="var(--success)" stroke-width="2"/>
+            <text x="105" y="138" font-size="11" font-weight="700" fill="var(--success)">TAK</text>
+            <rect x="16" y="178" width="112" height="34" rx="4" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.8"/>
+            <text x="72" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">29 dni (np. 2020)</text>
+
+            <line x1="210" y1="160" x2="210" y2="178" stroke="var(--copper)" stroke-width="2"/>
+            <rect x="150" y="178" width="120" height="34" rx="4" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="1.8"/>
+            <text x="210" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="var(--copper)">NIE: 28 dni</text>
+          </svg>
+          <pre style="margin-top:6px;">(rok % 400 == 0) or (rok % 4 == 0 and rok % 100 != 0)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 15 -->
+    <section class="slide" data-title="Szyfry (Cezar, Vigenère, Polibiusz) i rozszerzenie WOM" aria-label="Slajd 15: Szyfry i algorytmy rozszerzone">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">15</span>
+          <h2>Szyfry klasyczne oraz algorytmy z rozszerzenia (WOM 26/27)</h2>
+        </div>
+        <span class="slide-tag">Szyfry + Wyszukiwanie + Sortowanie</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Trzy szyfry z arkuszy 2021-2026</h3>
+          <div class="box" style="margin-bottom:10px;">
+            <strong>1. Szyfr Cezara (alfabet 26 liter):</strong>
+            <p style="margin:4px 0 0; font-size:0.88rem;">Stałe przesunięcie: dla <code>+3</code> słowo <code>KOT &rarr; NRW</code>. Odszyfrowanie: odejmij klucz <code>(s - k + 26) mod 26</code>.</p>
+          </div>
+          <div class="box-cobalt" style="margin-bottom:10px;">
+            <strong>2. Szyfr Vigenère'a (A=0..Z=25, Rejon I 2026):</strong>
+            <p style="margin:4px 0 0; font-size:0.88rem;">Klucz powtarzany cyklicznie: <code>CMYK + RGBR</code>:<br><code>C(2)+R(17)=T(19)</code>, <code>M(12)+G(6)=S(18)</code>, <code>Y(24)+B(1)=Z(25)</code>, <code>K(10)+R(17)=27 mod 26 = B(1)</code> &rarr; <strong>TSZB</strong>.</p>
+          </div>
+          <div class="box">
+            <strong>3. Szachownica Polibiusza 5&times;5 (Rejon III 2021):</strong>
+            <p style="margin:4px 0 0; font-size:0.88rem;">Para cyfr = <strong>(kolumna, wiersz)</strong> (np. H = 32). Stąd: <code>DYSK &rarr; 41453452</code>, a <code>31-23-45-52 &rarr; CMYK</code>.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Algorytmy rozszerzone (Śląsk WOM Rybnik 26/27)</h3>
+          <div class="box-copper" style="margin-bottom:10px;">
+            <strong>Wyszukiwanie binarne (połówkowe) na indeksach 1..15:</strong>
+            <p style="margin:4px 0 0; font-size:0.86rem;">Tablica: <code>3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 47, 51, 55, 59</code>. Szukamy <code>43</code>, środek <code>(lewy+prawy) div 2</code>:<br>1) <code>1..15 &rarr; poz.8 (31)</code> &lt; 43<br>2) <code>9..15 &rarr; poz.12 (47)</code> &gt; 43<br>3) <code>9..11 &rarr; poz.10 (39)</code> &lt; 43<br>4) <code>11..11 &rarr; poz.11 (43)</code> = trafienie!<br>Kolejne porównania: <strong><code>31, 47, 39, 43</code></strong>.</p>
+          </div>
+          <div class="box">
+            <strong>Sortowanie przez wybieranie (Selection Sort):</strong>
+            <p style="margin:4px 0 0; font-size:0.86rem;">Start: <code>[7, 4, 9, 1, 3]</code>. W każdym kroku szukasz <strong>minimum</strong> z nieposortowanej części i zamieniasz z pierwszym jej elementem:<br>Krok 1 (min <code>1</code> z <code>7</code>): <code>[1, 4, 9, 7, 3]</code><br>Krok 2 (min <code>3</code> z <code>4</code>): <strong><code>[1, 3, 9, 7, 4]</code></strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 16 -->
+    <section class="slide" data-title="MS Excel 2016 PL: adresowanie, JEŻELI, wykresy i pułapki" aria-label="Slajd 16: MS Excel 2016 PL">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">16</span>
+          <h2>MS Excel 2016 PL: adresowanie, JEŻELI, dzielenie i wykresy</h2>
+        </div>
+        <span class="slide-tag">22 zadania na Pomorzu + WOM</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ul style="font-size:0.9rem;">
+            <li><strong>Średniki, nie przecinki:</strong> <code>=CZ.CAŁK.DZIELENIA(A1;B1)</code>, <code>=MOD(A1;B1)</code>.</li>
+            <li><strong>Adresowanie <code>$E$1</code> i <code>"A1"</code>:</strong> w <code>=LICZ.JEŻELI($D$2:$H$4;A1)</code> blokujemy zakres <code>$</code>, a kryterium <code>A1</code> piszemy <strong>bez cudzysłowu</strong>.</li>
+            <li><strong>Zagnieżdżone <code>=JEŻELI</code>:</strong> z operatorem <code>&gt;=</code> sprawdzaj progi od najwyższego: <code>=JEŻELI(A1&gt;=90;"Laureat";JEŻELI(A1&gt;=50;"Finalista";"Uczestnik"))</code>.</li>
+            <li><strong>Błąd funkcji:</strong> <code>=PIERWIASTEK(-256)</code> zwraca <code>#LICZBA!</code> w Excelu i <code>BŁĄD:502</code> w LibreOffice Calc.</li>
+            <li><strong>Zliczanie 0 i 1 oraz sortowanie:</strong> dla samych 0/1 <code>=SUMA</code>, <code>=LICZ.JEŻELI(...;1)</code> i <code>=SUMA.JEŻELI(...;1)</code> dają to samo. Sortuj od największej grupy (<code>Powiat &rarr; Gmina &rarr; Szkoła</code>).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Wykres Punktowy (XY) vs Liniowy (Rejon I 2024, zad. 6)</h3>
+          <img class="slide-img" src="img/rej24-6-wykres-xy.png" width="760" height="301" alt="Wykres punktowy XY i wykres liniowy z arkusza konkursowego pokazujące różnicę w osi poziomej">
+          <p style="margin:6px 0 0; font-size:0.86rem;">Do par współrzędnych liczbowych <code>(x, y)</code> zawsze wybieraj <strong>Punktowy (XY)</strong>. Wykres liniowy traktuje pierwszą kolumnę jak równe etykiety tekstowe! Koło z otworem w środku to wykres <strong>Pierścieniowy</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 17 -->
+    <section class="slide" data-title="Scratch: tarcza 0°, 360°/n, 72° vs 144°, lewo vs prawo" aria-label="Slajd 17: Scratch">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">17</span>
+          <h2>Scratch: tarcza kierunków (0° góra) i geometria skrętu</h2>
+        </div>
+        <span class="slide-tag">Każdy ruch można narysować</span>
+      </div>
+      <div class="grid-2">
+        <div class="box" style="text-align:center;">
+          <h3>Tarcza kierunków w Scratchu 3.0</h3>
+          <svg viewBox="0 0 260 220" width="240" height="205" role="img" aria-label="Tarcza kierunków Scratcha: 0 stopni oznacza górę, 90 stopni prawo (domyślny), 180 stopni dół, minus 90 stopni lewo">
+            <circle cx="130" cy="110" r="72" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="2"/>
+            <line x1="130" y1="30" x2="130" y2="190" stroke="var(--border-strong)" stroke-dasharray="4 4"/>
+            <line x1="50" y1="110" x2="210" y2="110" stroke="var(--border-strong)" stroke-dasharray="4 4"/>
+            <line x1="130" y1="110" x2="194" y2="110" stroke="var(--copper)" stroke-width="3.5"/>
+            <polygon points="200,110 188,104 188,116" fill="var(--copper)"/>
+            <text x="130" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="var(--cobalt)">0° (góra)</text>
+            <text x="216" y="114" text-anchor="start" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="var(--copper)">90°</text>
+            <text x="130" y="210" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="var(--cobalt)">180° (dół)</text>
+            <text x="42" y="114" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="var(--cobalt)">-90°</text>
+          </svg>
+          <p style="margin:4px 0 0; font-size:0.86rem;">Domyślny kierunek po starcie to <strong>90° (w prawo)</strong>, nie 0°!</p>
+        </div>
+        <div>
+          <ul style="font-size:0.9rem;">
+            <li><strong>Wielokąt foremny o <code>n</code> bokach:</strong> pętla <code>powtórz n</code> z obrotem o <strong><code>360° / n</code></strong> (trójkąt <code>120°</code>, kwadrat <code>90°</code>, pięciokąt <code>72°</code>, sześciokąt <code>60°</code>).</li>
+            <li><strong>Pięciokąt <code>72°</code> vs Gwiazda <code>144°</code>:</strong> w gwieździe pięcioramiennej kąt skrętu jest dwukrotnie większy (<code>2 · 72° = 144°</code>), więc boki przecinają się w środku.</li>
+            <li><strong>Obrót w lewo <code>↺</code> vs w prawo <code>↻</code> (WOM 26/27, zad. 28):</strong> startując z <code>(0,0)</code> w prawo (<code>90°</code>), pierwszy bok idzie poziomo w prawo. Obrót <strong>w lewo ↺ o 72°</strong> kieruje duszka w górę (<code>90° - 72° = 18°</code>), więc pięciokąt powstaje <strong>nad</strong> podstawą! Obrót w prawo <code>↻</code> rysuje figurę pod nią.</li>
+            <li><strong>Promienie i kolejność:</strong> <code>przesuń 100</code> &rarr; <code>przesuń -100</code> &rarr; <code>obróć 72°</code> rysuje 5 promieni. Zawsze najpierw <code>wyczyść wszystko</code> i <code>idź do x:0 y:0</code>, potem <code>przyłóż pisak</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 18 -->
+    <section class="slide" data-title="Laboratorium 4: Symulator Excela i Symulator Scratcha SVG" aria-label="Slajd 18: Laboratorium Excel i Scratch">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">18</span>
+          <h2>Laboratorium 4: Symulator Excela oraz Symulator Scratcha SVG</h2>
+        </div>
+        <span class="slide-tag">Dwie interaktywne pracownie</span>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="Wybierz symulator">
+        <button type="button" class="btn btn-sm tab-btn" id="tab-excel-btn" role="tab" aria-selected="true" aria-controls="panel-excel">A. Symulator Excela ($E$1)</button>
+        <button type="button" class="btn btn-sm tab-btn" id="tab-scratch-btn" role="tab" aria-selected="false" aria-controls="panel-scratch">B. Symulator Scratcha SVG</button>
+      </div>
+
+      <!-- ZAKLADKA A: EXCEL -->
+      <div class="tab-panel" id="panel-excel" role="tabpanel" aria-labelledby="tab-excel-btn">
+        <div class="preset-row" role="group" aria-label="Wybierz formułę w komórce początkowej">
+          <button type="button" class="btn btn-sm" data-exf="rel" aria-pressed="false">=B2*E1 (względna)</button>
+          <button type="button" class="btn btn-sm" data-exf="abs" aria-pressed="true">=B2*$E$1 (bezwzględna $E$1)</button>
+          <button type="button" class="btn btn-sm" data-exf="mix" aria-pressed="false">=$B2*E$1 (mieszana)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>Dane źródłowe w arkuszu (<code>B2:D4</code> i <code>E1:G3</code>)</h3>
+            <div class="table-wrap">
+              <table class="excel-sim-grid">
+                <thead><tr><th></th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+                <tbody>
+                  <tr><th>1</th><td>-</td><td>-</td><td>-</td><td><strong>10</strong></td><td><strong>20</strong></td><td><strong>30</strong></td></tr>
+                  <tr><th>2</th><td><strong>2</strong></td><td>4</td><td>6</td><td>1</td><td>2</td><td>3</td></tr>
+                  <tr><th>3</th><td><strong>3</strong></td><td>5</td><td>7</td><td>10</td><td>20</td><td>30</td></tr>
+                  <tr><th>4</th><td><strong>4</strong></td><td>6</td><td>8</td><td>-</td><td>-</td><td>-</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box-cobalt" style="margin-top:8px;" id="exf-explain" aria-live="polite"></div>
+          </div>
+          <div>
+            <h3>Siatka 3&times;3 po skopiowaniu z lewej górnej komórki w dół i w prawo</h3>
+            <div class="table-wrap">
+              <table class="excel-sim-grid" id="exf-result-table">
+                <thead><tr><th>Kopia</th><th>Kolumna +0</th><th>Kolumna +1</th><th>Kolumna +2</th></tr></thead>
+                <tbody id="exf-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZAKLADKA B: SCRATCH -->
+      <div class="tab-panel" id="panel-scratch" role="tabpanel" aria-labelledby="tab-scratch-btn" hidden>
+        <div class="lab-controls">
+          <div class="field">
+            <label for="sc-n">Liczba boków / powtórzeń (n)</label>
+            <input type="number" id="sc-n" value="5" min="3" max="12" step="1">
+          </div>
+          <div class="field">
+            <label for="sc-angle">Kąt obrotu (stopnie)</label>
+            <select id="sc-angle">
+              <option value="72" selected>72° (pięciokąt)</option>
+              <option value="90">90° (kwadrat)</option>
+              <option value="120">120° (trójkąt)</option>
+              <option value="144">144° (gwiazda)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sc-dir">Kierunek obrotu</label>
+            <select id="sc-dir">
+              <option value="left" selected>W lewo ↺ (przeciwnie do zegara)</option>
+              <option value="right">W prawo ↻ (zgodnie z zegarem)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="flow-wrap">
+            <svg id="sc-svg" viewBox="0 0 360 280" width="340" height="265" role="img" aria-label="Podgląd rysunku żółwia Scratch"></svg>
+          </div>
+          <div>
+            <div class="box-cobalt" id="sc-summary" aria-live="polite"></div>
+            <pre id="sc-blocks" style="margin-top:10px;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 19 -->
+    <section class="slide" data-title="Top 12 pułapek (2020-2027) i plan pracy w domu" aria-label="Slajd 19: Top 12 pułapek i plan pracy">
+      <div class="slide-head">
+        <div class="slide-head-left">
+          <span class="slide-num">19</span>
+          <h2>Top 12 pułapek (2020-2027) i plan pracy w domu</h2>
+        </div>
+        <span class="slide-tag">Podsumowanie</span>
+      </div>
+      <ol class="trap-list">
+        <li><strong>Bajt (B) kontra bit (b):</strong> zawsze czytaj wielkość litery (<code>1 MB/s = 8 Mb/s</code>).</li>
+        <li><strong>Rok 2100 nie jest przestępny:</strong> dzieli się przez 100, ale nie przez 400 (za to 2000 jest).</li>
+        <li><strong>Iloczyn startuje od 1:</strong> start od <code>0</code> zeruje wynik; iloczyn cyfr <code>0..9</code> wynosi <code>0</code>.</li>
+        <li><strong>Granice pętli:</strong> w Pythonie <code>range(1, N + 1)</code>; Euklides dla <code>x == y</code> robi <strong>0</strong> odejmowań.</li>
+        <li><strong>Zagnieżdżone <code>=JEŻELI</code>:</strong> progi z <code>&gt;=</code> sprawdzamy od największego.</li>
+        <li><strong>Blokada i cudzysłów:</strong> <code>=LICZ.JEŻELI($D$2:$H$4;A1)</code> ma <code>A1</code> bez cudzysłowu.</li>
+        <li><strong>Dzielenie w Pythonie:</strong> <code>1 / i</code> dla ułamków, <code>//</code> w <code>range(len(x) // 2)</code>.</li>
+        <li><strong>Kłódka HTTPS:</strong> szyfruje połączenie, ale nie potwierdza uczciwości witryny.</li>
+        <li><strong>Pula adresów od a do b włącznie:</strong> liczba adresów to <code>b - a + 1</code> (10..30 to 21).</li>
+        <li><strong>Scratch:</strong> <code>0°</code> to góra, <code>144°</code> to gwiazda, obrót <strong>w lewo ↺</strong> z <code>90°</code> rysuje nad osią.</li>
+        <li><strong>PowerPoint i PDF:</strong> <code>Shift+F5</code> od bieżącego slajdu; PDF usuwa przejścia; przypis dolny &ne; stopka.</li>
+        <li><strong>Punkty ujemne i progi P/F:</strong> nie strzelaj w wielokrotnym wyborze (<code>-1 pkt</code>) i pilnuj progu <code>4/6</code>.</li>
+      </ol>
+      <div class="box-success" style="margin-top:14px;">
+        <h3>Plan pracy własnej przed konkursem</h3>
+        <p style="margin:4px 0 0;">1. Rozwiąż w portalu nowe etapy w <strong>Trenerze kuratoryjnym (254 zadania)</strong>: zacznij od <code>Etap rejonowy (III 2021)</code> oraz <code>Rozszerzenie · Śląsk II st.</code>. &nbsp; 2. Ćwicz przeliczenia w <code>Generatorze zadań</code>. &nbsp; 3. Zrób <strong>Symulator 60 min</strong> ze stoperem i brudnopisem bez kalkulatora.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <nav class="nav-bar" aria-label="Nawigacja po slajdach">
+      <div class="nav-group">
+        <button type="button" class="btn" id="prevBtn">Poprzedni</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Następny</button>
+      </div>
+      <div class="slide-counter" aria-live="polite">Slajd <span id="curNum">1</span> / <span id="totNum">19</span></div>
+      <div class="nav-group">
+        <span class="slide-tag" style="margin-right:4px;">Skróty: strzałki, T</span>
+      </div>
+    </nav>
+  </footer>
+
+  <!-- Modal / Drawer spisu slajdow -->
+  <div class="drawer-backdrop" id="tocBackdrop" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="tocTitle" style="font-size:1.25rem;">Spis wszystkich slajdów (19)</h2>
+        <button type="button" class="btn btn-sm" id="tocClose">Zamknij (Esc)</button>
+      </div>
+      <div class="toc-grid" id="tocList"></div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const curNumEl = document.getElementById('curNum');
+  const totNumEl = document.getElementById('totNum');
+  const progressBar = document.getElementById('progressBar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const tocBtn = document.getElementById('tocBtn');
+  const tocBackdrop = document.getElementById('tocBackdrop');
+  const tocClose = document.getElementById('tocClose');
+  const tocList = document.getElementById('tocList');
+
+  totNumEl.textContent = String(total);
+
+  slides.forEach((s, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toc-item';
+    btn.dataset.slide = String(idx);
+    const numSpan = document.createElement('span');
+    numSpan.className = 'num';
+    numSpan.textContent = String(idx + 1).padStart(2, '0');
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = s.dataset.title || ('Slajd ' + (idx + 1));
+    btn.appendChild(numSpan);
+    btn.appendChild(titleSpan);
+    btn.addEventListener('click', () => {
+      goToSlide(idx);
+      closeToc();
+    });
+    tocList.appendChild(btn);
+  });
+
+  function goToSlide(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= total) idx = total - 1;
+    current = idx;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    curNumEl.textContent = String(current + 1);
+    progressBar.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    tocList.querySelectorAll('.toc-item').forEach((item, i) => {
+      if (i === current) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  prevBtn.addEventListener('click', () => goToSlide(current - 1));
+  nextBtn.addEventListener('click', () => goToSlide(current + 1));
+
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => goToSlide(Number(el.dataset.goto) || 0));
+  });
+
+  function openToc() {
+    tocBackdrop.classList.add('open');
+    tocBtn.setAttribute('aria-expanded', 'true');
+    const activeItem = tocList.querySelector('[aria-current="true"]') || tocList.firstElementChild;
+    if (activeItem) activeItem.focus();
+  }
+
+  function closeToc() {
+    tocBackdrop.classList.remove('open');
+    tocBtn.setAttribute('aria-expanded', 'false');
+    tocBtn.focus();
+  }
+
+  tocBtn.addEventListener('click', openToc);
+  tocClose.addEventListener('click', closeToc);
+  tocBackdrop.addEventListener('click', (e) => {
+    if (e.target === tocBackdrop) closeToc();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && tocBackdrop.classList.contains('open')) {
+      e.preventDefault();
+      closeToc();
+      return;
+    }
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (tocBackdrop.classList.contains('open')) return;
+
+    if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+    else if (e.key === 'End') { e.preventDefault(); goToSlide(total - 1); }
+    else if (e.key === 't' || e.key === 'T') { e.preventDefault(); openToc(); }
+  });
+
+  // --- KLIKALNE SCHEMATY BLOKOWE (Slajd 03 i Slajd 10) ---
+  function setupClickableFlow(attr, explainId, messages) {
+    const nodes = Array.from(document.querySelectorAll('[' + attr + ']'));
+    const box = document.getElementById(explainId);
+    if (!nodes.length || !box) return;
+    const select = (node) => {
+      const key = node.getAttribute(attr);
+      nodes.forEach(n => {
+        const active = n === node;
+        n.classList.toggle('is-selected', active);
+        n.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (messages[key]) {
+        box.innerHTML = messages[key];
+      }
+    };
+    nodes.forEach(node => {
+      node.addEventListener('click', () => select(node));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select(node);
+        }
+      });
+    });
+  }
+
+  setupClickableFlow('data-flow-a', 'flowAExplain', {
+    start: '<strong>START (owal / zaokrąglony prostokąt):</strong> oznacza początek wykonywania algorytmu. Każdy poprawny schemat ma dokładnie jeden blok START i co najmniej jeden STOP.',
+    io: '<strong>Wprowadź x (równoległobok):</strong> blok wejścia pobiera wartość od użytkownika przed rozpoczęciem obliczeń.',
+    proc: '<strong>w = x + 1 (prostokąt):</strong> blok operacyjny wykonuje działanie matematyczne i zapisuje wynik w zmiennej <code>w</code>.',
+    cond: '<strong>w &gt; 10? (romb):</strong> blok decyzyjny sprawdza warunek logiczny i rozdziela ścieżkę na gałąź Prawda (T) oraz Fałsz (N).',
+    out: '<strong>Wypisz "Mało" (równoległobok):</strong> blok wyjścia uruchamiany w gałęzi N (gdy <code>w &lt;= 10</code>).',
+    out2: '<strong>Wypisz "Dużo" (równoległobok):</strong> blok wyjścia uruchamiany w gałęzi T (gdy <code>w &gt; 10</code>).',
+    stop: '<strong>STOP (owal):</strong> kończy działanie algorytmu po połączeniu obu gałęzi warunku.'
+  });
+
+  setupClickableFlow('data-flow-b', 'flowBExplain', {
+    start: '<strong>START (Euklides):</strong> dla dwóch liczb całkowitych dodatnich <code>a</code> i <code>b</code> algorytm zachowuje ich NWD, zmniejszając większą z nich.',
+    input: '<strong>Podaj a, b (równoległobok):</strong> wczytuje dwie liczby startowe (np. <code>a = 84, b = 36</code>).',
+    eq: '<strong>a == b? (romb pętli):</strong> jeśli <code>a == b</code> od razu (np. <code>16, 16</code>), pętla kończy się po <strong>0 odejmowaniach</strong>.',
+    out: '<strong>Wypisz a i STOP:</strong> w momencie równości <code>a == b</code> obie zmienne przechowują szukane NWD.',
+    gt: '<strong>a &gt; b? (romb wyboru):</strong> decyduje, od której zmiennej należy odjąć mniejszą.',
+    subA: '<strong>a = a - b (prostokąt):</strong> gdy <code>a &gt; b</code>, zmniejsza <code>a</code> o <code>b</code> i wraca przed warunek pętli.',
+    subB: '<strong>b = b - a (prostokąt):</strong> gdy <code>b &gt; a</code>, zmniejsza <code>b</code> o <code>a</code> i wraca przed warunek pętli.'
+  });
+
+  // --- LAB 1: div i mod (Slajd 06) ---
+  const dmA = document.getElementById('dm-a');
+  const dmB = document.getElementById('dm-b');
+  const dmErr = document.getElementById('dm-error');
+  const dmRes = document.getElementById('dm-results');
+  const dmQ = document.getElementById('dm-q');
+  const dmR = document.getElementById('dm-r');
+  const dmRBin = document.getElementById('dm-r-bin');
+  const dmEq = document.getElementById('dm-eq');
+  const dmNote = document.getElementById('dm-note');
+  const dmCode = document.getElementById('dm-code');
+
+  function calcDivMod() {
+    const rawA = dmA.value.trim();
+    const rawB = dmB.value.trim();
+    const a = Number(rawA);
+    const b = Number(rawB);
+    if (!rawA || !rawB || !Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b <= 0) {
+      dmErr.textContent = 'Podaj poprawne liczby całkowite: dzielna a >= 0 oraz dzielnik b > 0 (nie dzielimy przez zero).';
+      dmErr.classList.add('show');
+      dmRes.hidden = true;
+      return;
+    }
+    dmErr.classList.remove('show');
+    dmRes.hidden = false;
+    const q = Math.floor(a / b);
+    const r = a % b;
+    dmQ.textContent = String(q);
+    dmR.textContent = String(r);
+    dmRBin.textContent = r.toString(2);
+    dmEq.textContent = a + ' = ' + q + ' · ' + b + ' + ' + r;
+    if (b === 100000 && a >= 100000) {
+      dmNote.textContent = 'Kolejny krok dla PESEL: (' + q + ') mod 100 = ' + (q % 100) + ' (dzień urodzenia DD).';
+    } else {
+      dmNote.textContent = 'Reszta ' + r + ' spełnia warunek 0 <= ' + r + ' < ' + b + '.';
+    }
+    dmCode.textContent =
+      'Python: ' + a + ' // ' + b + ' == ' + q + ',  ' + a + ' % ' + b + ' == ' + r + '\n' +
+      'Excel:  =CZ.CAŁK.DZIELENIA(' + a + ';' + b + ')  -> ' + q + '\n' +
+      '        =MOD(' + a + ';' + b + ')                -> ' + r;
+  }
+
+  document.getElementById('dm-calc').addEventListener('click', calcDivMod);
+  dmA.addEventListener('input', calcDivMod);
+  dmB.addEventListener('input', calcDivMod);
+  document.querySelectorAll('[data-divmod]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a, b] = btn.dataset.divmod.split(',');
+      dmA.value = a;
+      dmB.value = b;
+      calcDivMod();
+    });
+  });
+
+  const dmQuizIn = document.getElementById('dm-quiz-in');
+  const dmQuizFb = document.getElementById('dm-quiz-fb');
+  document.getElementById('dm-quiz-btn').addEventListener('click', () => {
+    const val = dmQuizIn.value.trim();
+    if (val === '65') {
+      dmQuizFb.style.color = 'var(--success)';
+      dmQuizFb.textContent = 'Poprawnie! Reszta z dzielenia przez 100 to dwie ostatnie cyfry: 65.';
+    } else {
+      dmQuizFb.style.color = 'var(--copper)';
+      dmQuizFb.textContent = 'Spróbuj jeszcze raz: mod 100 wycina dwie ostatnie cyfry liczby.';
+    }
+  });
+
+  // --- LAB 2: DEC / BIN / HEX +1 (Slajd 08) ---
+  const convDec = document.getElementById('conv-dec');
+  const convErr = document.getElementById('conv-error');
+  const convRes = document.getElementById('conv-results');
+  const convBin = document.getElementById('conv-bin');
+  const convHex = document.getElementById('conv-hex');
+  const convOnes = document.getElementById('conv-ones');
+  const convBits = document.getElementById('conv-bits');
+  const convSum = document.getElementById('conv-sum');
+  const convGroups = document.getElementById('conv-groups');
+  const convCarry = document.getElementById('conv-carry');
+  let prevPaddedBits = '';
+
+  function calcConv(fromPlus1 = false) {
+    const raw = convDec.value.trim();
+    const val = Number(raw);
+    if (!raw || !Number.isInteger(val) || val < 0 || val > 65535) {
+      convErr.textContent = 'Podaj liczbę całkowitą z zakresu od 0 do 65535.';
+      convErr.classList.add('show');
+      convRes.hidden = true;
+      return;
+    }
+    convErr.classList.remove('show');
+    convRes.hidden = false;
+
+    const bin = val.toString(2);
+    const hex = val.toString(16).toUpperCase();
+    const ones = bin.split('').filter(c => c === '1').length;
+
+    convBin.textContent = bin;
+    convHex.textContent = hex;
+    convOnes.textContent = String(ones);
+
+    convBits.innerHTML = '';
+    const activePowers = [];
+    const bitLen = Math.max(bin.length, 4);
+    const padded = bin.padStart(bitLen, '0');
+    const prevAligned = prevPaddedBits.padStart(bitLen, '0');
+    let changedCount = 0;
+
+    for (let i = 0; i < padded.length; i++) {
+      const powVal = Math.pow(2, padded.length - 1 - i);
+      const isOne = padded[i] === '1';
+      if (isOne) activePowers.push(powVal);
+      const cell = document.createElement('div');
+      const changed = fromPlus1 && prevPaddedBits && prevAligned[i] !== padded[i];
+      if (changed) changedCount++;
+      cell.className = 'bit-cell' + (isOne ? ' on' : '') + (changed ? ' changed' : '');
+      const pSpan = document.createElement('span');
+      pSpan.className = 'pow';
+      pSpan.textContent = String(powVal);
+      const dSpan = document.createElement('span');
+      dSpan.className = 'dig';
+      dSpan.textContent = padded[i];
+      cell.appendChild(pSpan);
+      cell.appendChild(dSpan);
+      convBits.appendChild(cell);
+    }
+
+    convSum.textContent = val === 0 ? '0 = 0 (brak zapalonych bitów)' : (val + ' = ' + activePowers.join(' + '));
+    const nibbleLen = Math.ceil(bin.length / 4) * 4;
+    const nibblesPadded = bin.padStart(nibbleLen, '0');
+    const parts = [];
+    for (let i = 0; i < nibblesPadded.length; i += 4) {
+      const grp = nibblesPadded.slice(i, i + 4);
+      parts.push(grp + ' (' + parseInt(grp, 2).toString(16).toUpperCase() + ')');
+    }
+    convGroups.textContent = 'Podział po 4 bity od prawej: ' + parts.join(' | ') + ' -> ' + hex + '₁₆';
+    if (fromPlus1) {
+      convCarry.textContent = 'Dodano +1: przeniesienie zmieniło ' + changedCount + ' bit(y) od prawej strony (oznaczone pomarańczową ramką).';
+    } else {
+      convCarry.textContent = 'Kliknij "+1 (zobacz przeniesienie)", aby prześledzić zmianę bitów po dodaniu jedynki.';
+    }
+    prevPaddedBits = padded;
+  }
+
+  document.getElementById('conv-btn').addEventListener('click', () => calcConv(false));
+  document.getElementById('conv-plus1').addEventListener('click', () => {
+    const val = Number(convDec.value.trim());
+    if (!Number.isInteger(val) || val < 0 || val >= 65535) {
+      calcConv(false);
+      return;
+    }
+    convDec.value = String(val + 1);
+    calcConv(true);
+  });
+  convDec.addEventListener('input', () => calcConv(false));
+  document.querySelectorAll('[data-dec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      convDec.value = btn.dataset.dec;
+      calcConv(false);
+    });
+  });
+
+  // --- LAB 3: Symulator NWD / NWW (Slajd 12) ---
+  const nwdA = document.getElementById('nwd-a');
+  const nwdB = document.getElementById('nwd-b');
+  const nwdMode = document.getElementById('nwd-mode');
+  const nwdErr = document.getElementById('nwd-error');
+  const nwdResults = document.getElementById('nwd-results');
+  const nwdRes = document.getElementById('nwd-res');
+  const nwwRes = document.getElementById('nww-res');
+  const nwdOps = document.getElementById('nwd-ops');
+  const nwdTbody = document.getElementById('nwd-tbody');
+
+  let nwdTrace = [];
+  let visibleRows = 0;
+
+  function buildNwdTrace() {
+    const rawA = nwdA.value.trim();
+    const rawB = nwdB.value.trim();
+    const a0 = Number(rawA);
+    const b0 = Number(rawB);
+    if (!rawA || !rawB || !Number.isInteger(a0) || !Number.isInteger(b0) || a0 < 1 || b0 < 1) {
+      nwdErr.textContent = 'Podaj dwie liczby całkowite dodatnie (a >= 1, b >= 1).';
+      nwdErr.classList.add('show');
+      nwdResults.hidden = true;
+      nwdTrace = [];
+      return false;
+    }
+    nwdErr.classList.remove('show');
+    nwdResults.hidden = false;
+
+    const mode = nwdMode.value;
+    nwdTrace = [];
+    let a = a0;
+    let b = b0;
+    let ops = 0;
+
+    if (mode === 'sub') {
+      while (a !== b && ops < 200) {
+        ops++;
+        if (a > b) {
+          const nextA = a - b;
+          nwdTrace.push({ step: ops, a, b, desc: 'a > b: a = ' + a + ' - ' + b + ' = ' + nextA, stop: false });
+          a = nextA;
+        } else {
+          const nextB = b - a;
+          nwdTrace.push({ step: ops, a, b, desc: 'a < b: b = ' + b + ' - ' + a + ' = ' + nextB, stop: false });
+          b = nextB;
+        }
+      }
+      nwdTrace.push({ step: 'STOP', a, b, desc: 'a == b -> wynik NWD = ' + a + ' (odejmowań: ' + ops + ')', stop: true });
+    } else {
+      while (b !== 0 && ops < 200) {
+        ops++;
+        const r = a % b;
+        nwdTrace.push({ step: ops, a, b, desc: 'b != 0: reszta ' + a + ' % ' + b + ' = ' + r + '; nowe (a, b) = (' + b + ', ' + r + ')', stop: false });
+        a = b;
+        b = r;
+      }
+      nwdTrace.push({ step: 'STOP', a, b, desc: 'b == 0 -> wynik NWD = ' + a + ' (dzieleń: ' + ops + ')', stop: true });
+    }
+
+    const nwdVal = a;
+    const nwwVal = (a0 * b0) / nwdVal;
+    nwdRes.textContent = String(nwdVal);
+    nwwRes.textContent = String(nwwVal);
+    nwdOps.textContent = String(ops);
+    return true;
+  }
+
+  function renderNwdRows() {
+    nwdTbody.innerHTML = '';
+    const slice = nwdTrace.slice(0, visibleRows);
+    slice.forEach(row => {
+      const tr = document.createElement('tr');
+      if (row.stop) tr.className = 'stop-row';
+      [row.step, row.a, row.b, row.desc].forEach(val => {
+        const td = document.createElement('td');
+        td.textContent = String(val);
+        tr.appendChild(td);
+      });
+      nwdTbody.appendChild(tr);
+    });
+  }
+
+  function showAllNwd() {
+    if (!buildNwdTrace()) return;
+    visibleRows = nwdTrace.length;
+    renderNwdRows();
+  }
+
+  function stepNwd() {
+    if (!buildNwdTrace()) return;
+    if (visibleRows < nwdTrace.length) visibleRows++;
+    else visibleRows = 1;
+    renderNwdRows();
+  }
+
+  document.getElementById('nwd-all').addEventListener('click', showAllNwd);
+  document.getElementById('nwd-step').addEventListener('click', stepNwd);
+  nwdMode.addEventListener('change', () => { visibleRows = 0; showAllNwd(); });
+  nwdA.addEventListener('input', () => { visibleRows = 0; showAllNwd(); });
+  nwdB.addEventListener('input', () => { visibleRows = 0; showAllNwd(); });
+  document.querySelectorAll('[data-nwd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a, b] = btn.dataset.nwd.split(',');
+      nwdA.value = a;
+      nwdB.value = b;
+      visibleRows = 0;
+      showAllNwd();
+    });
+  });
+
+  // --- LAB 4: Dwie zakladki (Excel + Scratch SVG, Slajd 18) ---
+  const tabExcelBtn = document.getElementById('tab-excel-btn');
+  const tabScratchBtn = document.getElementById('tab-scratch-btn');
+  const panelExcel = document.getElementById('panel-excel');
+  const panelScratch = document.getElementById('panel-scratch');
+
+  function switchLab4Tab(tab) {
+    const isExcel = tab === 'excel';
+    tabExcelBtn.setAttribute('aria-selected', isExcel ? 'true' : 'false');
+    tabScratchBtn.setAttribute('aria-selected', isExcel ? 'false' : 'true');
+    panelExcel.hidden = !isExcel;
+    panelScratch.hidden = isExcel;
+  }
+
+  tabExcelBtn.addEventListener('click', () => switchLab4Tab('excel'));
+  tabScratchBtn.addEventListener('click', () => switchLab4Tab('scratch'));
+
+  // Zakladka A: Symulator Excela
+  const SHEET_VALS = {
+    B2: 2, C2: 4, D2: 6,
+    B3: 3, C3: 5, D3: 7,
+    B4: 4, C4: 6, D4: 8,
+    E1: 10, F1: 20, G1: 30,
+    E2: 1, F2: 2, G2: 3,
+    E3: 10, F3: 20, G3: 30
+  };
+  const COLS_LEFT = ['B', 'C', 'D'];
+  const COLS_RIGHT = ['E', 'F', 'G'];
+  const exfButtons = Array.from(document.querySelectorAll('[data-exf]'));
+  const exfTbody = document.getElementById('exf-tbody');
+  const exfExplain = document.getElementById('exf-explain');
+
+  const EXF_NOTES = {
+    rel: '<strong>=B2*E1 (adresowanie względne):</strong> oba odwołania przesuwają się razem z kopiowaną komórką (w prawo rosną litery kolumn, w dół rosną numery wierszy).',
+    abs: '<strong>=B2*$E$1 (adresowanie bezwzględne $E$1):</strong> pierwszy czynnik przesuwa się z wierszem i kolumną, a stawka <code>$E$1</code> pozostaje zablokowana (10) we wszystkich 9 komórkach.',
+    mix: '<strong>=$B2*E$1 (adresowanie mieszane):</strong> <code>$B</code> blokuje kolumnę B przy kopiowaniu w prawo, a <code>$1</code> blokuje wiersz 1 przy kopiowaniu w dół (tworzy tabliczkę mnożenia!).'
+  };
+
+  function renderExcelSim(mode) {
+    exfButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.exf === mode ? 'true' : 'false'));
+    exfExplain.innerHTML = EXF_NOTES[mode] || '';
+    exfTbody.innerHTML = '';
+
+    for (let dr = 0; dr < 3; dr++) {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.textContent = 'Wiersz +' + dr;
+      tr.appendChild(th);
+
+      for (let dc = 0; dc < 3; dc++) {
+        let leftRef, leftKey, rightRef, rightKey;
+        if (mode === 'rel') {
+          leftKey = COLS_LEFT[dc] + (2 + dr);
+          leftRef = leftKey;
+          rightKey = COLS_RIGHT[dc] + (1 + dr);
+          rightRef = rightKey;
+        } else if (mode === 'abs') {
+          leftKey = COLS_LEFT[dc] + (2 + dr);
+          leftRef = leftKey;
+          rightKey = 'E1';
+          rightRef = '$E$1';
+        } else {
+          leftKey = 'B' + (2 + dr);
+          leftRef = '$B' + (2 + dr);
+          rightKey = COLS_RIGHT[dc] + '1';
+          rightRef = COLS_RIGHT[dc] + '$1';
+        }
+        const val = SHEET_VALS[leftKey] * SHEET_VALS[rightKey];
+        const td = document.createElement('td');
+        td.className = (dr === 0 && dc === 0) ? 'cell-origin' : 'cell-out';
+        const fSpan = document.createElement('span');
+        fSpan.className = 'excel-cell-formula';
+        fSpan.textContent = '=' + leftRef + '*' + rightRef;
+        const vSpan = document.createElement('span');
+        vSpan.className = 'excel-cell-val';
+        vSpan.textContent = SHEET_VALS[leftKey] + ' * ' + SHEET_VALS[rightKey] + ' = ' + val;
+        td.appendChild(fSpan);
+        td.appendChild(vSpan);
+        tr.appendChild(td);
+      }
+      exfTbody.appendChild(tr);
+    }
+  }
+
+  exfButtons.forEach(btn => btn.addEventListener('click', () => renderExcelSim(btn.dataset.exf)));
+
+  // Zakladka B: Symulator Scratcha SVG
+  const scN = document.getElementById('sc-n');
+  const scAngle = document.getElementById('sc-angle');
+  const scDir = document.getElementById('sc-dir');
+  const scSvg = document.getElementById('sc-svg');
+  const scSummary = document.getElementById('sc-summary');
+  const scBlocks = document.getElementById('sc-blocks');
+
+  function renderScratchSim() {
+    let n = Number(scN.value);
+    if (!Number.isInteger(n) || n < 3) n = 3;
+    if (n > 12) n = 12;
+    const angle = Number(scAngle.value) || 72;
+    const dir = scDir.value === 'right' ? 'right' : 'left';
+    const step = angle === 144 ? 95 : 70;
+
+    // Scratch: 0 = gora, 90 = prawo (start w prawo: kat matematyczny 0 rad).
+    let x = 0;
+    let y = 0;
+    let headingDeg = 90; // Scratch heading
+    const pts = [{ x, y }];
+
+    for (let i = 0; i < n; i++) {
+      const mathRad = (90 - headingDeg) * Math.PI / 180;
+      x += step * Math.cos(mathRad);
+      y += step * Math.sin(mathRad); // +y w gore w ukladzie Scratcha
+      pts.push({ x, y });
+      headingDeg = dir === 'left' ? headingDeg - angle : headingDeg + angle;
+    }
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    pts.forEach(p => {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    });
+
+    const pad = 34;
+    const wSpan = Math.max(100, maxX - minX);
+    const hSpan = Math.max(100, maxY - minY);
+    const scale = Math.min((360 - 2 * pad) / wSpan, (280 - 2 * pad) / hSpan);
+    const cx = 180 - ((minX + maxX) / 2) * scale;
+    const cy = 140 + ((minY + maxY) / 2) * scale;
+
+    const toSvg = p => ({
+      sx: cx + p.x * scale,
+      sy: cy - p.y * scale
+    });
+
+    const svgPts = pts.map(toSvg);
+    const polyStr = svgPts.map(p => p.sx.toFixed(1) + ',' + p.sy.toFixed(1)).join(' ');
+    const startPt = svgPts[0];
+    const endPt = svgPts[svgPts.length - 1];
+    const endMathRad = (90 - headingDeg) * Math.PI / 180;
+    const tipX = endPt.sx + 22 * Math.cos(endMathRad);
+    const tipY = endPt.sy - 22 * Math.sin(endMathRad);
+
+    scSvg.innerHTML =
+      `<line x1="16" y1="${startPt.sy.toFixed(1)}" x2="344" y2="${startPt.sy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="4 4"/>` +
+      `<polyline points="${polyStr}" fill="none" stroke="var(--cobalt)" stroke-width="3" stroke-linejoin="round"/>` +
+      `<circle cx="${startPt.sx.toFixed(1)}" cy="${startPt.sy.toFixed(1)}" r="5" fill="var(--success)"/>` +
+      `<circle cx="${endPt.sx.toFixed(1)}" cy="${endPt.sy.toFixed(1)}" r="6" fill="var(--copper)"/>` +
+      `<line x1="${endPt.sx.toFixed(1)}" y1="${endPt.sy.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="var(--copper)" stroke-width="3"/>` +
+      `<text x="${(startPt.sx + 8).toFixed(1)}" y="${(startPt.sy - 8).toFixed(1)}" font-size="11" font-family="Consolas, monospace" font-weight="700" fill="var(--success)">Start (0,0)</text>`;
+
+    const totalRot = n * angle;
+    const aboveOrBelow = dir === 'left' ? 'powyżej linii startu' : 'poniżej linii startu';
+    const figDesc = angle === 144 && n === 5
+      ? 'Gwiazda pięcioramienna'
+      : (n * angle === 360 ? 'Zamknięty wielokąt foremny (' + n + '-kąt)' : 'Łamana (' + n + ' odcinków, suma obrotów ' + totalRot + '°)');
+
+    scSummary.innerHTML =
+      '<strong>Figura:</strong> ' + figDesc + '.<br>' +
+      '<strong>Położenie względem pierwszego boku:</strong> rysunek powstaje <strong>' + aboveOrBelow + '</strong>.<br>' +
+      '<strong>Końcowy kierunek duszka:</strong> ' + (((headingDeg % 360) + 360) % 360) + '° (zielony punkt = start, pomarańczowa strzałka = kierunek po pętli).';
+
+    scBlocks.textContent =
+      'kiedy kliknięto [flaga]\n' +
+      'ustaw kierunek na [90]  # w prawo\n' +
+      'przyłóż pisak\n' +
+      'powtórz [' + n + '] razy:\n' +
+      '    przesuń o [100] kroków\n' +
+      '    obróć ' + (dir === 'left' ? 'w lewo ↺' : 'w prawo ↻') + ' o [' + angle + '] stopni';
+  }
+
+  scN.addEventListener('input', renderScratchSim);
+  scAngle.addEventListener('change', renderScratchSim);
+  scDir.addEventListener('change', renderScratchSim);
+
+  // Inicjalizacja
+  goToSlide(0);
+  calcDivMod();
+  calcConv(false);
+  showAllNwd();
+  renderExcelSim('abs');
+  renderScratchSim();
+})();
+</script>
+</body>
+</html>
