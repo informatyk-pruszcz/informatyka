@@ -160,6 +160,23 @@ else:
       title: 'Pierwiastki funkcji kwadratowej',
       summary: 'Oblicza wyróżnik delta = b^2 - 4ac i wyznacza miejsca zerowe równania ax^2 + bx + c = 0 (z obsługą równania liniowego dla a = 0).',
       complexity: 'Złożoność O(1) · Instrukcje warunkowe if/elif/else i obsługa przypadku a = 0.',
+      whenToUse: 'Gdy zadanie każe rozwiązać równanie ax^2 + bx + c = 0 albo rozważyć wszystkie przypadki liczby rozwiązań (w tym zdegenerowane równanie liniowe dla a = 0).',
+      pitfalls: [
+        { title: 'Dzielenie przez 0 dla a = 0', testCase: 'a = 0, b = 2, c = -6', why: 'Wzór x0 = -b / (2 * a) wywołuje ZeroDivisionError. Trzeba wcześniej sprawdzić a == 0 i rozwiązać równanie liniowe bx + c = 0.' },
+        { title: 'Równanie sprzeczne i tożsamościowe', testCase: 'a = 0, b = 0, c = 5 oraz a = 0, b = 0, c = 0', why: 'Gdy oba współczynniki a i b wynoszą 0, nie można dzielić przez b; dla c != 0 brak rozwiązań, a dla c == 0 jest ich nieskończenie wiele.' },
+        { title: 'Niedokładność liczb zmiennoprzecinkowych', testCase: 'współczynniki ułamkowe (float)', why: 'W arytmetyce float delta teoretycznie równa 0 może wyjść np. -1e-16; w zadaniach z ułamkami warto porównywać |delta| < 1e-9.' }
+      ],
+      dryRun: {
+        title: 'Przykłady wszystkich czterech przypadków',
+        note: 'Sprawdź każdą gałąź instrukcji if/elif/else.',
+        headers: ['(a, b, c)', 'delta', 'Gałąź', 'Wynik'],
+        rows: [
+          ['(1, -5, 6)', '25 - 24 = 1', 'delta > 0', 'x1 = 2.0, x2 = 3.0'],
+          ['(1, -4, 4)', '16 - 16 = 0', 'delta == 0', 'x0 = 2.0'],
+          ['(1, 0, 4)', '0 - 16 = -16', 'delta < 0', 'brak pierw. rzeczywistych'],
+          ['(0, 2, -6)', '-', 'a == 0 (liniowe)', 'x = 3.0']
+        ]
+      },
       steps: [
         'Wczytaj trzy współczynniki rzeczywiste równania: a, b oraz c.',
         'Sprawdź, czy a == 0: wtedy równanie nie jest kwadratowe (dla b == 0 jest sprzeczne lub tożsamościowe, inaczej x = -c / b).',
@@ -212,11 +229,12 @@ else:
       presets: [
         { label: '2 pierwiastki (1, -5, 6)', values: ['1', '-5', '6'] },
         { label: '1 pierwiastek (1, -4, 4)', values: ['1', '-4', '4'] },
-        { label: 'Brak pierwiastków (1, 0, 4)', values: ['1', '0', '4'] }
+        { label: 'Brak pierwiastków (1, 0, 4)', values: ['1', '0', '4'] },
+        { label: 'Równanie liniowe (0, 2, -6)', values: ['0', '2', '-6'] }
       ],
       expectedSample: 'x1 = 2.0, x2 = 3.0',
       code: `def pierwiastki_kwadratowe(a, b, c):
-    # Najpierw sprawdzamy, czy równanie w ogóle jest kwadratowe (a != 0)
+    # UWAGA KONKURSOWA: sprawdzamy a == 0 przed liczeniem delty, by uniknąć dzielenia przez 2*a = 0
     if a == 0:
         if b == 0:
             return "Brak rozwiązań (równanie sprzeczne)" if c != 0 else "Nieskończenie wiele rozwiązań (0 = 0)"
@@ -253,6 +271,24 @@ print(pierwiastki_kwadratowe(a, b, c))`
       title: 'Pierwiastkowanie (algorytm Newtona-Raphsona)',
       summary: 'Wyznacza przybliżony pierwiastek kwadratowy z liczby metodą kolejnych średnich (babilońską / Newtona-Raphsona) do zadanej dokładności.',
       complexity: 'Złożoność O(log(1/eps)) · Klasyczna metoda iteracyjna z warunkiem zatrzymania pętli.',
+      whenToUse: 'Gdy trzeba obliczyć pierwiastek kwadratowy bez funkcji bibliotecznej math.sqrt() albo zrozumieć zbieżną metodę kolejnych przybliżeń z dokładnością eps.',
+      pitfalls: [
+        { title: 'Dzielenie przez x = 0 dla S = 0', testCase: 'S = 0, eps = 0.0001', why: 'Wyrażenie s / x przy x = 0 wywołuje ZeroDivisionError; zero trzeba obsłużyć osobnym if s == 0: return 0.0.' },
+        { title: 'Liczba ujemna lub eps <= 0', testCase: 'S = -9 albo eps = 0', why: 'Dla ujemnego S nie istnieje pierwiastek rzeczywisty, a dla eps <= 0 pętla może kręcić się w nieskończoność.' },
+        { title: 'Zbyt małe eps względem precyzji float', testCase: 'S = 2, eps = 1e-20', why: 'Typ float przechowuje tylko ok. 15-17 cyfr znaczących, więc warunek |x - s/x| > 1e-20 może nigdy nie stać się fałszywy.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie dla S = 25, eps = 0.0001',
+        note: 'Boki prostokąta o polu 25 (x oraz 25/x) błyskawicznie zbiegają do kwadratu 5x5.',
+        headers: ['Krok', 'x przed', '25 / x', '|x - 25/x|', 'nowe x (średnia)'],
+        rows: [
+          ['1', '12.5000', '2.0000', '10.5000', '7.2500'],
+          ['2', '7.2500', '3.4483', '3.8017', '5.3491'],
+          ['3', '5.3491', '4.6736', '0.6755', '5.0114'],
+          ['4', '5.0114', '4.9886', '0.0228', '5.0000'],
+          ['5', '5.0000', '5.0000', '0.000026', 'stop (<= 0.0001)']
+        ]
+      },
       steps: [
         'Wczytaj liczbę S (>= 0) oraz dokładność eps (> 0, np. 0.0001).',
         'Sprawdź poprawność wejścia: jeśli S < 0 lub eps <= 0, wypisz błąd i zakończ.',
@@ -306,7 +342,7 @@ print(pierwiastki_kwadratowe(a, b, c))`
       ],
       expectedSample: '5.0',
       code: `def pierwiastek_newtona(s, dokladnosc):
-    # Dla zera pierwiastek wynosi dokładnie 0
+    # UWAGA KONKURSOWA: dla s == 0 musimy wyjść od razu, bo w pętli dzielimy przez x
     if s == 0:
         return 0.0
     x = s / 2.0  # Pierwsze przybliżenie startowe
@@ -337,6 +373,23 @@ else:
       title: 'Schemat Hornera',
       summary: 'Oblicza wartość wielomianu (albo zamienia liczbę z systemu o podstawie x na dziesiętny) w czasie liniowym bez wielokrotnego potęgowania.',
       complexity: 'Złożoność O(n) · Tylko 1 mnożenie i 1 dodawanie na każdy współczynnik.',
+      whenToUse: 'Gdy trzeba szybko obliczyć wartość wielomianu bez potęgowania albo zamienić liczbę z dowolnego systemu o podstawie x na system dziesiętny.',
+      pitfalls: [
+        { title: 'Pominięcie zerowego współczynnika', testCase: '2x^3 + 5 -> trzeba wpisać "2 0 0 5"', why: 'Wpisanie "2 5" policzy wielomian liniowy 2x + 5 zamiast sześciennego! Brakujące potęgi muszą mieć wartość 0.' },
+        { title: 'Odwrócona kolejność współczynników', testCase: '5 0 0 2 zamiast 2 0 0 5 dla x = 3', why: 'Schemat Hornera idzie od najwyższej potęgi (od lewej strony napisu) do wyrazu wolnego.' },
+        { title: 'Wielomian stały (1 współczynnik)', testCase: 'wspolczynniki = [7], x = 99', why: 'Pętla range(1, 1) nie wykonuje się ani razu i poprawnie zwraca samo 7.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie dla 2x^3 - 3x^2 + 0x + 5 przy x = 3',
+        note: 'W każdym obrocie mnożymy poprzedni wynik przez x = 3 i dodajemy kolejny współczynnik.',
+        headers: ['Krok i', 'Współczynnik a[i]', 'Działanie wynik * 3 + a[i]', 'Nowy wynik'],
+        rows: [
+          ['start', 'a[0] = 2', 'wynik = 2', '2'],
+          ['1', 'a[1] = -3', '2 * 3 + (-3)', '3'],
+          ['2', 'a[2] = 0', '3 * 3 + 0', '9'],
+          ['3', 'a[3] = 5', '9 * 3 + 5', '32']
+        ]
+      },
       steps: [
         'Wczytaj listę współczynników a[0..k] od najwyższej potęgi (albo kolejne cyfry liczby) oraz argument x.',
         'Jeśli lista jest pusta, wypisz komunikat o braku danych i zakończ.',
@@ -384,7 +437,7 @@ else:
       ],
       expectedSample: '32',
       code: `def horner(wspolczynniki, x):
-    # Zaczynamy od pierwszego współczynnika (najwyższa potęga)
+    # UWAGA KONKURSOWA: brakujące potęgi wielomianu muszą mieć na liście współczynnik 0
     wynik = wspolczynniki[0]
     # Dla każdego kolejnego współczynnika mnożymy dotychczasowy wynik przez x i dodajemy współczynnik
     for i in range(1, len(wspolczynniki)):
@@ -412,6 +465,22 @@ else:
       title: 'Potęgowanie szybkie',
       summary: 'Oblicza a^n znacznie szybciej niż zwykła pętla mnożąca n razy, wykorzystując dzielenie wykładnika przez 2.',
       complexity: 'Złożoność O(log n) · Dla n = 1024 wystarczy około 10 kroków zamiast 1024.',
+      whenToUse: 'Gdy wykładnik n jest bardzo duży (np. 10^9) i zwykła pętla mnożąca a przez siebie n razy przekroczyłaby limit czasu.',
+      pitfalls: [
+        { title: 'Przypadek n = 0', testCase: 'a = 7, n = 0', why: 'Każda liczba niezerowa do potęgi 0 wynosi 1; początkowe wynik = 1 i niewykonana pętla poprawnie dają 1.' },
+        { title: 'Mylenie a = a * a z wynik = wynik * wynik', testCase: 'a = 3, n = 5 (poprawnie 243)', why: 'Kwadratujemy wyłącznie podstawę a, natomiast wynik mnożymy przez bieżące a tylko dla nieparzystego n.' },
+        { title: 'Wykładnik ujemny w wersji całkowitej', testCase: 'a = 2, n = -3', why: 'Wersja z dzieleniem // 2 obsługuje n >= 0 (dla ujemnych trzeba policzyć 1 / potega(a, -n)).' }
+      ],
+      dryRun: {
+        title: 'Śledzenie potęgowania szybkiego dla 3^5 (= 243)',
+        note: '5 w systemie dwójkowym to 101, dlatego mnożymy wynik przy pierwszym i trzecim kroku.',
+        headers: ['Krok', 'n', 'n % 2 == 1 ?', 'wynik po kroku', 'nowe a', 'nowe n = n // 2'],
+        rows: [
+          ['1', '5', 'TAK', '1 * 3 = 3', '9', '2'],
+          ['2', '2', 'NIE', '3', '81', '1'],
+          ['3', '1', 'TAK', '3 * 81 = 243', '6561', '0 (koniec)']
+        ]
+      },
       steps: [
         'Wczytaj podstawę potęgi a oraz wykładnik n (>= 0).',
         'Jeśli n < 0, wypisz komunikat o wymaganym n >= 0 i zakończ.',
@@ -469,7 +538,7 @@ else:
     wynik = 1      # Element neutralny mnożenia
     kroki = 0
     while n > 0:
-        # Jeśli wykładnik jest nieparzysty, mnożymy wynik przez aktualną podstawę a
+        # UWAGA KONKURSOWA: mnożymy wynik przez aktualne a tylko dla nieparzystego n (bit 1)
         if n % 2 == 1:
             wynik = wynik * a
         # Podnosimy podstawę do kwadratu i dzielimy wykładnik całkowicie przez 2
@@ -495,6 +564,23 @@ else:
       title: 'Suma cyfr w Pythonie',
       summary: 'Oblicza sumę cyfr oraz liczbę cyfr podanej liczby całkowitej metodą matematyczną (% 10 oraz // 10) bez zamiany na tekst.',
       complexity: 'Złożoność O(liczba cyfr) · Identyczny schemat jak zad. 11 z arkusza pomorskiego.',
+      whenToUse: 'Gdy zadanie pyta o sumę cyfr, liczbę cyfr, iloczyn cyfr lub sprawdzenie cyfr liczby całkowitej bez zamiany na napis.',
+      pitfalls: [
+        { title: 'Liczba 0 ma jedną cyfrę, nie zero!', testCase: 'n = 0', why: 'Pętla while n > 0 nie wykona się ani razu; bez if n == 0: return 0, 1 program błędnie zwróci 0 cyfr.' },
+        { title: 'Liczba ujemna bez abs()', testCase: 'n = -105', why: 'W Pythonie (-105) % 10 daje 5, a (-105) // 10 daje -11! Najpierw trzeba wykonać n = abs(n).' },
+        { title: 'Użycie / zamiast // w Pythonie', testCase: 'n = 4729', why: 'Zwykłe dzielenie / zamienia int na float z ułamkiem (472.9) i psuje kolejne reszty % 10.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie dla liczby n = 4729',
+        note: 'Modulo 10 pobiera ostatnią cyfrę, a dzielenie całkowite // 10 ją odcina.',
+        headers: ['Krok', 'n przed //', 'n % 10', 'suma', 'ile_cyfr', 'n po // 10'],
+        rows: [
+          ['1', '4729', '9', '9', '1', '472'],
+          ['2', '472', '2', '11', '2', '47'],
+          ['3', '47', '7', '18', '3', '4'],
+          ['4', '4', '4', '22', '4', '0 (koniec)']
+        ]
+      },
       steps: [
         'Wczytaj liczbę całkowitą n i zamień ją na wartość bezwzględną: n = abs(n).',
         'Jeśli n == 0, ustaw suma = 0 i ile_cyfr = 1 (zero ma jedną cyfrę).',
@@ -544,7 +630,7 @@ else:
       ],
       expectedSample: 'Suma cyfr = 22',
       code: `def analiza_cyfr(n):
-    # Dla liczb ujemnych bierzemy wartość bezwzględną
+    # UWAGA KONKURSOWA: bez abs() ujemne liczby psują resztę % 10 i // 10 w Pythonie
     n = abs(n)
     # Przypadek szczególny: liczba 0 ma jedną cyfrę równą 0
     if n == 0:
@@ -571,6 +657,24 @@ print(f"Dla liczby {liczba}: Suma cyfr = {suma}, Liczba cyfr = {ilosc}")`
       title: 'Liczby doskonałe w Pythonie',
       summary: 'Sprawdza, czy liczba jest równa sumie wszystkich swoich dzielników właściwych (mniejszych od niej samej), np. 6 = 1 + 2 + 3.',
       complexity: 'Złożoność O(n) (lub O(√n) przy parach dzielników) · Świetne ćwiczenie na pętle z warunkiem podzielności.',
+      whenToUse: 'Gdy zadanie dotyczy dzielników właściwych (np. liczby doskonałe: 6, 28, 496; zaprzyjaźnione lub obfite/deficytowe).',
+      pitfalls: [
+        { title: 'Zapomnienie + 1 w range(1, n // 2 + 1)', testCase: 'n = 6 (dzielniki właściwe 1, 2, 3)', why: 'Funkcja range() nie obejmuje górnej granicy; bez + 1 pętla pominie największy dzielnik n // 2 = 3.' },
+        { title: 'Wliczenie samej liczby n do sumy', testCase: 'n = 6', why: 'Dzielniki właściwe są ściśle mniejsze od n. Wliczenie 6 dałoby sumę 12 != 6.' },
+        { title: 'Przypadek n = 1', testCase: 'n = 1', why: 'Jedynka nie ma dzielników właściwych (suma = 0 != 1), więc NIE jest liczbą doskonałą.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie dla liczby doskonałej n = 28',
+        note: 'Sprawdzamy dzielniki od 1 do 28 // 2 = 14.',
+        headers: ['Dzielnik d', '28 % d == 0 ?', 'lista dzielników', 'suma'],
+        rows: [
+          ['1', 'TAK', '[1]', '1'],
+          ['2', 'TAK', '[1, 2]', '3'],
+          ['4', 'TAK', '[1, 2, 4]', '7'],
+          ['7', 'TAK', '[1, 2, 4, 7]', '14'],
+          ['14', 'TAK', '[1, 2, 4, 7, 14]', '28 == 28 (JEST!)']
+        ]
+      },
       steps: [
         'Wczytaj liczbę całkowitą n.',
         'Jeśli n < 2, liczba od razu nie jest doskonała (dzielniki właściwe nie sumują się do n).',
@@ -631,7 +735,7 @@ print(f"Dla liczby {liczba}: Suma cyfr = {suma}, Liczba cyfr = {ilosc}")`
         return False, []
     dzielniki = []
     suma = 0
-    # Sprawdzamy dzielniki od 1 do połowy liczby (większe oprócz samej n nie istnieją)
+    # UWAGA KONKURSOWA: + 1 jest konieczne, bo range() nie obejmuje górnej granicy n // 2
     for d in range(1, n // 2 + 1):
         if n % d == 0:          # Jeśli d dzieli n bez reszty
             dzielniki.append(d) # Zapamiętujemy dzielnik do pokazania
@@ -655,6 +759,25 @@ else:
       title: 'Ciąg Fibonacciego w Pythonie',
       summary: 'Wypisuje n kolejnych wyrazów ciągu Fibonacciego w wersji iteracyjnej (bez powolnej rekurencji), gdzie F(1)=1, F(2)=1, a każdy kolejny to suma dwóch poprzednich.',
       complexity: 'Złożoność O(n) · Szybka wersja iteracyjna z dwiema zmiennymi pomocniczymi.',
+      whenToUse: 'Gdy zadanie dotyczy ciągu kolejnych sum dwóch poprzednich wyrazów (np. wchodzenie po schodach po 1 lub 2 stopnie, liczba królików, dzielenie przez kolejne wyrazy).',
+      pitfalls: [
+        { title: 'Nadpisanie a przed obliczeniem b', testCase: 'a = b; b = a + b', why: 'Brak zmiennej pomocniczej nastepny powoduje liczenie b = b + b (potęgi dwójki 1, 2, 4, 8 zamiast ciągu Fibonacciego).' },
+        { title: 'Różna numeracja startowa w zadaniach', testCase: 'F(0)=0, F(1)=1, F(2)=1 vs F(1)=1, F(2)=2', why: 'Zawsze sprawdzaj w treści zadania, jak zdefiniowano dwa pierwsze wyrazy ciągu.' },
+        { title: 'Wolna rekurencja dla dużego n', testCase: 'n = 40', why: 'Wersja iteracyjna wyznacza F(40) w 40 krokach; naiwna rekurencja potrzebuje ponad 200 mln wywołań.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie okna (a, b) dla n = 6 wyrazów',
+        note: 'W każdym kroku dopisujemy b i przesuwamy okno (a, b) -> (b, a + b).',
+        headers: ['Krok', 'a przed', 'b przed (dodane)', 'nast = a + b', 'Nowa para (a, b)'],
+        rows: [
+          ['1', '0', '1', '1', '(1, 1)'],
+          ['2', '1', '1', '2', '(1, 2)'],
+          ['3', '1', '2', '3', '(2, 3)'],
+          ['4', '2', '3', '5', '(3, 5)'],
+          ['5', '3', '5', '8', '(5, 8)'],
+          ['6', '5', '8', '13', '(8, 13)']
+        ]
+      },
       steps: [
         'Wczytaj liczbę wyrazów ile (>= 1) do wyznaczenia.',
         'Jeśli ile <= 0, wypisz prośbę o liczbę dodatnią i zakończ.',
@@ -708,7 +831,7 @@ else:
     wyrazy = []
     for _ in range(n):
         wyrazy.append(b)  # Dodajemy aktualny wyraz F(i)
-        nastepny = a + b  # Kolejny wyraz to suma dwóch poprzednich
+        nastepny = a + b  # UWAGA KONKURSOWA: zapisujemy sumę zanim nadpiszemy zmienną a
         a = b             # Przesuwamy okno o jeden krok w prawo
         b = nastepny
     return wyrazy
@@ -730,6 +853,25 @@ else:
       title: 'Czy pierwsza w Pythonie',
       summary: 'Sprawdza, czy liczba ma dokładnie dwa dzielniki (1 i samą siebie), przerywając pętlę na pierwiastku z n.',
       complexity: 'Złożoność O(√n) · Warunek d * d <= n pozwala zbadać duże liczby bez sprawdzania do końca.',
+      whenToUse: 'Gdy trzeba sprawdzić, czy pojedyncza liczba n (także bardzo duża, np. 10^9) jest liczbą pierwszą.',
+      pitfalls: [
+        { title: 'Liczby 0 i 1 NIE są pierwsze', testCase: 'n = 0 oraz n = 1', why: 'Liczba pierwsza ma dokładnie dwa różne dzielniki naturalne (1 ma tylko jeden). Najmniejsza liczba pierwsza to 2.' },
+        { title: 'Ostra nierówność d * d < n zamiast <=', testCase: 'n = 9, 25, 49, 121', why: 'Kwadraty liczb pierwszych mają jedyny dzielnik właściwy dokładnie na pierwiastku! Znak < błędnie uzna 49 za liczbę pierwszą.' },
+        { title: 'Sprawdzanie dzielników aż do n - 1', testCase: 'duża liczba pierwsza (np. 10^9 + 7)', why: 'Złożoność O(n) jest milion razy wolniejsza niż warunek d * d <= n (czas O(pierwiastek z n)).' }
+      ],
+      dryRun: {
+        title: 'Śledzenie dla n = 91 (pułapka konkursowa: wygląda na pierwszą!)',
+        note: 'Sprawdzamy dzielniki d dopóki d * d <= 91 (czyli do 9).',
+        headers: ['d', 'd * d <= 91 ?', '91 % d', 'Wynik'],
+        rows: [
+          ['2', '4 <= 91 (TAK)', '1', 'szukamy dalej'],
+          ['3', '9 <= 91 (TAK)', '1', 'szukamy dalej'],
+          ['4', '16 <= 91 (TAK)', '3', 'szukamy dalej'],
+          ['5', '25 <= 91 (TAK)', '1', 'szukamy dalej'],
+          ['6', '36 <= 91 (TAK)', '1', 'szukamy dalej'],
+          ['7', '49 <= 91 (TAK)', '0', 'NIE pierwsza (91 = 7 * 13)']
+        ]
+      },
       steps: [
         'Wczytaj liczbę całkowitą n.',
         'Jeśli n < 2 (czyli 1, 0 lub ujemna), wypisz od razu, że NIE jest pierwsza.',
@@ -787,7 +929,7 @@ else:
     if n < 2:
         return False, None
     d = 2
-    # Szukamy dzielnika tylko do pierwiastka z n (warunek d * d <= n bez ułamków)
+    # UWAGA KONKURSOWA: warunek <= (nie <!) jest konieczny dla kwadratów liczb pierwszych np. 49 = 7*7
     while d * d <= n:
         if n % d == 0:
             return False, d  # Znaleziono dzielnik właściwy - przerywamy od razu
@@ -812,6 +954,22 @@ else:
       title: 'Faktoryzacja liczby (rozkład na czynniki pierwsze)',
       summary: 'Rozkłada dowolną liczbę całkowitą >= 2 na iloczyn liczb pierwszych, wypisując je rosnąco.',
       complexity: 'Złożoność O(√n) · Wykorzystuje dzielenie wielokrotne przez ten sam czynnik przed zwiększeniem d.',
+      whenToUse: 'Gdy zadanie prosi o rozkład liczby na czynniki pierwsze, liczbę różnych czynników pierwszych lub sprawdzenie, czy liczba ma czynnik większy od zadanego progu.',
+      pitfalls: [
+        { title: 'Zapomnienie if n > 1: po pętli', testCase: 'n = 97 albo n = 2026 (= 2 * 1013)', why: 'Po wyczerpaniu wszystkich małych dzielników <= pierwiastek z n może zostać jeden duży czynnik pierwszy > pierwiastek.' },
+        { title: 'if zamiast while n % d == 0:', testCase: 'n = 360 (= 2^3 * 3^2 * 5)', why: 'Pojedyncze if dzieli przez 2 tylko raz i zgubi wielokrotne czynniki (np. kolejne dwójki i trójki).' },
+        { title: 'Liczby mniejsze od 2', testCase: 'n = 1 albo n = 0', why: 'Nie mają rozkładu na czynniki pierwsze, więc wymagamy zabezpieczenia n < 2.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie rozkładu liczby n = 360',
+        note: 'Dzielimy przez d dopóki n % d == 0, zanim zwiększymy d o 1.',
+        headers: ['d', 'Dzielenia przez d', 'n po kroku', 'czynniki'],
+        rows: [
+          ['2', '360->180->90->45 (3 razy)', '45', '[2, 2, 2]'],
+          ['3', '45->15->5 (2 razy)', '5', '[2, 2, 2, 3, 3]'],
+          ['po pętli', '3*3=9 > 5, zostało n=5 > 1', '5', '[2, 2, 2, 3, 3, 5]']
+        ]
+      },
       steps: [
         'Wczytaj liczbę naturalną n (>= 2). Jeśli n < 2, wypisz komunikat i zakończ.',
         'Utwórz pustą listę czynniki = [] i zacznij dzielnik próbny od d = 2.',
@@ -878,7 +1036,7 @@ else:
             czynniki.append(d)
             n = n // d
         d += 1
-    # Jeśli po pętli zostało n > 1, to samo n jest ostatnim czynnikiem pierwszym
+    # UWAGA KONKURSOWA: bez if n > 1 zgubimy ostatni duży czynnik pierwszy (np. 1013 w 2026)
     if n > 1:
         czynniki.append(n)
     return czynniki
@@ -899,6 +1057,22 @@ else:
       title: 'Sito Eratostenesa w Pythonie',
       summary: 'Wyznacza wszystkie liczby pierwsze w przedziale od 2 do n poprzez wykreślanie wielokrotności kolejnych liczb pierwszych.',
       complexity: 'Złożoność O(n log log n) · Najszybszy klasyczny sposób znajdowania wielu liczb pierwszych naraz.',
+      whenToUse: 'Gdy trzeba wypisać lub zliczyć WSZYSTKIE liczby pierwsze w przedziale [2..n] zamiast testować każdą liczbę z osobna.',
+      pitfalls: [
+        { title: 'Rozmiar tablicy [True] * n zamiast n + 1', testCase: 'n = 10 -> indeks 10 poza zakresem', why: 'Brak + 1 powoduje IndexError przy odwołaniu do ostatniej liczby czy_pierwsza[n].' },
+        { title: 'Pozostawienie 0 i 1 jako True', testCase: 'n = 10', why: 'Na początku cała tablica jest True; trzeba ręcznie ustawić czy_pierwsza[0] = False i czy_pierwsza[1] = False.' },
+        { title: 'Wykreślanie od 2 * p zamiast p * p', testCase: 'p = 5 (wykreśla 10, 15, 20 drugi raz)', why: 'Wszystkie mniejsze wielokrotności niż p * p zostały już wcześniej wykreślone przez mniejsze liczby pierwsze.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie Sita Eratostenesa dla n = 20',
+        note: 'Ponieważ 5 * 5 = 25 > 20, kończymy wykreślanie już po p = 3.',
+        headers: ['p', 'Start p * p', 'Wykreślone wielokrotności', 'Pozostałe (2..20)'],
+        rows: [
+          ['2', '4', '4, 6, 8, 10, 12, 14, 16, 18, 20', '2, 3, 5, 7, 9, 11, 13, 15, 17, 19'],
+          ['3', '9', '9, 15 (12, 18 już wykreślone)', '2, 3, 5, 7, 11, 13, 17, 19'],
+          ['koniec', '5*5=25 > 20', 'brak nowych', '8 liczb pierwszych']
+        ]
+      },
       steps: [
         'Wczytaj górną granicę przedziału n (od 2 do 5000). Jeśli poza zakresem, wypisz błąd.',
         'Utwórz tablicę czy_pierwsza o długości n + 1 wypełnioną wartościami True; ustaw indeksy 0 oraz 1 na False.',
@@ -957,7 +1131,7 @@ else:
       ],
       expectedSample: '2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47',
       code: `def sito_eratostenesa(n):
-    # Tworzymy tablicę wartości True; indeks oznacza konkretną liczbę
+    # UWAGA KONKURSOWA: tablica ma rozmiar n + 1, a indeksy 0 i 1 od razu oznaczamy jako False
     czy_pierwsza = [True] * (n + 1)
     czy_pierwsza[0] = False  # 0 nie jest pierwsze
     czy_pierwsza[1] = False  # 1 nie jest pierwsze
@@ -992,6 +1166,23 @@ else:
       title: 'Algorytm Euklidesa (wersja z odejmowaniem)',
       summary: 'Wyznacza NWD(a, b) przez wielokrotne odejmowanie mniejszej liczby od większej, aż obie staną się równe (wypisuje ślad kroków).',
       complexity: 'Złożoność O(max(a, b)) · Częsta na schematach blokowych, lecz wolniejsza przy dużej różnicy liczb.',
+      whenToUse: 'Gdy arkusz podaje schemat blokowy Euklidesa z odejmowaniem i pyta o ślad kroków lub liczbę odejmowań (np. dla małych liczb jak 84 i 36).',
+      pitfalls: [
+        { title: 'Zero lub liczba ujemna powoduje pętlę nieskończoną', testCase: 'a = 12, b = 0', why: 'Wyrażenie 12 - 0 = 12 nigdy nie doprowadzi do warunku a == b! Wersja z odejmowaniem wymaga a > 0 i b > 0.' },
+        { title: 'Bardzo powolne działanie dla dużej różnicy', testCase: 'a = 1 000 000, b = 1', why: 'Odejmowanie wykona 999 999 kroków, podczas gdy Euklides z modulo (#13) skończy w 1 dzieleniu!' },
+        { title: 'Równe liczby na starcie', testCase: 'a = 16, b = 16', why: 'Warunek while a != b od razu jest fałszywy: 0 odejmowań, a wynikiem jest 16.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie odejmowania dla (84, 36)',
+        note: 'W każdym kroku zmniejszamy większą liczbę o mniejszą.',
+        headers: ['Krok', 'a przed', 'b przed', 'Działanie', 'Nowa para (a, b)'],
+        rows: [
+          ['1', '84', '36', 'a = 84 - 36', '(48, 36)'],
+          ['2', '48', '36', 'a = 48 - 36', '(12, 36)'],
+          ['3', '12', '36', 'b = 36 - 12', '(12, 24)'],
+          ['4', '12', '24', 'b = 24 - 12', '(12, 12) -> NWD = 12']
+        ]
+      },
       steps: [
         'Wczytaj dwie liczby całkowite dodatnie a > 0 oraz b > 0.',
         'Jeśli któraś jest <= 0, wypisz błąd (odejmowanie nie zakończyłoby się dla zera).',
@@ -1047,7 +1238,7 @@ else:
       expectedSample: 'NWD(84, 36) = 12 (liczba odejmowań: 4)',
       code: `def euklides_odejmowanie(a, b):
     kroki = 0
-    # Dopóki liczby są różne, od większej odejmujemy mniejszą
+    # UWAGA KONKURSOWA: bez a > 0 i b > 0 pętla a != b nigdy się nie zatrzyma (np. dla 12 i 0)
     while a != b:
         if a > b:
             a = a - b
@@ -1073,6 +1264,21 @@ else:
       title: 'NWD w Pythonie (szybki Euklides z modulo %)',
       summary: 'Zastępuje wielokrotne odejmowanie jedną resztą z dzielenia (a % b), dzięki czemu działa błyskawicznie nawet dla milionowych liczb.',
       complexity: 'Złożoność O(log min(a, b)) · Obowiązkowy wzorzec na zadania czasowe i Pythona.',
+      whenToUse: 'Gdy trzeba szybko wyznaczyć NWD dużych liczb, policzyć NWW lub skrócić ułamek w zadaniach o limicie czasu.',
+      pitfalls: [
+        { title: 'NWD(0, 0) nie jest określone', testCase: 'a = 0, b = 0', why: 'Każda liczba dodatnia dzieli zero, więc nie ma największego wspólnego dzielnika; odrzucamy parę (0, 0).' },
+        { title: 'Przypadek NWD(24, 0) = 24', testCase: 'a = 24, b = 0', why: 'Pętla while b != 0 nie wykonuje się ani razu i poprawnie zwraca a = 24.' },
+        { title: 'Nadpisanie a zanim policzymy resztę', testCase: 'a = b; b = a % b (błąd!)', why: 'Bez zmiennej pomocniczej reszta (albo przypisania a, b = b, a % b) wyliczy b % b == 0 i zepsuje wynik.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie modulo dla (84, 36) - tylko 2 kroki zamiast 4 odejmowań!',
+        note: 'Jedna reszta % zastępuje serię wielokrotnych odejmowań.',
+        headers: ['Krok', 'a przed', 'b przed', 'reszta = a % b', 'Nowa para (a, b)'],
+        rows: [
+          ['1', '84', '36', '84 % 36 = 12', '(36, 12)'],
+          ['2', '36', '12', '36 % 12 = 0', '(12, 0) -> NWD = 12']
+        ]
+      },
       steps: [
         'Wczytaj dwie liczby nieujemne a i b (co najmniej jedna musi być większa od 0).',
         'Jeśli dane są błędne (np. ujemne lub obie równe 0), wypisz komunikat i zakończ.',
@@ -1122,7 +1328,7 @@ else:
     kroki = 0
     # Dopóki druga liczba nie spadnie do zera, zastępujemy parę (a, b) przez (b, a % b)
     while b != 0:
-        reszta = a % b  # Liczymy resztę z dzielenia a przez b
+        reszta = a % b  # UWAGA KONKURSOWA: resztę % liczymy PRZED nadpisaniem zmiennej a
         a = b           # Nowym a staje się dotychczasowe b
         b = reszta      # Nowym b staje się reszta
         kroki += 1
@@ -1367,6 +1573,25 @@ else:
       title: 'Programowanie zachłanne: wydawanie reszty',
       summary: 'Wydaje zadaną kwotę w polskich złotych jak najmniejszą liczbą banknotów i monet, biorąc zawsze największy możliwy nominał.',
       complexity: 'Złożoność O(liczba nominałów) · Wzór na konkursowe pytania o minimalną liczbę banknotów/monet.',
+      whenToUse: 'Gdy zadanie dotyczy wydawania reszty w standardowym systemie monet (PLN: 500, 200, 100, 50, 20, 10, 5, 2, 1) najmniejszą liczbą sztuk.',
+      pitfalls: [
+        { title: 'Nieposortowane nominały', testCase: '[1, 2, 5, 10, ...] zamiast malejąco', why: 'Algorytm zachłanny zawsze musi zaczynać od największego nominału, inaczej wyda całą kwotę w jedynkach!' },
+        { title: 'Niekanoniczny zestaw nominałów', testCase: 'nominały [4, 3, 1], kwota = 6', why: 'Zachłanny wybiera 4+1+1 (3 sztuki) zamiast optymalnego 3+3 (2 sztuki). Pełny kontrprzykład zobacz w #31.' },
+        { title: 'Kwota równa 0', testCase: 'k = 0', why: 'Żaden nominał nie spełnia k >= nom, więc poprawny wynik to 0 banknotów i monet.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie wydawania kwoty 387 zł',
+        note: 'Dla każdego nominału bierzemy maksymalną możliwą liczbę sztuk (//) i zostawiamy resztę (%).',
+        headers: ['Nominał', 'kwota przed', 'ile = kwota // nom', 'kwota po = kwota % nom'],
+        rows: [
+          ['200 zł', '387', '1', '187'],
+          ['100 zł', '187', '1', '87'],
+          ['50 zł', '87', '1', '37'],
+          ['20 zł', '37', '1', '17'],
+          ['10 zł', '17', '1', '7'],
+          ['5 zł, 2 zł', '7 -> 2 -> 0', '1 x 5 zł, 1 x 2 zł', '0 (łącznie: 7 szt.)']
+        ]
+      },
       steps: [
         'Wczytaj kwotę całkowitą k (w PLN). Jeśli k < 0, wypisz błąd i zakończ.',
         'Przygotuj listę polskich nominałów ułożoną ściśle malejąco: [500, 200, 100, 50, 20, 10, 5, 2, 1].',
@@ -1420,7 +1645,7 @@ else:
       ],
       expectedSample: 'Łączna liczba banknotów i monet: 7',
       code: `def wydaj_reszte(kwota):
-    # Polskie nominały ułożone ściśle malejąco (od największego)
+    # UWAGA KONKURSOWA: nominały muszą być malejąco; dla nietypowych zestawów jak [4, 3, 1] zachłanny zawodzi (#31)
     nominaly = [500, 200, 100, 50, 20, 10, 5, 2, 1]
     wynik = []
     lacznie_sztuk = 0
@@ -1452,6 +1677,23 @@ else:
       title: 'Czy palindrom w Pythonie',
       summary: 'Sprawdza metodą dwóch wskaźników (od początku i od końca), czy wyraz lub zdanie czytane wspak brzmi tak samo (po pominięciu spacji i wielkości liter).',
       complexity: 'Złożoność O(n) · Nie tworzy kopii całego tekstu i kończy pracę przy pierwszym niedopasowaniu.',
+      whenToUse: 'Gdy zadanie każe sprawdzić, czy wyraz, zdanie lub liczba (zapisana jako napis) czytane od przodu i od tyłu brzmią tak samo.',
+      pitfalls: [
+        { title: 'Przedwczesny return True wewnątrz pętli!', testCase: '"KOREK" (K == K na brzegach, ale O != E)', why: 'Zwrócenie True po pierwszej zgodnej parze błędnie uzna "KOREK" za palindrom. True zwracamy dopiero PO zakończeniu całej pętli.' },
+        { title: 'Wielkość liter i spacje w zdaniu', testCase: '"Kobyła ma mały bok"', why: 'Bez .lower() i pominięcia spacji znak "K" różni się od "k", a odstępy psują symetrię par.' },
+        { title: 'Błąd indeksu prawy = len(s)', testCase: 'dowolny napis', why: 'Ostatni znak stoi pod indeksem len(s) - 1; użycie len(s) powoduje błąd IndexError.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie dwóch wskaźników dla "KAJAK" i "KOREK"',
+        note: 'Sprawdzamy symetryczne pary dopóki lewy < prawy.',
+        headers: ['Słowo', '(lewy, prawy)', 'Znaki', 'Decyzja'],
+        rows: [
+          ['KAJAK', '(0, 4)', 'K == K', 'przesuń na (1, 3)'],
+          ['KAJAK', '(1, 3)', 'A == A', 'przesuń na (2, 2) -> STOP: JEST'],
+          ['KOREK', '(0, 4)', 'K == K', 'przesuń na (1, 3)'],
+          ['KOREK', '(1, 3)', 'O != E', 'return False -> NIE jest']
+        ]
+      },
       steps: [
         'Wczytaj wyraz lub zdanie tekst.',
         'Oczyść napis s: usuń spacje i zamień wielkie litery na małe (.lower()).',
@@ -1508,7 +1750,7 @@ else:
         if znak != " ":
             oczyszczony += znak.lower()
 
-    # Dwa wskaźniki: lewy idzie od początku, prawy od końca napisu
+    # UWAGA KONKURSOWA: prawy startuje od len - 1, a return True stoi dopiero PO pętli while
     lewy = 0
     prawy = len(oczyszczony) - 1
     while lewy < prawy:
@@ -1533,6 +1775,22 @@ else:
       title: 'Czy anagramy w Pythonie',
       summary: 'Sprawdza z użyciem prostego zliczania liter w słowniku, czy oba napisy składają się z dokładnie tych samych znaków w innej kolejności.',
       complexity: 'Złożoność O(n) · Zliczanie wystąpień znaków bez konieczności sortowania.',
+      whenToUse: 'Gdy trzeba sprawdzić, czy z liter jednego słowa/zdania da się ułożyć drugie przez samo przestawienie kolejności znaków.',
+      pitfalls: [
+        { title: 'Błędne użycie zbioru set()', testCase: '"aab" i "abb"', why: 'set("aab") == set("abb") daje True (oba mają {a, b}), ale to NIE są anagramy, bo liczba wystąpień liter jest różna!' },
+        { title: 'Różne długości napisów po oczyszczeniu', testCase: '"tata" i "atata"', why: 'Dłuższy napis ma dodatkową literę "a", więc słowniki częstości różnią się wartością dla klucza "a".' },
+        { title: 'Wielkie litery i spacje', testCase: '"Adam" i "da ma"', why: 'Trzeba ujednolicić litery przez .lower() i pominąć spacje przed zliczaniem.' }
+      ],
+      dryRun: {
+        title: 'Porównanie słowników częstości dla "adam" i "dama"',
+        note: 'Napisy są anagramami wtedy i tylko wtedy, gdy oba słowniki są identyczne.',
+        headers: ['Napis', 'Zliczenie znaków (słownik)', 'Wynik porównania'],
+        rows: [
+          ['"adam"', '{"a": 2, "d": 1, "m": 1}', 'punkt odniesienia'],
+          ['"dama"', '{"d": 1, "a": 2, "m": 1}', 'd1 == d2 -> SĄ anagramami'],
+          ['"tata" vs "atata"', '{"t": 2, "a": 2} vs {"a": 3, "t": 2}', 'd1 != d2 -> NIE są']
+        ]
+      },
       steps: [
         'Wczytaj oba napisy a oraz b.',
         'Wywołaj funkcję policz_znaki(a), aby zliczyć wystąpienia każdej litery w słowniku d1 (pętla po znakach w małych literach z pominięciem spacji).',
@@ -1589,7 +1847,7 @@ else:
     return licznik
 
 def czy_anagramy(s1, s2):
-    # Dwa napisy są anagramami wtedy i tylko wtedy, gdy mają identyczne zestawy zliczeń
+    # UWAGA KONKURSOWA: porównujemy pełne słowniki zliczeń, nigdy zbiory set() (ignorują powtórzenia!)
     return policz_znaki(s1) == policz_znaki(s2)
 
 # --- Uruchomienie programu przez użytkownika ---
@@ -1608,6 +1866,22 @@ else:
       title: 'Szyfr Cezara w Pythonie',
       summary: 'Przesuwa każdą literę alfabetu łacińskiego A-Z (oraz a-z) o podany klucz z zawijaniem przez modulo 26 (klucz ujemny służy do odszyfrowania).',
       complexity: 'Złożoność O(n) · Wykorzystuje kody ASCII ord() i chr() oraz modulo 26.',
+      whenToUse: 'Gdy zadanie każe zaszyfrować lub odszyfrować napis stałym przesunięciem liter w alfabecie łacińskim A-Z (klucz dodatni lub ujemny).',
+      pitfalls: [
+        { title: 'Wyjście poza literę Z lub A', testCase: '"XYZ" z kluczem +3', why: 'Bez % 26 wzór chr(ord("X") + 3) wypisze "[", "\\" i "]" zamiast zawinąć się na "ABC"!' },
+        { title: 'Duży lub ujemny klucz bez klucz % 26', testCase: 'klucz = 29 albo klucz = -3', why: 'Przesunięcie o 29 jest równoważne +3 (29 % 26 = 3). Redukcja przed pętlą obsługuje też deszyfrowanie ujemnym kluczem.' },
+        { title: 'Przesuwanie spacji, cyfr i polskich znaków', testCase: '"ALA MA 2 KOTY"', why: 'Zaszyfrowanie spacji lub cyfry daje dziwne znaki ASCII; znaki spoza A-Z i a-z przepisujemy bez zmiany.' }
+      ],
+      dryRun: {
+        title: 'Śledzenie szyfru Cezara dla "XYZ" z kluczem k = 3',
+        note: 'Baza ord("A") = 65; każdą literę sprowadzamy do 0..25, dodajemy 3, bierzemy % 26 i wracamy przez + 65.',
+        headers: ['Znak', 'ord - 65', '+ 3', '% 26', '+ 65 (chr)'],
+        rows: [
+          ['X', '23', '26', '0', '65 -> A'],
+          ['Y', '24', '27', '1', '66 -> B'],
+          ['Z', '25', '28', '2', '67 -> C']
+        ]
+      },
       steps: [
         'Wczytaj tekst do przekształcenia oraz całkowity klucz przesunięcia (dodatni szyfruje, ujemny deszyfruje).',
         'Zredukuj klucz do zakresu 0..25: p = klucz % 26, ustaw wynik = "" oraz indeks i = 0.',
@@ -1665,7 +1939,7 @@ else:
       expectedSample: 'NRQNXUV ABC',
       code: `def szyfr_cezara(tekst, klucz):
     wynik = ""
-    # Redukujemy dowolny klucz (także większy od 26 lub ujemny) do zakresu 0..25
+    # UWAGA KONKURSOWA: % 26 redukuje klucze > 26 (np. 29 -> 3) i ujemne (-3 -> 23) do zakresu 0..25
     przesuniecie = klucz % 26
     for znak in tekst:
         if "A" <= znak <= "Z":

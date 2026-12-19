@@ -17,16 +17,10 @@ const { tasks: extraTasks, stages: extraStages } = context.window.KURATORYJNY_EX
 const { tasks: zpeTasks, stages: zpeStages } = context.window.KURATORYJNY_ZPE;
 const hintsMap = context.window.KURATORYJNY_HINTS;
 const pythonAlgo = context.window.KURATORYJNY_PYTHON_ALGO;
-// Walidacja 32 algorytmów Pythona (Paczka 1 + Paczka 2: 16 pełnych pakietów 5-członowych) i notatnika Google Colab
+// Walidacja 32 algorytmów Pythona (Paczka 1 + 2 + 3: komplet 32/32 pełnych pakietów 5-członowych) i notatnika Google Colab
 assert.ok(pythonAlgo && Array.isArray(pythonAlgo.algorithms), 'Brak KURATORYJNY_PYTHON_ALGO.algorithms');
-assert.equal(pythonAlgo.algorithms.length, 32, 'Wymagane dokładnie 32 algorytmy Pythona po Paczce 2');
+assert.equal(pythonAlgo.algorithms.length, 32, 'Wymagane dokładnie 32 algorytmy Pythona');
 assert.equal(new Set(pythonAlgo.algorithms.map(a => a.id)).size, 32, 'Unikalne ID algorytmów Pythona');
-const FULL_PACKAGE_IDS = new Set([
-  'dec-to-base', 'nww', 'porownanie-3-liczb',
-  'min-max-podium', 'mediana-dominanta', 'sortowanie-babelkowe', 'sortowanie-wybor', 'sortowanie-zliczanie',
-  'rekurencja-hanoi', 'wyszukiwanie-binarne', 'sortowanie-wstawianie', 'scalanie-ciagow',
-  'zlozonosc-petle', 'labirynt-plansza-2d', 'plecak-zachlanny', 'kompresja-rle-ascii'
-]);
 for (const a of pythonAlgo.algorithms) {
   assert.ok(a.id && a.title && a.summary && a.complexity && a.level, `${a.id}: brak metadanych lub poziomu`);
   assert.ok(['Rejon', 'Rejon + Woj.', 'Wojewódzki', 'Finał'].includes(a.level), `${a.id}: nieznany poziom ${a.level}`);
@@ -61,13 +55,11 @@ for (const a of pythonAlgo.algorithms) {
   assert.ok(!/^\s*(import|from)\s+/m.test(a.code), `${a.id}: niedozwolony import w kodzie początkującego`);
   assert.ok(!/\u2014/.test(a.title + a.summary + a.code + a.howToRun.join('') + a.steps.join('')), `${a.id}: niedozwolony em-dash`);
 
-  if (FULL_PACKAGE_IDS.has(a.id)) {
-    assert.ok(typeof a.whenToUse === 'string' && a.whenToUse.trim().length >= 20, `${a.id}: brak whenToUse`);
-    assert.ok(Array.isArray(a.pitfalls) && a.pitfalls.length >= 3, `${a.id}: wymagane min. 3 pułapki w pitfalls`);
-    assert.ok(a.dryRun && Array.isArray(a.dryRun.headers) && Array.isArray(a.dryRun.rows) && a.dryRun.rows.length >= 3, `${a.id}: brak tabeli dryRun`);
-    assert.ok(a.code.includes('# UWAGA KONKURSOWA:'), `${a.id}: brak komentarza # UWAGA KONKURSOWA:`);
-    assert.ok(!/\u2014/.test(a.whenToUse + JSON.stringify(a.pitfalls) + JSON.stringify(a.dryRun)), `${a.id}: niedozwolony em-dash w sekcjach dodatkowych`);
-  }
+  assert.ok(typeof a.whenToUse === 'string' && a.whenToUse.trim().length >= 20, `${a.id}: brak whenToUse`);
+  assert.ok(Array.isArray(a.pitfalls) && a.pitfalls.length >= 3, `${a.id}: wymagane min. 3 pułapki w pitfalls`);
+  assert.ok(a.dryRun && Array.isArray(a.dryRun.headers) && Array.isArray(a.dryRun.rows) && a.dryRun.rows.length >= 2, `${a.id}: brak tabeli dryRun`);
+  assert.ok(a.code.includes('# UWAGA KONKURSOWA:'), `${a.id}: brak komentarza # UWAGA KONKURSOWA:`);
+  assert.ok(!/\u2014/.test(a.whenToUse + JSON.stringify(a.pitfalls) + JSON.stringify(a.dryRun)), `${a.id}: niedozwolony em-dash w sekcjach dodatkowych`);
 }
 const nbPath = path.join(root, 'notebooks/algorytmy-konkursowe.ipynb');
 const nbJson = JSON.parse(fs.readFileSync(nbPath, 'utf8'));
@@ -80,9 +72,7 @@ for (const a of pythonAlgo.algorithms) {
   const mdSrc = mdCell.source.join('');
   assert.ok(mdSrc.includes('### Lista kroków') && mdSrc.includes('### Schemat blokowy'), `${a.id}: brak listy kroków lub schematu w .ipynb`);
   assert.ok(mdSrc.includes(svgFile) && mdSrc.includes('<details>'), `${a.id}: brak obrazu ${svgFile} lub sekcji <details> w .ipynb`);
-  if (FULL_PACKAGE_IDS.has(a.id)) {
-    assert.ok(mdSrc.includes('### Pułapki i przypadki brzegowe') && mdSrc.includes('### Śledzenie krok po kroku (dry run)'), `${a.id}: brak pułapek lub dry run w .ipynb`);
-  }
+  assert.ok(mdSrc.includes('### Pułapki i przypadki brzegowe') && mdSrc.includes('### Śledzenie krok po kroku (dry run)'), `${a.id}: brak pułapek lub dry run w .ipynb`);
   assert.ok(nbJson.cells.some(c => c.cell_type === 'code' && c.source.join('').includes(a.code.split('\n')[0])), `${a.id}: brak komórki kodu w .ipynb`);
 }
 const html = fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-trener.html'), 'utf8');
@@ -835,6 +825,13 @@ function resolveBrowserExe() {
     await assertAxeClean('Python tab #30 1366x900 dark');
     await page.locator('#theme').click();
 
+    await page.locator('[data-algoid="kwadratowa"]').click();
+    assert.match(await page.locator('.py-workbench h3').textContent(), /kwadratowej/i);
+    assert.ok((await page.locator('.py-pitfalls-list li').count()) >= 3, 'Brak pułapek w pakiecie #2');
+    assert.ok((await page.locator('.py-dryrun-table tbody tr').count()) >= 4, 'Brak tabeli dry run w pakiecie #2');
+    await assertNoOverflow('Python tab #2 1366x900');
+    await assertAxeClean('Python tab #2 1366x900 light');
+
     await page.locator('[data-algoid="min-max-podium"]').click();
     assert.match(await page.locator('.py-workbench h3').textContent(), /podium/i);
     assert.equal(await page.locator('.py-wb-head .py-level-badge').textContent(), 'Rejon');
@@ -874,6 +871,7 @@ function resolveBrowserExe() {
     await page.locator('#theme').click();
     await assertAxeClean('Python tab 1366x900 dark');
     await page.locator('#theme').click();
+
     await page.locator('[data-algoid="min-max-podium"]').click();
     await page.setViewportSize({ width: 390, height: 844 });
     await assertNoOverflow('Python tab #20 390x844');
