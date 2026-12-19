@@ -1,5 +1,5 @@
-/* 2-stopniowe podpowiedzi oraz uwagi z oficjalnych kluczy komisji
- * dla wszystkich 379 zadań w Trenerze Kuratoryjnym (2020–2027). */
+/* 2-stopniowe podpowiedzi oraz uwagi z oficjalnych kluczy komisji i materiałów ZPE
+ * dla wszystkich 405 zadań w Trenerze Kuratoryjnym (2020-2027 + ZPE). */
 (() => {
   'use strict';
   window.KURATORYJNY_HINTS = {
@@ -2040,6 +2040,136 @@
     "hint1": "Zastanów się, jak uniwersalnym standardem jest współczesne złącze USB-C w tabletach i laptopach.",
     "hint2": "Port USB-C w iPadzie obsługuje zasilanie (Power Delivery), przesyłanie obrazu do zewnętrznego ekranu oraz transfer danych z pamięci masowych USB.",
     "keyNote": "Finał II 2026, zad. 8 (1 pkt). Przypis w arkuszu odsyła do specyfikacji Apple iPad (USB-C z ładowaniem, obsługą DisplayPort i pamięci zewnętrznych)."
+  },
+  "zpe_szk_1": {
+    "hint1": "Pomyśl o angielskich rozwinięciach pierwszych liter: Personal (osobista), Local (lokalna), Metropolitan (miejska), Wide (rozległa).",
+    "hint2": "Najmniejszy zasięg ma sieć osobista wokół jednego stanowiska (np. Bluetooth), potem lokalna w budynku, miejska, a największy rozległa.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Sieci komputerowe (1 pkt): klasyfikacja sieci według zasięgu geograficznego."
+  },
+  "zpe_szk_2": {
+    "hint1": "Dwa spośród tych skrótów służą do odbierania poczty, a tylko jeden do jej wysyłania (Simple Mail Transfer Protocol).",
+    "hint2": "Odrzuć protokół stron WWW oraz protokoły pobierania i synchronizacji skrzynki odbiorczej; szukaj czteroliterowego skrótu zaczynającego się od S.",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Komunikacja w Internecie (1 pkt): rozróżnienie ról protokołów pocztowych."
+  },
+  "zpe_szk_3": {
+    "hint1": "Dokładną frazę ujmuje się w cudzysłów, a znak wykluczenia wpisuje się bezpośrednio przed odrzucanym słowem bez spacji.",
+    "hint2": "Sprawdź uważnie różnicę między dwiema opcjami z cudzysłowem: spacja po minusie sprawia, że wyszukiwarka traktuje myślnik jak zwykły separator, a nie operator wykluczenia.",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Wyszukiwanie informacji (1 pkt): składnia operatorów dokładnej frazy i wykluczenia."
+  },
+  "zpe_szk_4": {
+    "hint1": "Tryb prywatny chroni wyłącznie ślady na lokalnym urządzeniu, nie tworzy tunelu anonimizującego w sieci.",
+    "hint2": "Rozdziel to, co zostaje zapisane na dysku komputera (historia, ciasteczka sesji), od tego, co nadal widzi serwer docelowy i router szkolny.",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Wyszukiwanie informacji (1 pkt): realne granice działania trybu prywatnego w przeglądarce."
+  },
+  "zpe_szk_5": {
+    "hint1": "Jednostka herc (Hz) oznacza liczbę cykli (zdarzeń) przypadających na jedną sekundę.",
+    "hint2": "W przypadku monitora chodzi o tempo odrysowywania całego obrazu w ciągu sekundy, a nie o liczbę pikseli ani przekątną ekranu.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Komputer jako narzędzie pracy (1 pkt): odróżnienie odświeżania (Hz) od rozdzielczości (px) i przekątnej (cale)."
+  },
+  "zpe_szk_6": {
+    "hint1": "Ploter to urządzenie wyjściowe wykorzystywane m.in. przez architektów, geodetów i pracownie reklamowe.",
+    "hint2": "Skaner zamienia papier na plik cyfrowy (wejście), a ploter odwrotnie: przenosi precyzyjny projekt cyfrowy dużego formatu na papier lub folię (wyjście).",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Komputer jako narzędzie pracy (1 pkt): rola plotera jako urządzenia wyjściowego."
+  },
+  "zpe_szk_7": {
+    "hint1": "Blok „zmień x o …” dodaje podaną liczbę do dotychczasowego x, a „zmień y o …” dodaje ją do dotychczasowego y.",
+    "hint2": "Policz osobno dwie proste sumy z liczbami ujemnymi: -40 + 90 dla osi poziomej oraz 30 + (-50) dla osi pionowej.",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Scratch (1 pkt): przesuwanie duszka w kartezjańskim układzie współrzędnych sceny."
+  },
+  "zpe_szk_8": {
+    "hint1": "Zastanów się, które cechy można ustawić dla pojedynczej litery w środku wyrazu, a które dotyczą zawsze całego bloku tekstu zakończonego klawiszem Enter.",
+    "hint2": "Odrzuć każdy zestaw, w którym pojawia się choćby jedna cecha znakowa (np. czcionka, rozmiar, pogrubienie, kolor, kursywa).",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Opracowywanie tekstów (1 pkt): rozróżnienie formatowania znakowego i akapitowego w MS Word 2016."
+  },
+  "zpe_rej_1": {
+    "hint1": "Porównaj działanie protokołów POP3 i IMAP: jeden pobiera pocztę lokalnie, a drugi pracuje na skrzynce przechowywanej na serwerze.",
+    "hint2": "Jeśli chcesz widzieć te same foldery i status przeczytania na laptopie oraz telefonie, wybierz protokół synchronizujący pocztę bezpośrednio na serwerze.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Komunikacja w Internecie (1 pkt): praktyczna różnica między IMAP a POP3."
+  },
+  "zpe_rej_2": {
+    "hint1": "Pamiętaj o poprawnych nazwach operatorów dla domeny i typu pliku oraz o tym, że po dwukropku nie stawiamy spacji.",
+    "hint2": "Ograniczenie do witryny zapisuje się za pomocą site:, a do formatu pliku przez filetype: bez odstępu po dwukropku.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Wyszukiwanie i wykorzystywanie informacji (1 pkt): łączenie operatorów zaawansowanych."
+  },
+  "zpe_rej_3": {
+    "hint1": "Znak $ blokuje tylko ten element adresu (kolumnę albo wiersz), przed którym stoi bezpośrednio.",
+    "hint2": "Skopiowanie z B2 do D5 przesuwa o 2 kolumny w prawo i 3 wiersze w dół: w pierwszym czynniku zmieni się tylko numer wiersza, a w drugim tylko litera kolumny.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Arkusz kalkulacyjny (2 pkt): adresowanie mieszane ($A2 i B$1) przy kopiowaniu w dwóch kierunkach."
+  },
+  "zpe_rej_4": {
+    "hint1": "Gdy zaznaczysz dwie kolejne liczby, Excel rozpoznaje różnicę między nimi jako stały krok ciągu arytmetycznego.",
+    "hint2": "Oblicz różnicę między drugą a pierwszą komórką i dodawaj ją kolejno do poprzedniego wyrazu trzy razy.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Arkusz kalkulacyjny (1 pkt): mechanizm autouzupełniania serii liczbowych w MS Excel 2016."
+  },
+  "zpe_rej_5": {
+    "hint1": "Domyślnie w Excelu prawie wszystkie komórki mają zaznaczony atrybut „Zablokuj”, lecz sam atrybut nie działa bez włączenia mechanizmu ochrony arkusza.",
+    "hint2": "Poszukaj na karcie Recenzja polecenia, które aktywuje reguły blokowania i pozwala zabezpieczyć strukturę arkusza hasłem.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Arkusz kalkulacyjny (1 pkt): dwuetapowe blokowanie komórek (atrybut + Chroń arkusz)."
+  },
+  "zpe_rej_6": {
+    "hint1": "Nazwa tego tabulatora nawiązuje bezpośrednio do znaku oddzielającego część całkowitą od ułamkowej.",
+    "hint2": "Tabulator lewostronny wyrównałby pierwszą cyfrę, środkowy środek napisu, a do kolumny z kwotami potrzebny jest tabulator ustawiający przecinki jeden pod drugim.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Opracowywanie tekstów (1 pkt): rodzaje tabulatorów na linijce MS Word 2016."
+  },
+  "zpe_rej_7": {
+    "hint1": "Porównaj sposób zapisu informacji o linii w obu formatach: współrzędne węzłów i równania krzywych kontra mapa kolorowych kwadracików.",
+    "hint2": "Gdy powiększasz plik rastrowy, powiększasz jego piksele (pojawiają się schodki); w pliku wektorowym program przelicza kształt ze wzoru dla nowej skali.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Grafika i multimedia (1 pkt): skalowalność grafiki wektorowej (krzywe Béziera) vs rastrowej."
+  },
+  "zpe_rej_8": {
+    "hint1": "Proces odwrotny (zamiana wektorów na siatkę pikseli) nazywa się rasteryzacją.",
+    "hint2": "Szukasz nazwy operacji tworzącej ścieżki wektorowe z mapy bitowej (w menu Ścieżka programu Inkscape nazywanej również trasowaniem bitmapy).",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Grafika i multimedia (1 pkt): pojęcie wektoryzacji (trasowania) i rasteryzacji."
+  },
+  "zpe_rej_9": {
+    "hint1": "Prześledź kolejność dwóch instrukcji ruchu: dodanie 5 do x, a zaraz potem warunek sprawdzający czujnik koloru.",
+    "hint2": "Jeśli ruch o +5 wprowadzi duszka w czerwoną ścianę, warunek wewnątrz „jeżeli” okaże się prawdziwy i wykona się cofnięcie o taką samą odległość.",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Scratch (1 pkt): obsługa kolizji z wykorzystaniem czujnika dotykania koloru."
+  },
+  "zpe_rej_10": {
+    "hint1": "Zapisz w brudnopisie wartość x po każdym z 5 obiegów pętli. Pamiętaj, że warunek <code>x &gt; 0</code> NIE jest spełniony dla x = 0.",
+    "hint2": "W pierwszych trzech obiegach x rośnie kolejno do -80, -40 oraz 0 bez cofania; dopiero w czwartym i piątym obiegu warunek <code>x &gt; 0</code> odejmuje po 10.",
+    "keyNote": "Uzupełnienie ZPE · Zajęcia komputerowe (P11OGTMgn), dział Scratch (2 pkt): dokładne śledzenie zmiennej x w pętli z ostrą nierównością (&gt;)."
+  },
+  "zpe_fin_1": {
+    "hint1": "Porównaj pierwsze dwa oktety każdego adresu z trzema zakresami prywatnymi podanymi w treści zadania.",
+    "hint2": "Sprawdź, czy pierwszy oktet należy do 10, 192.168 lub 172.16..172.31; adres spoza tych trzech pul jest adresem publicznym w Internecie.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Sieci komputerowe (1 pkt): rozpoznawanie prywatnych pul IPv4 (RFC 1918) i adresów publicznych."
+  },
+  "zpe_fin_2": {
+    "hint1": "W masce 255.255.255.0 bajty równe 255 wskazują, które oktety adresu IP muszą być identyczne w obrębie jednej podsieci.",
+    "hint2": "Porównaj pierwsze trzy liczby każdego z trzech adresów IP (ostatni oktet po kropce identyfikuje tylko konkretny komputer wewnątrz sieci).",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Sieci komputerowe (2 pkt): wyznaczanie przynależności hostów do wspólnej podsieci przy masce /24."
+  },
+  "zpe_fin_3": {
+    "hint1": "Odejmuj kolejno największy możliwy nominał od 88 zł i policz, ile nominałów zużyłeś aż do zera.",
+    "hint2": "Po wydaniu 50 zł zostaje 38 zł, po 20 zł zostaje 18 zł, po 10 zł zostaje 8 zł; rozpisz resztę 8 zł na dostępne monety i zlicz wszystkie sztuki.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), projekt Automat biletowy (2 pkt): działanie algorytmu zachłannego wydawania reszty dla polskiego systemu nominałów."
+  },
+  "zpe_fin_4": {
+    "hint1": "W każdym kroku przedział zmniejsza się co najmniej o połowę: sprawdź, która najmniejsza potęga dwójki jest nie mniejsza od 1000.",
+    "hint2": "Zajrzyj do tabeli potęg w brudnopisie: 2^9 = 512 nie wystarczy na 1000 elementów, natomiast kolejna potęga (2^10) pokrywa całą tablicę.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), projekt Zgadywanie liczby (2 pkt): złożoność logarytmiczna wyszukiwania binarnego w tablicy posortowanej."
+  },
+  "zpe_fin_5": {
+    "hint1": "W tabeli bazy danych kolumny nazywamy polami (atrybutami), a wiersze mają swoją osobną nazwę; kolumna unikalnych identyfikatorów to klucz.",
+    "hint2": "Jeden wiersz opisujący konkretny obiekt to rekord, a kolumna gwarantująca niepowtarzalny numer każdego wiersza to klucz podstawowy.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Bazy danych (1 pkt): podstawowe pojęcia modelu relacyjnego (tabela, rekord, pole, klucz podstawowy)."
+  },
+  "zpe_fin_6": {
+    "hint1": "Operator AND wymaga spełnienia OBU warunków jednocześnie; zwróć uwagę na znak <code>&gt;=</code> (większe lub równe 80).",
+    "hint2": "Najpierw wybierz z tabeli tylko wiersze z klasą 8A, a następnie odrzuć te, w których liczba punktów jest mniejsza niż 80 (dokładnie 80 nadal spełnia warunek).",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Bazy danych / SQL (2 pkt): filtrowanie wierszy klauzulą WHERE ze spójnikiem AND i operatorem <code>&gt;=</code>."
+  },
+  "zpe_fin_7": {
+    "hint1": "Każda komórka w pamięci RAM ma swój unikalny numer (adres), a nazwa szukanej magistrali pochodzi wprost od tego słowa.",
+    "hint2": "Magistrala danych przenosi same wartości, sterująca przesyła komendy odczytu/zapisu, a trzecia wskazuje lokalizację komórki w pamięci.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział Komputer jako narzędzie pracy (1 pkt): podział magistral systemowych CPU."
+  },
+  "zpe_fin_8": {
+    "hint1": "Tryb awaryjny jest narzędziem diagnostycznym i naprawczym systemu operacyjnego.",
+    "hint2": "Nie usuwa danych użytkownika ani nie przyspiesza sprzętu; uruchamia jedynie niezbędne minimum sterowników, aby można było cofnąć błędną zmianę.",
+    "keyNote": "Uzupełnienie ZPE · Informatyka (P10SDXILu), dział System operacyjny (1 pkt): rola sterowników urządzeń i trybu awaryjnego w naprawie systemu."
   }
 };
 })();

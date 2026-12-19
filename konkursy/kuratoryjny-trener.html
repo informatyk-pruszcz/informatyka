@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
-  <meta name="description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), 8 generatorów, symulator 20/60 min, konsola Python (19 algorytmów) i brudnopis.">
+  <meta name="description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), 8 generatorów, symulator 20/60 min, konsola Python (32 algorytmy) i brudnopis.">
   <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/konkursy/kuratoryjny-trener.html">
   <link rel="preload" as="script" href="kuratoryjny-zadania-2024-2026.js?v=20261112-1">
   <link rel="preload" as="script" href="kuratoryjny-zadania-rozszerzone.js?v=20261216-2">
   <link rel="preload" as="script" href="kuratoryjny-zadania-zpe.js?v=20261218-1">
   <link rel="preload" as="script" href="kuratoryjny-podpowiedzi.js?v=20261218-1">
-  <link rel="preload" as="script" href="kuratoryjny-algorytmy-python.js?v=20261218-1">
+  <link rel="preload" as="script" href="kuratoryjny-algorytmy-python.js?v=20261219-1">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)">
-  <meta property="og:description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), 8 generatorów, symulator 20/60 min, konsola Python (19 algorytmów) i brudnopis.">
+  <meta property="og:description" content="Trener do Pomorskiego Kuratoryjnego Konkursu Informatycznego (kl. 6–8): 405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), 8 generatorów, symulator 20/60 min, konsola Python (32 algorytmy) i brudnopis.">
   <meta property="og:url" content="https://informatyk-pruszcz.github.io/informatyka/konkursy/kuratoryjny-trener.html">
   <meta property="og:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <meta property="og:image:alt" content="Uczniowie przy komputerach w szkolnej pracowni informatyki">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)">
-  <meta name="twitter:description" content="405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), konsola Pythona (19 algorytmów), 8 generatorów i symulator 20/60 min do Pomorskiego Konkursu Informatycznego.">
+  <meta name="twitter:description" content="405 zadań (arkusze 2020–2027 + uzupełnienie ZPE), konsola Pythona (32 algorytmy), 8 generatorów i symulator 20/60 min do Pomorskiego Konkursu Informatycznego.">
   <meta name="twitter:image" content="https://informatyk-pruszcz.github.io/informatyka/pracownia.jpg">
   <title>Pomorski Konkurs Informatyczny – Trener zadań (kl. 6–8)</title>
   <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -886,7 +886,7 @@
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 800;
-      color: var(--primary);
+      color: #1e40af;
       margin-bottom: 2px;
     }
     .py-algo-btn strong {
@@ -1097,6 +1097,207 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .py-algo-guide {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.92fr) minmax(300px, 1.25fr);
+      gap: 14px;
+      margin: 14px 0;
+      align-items: start;
+    }
+    .py-steps-card, .py-flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .py-steps-card h4, .py-flow-card h4 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .py-steps-list {
+      padding-left: 20px;
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .py-steps-list li {
+      margin-bottom: 6px;
+    }
+    .py-flow-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.77rem;
+      font-weight: 700;
+    }
+    .py-flow-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+    }
+    .py-flow-leg-oval { background: #EEF7F2; border-color: #0F6244; color: #0F6244; border-radius: 999px; }
+    .py-flow-leg-io { background: #EBF1FA; border-color: #1B3B6F; color: #141923; }
+    .py-flow-leg-op { background: #F4F1EA; border-color: #4A5362; color: #141923; }
+    .py-flow-leg-cond { background: #FBF2EC; border-color: #B44312; color: #7C2D12; }
+    .py-flow-canvas {
+      background: #FAF8F4;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .py-flow-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+    .py-flow-node {
+      cursor: pointer;
+      transition: filter 0.12s ease;
+    }
+    .py-flow-node:hover {
+      filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.2));
+    }
+    .py-flow-node.active rect,
+    .py-flow-node.active polygon {
+      stroke: #1d4ed8;
+      stroke-width: 3;
+    }
+    .py-flow-node:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+    .py-flow-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--ink);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+    body.dark .py-steps-card,
+    body.dark .py-flow-card,
+    body.dark .py-pitfalls-card,
+    body.dark .py-dryrun-card,
+    body.dark .py-when-box {
+      background: var(--surface-alt);
+    }
+    body.dark .py-when-box { border-left-color: #34d399; }
+    body.dark .py-flow-explain {
+      background: #1a3554;
+      color: #f1f5f9;
+      border-left-color: #60a5fa;
+    }
+    .py-algo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .py-level-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .py-level-rejon { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .py-level-rejonwoj { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .py-level-woj { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    body.dark .py-level-rejon { background: #064e3b; color: #d1fae5; border-color: #10b981; }
+    body.dark .py-level-rejonwoj { background: #1e3a8a; color: #dbeafe; border-color: #60a5fa; }
+    body.dark .py-level-woj { background: #78350f; color: #fef3c7; border-color: #f59e0b; }
+    .py-wb-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .py-wb-head h3 { margin-bottom: 0; }
+    .py-when-box {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #047857;
+      font-size: 0.89rem;
+      color: var(--ink);
+    }
+    .py-extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+      align-items: start;
+    }
+    .py-pitfalls-card, .py-dryrun-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .py-pitfalls-card h4, .py-dryrun-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .py-pitfalls-list {
+      padding-left: 18px;
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .py-pitfalls-list li { margin-bottom: 7px; }
+    .py-pitfalls-list code { overflow-wrap: anywhere; word-break: break-word; }
+    .py-dryrun-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .py-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .py-dryrun-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 420px;
+    }
+    .py-dryrun-table th, .py-dryrun-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      color: var(--ink);
+      vertical-align: top;
+    }
+    .py-dryrun-table th:last-child, .py-dryrun-table td:last-child { border-right: 0; }
+    .py-dryrun-table tr:last-child td { border-bottom: 0; }
+    .py-dryrun-table th { background: var(--surface-alt); font-weight: 700; }
+    body.dark .py-table-wrap { background: var(--surface); }
+    body.dark .py-dryrun-table th { background: #1e293b; color: #f8fafc; }
+    @media (max-width: 860px) {
+      .py-algo-guide, .py-extras-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     body.dark .py-algo-btn { background: var(--surface); color: var(--ink); }
     body.dark .py-algo-btn:hover, body.dark .py-algo-btn.active { background: var(--primary-soft); border-color: var(--primary); }
     body.dark .py-algo-btn-num { color: #93c5fd; }
@@ -1143,7 +1344,7 @@
     <section class="hero-card">
       <span class="hero-eyebrow">Pomorski Kuratoryjny Konkurs Informatyczny · Klasy 6–8 · Pruszcz Gdański / woj. pomorskie</span>
       <h1>🎯 Pomorski Kuratoryjny Konkurs Informatyczny – Trener i Generator Zadań</h1>
-      <p>Bezpłatne centrum przygotowań do Wojewódzkiego Konkursu z Informatyki (Kuratorium Oświaty w Gdańsku) dla klas 6–8: 405 zadań na podstawie arkuszy szkolnych, rejonowych, finałowych, rozszerzenia ze Śląska (<strong>2020–2027</strong>) oraz uzupełnienia ZPE, konsola Python z 19 algorytmami, 8 generatorów nieskończonych zadań, symulator 20/60 min i brudnopis bez kalkulatora.</p>
+      <p>Bezpłatne centrum przygotowań do Wojewódzkiego Konkursu z Informatyki (Kuratorium Oświaty w Gdańsku) dla klas 6–8: 405 zadań na podstawie arkuszy szkolnych, rejonowych, finałowych, rozszerzenia ze Śląska (<strong>2020–2027</strong>) oraz uzupełnienia ZPE, konsola Python z 32 algorytmami, 8 generatorów nieskończonych zadań, symulator 20/60 min i brudnopis bez kalkulatora.</p>
       <nav class="hero-cross-links" aria-label="Powiązane pracownie praktyczne i materiały rejonowe">
         <span>Poćwicz i powtórz:</span>
         <a href="./prezentacja-etap-rejonowy.html">Prezentacja: Etap rejonowy (19 slajdów)</a>
@@ -1183,8 +1384,8 @@
         <span class="mode-tab-sub">Wszystkie wzory, potęgi dwójki, wagi PESEL, funkcje Excela i pułapki, które powtarzają się co roku</span>
       </button>
       <button class="mode-tab" data-mode="python" type="button">
-        <span class="mode-tab-title">🐍 5. Konsola Python (19 algorytmów)</span>
-        <span class="mode-tab-sub">Uruchamiaj 19 klasycznych algorytmów w Pythonie z własnymi danymi lub otwórz w Google Colab</span>
+        <span class="mode-tab-title">🐍 5. Konsola Python (32 algorytmy)</span>
+        <span class="mode-tab-sub">Uruchamiaj 32 klasyczne algorytmy w Pythonie z własnymi danymi lub otwórz w Google Colab</span>
       </button>
     </nav>
 
@@ -1242,7 +1443,7 @@
   <script src="kuratoryjny-zadania-rozszerzone.js?v=20261216-2"></script>
   <script src="kuratoryjny-zadania-zpe.js?v=20261218-1"></script>
   <script src="kuratoryjny-podpowiedzi.js?v=20261218-1"></script>
-  <script src="kuratoryjny-algorytmy-python.js?v=20261218-1"></script>
+  <script src="kuratoryjny-algorytmy-python.js?v=20261219-1"></script>
   <script>
     const STORAGE_KEY = 'inf_pruszcz_konkurs_kuratoryjny_v1';
     const EXTRA_BANK = window.KURATORYJNY_2024_2026 || { stages: {}, tasks: [] };
@@ -3427,7 +3628,31 @@
         return;
       }
       const session = getAlgoSession(active);
-      const colabUrl = 'https://colab.research.google.com/github/informatyk-pruszcz/informatyka/blob/main/notebooks/algorytmy-konkursowe.ipynb';
+      const colabUrl = `https://colab.research.google.com/github/informatyk-pruszcz/informatyka/blob/main/notebooks/algorytmy-konkursowe.ipynb#scrollTo=algo-md-${active.num}`;
+      const flowSvgHtml = typeof PYTHON_BANK.renderFlowchartSvg === 'function'
+        ? PYTHON_BANK.renderFlowchartSvg(active, { interactive: true })
+        : '';
+      const flowNodesById = Object.fromEntries(((active.flowchart && active.flowchart.nodes) || []).map(n => [n.id, n]));
+      const stepItemsHtml = Array.isArray(active.steps) && active.steps.length
+        ? active.steps.map(step => `<li>${esc(step)}</li>`).join('')
+        : '<li>Brak zdefiniowanej listy kroków.</li>';
+      const levelClass = lv => {
+        const txt = String(lv || '');
+        if (txt.includes('Woj.') && txt.includes('Rejon')) return 'py-level-rejonwoj';
+        if (txt.includes('Woj') || txt.includes('Finał')) return 'py-level-woj';
+        return 'py-level-rejon';
+      };
+      const visibleCats = Object.entries(cats).filter(([k]) => k === 'all' || algos.some(a => a.cat === k));
+      const whenHtml = active.whenToUse
+        ? `<div class="py-when-box"><strong>Kiedy rozpoznać w zadaniu:</strong> ${esc(active.whenToUse)}</div>`
+        : '';
+      const pitfallsHtml = Array.isArray(active.pitfalls) && active.pitfalls.length
+        ? `<section class="py-pitfalls-card" aria-label="Pułapki i przypadki brzegowe"><h4>Pułapki i przypadki brzegowe</h4><ul class="py-pitfalls-list">${active.pitfalls.map(p => `<li><strong>${esc(p.title)}</strong> (test: <code>${esc(p.testCase)}</code>): ${esc(p.why)}</li>`).join('')}</ul></section>`
+        : '';
+      const dryRunHtml = active.dryRun && Array.isArray(active.dryRun.headers) && Array.isArray(active.dryRun.rows)
+        ? `<section class="py-dryrun-card" aria-label="Śledzenie krok po kroku"><h4>${esc(active.dryRun.title || 'Śledzenie krok po kroku (dry run)')}</h4>${active.dryRun.note ? `<p class="py-dryrun-note">${esc(active.dryRun.note)}</p>` : ''}<div class="py-table-wrap" tabindex="0" role="region" aria-label="Tabela śledzenia krok po kroku"><table class="py-dryrun-table"><thead><tr>${active.dryRun.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${active.dryRun.rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`
+        : '';
+      const extrasHtml = (pitfallsHtml || dryRunHtml) ? `<div class="py-extras-grid">${pitfallsHtml}${dryRunHtml}</div>` : '';
 
       const formatResultHtml = () => {
         if (session.lastError) {
@@ -3453,28 +3678,55 @@
 
       mainView.innerHTML = `
         <div class="panel">
-          <h2>🐍 Konsola Python: 19 klasycznych algorytmów konkursowych</h2>
+          <h2>🐍 Konsola Python: ${algos.length} klasycznych algorytmów konkursowych</h2>
           <p class="panel-sub">Czysty Python 3 na poziomie klasy 8 i liceum (zero zewnętrznych bibliotek, komentarze linia po linii). Wybierz algorytm, wpisz własne dane do <code>input()</code> albo sprawdź gotowe zestawy i uruchom kod prosto w przeglądarce.</p>
 
           <div class="filter-row" role="group" aria-label="Kategoria algorytmów Python">
-            ${Object.entries(cats).map(([k, label]) =>
+            ${visibleCats.map(([k, label]) =>
               `<button type="button" class="chip ${state.algoCatFilter === k ? 'active' : ''}" aria-pressed="${state.algoCatFilter === k}" data-pycat="${k}">${esc(label)}</button>`
             ).join('')}
           </div>
 
-          <div class="py-algo-grid" role="group" aria-label="Lista 19 algorytmów">
+          <div class="py-algo-grid" role="group" aria-label="Lista ${algos.length} algorytmów">
             ${filtered.map(a => `
               <button type="button" class="py-algo-btn ${a.id === active.id ? 'active' : ''}" data-algoid="${esc(a.id)}" aria-pressed="${a.id === active.id}">
-                <span class="py-algo-btn-num">#${a.num} · ${esc(cats[a.cat] ? cats[a.cat].replace(/^\d+\.\s*/, '') : a.cat)}</span>
+                <span class="py-algo-top">
+                  <span class="py-algo-btn-num">#${a.num} · ${esc(cats[a.cat] ? cats[a.cat].replace(/^\d+\.\s*/, '') : a.cat)}</span>
+                  <span class="py-level-badge ${levelClass(a.level)}">${esc(a.level || 'Rejon')}</span>
+                </span>
                 <strong>${esc(a.title)}</strong>
               </button>
             `).join('')}
           </div>
 
           <div class="py-workbench">
-            <h3>#${active.num}. ${esc(active.title)}</h3>
+            <div class="py-wb-head">
+              <h3>#${active.num}. ${esc(active.title)}</h3>
+              <span class="py-level-badge ${levelClass(active.level)}">${esc(active.level || 'Rejon')}</span>
+            </div>
             <p style="margin-bottom:6px;">${esc(active.summary)}</p>
             <p class="py-complexity">${esc(active.complexity)}</p>
+            ${whenHtml}
+
+            <div class="py-algo-guide">
+              <section class="py-steps-card" aria-label="Lista kroków algorytmu">
+                <h4>Lista kroków algorytmu</h4>
+                <ol class="py-steps-list">${stepItemsHtml}</ol>
+              </section>
+              <section class="py-flow-card" aria-label="Interaktywny schemat blokowy">
+                <h4>Interaktywny schemat blokowy</h4>
+                <div class="py-flow-legend" aria-hidden="true">
+                  <span class="py-flow-leg-item py-flow-leg-oval">Owal: START / STOP</span>
+                  <span class="py-flow-leg-item py-flow-leg-io">Równoległobok: Wejście / Wyjście</span>
+                  <span class="py-flow-leg-item py-flow-leg-op">Prostokąt: Operacja</span>
+                  <span class="py-flow-leg-item py-flow-leg-cond">Romb: Warunek TAK/NIE</span>
+                </div>
+                <div class="py-flow-canvas">${flowSvgHtml}</div>
+                <div class="py-flow-explain" id="py-flow-explain" aria-live="polite">Kliknij dowolny blok na schemacie (albo wybierz go klawiaturą Tab + Enter), aby zobaczyć, co robi ten krok w Pythonie.</div>
+              </section>
+            </div>
+
+            ${extrasHtml}
 
             <div class="py-howto-box">
               <strong>Jak wywołać ten program i podać własne dane:</strong>
@@ -3521,7 +3773,7 @@
             <div class="py-colab-bar">
               <div>
                 <strong>Chcesz ćwiczyć w Google Colab?</strong>
-                <span>Wszystkie 19 programów z komentarzami masz też w jednym notatniku Jupyter (na tej stronie konsola działa od razu, bez logowania).</span>
+                <span>Wszystkie ${algos.length} programów z komentarzami, schematami i pułapkami masz też w jednym notatniku Jupyter (na tej stronie konsola działa od razu, bez logowania).</span>
               </div>
               <div class="py-colab-actions">
                 <a class="btn btn-primary" href="${colabUrl}" target="_blank" rel="noopener">Otwórz w Google Colab ↗</a>
@@ -3546,6 +3798,26 @@
           saveState();
           renderPythonMode();
         };
+      });
+
+      const flowExplainEl = document.getElementById('py-flow-explain');
+      const selectFlowNode = nodeEl => {
+        const nodeId = nodeEl && nodeEl.getAttribute('data-node-id');
+        const info = flowNodesById[nodeId];
+        if (!info || !flowExplainEl) return;
+        mainView.querySelectorAll('.py-flow-node.active').forEach(el => el.classList.remove('active'));
+        nodeEl.classList.add('active');
+        const title = Array.isArray(info.text) ? info.text.join(' ') : String(info.text || '');
+        flowExplainEl.innerHTML = `<strong>[${esc(title)}]</strong>: ${esc(info.explain || '')}`;
+      };
+      mainView.querySelectorAll('.py-flow-node').forEach(nodeEl => {
+        nodeEl.addEventListener('click', () => selectFlowNode(nodeEl));
+        nodeEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectFlowNode(nodeEl);
+          }
+        });
       });
 
       mainView.querySelectorAll('[data-pyinput]').forEach(inputEl => {

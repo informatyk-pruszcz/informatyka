@@ -17,24 +17,72 @@ const { tasks: extraTasks, stages: extraStages } = context.window.KURATORYJNY_EX
 const { tasks: zpeTasks, stages: zpeStages } = context.window.KURATORYJNY_ZPE;
 const hintsMap = context.window.KURATORYJNY_HINTS;
 const pythonAlgo = context.window.KURATORYJNY_PYTHON_ALGO;
-// Walidacja 19 algorytmów Pythona i notatnika Google Colab
+// Walidacja 32 algorytmów Pythona (Paczka 1 + Paczka 2: 16 pełnych pakietów 5-członowych) i notatnika Google Colab
 assert.ok(pythonAlgo && Array.isArray(pythonAlgo.algorithms), 'Brak KURATORYJNY_PYTHON_ALGO.algorithms');
-assert.equal(pythonAlgo.algorithms.length, 19, 'Wymagane dokładnie 19 algorytmów Pythona');
-assert.equal(new Set(pythonAlgo.algorithms.map(a => a.id)).size, 19, 'Unikalne ID algorytmów Pythona');
+assert.equal(pythonAlgo.algorithms.length, 32, 'Wymagane dokładnie 32 algorytmy Pythona po Paczce 2');
+assert.equal(new Set(pythonAlgo.algorithms.map(a => a.id)).size, 32, 'Unikalne ID algorytmów Pythona');
+const FULL_PACKAGE_IDS = new Set([
+  'dec-to-base', 'nww', 'porownanie-3-liczb',
+  'min-max-podium', 'mediana-dominanta', 'sortowanie-babelkowe', 'sortowanie-wybor', 'sortowanie-zliczanie',
+  'rekurencja-hanoi', 'wyszukiwanie-binarne', 'sortowanie-wstawianie', 'scalanie-ciagow',
+  'zlozonosc-petle', 'labirynt-plansza-2d', 'plecak-zachlanny', 'kompresja-rle-ascii'
+]);
 for (const a of pythonAlgo.algorithms) {
-  assert.ok(a.id && a.title && a.summary && a.complexity, `${a.id}: brak metadanych`);
+  assert.ok(a.id && a.title && a.summary && a.complexity && a.level, `${a.id}: brak metadanych lub poziomu`);
+  assert.ok(['Rejon', 'Rejon + Woj.', 'Wojewódzki', 'Finał'].includes(a.level), `${a.id}: nieznany poziom ${a.level}`);
+  assert.ok(Array.isArray(a.steps) && a.steps.length >= 4, `${a.id}: brak listy kroków steps`);
+  assert.ok(a.flowchart && Array.isArray(a.flowchart.nodes) && a.flowchart.nodes.length >= 5, `${a.id}: brak węzłów schematu blokowego`);
+  assert.ok(Array.isArray(a.flowchart.edges) && a.flowchart.edges.length >= 4, `${a.id}: brak krawędzi schematu blokowego`);
+  const nodeIds = new Set(a.flowchart.nodes.map(n => n.id));
+  assert.equal(nodeIds.size, a.flowchart.nodes.length, `${a.id}: zduplikowane ID bloków`);
+  assert.ok(a.flowchart.nodes.some(n => n.type === 'oval' && n.text.join(' ').includes('START')), `${a.id}: brak owalu START`);
+  assert.ok(a.flowchart.nodes.some(n => n.type === 'oval' && n.text.join(' ').includes('STOP')), `${a.id}: brak owalu STOP`);
+  for (const n of a.flowchart.nodes) {
+    assert.ok(typeof n.explain === 'string' && n.explain.trim().length >= 8, `${a.id}/${n.id}: brak explain`);
+    assert.ok(!/\u2014/.test(n.text.join(' ') + n.explain), `${a.id}/${n.id}: niedozwolony em-dash`);
+  }
+  for (const e of a.flowchart.edges) {
+    assert.ok(nodeIds.has(e.from) && nodeIds.has(e.to), `${a.id}: błędna krawędź ${e.from}->${e.to}`);
+  }
+  assert.ok(typeof pythonAlgo.renderFlowchartSvg === 'function' && pythonAlgo.renderFlowchartSvg(a, { interactive: true }).includes('py-flow-svg'), `${a.id}: renderFlowchartSvg`);
+  assert.ok(typeof pythonAlgo.renderTextFlowchart === 'function' && pythonAlgo.renderTextFlowchart(a).includes('START'), `${a.id}: renderTextFlowchart`);
+
+  const svgFile = `algo-${String(a.num).padStart(2, '0')}-${a.id}.svg`;
+  const svgPath = path.join(root, 'konkursy/img', svgFile);
+  assert.ok(fs.existsSync(svgPath) && fs.statSync(svgPath).size > 200, `${a.id}: brak pliku SVG ${svgFile}`);
+  const svgContent = fs.readFileSync(svgPath, 'utf8');
+  assert.ok(svgContent.startsWith('<svg '), `${svgFile}: brak nagłówka <svg`);
+  assert.ok(!/<script|<foreignObject|\bon[a-z]+\s*=|id="arrow"|\u2014/i.test(svgContent), `${svgFile}: niedozwolona konstrukcja SVG`);
+
   assert.ok(Array.isArray(a.howToRun) && a.howToRun.length >= 2, `${a.id}: brak instrukcji howToRun`);
   assert.ok(Array.isArray(a.inputs) && a.inputs.length >= 1, `${a.id}: brak pól wejściowych inputs`);
   assert.ok(Array.isArray(a.presets) && a.presets.length >= 2, `${a.id}: brak zestawów testowych presets`);
   assert.ok(/\bdef\s+[a-z0-9_]+\s*\(/i.test(a.code) && /input\(/.test(a.code) && /#/.test(a.code), `${a.id}: kod musi zawierać def, input() i komentarze #`);
   assert.ok(!/^\s*(import|from)\s+/m.test(a.code), `${a.id}: niedozwolony import w kodzie początkującego`);
-  assert.ok(!/\u2014/.test(a.title + a.summary + a.code + a.howToRun.join('')), `${a.id}: niedozwolony em-dash`);
+  assert.ok(!/\u2014/.test(a.title + a.summary + a.code + a.howToRun.join('') + a.steps.join('')), `${a.id}: niedozwolony em-dash`);
+
+  if (FULL_PACKAGE_IDS.has(a.id)) {
+    assert.ok(typeof a.whenToUse === 'string' && a.whenToUse.trim().length >= 20, `${a.id}: brak whenToUse`);
+    assert.ok(Array.isArray(a.pitfalls) && a.pitfalls.length >= 3, `${a.id}: wymagane min. 3 pułapki w pitfalls`);
+    assert.ok(a.dryRun && Array.isArray(a.dryRun.headers) && Array.isArray(a.dryRun.rows) && a.dryRun.rows.length >= 3, `${a.id}: brak tabeli dryRun`);
+    assert.ok(a.code.includes('# UWAGA KONKURSOWA:'), `${a.id}: brak komentarza # UWAGA KONKURSOWA:`);
+    assert.ok(!/\u2014/.test(a.whenToUse + JSON.stringify(a.pitfalls) + JSON.stringify(a.dryRun)), `${a.id}: niedozwolony em-dash w sekcjach dodatkowych`);
+  }
 }
 const nbPath = path.join(root, 'notebooks/algorytmy-konkursowe.ipynb');
 const nbJson = JSON.parse(fs.readFileSync(nbPath, 'utf8'));
 assert.equal(nbJson.nbformat, 4);
-assert.equal(nbJson.cells.length, 39, 'Notatnik .ipynb powinien mieć 1 wstęp + 19*2 komórek');
+assert.equal(nbJson.cells.length, 65, 'Notatnik .ipynb powinien mieć 1 wstęp + 32*2 komórek');
 for (const a of pythonAlgo.algorithms) {
+  const svgFile = `algo-${String(a.num).padStart(2, '0')}-${a.id}.svg`;
+  const mdCell = nbJson.cells.find(c => c.cell_type === 'markdown' && c.metadata?.id === `algo-md-${a.num}`);
+  assert.ok(mdCell, `${a.id}: brak komórki algo-md-${a.num}`);
+  const mdSrc = mdCell.source.join('');
+  assert.ok(mdSrc.includes('### Lista kroków') && mdSrc.includes('### Schemat blokowy'), `${a.id}: brak listy kroków lub schematu w .ipynb`);
+  assert.ok(mdSrc.includes(svgFile) && mdSrc.includes('<details>'), `${a.id}: brak obrazu ${svgFile} lub sekcji <details> w .ipynb`);
+  if (FULL_PACKAGE_IDS.has(a.id)) {
+    assert.ok(mdSrc.includes('### Pułapki i przypadki brzegowe') && mdSrc.includes('### Śledzenie krok po kroku (dry run)'), `${a.id}: brak pułapek lub dry run w .ipynb`);
+  }
   assert.ok(nbJson.cells.some(c => c.cell_type === 'code' && c.source.join('').includes(a.code.split('\n')[0])), `${a.id}: brak komórki kodu w .ipynb`);
 }
 const html = fs.readFileSync(path.join(root, 'konkursy/kuratoryjny-trener.html'), 'utf8');
@@ -759,28 +807,89 @@ function resolveBrowserExe() {
     await freshTab.locator('[data-qid="ark_rejonowy26_16"] .btn-check-text').click();
     await freshTab.locator('[data-qid="ark_rejonowy26_16"].solved-ok').waitFor();
     await freshTab.close();
-    // 5. zakładka: Konsola Python (19 algorytmów + Colab + responsywność + WCAG)
+    // 5. zakładka: Konsola Python (32 algorytmy + pakiety 5-członowe + Colab + responsywność + WCAG)
     await page.locator('[data-mode="python"]').click();
-    assert.equal(await page.locator('.py-algo-btn').count(), 19, 'W zakładce Python powinno być 19 algorytmów');
+    assert.equal(await page.locator('.py-algo-btn').count(), 32, 'W zakładce Python powinno być 32 algorytmy');
+    await page.locator('[data-pycat="tablice"]').click();
+    assert.equal(await page.locator('.py-algo-btn').count(), 7, 'Kategoria Tablice powinna mieć 7 algorytmów');
+    await page.locator('[data-pycat="rekurencja"]').click();
+    assert.equal(await page.locator('.py-algo-btn').count(), 4, 'Kategoria Rekurencja powinna mieć 4 algorytmy');
+    await page.locator('[data-pycat="zachlanne"]').click();
+    assert.equal(await page.locator('.py-algo-btn').count(), 3, 'Kategoria Zachłanne i 2D powinna mieć 3 algorytmy');
     await page.locator('[data-pycat="teksty"]').click();
-    assert.equal(await page.locator('.py-algo-btn').count(), 3, 'Kategoria Teksty powinna mieć 3 algorytmy');
+    assert.equal(await page.locator('.py-algo-btn').count(), 4, 'Kategoria Teksty powinna mieć 4 algorytmy');
     await page.locator('[data-pycat="all"]').click();
+    await page.locator('[data-algoid="labirynt-plansza-2d"]').click();
+    assert.match(await page.locator('.py-workbench h3').textContent(), /Labirynt/);
+    assert.equal(await page.locator('.py-wb-head .py-level-badge').textContent(), 'Finał');
+    await page.locator('.py-when-box').waitFor();
+    assert.ok((await page.locator('.py-pitfalls-list li').count()) >= 3, 'Brak pułapek w pakiecie #30');
+    assert.ok((await page.locator('.py-dryrun-table tbody tr').count()) >= 5, 'Brak tabeli dry run w pakiecie #30');
+    await page.locator('.py-flow-svg .py-flow-node[data-node-id="op_nbr"]').click();
+    assert.match(await page.locator('#py-flow-explain').textContent(), /odwiedzone od razu/);
+    const colabMaze = await page.locator('.py-colab-bar a[href*="colab.research.google.com"]').getAttribute('href');
+    assert.ok(colabMaze && colabMaze.includes('algorytmy-konkursowe.ipynb#scrollTo=algo-md-30'), 'Brak kotwicy #scrollTo=algo-md-30');
+    await assertNoOverflow('Python tab #30 1366x900');
+    await assertAxeClean('Python tab #30 1366x900 light');
+    await page.locator('#theme').click();
+    await assertAxeClean('Python tab #30 1366x900 dark');
+    await page.locator('#theme').click();
+
+    await page.locator('[data-algoid="min-max-podium"]').click();
+    assert.match(await page.locator('.py-workbench h3').textContent(), /podium/i);
+    assert.equal(await page.locator('.py-wb-head .py-level-badge').textContent(), 'Rejon');
+    await page.locator('.py-when-box').waitFor();
+    assert.ok((await page.locator('.py-pitfalls-list li').count()) >= 3, 'Brak pułapek w pakiecie #20');
+    assert.ok((await page.locator('.py-dryrun-table tbody tr').count()) >= 4, 'Brak tabeli dry run w pakiecie #20');
+    await page.locator('.py-flow-svg .py-flow-node[data-node-id="op_shift"]').click();
+    assert.match(await page.locator('#py-flow-explain').textContent(), /2\. miejsce/);
+    await assertNoOverflow('Python tab #20 1366x900');
+    await assertAxeClean('Python tab #20 1366x900 light');
+    await page.locator('#theme').click();
+    await assertAxeClean('Python tab #20 1366x900 dark');
+    await page.locator('#theme').click();
+
     await page.locator('[data-algoid="nwd-modulo"]').click();
     assert.match(await page.locator('.py-workbench h3').textContent(), /NWD w Pythonie/);
+    assert.ok((await page.locator('.py-steps-list li').count()) >= 4, 'Brak listy kroków dla algorytmu Pythona');
+    assert.ok((await page.locator('.py-flow-svg .py-flow-node').count()) >= 5, 'Brak interaktywnych bloków schematu');
+    await page.locator('.py-flow-svg .py-flow-node[data-node-id="op_step"]').click();
+    const explainClick = await page.locator('#py-flow-explain').textContent();
+    assert.match(explainClick, /Jedna reszta %/);
+    assert.equal(await page.locator('.py-flow-svg .py-flow-node.active').getAttribute('data-node-id'), 'op_step');
+    await page.locator('.py-flow-svg .py-flow-node[data-node-id="c_loop"]').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await page.locator('#py-flow-explain').textContent(), /Dopóki druga liczba nie spadnie do zera/);
+    assert.equal(await page.locator('.py-flow-svg .py-flow-node.active').getAttribute('data-node-id'), 'c_loop');
     await page.locator('[data-pypreset="1"]').click();
     assert.equal(await page.locator('#py-in-0').inputValue(), '1000');
     await page.locator('#py-code-editor').fill('print("TEST")');
     await page.locator('#btn-py-reset').click();
     assert.match(await page.locator('#py-code-editor').inputValue(), /def nwd_modulo/);
     const colabHref = await page.locator('.py-colab-bar a[href*="colab.research.google.com"]').getAttribute('href');
-    assert.ok(colabHref && colabHref.includes('algorytmy-konkursowe.ipynb'), 'Brak linku do Google Colab');
+    assert.ok(colabHref && colabHref.includes('algorytmy-konkursowe.ipynb#scrollTo=algo-md-13'), 'Brak kotwicy algorytmu w linku Google Colab');
     assert.equal((await page.request.get(base + '/notebooks/algorytmy-konkursowe.ipynb')).status(), 200);
     await assertNoOverflow('Python tab 1366x900');
+    await assertAxeClean('Python tab 1366x900 light');
     await page.locator('#theme').click();
     await assertAxeClean('Python tab 1366x900 dark');
     await page.locator('#theme').click();
+    await page.locator('[data-algoid="min-max-podium"]').click();
     await page.setViewportSize({ width: 390, height: 844 });
-    await assertNoOverflow('Python tab 390x844');
+    await assertNoOverflow('Python tab #20 390x844');
+    await page.locator('#spe-comfort-toggle').scrollIntoViewIfNeeded();
+    await page.locator('#spe-comfort-toggle').click();
+    await page.locator('#spe-comfort-panel').waitFor({ state: 'visible' });
+    await page.locator('#spe-opt-font').check();
+    await page.locator('[data-spe-scale-btn="130"]').click();
+    await page.locator('#spe-comfort-panel .spe-panel-close').click();
+    await assertNoOverflow('Python tab #20 390x844 SPE');
+    await assertAxeClean('Python tab #20 390x844 SPE');
+    await page.locator('#spe-comfort-toggle').scrollIntoViewIfNeeded();
+    await page.locator('#spe-comfort-toggle').click();
+    await page.locator('#spe-comfort-panel').waitFor({ state: 'visible' });
+    await page.locator('#spe-opt-reset').click();
+    await page.locator('#spe-comfort-panel .spe-panel-close').click();
     await page.setViewportSize({ width: 1366, height: 900 });
 
     // Dwie nowe podstrony: Prezentacja i Mini-podręcznik
@@ -855,7 +964,7 @@ function resolveBrowserExe() {
     assert.deepEqual(pageErrors, [], `Błędy JS (pageerror): ${pageErrors.join(' | ')}`);
     assert.deepEqual(consoleErrors, [], `Błędy konsoli: ${consoleErrors.join(' | ')}`);
     assert.deepEqual(failedRequests, [], `Nieudane żądania sieciowe: ${failedRequests.join(' | ')}`);
-    console.log(`Przeglądarka: filtry, ${Object.keys(allPdfStages).length} PDF-ów, ${visualIdsToVerify.length} grafik/tabel/SVG, ${152 + extraTasks.length} odpowiedzi, 19 algorytmów Pythona, 2 podstrony, 1366/390 px, dark i SPE — OK.`);
+    console.log(`Przeglądarka: filtry, ${Object.keys(allPdfStages).length} PDF-ów, ${visualIdsToVerify.length} grafik/tabel/SVG, ${152 + extraTasks.length} odpowiedzi, ${pythonAlgo.algorithms.length} algorytmów Pythona, 2 podstrony, 1366/390 px, dark i SPE — OK.`);
   } finally {
     await browser.close();
     if (server) await server.close();
