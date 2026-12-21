@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
+  <title>Demokratyczne wybory: wykresy w 20 minut (Excel 2016 / Calc) | Klasa 6</title>
+  <meta name="description" content="Krótkie, 20-minutowe zadanie laboratoryjne dla klasy VI (Temat 2.4): pobierz wybory-ksiazki.xlsx, utwórz wykres kolumnowy i kołowy, sprawdź dobór typu i zapisz wnioski.">
+  <link rel="canonical" href="https://informatyk-pruszcz.github.io/informatyka/klasa6/excel-wybory-wykresy.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../portal-design.css">
+  <script defer src="../theme.js"></script>
+  <script defer src="../praktyka/vendor/xlsx-0.20.3.min.js"></script>
+  <style>
+    :root {
+      --card-ok: #146c43;
+      --card-ok-bg: #e7f6ee;
+      --card-bad: #b42318;
+      --card-bad-bg: #fdecec;
+      --card-warm: #b45309;
+      --card-warm-bg: #fef3c7;
+    }
+    body.dark {
+      --card-ok: #6ee7b7;
+      --card-ok-bg: #113426;
+      --card-bad: #fca5a5;
+      --card-bad-bg: #3f1518;
+      --card-warm: #fbbf24;
+      --card-warm-bg: #3b2d0c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--portal-paper);
+      color: var(--portal-ink);
+      font-family: var(--portal-font, "Segoe UI", system-ui, sans-serif);
+      line-height: 1.58;
+    }
+    button:not(:disabled), a[href], summary, label[for] { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--portal-blue); outline-offset: 3px; }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--portal-surface);
+      border: 1.5px solid var(--portal-line);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .hero-head {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .kicker {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--portal-blue);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.15;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .muted { color: var(--portal-muted); }
+
+    .timer-box {
+      background: var(--portal-paper);
+      border: 1.5px solid var(--portal-line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timer-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-row.center { justify-content: center; }
+
+    .btn-act {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #64748b;
+      background: var(--portal-surface);
+      color: var(--portal-ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-act:hover {
+      background: var(--portal-tint);
+      border-color: var(--portal-blue);
+    }
+    .btn-act.primary,
+    a.btn-act.primary {
+      background: var(--portal-blue);
+      color: #ffffff;
+      border-color: var(--portal-blue);
+    }
+    body.dark a.btn-act,
+    body.dark .portal-back {
+      color: var(--portal-ink);
+    }
+    body.dark .btn-act.primary,
+    body.dark a.btn-act.primary {
+      color: #0f172a;
+    }
+    .btn-act[aria-pressed="true"] {
+      background: var(--portal-blue);
+      color: #ffffff;
+      border-color: var(--portal-blue);
+    }
+    body.dark .btn-act[aria-pressed="true"] {
+      color: #0f172a;
+    }
+
+    .timeline-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tl-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--portal-line);
+      background: var(--portal-paper);
+      font-size: 0.86rem;
+    }
+    .tl-item strong {
+      display: block;
+      color: var(--portal-blue);
+      font-size: 0.96rem;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .step-box {
+      border: 1.5px solid var(--portal-line);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--portal-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-pill {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--portal-tint);
+      color: var(--portal-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .step-box ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .check-line {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--card-ok-bg);
+      border: 1px solid var(--card-ok);
+      font-size: 0.9rem;
+    }
+    .tip-line {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--card-warm-bg);
+      border: 1px solid var(--card-warm);
+      font-size: 0.9rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #64748b;
+      background: var(--portal-surface);
+      font-family: Consolas, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+    }
+
+    .data-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--portal-line);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    th { background: var(--portal-tint); }
+
+    /* Interactive Chart Preview */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--portal-paper);
+      border: 1.5px solid var(--portal-line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Quick Conclusions Check */
+    .quiz-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .quiz-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--portal-line);
+      background: var(--portal-paper);
+    }
+    .quiz-field label { font-weight: 700; font-size: 0.9rem; }
+    .quiz-field input, .quiz-field select {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #64748b;
+      background: var(--portal-surface);
+      color: var(--portal-ink);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--portal-line);
+      background: var(--portal-paper);
+      font-weight: 600;
+    }
+    .feedback.ok { background: var(--card-ok-bg); border-color: var(--card-ok); }
+    .feedback.bad { background: var(--card-bad-bg); border-color: var(--card-bad); }
+
+    /* Grade Matrix Checklist */
+    .grade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .grade-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--portal-line);
+      background: var(--portal-paper);
+    }
+    .grade-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .grade-badge {
+      display: inline-block;
+      min-width: 118px;
+      font-weight: 800;
+      color: var(--portal-blue);
+    }
+    .prog-rail {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--portal-line);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0;
+      background: var(--portal-blue);
+      transition: width 240ms ease;
+    }
+
+    details.teacher-box {
+      border: 1.5px solid var(--portal-line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: var(--portal-surface);
+    }
+    details.teacher-box summary {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-head, .step-grid, .data-tables, .sim-grid, .quiz-row { grid-template-columns: 1fr; }
+      .timeline-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      [data-portal-bar], .timer-box, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .card { border: 1px solid #444; box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="portal-shell">
+  <a href="#main-content" class="portal-skip">Przejdź do zadania</a>
+
+  <header data-portal-bar>
+    <a href="../#item/topic-6-2-4" class="portal-back">Wróć do tematu 2.4</a>
+    <span class="portal-bar-title">Klasa VI · Temat 2.4 · Demokratyczne wybory (20 min)</span>
+    <div class="portal-bar-actions">
+      <button type="button" id="theme" class="portal-btn">Motyw</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-wrap">
+    <!-- 1. TYTUL, CEL I MINUTNIK 20 MIN -->
+    <section class="card">
+      <div class="hero-head">
+        <div>
+          <p class="kicker">KLASA VI · DZIAŁ 2 · TEMAT 2.4 · CZAS PRACY: MAKSYMALNIE 20 MINUT</p>
+          <h1>Demokratyczne wybory: wykres kolumnowy i kołowy w 20 minut</h1>
+          <p class="muted" style="margin:0;">
+            <strong>Po tej lekcji potrafię:</strong> pobrać gotowy plik arkusza, utworzyć czytelny wykres kolumnowy i kołowy w Excelu 2016 (lub Calc), opisać ich elementy oraz wyciągnąć dwa krótkie wnioski z danych.
+          </p>
+        </div>
+        <div class="timer-box">
+          <span class="muted" style="font-size:0.84rem; font-weight:700;">MINUTNIK ZADANIA (20 MIN)</span>
+          <span class="timer-num" id="timer-display">20:00</span>
+          <div class="btn-row center">
+            <button type="button" class="btn-act primary" id="timer-toggle">Start</button>
+            <button type="button" class="btn-act" id="timer-reset">Reset</button>
+          </div>
+          <span id="timer-status" class="muted" style="font-size:0.82rem;" aria-live="polite">Limit lekcji: 20 minut.</span>
+        </div>
+      </div>
+
+      <div class="timeline-5" aria-label="Podział 20 minut na etapy">
+        <div class="tl-item"><strong>2 min</strong>Pobranie i otwarcie pliku</div>
+        <div class="tl-item"><strong>6 min</strong>Wykres kolumnowy (Wybory)</div>
+        <div class="tl-item"><strong>6 min</strong>Wykres kołowy (Biblioteka)</div>
+        <div class="tl-item"><strong>4 min</strong>Test zmiany danych + podgląd</div>
+        <div class="tl-item"><strong>2 min</strong>Wnioski, checklista i zapis</div>
+      </div>
+    </section>
+
+    <!-- 2. ZANIM ZACZNIESZ: POBRANIE PLIKU (2 MIN) -->
+    <section class="card">
+      <div class="step-head">
+        <h2>1. Zanim zaczniesz: pobierz gotowy plik (2 min)</h2>
+        <span class="time-pill">Zero przepisywania</span>
+      </div>
+      <p>Nie przepisuj tabel ręcznie. Pobierz plik jednym kliknięciem i otwórz go w <strong>MS Excel 2016</strong> (lub <strong>LibreOffice Calc</strong>).</p>
+      <div class="btn-row no-print">
+        <a href="./wybory-ksiazki.xlsx" download="wybory-ksiazki.xlsx" class="btn-act primary" id="dl-xlsx-static">Pobierz wybory-ksiazki.xlsx</a>
+        <button type="button" class="btn-act" id="dl-xlsx-fresh">Wygeneruj świeżą kopię .xlsx</button>
+        <a href="./wybory-ksiazki.csv" download="wybory-ksiazki.csv" class="btn-act">Plik zapasowy .csv</a>
+        <button type="button" class="btn-act" id="btn-print-a4">Drukuj kartę A4</button>
+        <button type="button" class="btn-act" id="btn-new-student">Nowy uczeń</button>
+      </div>
+      <p class="tip-line" style="margin-top:12px;">
+        <strong>Ważne po otwarciu w Excelu 2016:</strong> jeśli u góry pojawi się żółty pasek „Widok chroniony”, kliknij przycisk <strong>Włącz edytowanie</strong>. Zapisz plik jako <code>wybory-imie.xlsx</code> (<kbd>F12</kbd> lub Plik → Zapisz jako).
+      </p>
+
+      <div class="data-tables">
+        <div class="table-wrap">
+          <table>
+            <caption><strong>Arkusz 1: Wybory</strong> (zakres <code>A1:B6</code>)</caption>
+            <thead><tr><th>Kandydat</th><th>Głosy</th></tr></thead>
+            <tbody>
+              <tr><td>Zofia Kowalska</td><td>9</td></tr>
+              <tr><td>Kacper Nowak</td><td>6</td></tr>
+              <tr><td>Maja Zielińska</td><td>11</td></tr>
+              <tr><td>Filip Wiśniewski</td><td>4</td></tr>
+              <tr><td>Hanna Wójcik</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption><strong>Arkusz 2: Biblioteka</strong> (zakres <code>A1:B5</code>)</caption>
+            <thead><tr><th>Gatunek książki</th><th>Wypożyczenia</th></tr></thead>
+            <tbody>
+              <tr><td>Przygodowe i fantasy</td><td>18</td></tr>
+              <tr><td>Komiksy i manga</td><td>14</td></tr>
+              <tr><td>Kryminały i zagadki</td><td>9</td></tr>
+              <tr><td>Popularnonaukowe</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DWA ZADANIA W EXCELU (6 MIN + 6 MIN) -->
+    <section class="card">
+      <h2>2. Teraz Ty: dwa wykresy w arkuszu (6 min + 6 min)</h2>
+      <p class="muted" style="margin-top:0;"><strong>Zapamiętaj:</strong> wykres <strong>kolumnowy</strong> najlepiej porównuje liczby między osobami, a wykres <strong>kołowy</strong> pokazuje udziały w jednej całości (100%).</p>
+
+      <div class="step-grid">
+        <article class="step-box">
+          <div class="step-head">
+            <h3 style="margin:0;">Zadanie A: Wykres kolumnowy (Wybory)</h3>
+            <span class="time-pill">6 min</span>
+          </div>
+          <ol>
+            <li>Otwórz zakładkę <strong>Wybory</strong> (na dole ekranu).</li>
+            <li>Zaznacz zakres <code>A1:B6</code> (razem z nagłówkami, bez pustych wierszy).</li>
+            <li>Wybierz <strong>Wstawianie → Wykresy → Kolumnowy 2W</strong> (pierwszy z lewej).</li>
+            <li>Zmień tytuł wykresu na: <strong>Wyniki wyborów klasy 6</strong>.</li>
+            <li>Kliknij ikonę <strong>+</strong> (Elementy wykresu) obok wykresu: włącz <strong>Etykiety danych</strong> i wyłącz zbędną <strong>Legendę</strong> (jest tylko jedna seria głosów).</li>
+            <li>W karcie <strong>Projektowanie</strong> wybierz czytelny styl i kolor kolumn (bez efektu 3D).</li>
+          </ol>
+          <div class="check-line">
+            <strong>Sprawdź:</strong> widać dokładnie 5 podpisanych kolumn, nad każdą stoi liczba głosów, a najwyższa kolumna należy do Mai Zielińskiej (11).
+          </div>
+        </article>
+
+        <article class="step-box">
+          <div class="step-head">
+            <h3 style="margin:0;">Zadanie B: Wykres kołowy (Biblioteka)</h3>
+            <span class="time-pill">6 min</span>
+          </div>
+          <ol>
+            <li>Przełącz zakładkę arkusza na <strong>Biblioteka</strong>.</li>
+            <li>Zaznacz zakres <code>A1:B5</code> (4 gatunki i ich liczby).</li>
+            <li>Wybierz <strong>Wstawianie → Wykres kołowy 2W</strong> (płaski, bez 3D).</li>
+            <li>Ustaw tytuł: <strong>Ulubione gatunki książek klasy 6</strong>.</li>
+            <li>Kliknij <strong>+</strong> (Elementy wykresu): zostaw włączoną <strong>Legendę</strong> i włącz <strong>Etykiety danych</strong> (w opcjach etykiet zaznacz <strong>Wartość procentowa</strong>).</li>
+            <li>Ustaw styl z wyraźnym kontrastem kolorów między wycinkami.</li>
+          </ol>
+          <div class="check-line">
+            <strong>Sprawdź:</strong> koło dzieli się na 4 wycinki, widać legendę i procenty (największy wycinek: Przygodowe i fantasy = 36%).
+          </div>
+        </article>
+      </div>
+      <p class="tip-line" style="margin-top:12px;">
+        <strong>Podpowiedź (ergonomia):</strong> jeśli chcesz zaznaczyć dwie rozdzielone kolumny, przytrzymaj klawisz <kbd>Ctrl</kbd>. Jeśli zaznaczysz niechcący pusty wiersz pod tabelą, usuń wykres klawiszem <kbd>Delete</kbd> i zaznacz ponownie tylko <code>A1:B6</code>.
+      </p>
+    </section>
+
+    <!-- 4. TEST ZMIANY DANYCH + PODGLAD NA ZYWO (4 MIN) -->
+    <section class="card">
+      <div class="step-head">
+        <h2>3. Test żywego wykresu i porównanie typów (4 min)</h2>
+        <span class="time-pill">4 min</span>
+      </div>
+      <p>W swoim pliku Excel na arkuszu <strong>Wybory</strong> zmień w komórce <code>B5</code> (Filip Wiśniewski) wynik z <strong>4</strong> na <strong>12</strong> i zobacz, co stanie się z wykresem. Następnie cofnij zmianę skrótem <kbd>Ctrl</kbd> + <kbd>Z</kbd>, aby wrócić do prawdziwych wyników (4).</p>
+
+      <div class="btn-row no-print" style="margin-bottom:12px;">
+        <button type="button" class="btn-act" id="sim-toggle-filip" aria-pressed="false">Symuluj zmianę: Filip 4 → 12</button>
+        <button type="button" class="btn-act" id="sim-toggle-labels" aria-pressed="true">Etykiety danych: włączone</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="svg-stage">
+          <strong style="display:block; margin-bottom:6px;">Podgląd 1: Wykres kolumnowy (Wybory)</strong>
+          <svg id="svg-col" viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="Podgląd wykresu kolumnowego wyników wyborów"></svg>
+        </div>
+        <div class="svg-stage">
+          <strong style="display:block; margin-bottom:6px;">Podgląd 2: Wykres kołowy (Biblioteka, łącznie 50 wypożyczeń)</strong>
+          <svg id="svg-pie" viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="Podgląd wykresu kołowego ulubionych gatunków książek"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WNIOSKI I ANALIZA (2 MIN) -->
+    <section class="card">
+      <div class="step-head">
+        <h2>4. Na koniec: krótkie wnioski z wykresów i zapis (2 min)</h2>
+        <span class="time-pill">Poziom celujący</span>
+      </div>
+      <p>Odczytaj odpowiedzi z wykresów (po cofnięciu testowej zmiany dla Filipa), wpisz je poniżej, kliknij <strong>Sprawdź wnioski</strong>, a w Excelu zapisz plik skrótem <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+
+      <div class="quiz-row">
+        <div class="quiz-field">
+          <label for="q-winner">1. Kto wygrał wybory klasowe?</label>
+          <select id="q-winner">
+            <option value="">Wybierz kandydata</option>
+            <option value="Zofia">Zofia Kowalska (9)</option>
+            <option value="Kacper">Kacper Nowak (6)</option>
+            <option value="Maja">Maja Zielińska (11)</option>
+            <option value="Filip">Filip Wiśniewski (4)</option>
+            <option value="Hanna">Hanna Wójcik (5)</option>
+          </select>
+        </div>
+        <div class="quiz-field">
+          <label for="q-diff">2. O ile głosów zwycięzca wyprzedził 2. miejsce?</label>
+          <input type="number" id="q-diff" min="0" max="50" placeholder="Wpisz liczbę">
+        </div>
+        <div class="quiz-field">
+          <label for="q-genre">3. Jaki udział (%) ma najpopularniejszy gatunek?</label>
+          <input type="number" id="q-genre" min="0" max="100" placeholder="Np. 36">
+        </div>
+      </div>
+
+      <div class="btn-row no-print" style="margin-top:12px;">
+        <button type="button" class="btn-act primary" id="btn-check-quiz">Sprawdź wnioski</button>
+      </div>
+      <div class="feedback" id="quiz-feedback" aria-live="polite">Uzupełnij 3 pola powyżej i sprawdź swoją analizę.</div>
+    </section>
+
+    <!-- 6. MATRYCA OCEN (DOPUSZCZAJACY -> CELUJACY) -->
+    <section class="card">
+      <h2>5. Moja checklista na ocenę (Dopuszczający → Celujący)</h2>
+      <p class="muted" style="margin:0;">Odhaczaj wykonane punkty. Twój postęp zapisuje się automatycznie w tej przeglądarce.</p>
+      <div class="prog-rail" aria-hidden="true"><div class="prog-fill" id="grade-prog"></div></div>
+      <p id="grade-summary" style="margin:4px 0 10px; font-weight:700;" aria-live="polite">Wykonano 0 z 5 poziomów.</p>
+
+      <div class="grade-list" id="grade-list">
+        <label class="grade-item" for="g1">
+          <input type="checkbox" id="g1" data-g="1">
+          <span><span class="grade-badge">Dopuszczający</span> Pobrałem/am plik <code>wybory-ksiazki.xlsx</code> i wstawiłem/am wykres z danych.</span>
+        </label>
+        <label class="grade-item" for="g2">
+          <input type="checkbox" id="g2" data-g="2">
+          <span><span class="grade-badge">Dostateczny</span> Zmieniłem/am wygląd wykresu (czytelny styl, kolory lub rozmiar czcionki).</span>
+        </label>
+        <label class="grade-item" for="g3">
+          <input type="checkbox" id="g3" data-g="3">
+          <span><span class="grade-badge">Dobry</span> Dodałem/am tytuł i etykiety danych oraz wyłączyłem/am zbędną legendę na wykresie kolumnowym.</span>
+        </label>
+        <label class="grade-item" for="g4">
+          <input type="checkbox" id="g4" data-g="4">
+          <span><span class="grade-badge">Bardzo dobry</span> Dobrałem/am właściwy typ wykresu: kolumnowy do porównań (Wybory) i kołowy do udziału w całości (Biblioteka).</span>
+        </label>
+        <label class="grade-item" for="g5">
+          <input type="checkbox" id="g5" data-g="5">
+          <span><span class="grade-badge">Celujący</span> Przetestowałem/am zmianę liczby na żywo, cofnąłem/am ją (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) i poprawnie opisałem/am wnioski z wykresów.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 7. DLA NAUCZYCIELA (SC-RAMPT) -->
+    <details class="teacher-box">
+      <summary>Dla nauczyciela: klucz, podstawa programowa II.3c, typowe błędy i wsparcie SPE</summary>
+      <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+        <p style="margin:0;"><strong>Podstawa programowa i program:</strong> Klasa VI, program „Lubię to!” (Nowa Era), Dział 2, Temat 2.4 <em>Demokratyczne wybory. O tworzeniu wykresów</em>, punkt podstawy <strong>II.3c</strong> (prezentowanie danych na wykresie, dobór typu, modyfikacja elementów i analiza).</p>
+        <p style="margin:0;"><strong>Klucz do wniosków:</strong> 1) Zwycięzca: <strong>Maja Zielińska (11 głosów)</strong>; 2) Różnica nad 2. miejscem (Zofia Kowalska, 9): <strong>2 głosy</strong>; 3) Najpopularniejszy gatunek: <strong>Przygodowe i fantasy (18 z 50 = 36%)</strong>.</p>
+        <p style="margin:0;"><strong>Typowe błędy i podpowiedzi:</strong> (a) brak kliknięcia „Włącz edytowanie” na żółtym pasku po pobraniu; (b) zaznaczenie pustego wiersza pod tabelą daje pusty słupek (rozwiązanie: usuń wykres i zaznacz dokładnie <code>A1:B6</code>); (c) wybór wykresu 3D zniekształca proporcje (zawsze stosujemy płaski 2W).</p>
+        <p style="margin:0;"><strong>Dostosowania SPE (SC-RAMPT):</strong> gotowy plik do pobrania eliminuje barierę przepisywania, podział na krótkie kroki z „Sprawdź”, skróty klawiszowe w znacznikach <code>&lt;kbd&gt;</code>, brak zależności od samego koloru (etykiety liczbowe i procentowe) oraz pełne wsparcie Panelu Komfortu SPE z <code>theme.js</code>.</p>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORE_KEY = "inf_pruszcz_klasa6_2_4_wybory";
+      const baseWybory = [
+        { name: "Zofia", full: "Zofia Kowalska", v: 9 },
+        { name: "Kacper", full: "Kacper Nowak", v: 6 },
+        { name: "Maja", full: "Maja Zielińska", v: 11 },
+        { name: "Filip", full: "Filip Wiśniewski", v: 4 },
+        { name: "Hanna", full: "Hanna Wójcik", v: 5 }
+      ];
+      const baseBib = [
+        { name: "Przygodowe", v: 18, pct: 36, color: "#143fd9" },
+        { name: "Komiksy", v: 14, pct: 28, color: "#b45309" },
+        { name: "Kryminały", v: 9, pct: 18, color: "#146c43" },
+        { name: "Popularnonauk.", v: 9, pct: 18, color: "#64748b" }
+      ];
+
+      let simBoost = false;
+      let simLabels = true;
+
+      /* Render Live SVG Charts */
+      function renderCharts() {
+        const colSvg = document.getElementById("svg-col");
+        const data = baseWybory.map(function (d) {
+          return { name: d.name, v: (simBoost && d.name === "Filip") ? 12 : d.v };
+        });
+        const maxV = 14;
+        const barW = 52;
+        const gap = 22;
+        const startX = 44;
+        const baseY = 182;
+        const maxH = 135;
+
+        let colHtml = '<line x1="34" y1="26" x2="34" y2="182" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>';
+        colHtml += '<line x1="34" y1="182" x2="408" y2="182" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>';
+        data.forEach(function (d, i) {
+          const x = startX + i * (barW + gap);
+          const h = Math.round((d.v / maxV) * maxH);
+          const y = baseY - h;
+          const fill = (simBoost && d.name === "Filip") ? "#b45309" : "#143fd9";
+          colHtml += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="5" fill="' + fill + '"/>';
+          if (simLabels) {
+            colHtml += '<text x="' + (x + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">' + d.v + '</text>';
+          }
+          colHtml += '<text x="' + (x + barW / 2) + '" y="202" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">' + d.name + '</text>';
+        });
+        colSvg.innerHTML = colHtml;
+
+        const pieSvg = document.getElementById("svg-pie");
+        const cx = 115, cy = 110, r = 82;
+        let angle = -Math.PI / 2;
+        let pieHtml = "";
+        baseBib.forEach(function (d, i) {
+          const slice = (d.pct / 100) * Math.PI * 2;
+          const x1 = cx + r * Math.cos(angle);
+          const y1 = cy + r * Math.sin(angle);
+          const x2 = cx + r * Math.cos(angle + slice);
+          const y2 = cy + r * Math.sin(angle + slice);
+          const large = slice > Math.PI ? 1 : 0;
+          pieHtml += '<path d="M' + cx + ',' + cy + ' L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + r + ',' + r + ' 0 ' + large + ',1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + d.color + '" stroke="var(--portal-surface)" stroke-width="2"/>';
+          const ly = 54 + i * 34;
+          pieHtml += '<rect x="224" y="' + ly + '" width="16" height="16" rx="4" fill="' + d.color + '"/>';
+          pieHtml += '<text x="248" y="' + (ly + 13) + '" fill="currentColor" font-size="13" font-weight="700">' + d.name + (simLabels ? (" (" + d.pct + "%)") : "") + "</text>";
+          angle += slice;
+        });
+        pieSvg.innerHTML = pieHtml;
+      }
+
+      document.getElementById("sim-toggle-filip").addEventListener("click", function () {
+        simBoost = !simBoost;
+        this.setAttribute("aria-pressed", String(simBoost));
+        this.textContent = simBoost ? "Cofnij zmianę: Filip 12 → 4" : "Symuluj zmianę: Filip 4 → 12";
+        renderCharts();
+      });
+      document.getElementById("sim-toggle-labels").addEventListener("click", function () {
+        simLabels = !simLabels;
+        this.setAttribute("aria-pressed", String(simLabels));
+        this.textContent = simLabels ? "Etykiety danych: włączone" : "Etykiety danych: wyłączone";
+        renderCharts();
+      });
+
+      /* Fresh SheetJS Export */
+      document.getElementById("dl-xlsx-fresh").addEventListener("click", function () {
+        if (typeof window.XLSX === "undefined") {
+          window.location.href = "./wybory-ksiazki.xlsx";
+          return;
+        }
+        const wb = window.XLSX.utils.book_new();
+        const ws1 = window.XLSX.utils.aoa_to_sheet([
+          ["Kandydat", "Głosy"],
+          ["Zofia Kowalska", 9],
+          ["Kacper Nowak", 6],
+          ["Maja Zielińska", 11],
+          ["Filip Wiśniewski", 4],
+          ["Hanna Wójcik", 5]
+        ]);
+        const ws2 = window.XLSX.utils.aoa_to_sheet([
+          ["Gatunek książki", "Wypożyczenia"],
+          ["Przygodowe i fantasy", 18],
+          ["Komiksy i manga", 14],
+          ["Kryminały i zagadki", 9],
+          ["Popularnonaukowe", 9]
+        ]);
+        window.XLSX.utils.book_append_sheet(wb, ws1, "Wybory");
+        window.XLSX.utils.book_append_sheet(wb, ws2, "Biblioteka");
+        window.XLSX.writeFile(wb, "wybory-ksiazki.xlsx");
+      });
+
+      /* 20-Minute Timer */
+      let tLeft = 20 * 60, tId = null;
+      const tDisp = document.getElementById("timer-display");
+      const tToggle = document.getElementById("timer-toggle");
+      const tStat = document.getElementById("timer-status");
+      function drawT() {
+        tDisp.textContent = String(Math.floor(tLeft / 60)).padStart(2, "0") + ":" + String(tLeft % 60).padStart(2, "0");
+      }
+      tToggle.addEventListener("click", function () {
+        if (tId) { clearInterval(tId); tId = null; tToggle.textContent = "Start"; tStat.textContent = "Minutnik wstrzymany."; return; }
+        if (tLeft <= 0) tLeft = 20 * 60;
+        tToggle.textContent = "Pauza";
+        tStat.textContent = "Odliczanie 20 minut w toku.";
+        tId = setInterval(function () {
+          tLeft -= 1; drawT();
+          if (tLeft <= 0) { clearInterval(tId); tId = null; tToggle.textContent = "Start"; tStat.textContent = "Czas minął! Zapisz plik (Ctrl+S)."; }
+        }, 1000);
+      });
+      document.getElementById("timer-reset").addEventListener("click", function () {
+        if (tId) { clearInterval(tId); tId = null; }
+        tLeft = 20 * 60; tToggle.textContent = "Start"; drawT(); tStat.textContent = "Minutnik wyzerowany na 20 minut.";
+      });
+
+      /* Conclusions Quiz + Persistence */
+      const qWinner = document.getElementById("q-winner");
+      const qDiff = document.getElementById("q-diff");
+      const qGenre = document.getElementById("q-genre");
+      const qFb = document.getElementById("quiz-feedback");
+      const checks = Array.from(document.querySelectorAll("#grade-list input[type=checkbox]"));
+
+      function saveState() {
+        const payload = {
+          checks: checks.map(function (c) { return c.checked; }),
+          winner: qWinner.value,
+          diff: qDiff.value,
+          genre: qGenre.value
+        };
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
+      }
+
+      function updateProgress() {
+        const done = checks.filter(function (c) { return c.checked; }).length;
+        document.getElementById("grade-prog").style.width = Math.round((done / checks.length) * 100) + "%";
+        const labels = ["brak", "Dopuszczający", "Dostateczny", "Dobry", "Bardzo dobry", "Celujący"];
+        document.getElementById("grade-summary").textContent = "Wykonano " + done + " z " + checks.length + " poziomów (aktualny próg: " + labels[done] + ").";
+      }
+
+      checks.forEach(function (c) {
+        c.addEventListener("change", function () { updateProgress(); saveState(); });
+      });
+
+      document.getElementById("btn-check-quiz").addEventListener("click", function () {
+        const ok1 = qWinner.value === "Maja";
+        const ok2 = Number(qDiff.value) === 2;
+        const ok3 = Number(qGenre.value) === 36;
+        qFb.classList.remove("ok", "bad");
+        if (ok1 && ok2 && ok3) {
+          qFb.classList.add("ok");
+          qFb.textContent = "Brawo! Wszystkie 3 wnioski są poprawne: Maja Zielińska (11), przewaga 2 głosów nad Zofią (9), Przygodowe i fantasy 36% (18 z 50).";
+          checks[4].checked = true;
+          updateProgress();
+        } else {
+          qFb.classList.add("bad");
+          const hints = [];
+          if (!ok1) hints.push("Pyt. 1: sprawdź najwyższą kolumnę (po cofnięciu zmiany Filipa).");
+          if (!ok2) hints.push("Pyt. 2: odejmij wynik 2. miejsca (9) od wyniku 1. miejsca (11).");
+          if (!ok3) hints.push("Pyt. 3: 18 wypożyczeń z 50 to ile procent?");
+          qFb.textContent = "Popraw zaznaczone odpowiedzi: " + hints.join(" ");
+        }
+        saveState();
+      });
+
+      document.getElementById("btn-print-a4").addEventListener("click", function () { window.print(); });
+      document.getElementById("btn-new-student").addEventListener("click", function () {
+        try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+        checks.forEach(function (c) { c.checked = false; });
+        qWinner.value = ""; qDiff.value = ""; qGenre.value = "";
+        qFb.classList.remove("ok", "bad");
+        qFb.textContent = "Sesja wyczyszczona. Możesz zacząć od nowa.";
+        updateProgress();
+      });
+
+      /* Load saved state */
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const st = JSON.parse(raw);
+          if (Array.isArray(st.checks)) checks.forEach(function (c, i) { c.checked = Boolean(st.checks[i]); });
+          if (typeof st.winner === "string") qWinner.value = st.winner;
+          if (typeof st.diff === "string") qDiff.value = st.diff;
+          if (typeof st.genre === "string") qGenre.value = st.genre;
+        }
+      } catch (e) {}
+
+      renderCharts();
+      updateProgress();
+      drawT();
+    })();
+  </script>
+</body>
+</html>

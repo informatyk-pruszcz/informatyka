@@ -1858,7 +1858,7 @@ export function renderExtraWorksheet(id) {
     return '<section class="cloud-box"><h2>Korzystanie z internetu — interaktywna karta pracy</h2><p>Wykonaj cztery zadania: pojęcia, netykieta, prawda czy fałsz oraz misja przy komputerze. Podpowiedzi pomogą Ci poprawić odpowiedzi.</p><p>Postęp zachowuje się po odświeżeniu tej karty przeglądarki. Przed przekazaniem komputera kolejnej osobie użyj przycisku „Nowy uczeń”.</p><a class="btn primary" href="./klasa4/karta-internet.html">Otwórz kartę pracy →</a><p class="muted">Kartę możesz też wydrukować na papierze A4.</p></section>';
   }
   if (id === 'karta-6-2-4-wykresy') {
-    return '<p><a class="btn primary" href="./lekcja2-4.html">Otwórz kartę pracy — Demokratyczne wybory →</a></p>';
+    return '<div style="display:flex;gap:12px;flex-wrap:wrap;"><a class="btn primary" href="./klasa6/excel-wybory-wykresy.html">Otwórz Zadanie 20 min: Wybory i Biblioteka (wybory-ksiazki.xlsx) →</a><a class="btn" href="./lekcja2-4.html">Otwórz kartę pracy — Demokratyczne wybory (wersja 1) →</a></div>';
   }
   if (id === 'karta-6-2-3-budzet') {
     return '<div style="display:flex;gap:12px;flex-wrap:wrap;"><a class="btn primary" href="./lekcja2-3.html">Otwórz Zadanie 1 — Budżet kieszonkowy →</a><a class="btn" href="./klasa6/excel-turniej.html">🏆 Otwórz Zadanie 2 — Wielki Turniej Szkolny (plik turniej.xlsx) →</a></div>';
